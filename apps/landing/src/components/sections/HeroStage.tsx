@@ -21,7 +21,7 @@ import { Reveal } from '@/components/ui/Reveal'
  */
 export function HeroStage() {
   return (
-    <div className="relative flex h-[600px] items-center justify-center max-[1024px]:h-[560px] max-[560px]:h-[470px]">
+    <div className="relative z-1 flex h-[600px] items-center justify-center max-[1024px]:h-[560px] max-[560px]:h-[470px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 z-0 flex w-[540px] -translate-x-1/2 -translate-y-1/2 items-center justify-center max-[1024px]:w-[440px] max-[1024px]:opacity-80 max-[640px]:hidden"
