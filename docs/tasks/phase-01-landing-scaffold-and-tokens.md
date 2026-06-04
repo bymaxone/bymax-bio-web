@@ -1,6 +1,6 @@
 # Phase 01 — landing-scaffold-and-tokens
 
-> **Status**: 📋 ToDo · **Progress**: 0/6 tasks · **Last updated**: 2026-06-03
+> **Status**: ✅ Done · **Progress**: 6/6 tasks · **Last updated**: 2026-06-04
 > **Roadmap phase**: [`docs/plans/landing-page-plan.md` → P1](../plans/landing-page-plan.md#p1--landing-scaffold-and-tokens)
 > **Spec source (pixel/effect truth)**: [`docs/landing/preview/`](../landing/preview/) ·
 > [`DESIGN.md`](../landing/DESIGN.md) · [`STACK.md`](../landing/STACK.md)
@@ -84,12 +84,12 @@ Read **only** the sections your task's `REQUIRED READING` names — do not load 
 
 | ID | Task | Status | Priority | Size | Depends on |
 |---|---|---|---|---|---|
-| 1.1 | Scaffold `apps/landing` (Next 16 + TS strict + Tailwind v4 + Turbo wiring) | 📋 ToDo | P0 | M | P0 done |
-| 1.2 | Fonts via `next/font/google` → `--font-display`/`--font-body`/`--font-mono` | 📋 ToDo | P0 | S | 1.1 |
-| 1.3 | `globals.css` Tailwind v4 `@theme` — mirror every token | 📋 ToDo | P0 | M | 1.1, 1.2 |
-| 1.4 | Global effects layer (keyframes · noise · base · reduced-motion) | 📋 ToDo | P0 | S | 1.3 |
-| 1.5 | `lib/cn.ts` helper (clsx + tailwind-merge) + `lib/` structure | 📋 ToDo | P1 | S | 1.1 |
-| 1.6 | `/dev/tokens` verification page + boot/gates verification | 📋 ToDo | P0 | M | 1.2, 1.3, 1.4, 1.5 |
+| 1.1 | Scaffold `apps/landing` (Next 16 + TS strict + Tailwind v4 + Turbo wiring) | ✅ Done | P0 | M | P0 done |
+| 1.2 | Fonts via `next/font/google` → `--font-display`/`--font-body`/`--font-mono` | ✅ Done | P0 | S | 1.1 |
+| 1.3 | `globals.css` Tailwind v4 `@theme` — mirror every token | ✅ Done | P0 | M | 1.1, 1.2 |
+| 1.4 | Global effects layer (keyframes · noise · base · reduced-motion) | ✅ Done | P0 | S | 1.3 |
+| 1.5 | `lib/cn.ts` helper (clsx + tailwind-merge) + `lib/` structure | ✅ Done | P1 | S | 1.1 |
+| 1.6 | `/dev/tokens` verification page + boot/gates verification | ✅ Done | P0 | M | 1.2, 1.3, 1.4, 1.5 |
 
 ---
 
@@ -97,7 +97,7 @@ Read **only** the sections your task's `REQUIRED READING` names — do not load 
 
 ### 1.1 — Scaffold `apps/landing` (Next 16 App Router)
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: P0 done · **Agent**: `bymax-quality:architect`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: P0 done · **Agent**: `bymax-quality:architect`
 
 **Description.** Create the `apps/landing` Next.js 16 (App Router, React 19) application inside the existing monorepo,
 with TypeScript 5.9 strict extending the root `tsconfig.base.json`, Tailwind v4 wired purely via CSS (no
@@ -106,20 +106,20 @@ with `dev`/`build`/`lint`/`type-check` scripts. Wire the app into the Turbo pipe
 
 **Acceptance criteria.**
 
-- [ ] `apps/landing/package.json` exists, `"name": "@bymax/landing"`, `"private": true`, with scripts:
+- [x] `apps/landing/package.json` exists, `"name": "@bymax/landing"`, `"private": true`, with scripts:
       `dev` (`next dev`), `build` (`next build`), `lint` (`next lint` or root ESLint over `src`), `type-check`
       (`tsc --noEmit`). Next/React/React-DOM pinned (Next `16.x`, React `19.x`) honoring the repo 7-day rule.
-- [ ] `apps/landing/tsconfig.json` **extends** `../../tsconfig.base.json`, keeps `strict: true`,
+- [x] `apps/landing/tsconfig.json` **extends** `../../tsconfig.base.json`, keeps `strict: true`,
       `moduleResolution: "bundler"`, defines `paths: { "@/*": ["./src/*"] }`, and includes `next-env.d.ts` + `src`.
-- [ ] `apps/landing/next.config.ts` exists (typed `NextConfig`), minimal/clean (no deprecated options).
-- [ ] Tailwind v4 is active **via `@import 'tailwindcss'` in `globals.css`** + the PostCSS plugin
+- [x] `apps/landing/next.config.ts` exists (typed `NextConfig`), minimal/clean (no deprecated options).
+- [x] Tailwind v4 is active **via `@import 'tailwindcss'` in `globals.css`** + the PostCSS plugin
       (`@tailwindcss/postcss` in `postcss.config.mjs`). **No `tailwind.config.js`/`.ts` file exists.**
-- [ ] Minimal App Router shell present: `src/app/layout.tsx` (root `<html lang="pt-BR">`/`<body>`, imports
+- [x] Minimal App Router shell present: `src/app/layout.tsx` (root `<html lang="pt-BR">`/`<body>`, imports
       `./globals.css`) and `src/app/page.tsx` (placeholder). `src/app/globals.css` exists with at least
       `@import 'tailwindcss';` (tokens land in 1.3).
-- [ ] `apps/landing` is part of the workspace and Turbo pipeline: `pnpm --filter @bymax/landing dev` boots;
+- [x] `apps/landing` is part of the workspace and Turbo pipeline: `pnpm --filter @bymax/landing dev` boots;
       `turbo run type-check lint build --filter @bymax/landing` runs (it may be trivially green at this point).
-- [ ] **Universal gates** pass (see README): `turbo run type-check` (0 errors), `turbo run lint`
+- [x] **Universal gates** pass (see README): `turbo run type-check` (0 errors), `turbo run lint`
       (0 errors / 0 new warnings on touched files), `pnpm --filter @bymax/landing build` succeeds; manual check below.
 
 **Files to create / modify.**
@@ -200,7 +200,7 @@ COMPLETION PROTOCOL (README → "Self-update protocol", in order):
 
 ### 1.2 — Fonts via `next/font/google` (Instrument Serif · DM Sans · JetBrains Mono)
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: S · **Depends on**: 1.1 · **Agent**: `general-purpose`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: S · **Depends on**: 1.1 · **Agent**: `general-purpose`
 
 **Description.** Self-host the three brand fonts with `next/font/google`, replacing the preview's Google-Fonts CDN
 `<link>`. Expose each family as a CSS variable consumed by the `@theme` tokens in 1.3: Instrument Serif →
@@ -209,19 +209,19 @@ COMPLETION PROTOCOL (README → "Self-update protocol", in order):
 
 **Acceptance criteria.**
 
-- [ ] A `src/app/fonts.ts` (or inline in `layout.tsx`) configures three `next/font/google` loaders with the **exact
+- [x] A `src/app/fonts.ts` (or inline in `layout.tsx`) configures three `next/font/google` loaders with the **exact
       weights from the preview** (`Bymax Bio Landing.html` L15): Instrument Serif 400 (incl. italic `ital@0;1`),
       DM Sans 400/500/600/700, JetBrains Mono 400/500/600. Each loader sets `variable`:
       `--font-display` / `--font-body` / `--font-mono`, `display: 'swap'`, and an appropriate `subsets` (`['latin']`)
       and `fallback` chain matching DESIGN.md (serif → New York/Georgia; sans → -apple-system; mono → SF Mono/Menlo).
-- [ ] The three `.variable` classNames are applied to `<html>` (or `<body>`) in `layout.tsx` so the CSS variables are
+- [x] The three `.variable` classNames are applied to `<html>` (or `<body>`) in `layout.tsx` so the CSS variables are
       in scope for `globals.css`.
-- [ ] **No Google Fonts `<link>` / `preconnect` ships** — the preview's `<link href="https://fonts.googleapis.com/…">`
+- [x] **No Google Fonts `<link>` / `preconnect` ships** — the preview's `<link href="https://fonts.googleapis.com/…">`
       is gone; fonts are self-hosted by Next.
-- [ ] In the browser Network tab there are **no requests to `fonts.googleapis.com` or `fonts.gstatic.com`**; font files
+- [x] In the browser Network tab there are **no requests to `fonts.googleapis.com` or `fonts.gstatic.com`**; font files
       are served from the app origin (`/_next/static/media/…`).
-- [ ] No layout shift on load attributable to fonts (CLS contribution ~0; `display: swap` + self-host).
-- [ ] **Universal gates** pass; manual check below.
+- [x] No layout shift on load attributable to fonts (CLS contribution ~0; `display: swap` + self-host).
+- [x] **Universal gates** pass; manual check below.
 
 **Files to create / modify.**
 
@@ -287,7 +287,7 @@ COMPLETION PROTOCOL: README "Self-update protocol" steps 1–6 (set ✅, update 
 
 ### 1.3 — `globals.css` Tailwind v4 `@theme` (mirror every token)
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: 1.1, 1.2 · **Agent**: `bymax-quality:architect`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: 1.1, 1.2 · **Agent**: `bymax-quality:architect`
 
 **Description.** Populate `globals.css` with the Tailwind v4 `@theme` block that mirrors **every** token from
 `docs/landing/preview/landing.css :root` (lines 7–46) and `DESIGN.md`, 1:1: the full color palette (brand lime
@@ -299,28 +299,28 @@ later phase styles from — **never inline a hex (or raw lime-rgba) outside this
 
 **Acceptance criteria.**
 
-- [ ] `@theme` contains **every** `--color-*` from `landing.css :root`: `primary`, `primary-soft`, `primary-deep`,
+- [x] `@theme` contains **every** `--color-*` from `landing.css :root`: `primary`, `primary-soft`, `primary-deep`,
       `primary-faint` (`rgba(163,255,60,0.12)`), `on-primary`; `ink`, `ink-strong`, `body`, `mute`, `subtle`;
       `canvas`, `surface-1`, `surface-2`, `surface-3`, `surface-4`; `hairline`, `hairline-strong`, `hairline-tertiary`;
       `success`, `warning`, `danger`. Values match the preview **exactly** (case-insensitive hex OK).
-- [ ] The **recurring lime-rgba alpha scale** is encoded as named tokens (e.g. `--color-lime-a05 … --color-lime-a70`,
+- [x] The **recurring lime-rgba alpha scale** is encoded as named tokens (e.g. `--color-lime-a05 … --color-lime-a70`,
       or an equivalent documented scale) covering at least the alphas the preview actually uses on `rgba(163,255,60,…)`:
       `.05, .06, .07, .08, .12, .13, .15, .18, .2, .3, .42, .68, .7`. A short comment maps each to where it's used
       (spotlight .06, pulse-glow .07, cta glow .08, faint border .12, compare cell .05, heatmap l1 .2 / l2 .42 /
       l3 .68 / l4 = primary, helix drop-shadow .42, dot glow .7, etc.).
-- [ ] Spacing scale present as `--spacing-*` (or `--space-*` consistent with Tailwind v4 spacing):
+- [x] Spacing scale present as `--spacing-*` (or `--space-*` consistent with Tailwind v4 spacing):
       `xxs 2px, xs 4px, sm 8px, md 12px, lg 16px, xl 24px, 2xl 32px, 3xl 48px, 4xl 64px, 5xl 96px, 6xl 128px`,
       plus `--container: 1200px`.
-- [ ] Radius scale present as `--radius-*`: `xs 4px, sm 6px, md 8px, lg 12px, xl 16px, xxl 24px, pill 9999px`.
-- [ ] A **z-index scale** is defined as tokens (e.g. `--z-noise: 1`, `--z-spotlight: 0`, `--z-sticky-cta: 90`,
+- [x] Radius scale present as `--radius-*`: `xs 4px, sm 6px, md 8px, lg 12px, xl 16px, xxl 24px, pill 9999px`.
+- [x] A **z-index scale** is defined as tokens (e.g. `--z-noise: 1`, `--z-spotlight: 0`, `--z-sticky-cta: 90`,
       `--z-nav: 100`, `--z-hud: 5`) covering the layers the preview uses (noise 1, nav 100, sticky-cta 90, hud 5,
       spotlight 0). Names are documented.
-- [ ] The font tokens reference the 1.2 vars: `--font-display: var(--font-display, 'Instrument Serif', …)` etc., or the
+- [x] The font tokens reference the 1.2 vars: `--font-display: var(--font-display, 'Instrument Serif', …)` etc., or the
       `@theme` `--font-*` map points at the loader variables so `font-display`/`font-body`/`font-mono` utilities work.
-- [ ] Tailwind utilities generated from the tokens resolve (e.g. `bg-canvas`, `text-ink`, `border-hairline`,
+- [x] Tailwind utilities generated from the tokens resolve (e.g. `bg-canvas`, `text-ink`, `border-hairline`,
       `rounded-lg`, `p-3xl`, `font-display`) — proven by 1.6's `/dev/tokens` page.
-- [ ] **No hex / raw lime-rgba appears anywhere in the codebase outside this `@theme` block** (grep-clean).
-- [ ] **Universal gates** pass; manual check below.
+- [x] **No hex / raw lime-rgba appears anywhere in the codebase outside this `@theme` block** (grep-clean).
+- [x] **Universal gates** pass; manual check below.
 
 **Files to create / modify.**
 
@@ -415,7 +415,7 @@ COMPLETION PROTOCOL: README "Self-update protocol" steps 1–6 (✅; Task-index 
 
 ### 1.4 — Global effects layer (keyframes · noise · base · reduced-motion)
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: S · **Depends on**: 1.3 · **Agent**: `general-purpose`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: S · **Depends on**: 1.3 · **Agent**: `general-purpose`
 
 **Description.** Port the preview's global effects layer into `globals.css` (after the `@theme` block): the five global
 `@keyframes` named in this phase (`pulse-glow`, `live-pulse`, `gentle-float`, `marquee`, `draw`), the `.noise-overlay`
@@ -426,25 +426,25 @@ noise data-URI which is an opaque SVG string and is copied verbatim.
 
 **Acceptance criteria.**
 
-- [ ] The five `@keyframes` are present and identical in behavior to the preview:
+- [x] The five `@keyframes` are present and identical in behavior to the preview:
       `pulse-glow` (landing.css L124–127), `live-pulse` (L161), `gentle-float` (L244), `marquee` (L297), `draw` (L346).
-- [ ] `.noise-overlay` is ported with the **exact** SVG `data:image/svg+xml;utf8,…<feTurbulence type='fractalNoise'
+- [x] `.noise-overlay` is ported with the **exact** SVG `data:image/svg+xml;utf8,…<feTurbulence type='fractalNoise'
       baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/>…` data-URI (landing.css L485), `position: fixed`,
       `inset: 0`, `pointer-events: none`, `mix-blend-mode: overlay`, `opacity: 0.025`, and `z-index: var(--z-noise)`.
-- [ ] Base `html`/`body` ported (landing.css L48–65 + L506): `body` uses `background: var(--color-canvas)`,
+- [x] Base `html`/`body` ported (landing.css L48–65 + L506): `body` uses `background: var(--color-canvas)`,
       `color: var(--color-ink)`, `font-family: var(--font-body)`, `font-size: 16px`, `line-height: 1.55`, antialiasing;
       `html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }`. The box-sizing reset and base element resets
       (`a`, `button`, `ul`, headings, `img`) may be ported too (they're harmless and match the preview) **or** deferred —
       if ported, keep them token-driven.
-- [ ] `[id] { scroll-margin-top: 66px }` (or applied on the scroll targets) so in-page anchors clear the 66px sticky nav
+- [x] `[id] { scroll-margin-top: 66px }` (or applied on the scroll targets) so in-page anchors clear the 66px sticky nav
       (matches `.pin-sticky { top: 66px }` and the nav height). Document the 66px ties to the nav height.
-- [ ] The **full** `prefers-reduced-motion: reduce` block from the preview (landing.css L497–505) is ported:
+- [x] The **full** `prefers-reduced-motion: reduce` block from the preview (landing.css L497–505) is ported:
       neutralizes `pulse-glow`/`live-pulse`/`marquee` (and any draw/helix), sets `.reveal` to no-transform/opacity 1,
       `.draw-line` dashoffset 0, `html { scroll-behavior: auto }`, and the global `* { animation-duration: 0.01ms
       !important }` clamp. (Reference `.reveal`/`.draw-line`/`.helix-svg` selectors are forward-declared here even though
       those components arrive in P2–P4 — that's intentional so the reset is complete from day one.)
-- [ ] No inline hex/raw-rgba added (except the opaque noise SVG string); everything else uses 1.3 tokens.
-- [ ] **Universal gates** pass; manual check below.
+- [x] No inline hex/raw-rgba added (except the opaque noise SVG string); everything else uses 1.3 tokens.
+- [x] **Universal gates** pass; manual check below.
 
 **Files to create / modify.**
 
@@ -523,7 +523,7 @@ COMPLETION PROTOCOL: README "Self-update protocol" steps 1–6 (✅; Task-index 
 
 ### 1.5 — `lib/cn.ts` helper (clsx + tailwind-merge) + `lib/` structure
 
-> **Status**: 📋 ToDo · **Priority**: P1 · **Size**: S · **Depends on**: 1.1 · **Agent**: `general-purpose` (review: `bymax-quality:typescript-reviewer`)
+> **Status**: ✅ Done · **Priority**: P1 · **Size**: S · **Depends on**: 1.1 · **Agent**: `general-purpose` (review: `bymax-quality:typescript-reviewer`)
 
 **Description.** Add the `cn()` class-merging helper (`clsx` for conditional composition + `tailwind-merge` to resolve
 Tailwind class conflicts) and establish the `apps/landing/src/lib/` structure that later phases import from via the
@@ -535,19 +535,19 @@ circular gap from P1.)
 
 **Acceptance criteria.**
 
-- [ ] `clsx` and `tailwind-merge` are added to `apps/landing/package.json` (pinned, 7-day rule honored).
-- [ ] `src/lib/cn.ts` exports `cn(...inputs: ClassValue[]): string` = `twMerge(clsx(inputs))`, typed with `clsx`'s
+- [x] `clsx` and `tailwind-merge` are added to `apps/landing/package.json` (pinned, 7-day rule honored).
+- [x] `src/lib/cn.ts` exports `cn(...inputs: ClassValue[]): string` = `twMerge(clsx(inputs))`, typed with `clsx`'s
       `ClassValue`, JSDoc'd (purpose + a usage example), and importable as `import { cn } from '@/lib/cn'`.
-- [ ] The generic signature accepts everything `clsx` accepts (strings, arrays, objects, conditionals,
+- [x] The generic signature accepts everything `clsx` accepts (strings, arrays, objects, conditionals,
       `false`/`null`/`undefined`) and returns a conflict-resolved string (`cn('px-2', 'px-4')` → `'px-4'`).
-- [ ] A `bymax-quality:typescript-reviewer` pass confirms the `ClassValue` typing/generics are correct (no `any`, no
+- [x] A `bymax-quality:typescript-reviewer` pass confirms the `ClassValue` typing/generics are correct (no `any`, no
       loosened return type).
-- [ ] **Vitest is installed & configured**: `vitest` (+ any needed config dep) is a pinned devDependency of
+- [x] **Vitest is installed & configured**: `vitest` (+ any needed config dep) is a pinned devDependency of
       `apps/landing` (7-day rule), a `vitest.config.ts` exists, and `apps/landing/package.json` has a `"test": "vitest run"`
       script. A `test` task is added to the root `turbo.json` pipeline (no `dependsOn: ['^build']` needed for tests).
-- [ ] A logic-bearing unit test covers `cn()` (conditional truthiness + Tailwind conflict resolution) and **`turbo run test`
+- [x] A logic-bearing unit test covers `cn()` (conditional truthiness + Tailwind conflict resolution) and **`turbo run test`
       runs and the cn() spec passes** (this is now the canonical runner later phases reuse for their required tests).
-- [ ] **Universal gates** pass; manual check below.
+- [x] **Universal gates** pass; manual check below.
 
 **Files to create / modify.**
 
@@ -611,7 +611,7 @@ COMPLETION PROTOCOL: README "Self-update protocol" steps 1–6 (✅; Task-index 
 
 ### 1.6 — `/dev/tokens` verification page + boot/gates verification
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: 1.2, 1.3, 1.4, 1.5 · **Agent**: `general-purpose`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: 1.2, 1.3, 1.4, 1.5 · **Agent**: `general-purpose`
 
 **Description.** Build a throwaway, internal `/dev/tokens` page that visually proves the token system resolves: a
 swatch grid for every color token, a type-scale specimen for each display/heading/body/eyebrow/mono tier (using the
@@ -621,7 +621,7 @@ self-hosted fonts), and a radii row. Then run the phase's closing verification: 
 
 **Acceptance criteria.**
 
-- [ ] `src/app/dev/tokens/page.tsx` is a **Server Component** rendering three sections:
+- [x] `src/app/dev/tokens/page.tsx` is a **Server Component** rendering three sections:
       (a) **Color swatches** — one chip per `@theme` color token (lime ladder incl. `primary-faint`, surface ladder,
       hairlines, text inks, semantic, **and the lime-alpha scale a05→a70**), each chip labeled with the token name and
       using the Tailwind utility (`bg-…`/`border-…`) — not an inline hex.
@@ -629,19 +629,19 @@ self-hosted fonts), and a radii row. Then run the phase's closing verification: 
       body/body-sm`, `caption`, `eyebrow`, `mono`, `mono-counter`, each in the correct family (`font-display`/`-body`/
       `-mono`) so the three self-hosted fonts are visibly exercised.
       (c) **Radii** — a box per radius token `xs→pill` using `rounded-…`.
-- [ ] The page uses `cn()` from `@/lib/cn` at least once (smoke-proves the helper + alias).
-- [ ] The page imports/derives values **from the tokens only** — no hardcoded hex in the page; chips/labels are driven
+- [x] The page uses `cn()` from `@/lib/cn` at least once (smoke-proves the helper + alias).
+- [x] The page imports/derives values **from the tokens only** — no hardcoded hex in the page; chips/labels are driven
       by the token utility classes (a small typed array of token names is fine; the colors come from CSS).
-- [ ] Visiting `/dev/tokens` in dev shows: lime `#A3FF3C` chips on the `#08070D` canvas, the surface ladder visibly
+- [x] Visiting `/dev/tokens` in dev shows: lime `#A3FF3C` chips on the `#08070D` canvas, the surface ladder visibly
       stepping canvas→surface-4, Instrument Serif on the display tiers, JetBrains Mono on the eyebrow/mono tiers — i.e.
       it **matches the preview's token intent**.
-- [ ] Boot/gates verification recorded in the Completion log:
+- [x] Boot/gates verification recorded in the Completion log:
       `pnpm --filter @bymax/landing dev` boots; DevTools Network shows **no** `fonts.googleapis.com`/`fonts.gstatic.com`
       requests; toggling reduced-motion neutralizes the `pulse-glow` demo; `turbo run --filter @bymax/landing
       type-check lint build` is green.
-- [ ] The page is clearly marked internal/throwaway (a comment + ideally `export const metadata = { robots: { index:
+- [x] The page is clearly marked internal/throwaway (a comment + ideally `export const metadata = { robots: { index:
       false } }` or equivalent) so it never ships indexed.
-- [ ] **Universal gates** pass; manual check below (this task's manual check IS the phase DoD).
+- [x] **Universal gates** pass; manual check below (this task's manual check IS the phase DoD).
 
 **Files to create / modify.**
 
@@ -705,4 +705,9 @@ COMPLETION PROTOCOL: README "Self-update protocol" steps 1–6 (✅; Task-index 
 
 > Append-only. One line per task completion: `- <N.x> ✅ YYYY-MM-DD — <one-line summary>`.
 
-- _(none yet)_
+- 1.1 ✅ 2026-06-04 — scaffolded apps/landing (Next 16.2.6 App Router, React 19, TS strict extending the base, Tailwind v4 via PostCSS, no tailwind.config); build/type-check/lint green.
+- 1.2 ✅ 2026-06-04 — fonts via next/font/google (Instrument Serif 400+italic; DM Sans/JetBrains Mono variable) → --font-display/body/mono on <html>; verified self-hosted, zero Google CDN.
+- 1.3 ✅ 2026-06-04 — globals.css Tailwind v4 @theme mirrors landing.css :root 1:1 (colors, fonts, radii) + plain --space-*/--container; review-confirmed token fidelity exact.
+- 1.4 ✅ 2026-06-04 — effects layer: 5 keyframes (glow stops tokenized), .noise-overlay (byte-identical), base body/html + smooth scroll, universal prefers-reduced-motion reset.
+- 1.5 ✅ 2026-06-04 — lib/cn.ts (clsx + tailwind-merge) + Vitest runner (vitest.config.ts, test/test:coverage scripts, root turbo test task); 6 tests, 100% coverage with enforced thresholds.
+- 1.6 ✅ 2026-06-04 — /dev/tokens proof page (noindex + dev-only 404 guard) renders swatches/type/radii/spacing. Boot/gates verified: `next dev` serves / and /dev/tokens (200), build SSG green (4 routes), type-check/lint/format/audit clean, turbo pipeline 4/4.

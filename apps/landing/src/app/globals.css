@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+
+/* ───────────────────────────────────────────────────────────────────
+   Design tokens — mirror docs/landing/preview/landing.css :root 1:1.
+   The @theme block feeds Tailwind v4's utility generation (bg-canvas,
+   text-ink, border-hairline, font-display, rounded-xxl, …). Never inline a
+   raw hex or lime-rgba outside this block — reference a token instead.
+   ─────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Brand — single lime accent */
+  --color-primary: #a3ff3c;
+  --color-primary-soft: #c6f36b;
+  --color-primary-deep: #6abf20;
+  --color-primary-faint: rgba(163, 255, 60, 0.12);
+  --color-on-primary: #08070d;
+  /* Glow stops for the pulse-glow keyframe — primary at 0% / 7% opacity. */
+  --color-primary-glow-0: rgba(163, 255, 60, 0);
+  --color-primary-glow-7: rgba(163, 255, 60, 0.07);
+
+  /* Ink / text */
+  --color-ink: #f2f2f2;
+  --color-ink-strong: #ffffff;
+  --color-body: #bdbdbd;
+  --color-mute: #8b949e;
+  --color-subtle: #62666d;
+
+  /* Surfaces */
+  --color-canvas: #08070d;
+  --color-surface-1: #131015;
+  --color-surface-2: #1a1820;
+  --color-surface-3: #221f28;
+  --color-surface-4: #2a2733;
+
+  /* Hairlines */
+  --color-hairline: #26252e;
+  --color-hairline-strong: #3d3a47;
+  --color-hairline-tertiary: #48454f;
+
+  /* Semantic */
+  --color-success: #27a644;
+  --color-warning: #ffb800;
+  --color-danger: #f87171;
+
+  /* Typography — next/font sets these vars at runtime on <html>; the literal
+     stacks here are the build-time fallback (and the source of the font-*
+     utilities). next/font's unlayered class overrides @layer theme. */
+  --font-display: 'Instrument Serif', 'New York', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+
+  /* Radius scale */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-xxl: 24px;
+  --radius-pill: 9999px;
+}
+
+/* Named spacing scale + content width. Plain custom properties (not a Tailwind
+   namespace): used via var(--space-*) in ported preview CSS. The scale is the
+   4px step, so Tailwind's default utilities map cleanly (p-4 == --space-lg). */
+:root {
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+  --space-5xl: 96px;
+  --space-6xl: 128px;
+  --container: 1200px;
+  --nav-offset: 66px;
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   Base layer — brand foundation on top of Tailwind's preflight.
+   ─────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-offset);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--color-primary-soft);
+    text-decoration: none;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   Global keyframes — ported verbatim from the preview. Components opt into
+   them via animation utilities; reduced-motion neutralises them below.
+   ─────────────────────────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--color-primary-glow-0);
+  }
+  50% {
+    box-shadow: 0 0 0 8px var(--color-primary-glow-7);
+  }
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   Grain overlay — fixed fractal-noise film over the dark canvas.
+   ─────────────────────────────────────────────────────────────────── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   Reduced motion — neutralise every animation/transition and disable smooth
+   scroll. Component-specific overrides land with their components.
+   ─────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Component-specific neutralisation — forward-declared so motion is fully off
+     from day one; the matching components ship later. Mirrors the preview. */
+  .btn-primary,
+  .live-card::before,
+  .marquee-track {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .helix-svg path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .helix-svg .rung {
+    opacity: 0.7;
+  }
+  .draw-line {
+    stroke-dashoffset: 0 !important;
+  }
+}
