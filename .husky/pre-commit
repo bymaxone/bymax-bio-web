@@ -1,0 +1,7 @@
+# Pre-commit — runs lint-staged on staged files.
+# Bypassing with --no-verify is banned by the Bymax standards.
+if [ -f "pnpm-lock.yaml" ]; then
+  pnpm exec lint-staged
+else
+  npx --no-install lint-staged
+fi

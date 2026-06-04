@@ -29,7 +29,9 @@ secrets/
 # ============================================
 dist/
 build/
+out/
 .next/
+.vercel/
 *.tgz
 apps/api/.prisma-out/
 

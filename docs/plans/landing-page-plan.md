@@ -31,8 +31,8 @@
 
 > Update every time a phase moves status. Recompute % from the table below.
 
-**Overall progress**: 📋 0 / 11 phases done (0%)
-**Active phase**: —
+**Overall progress**: 🔄 1 / 11 phases done (9%)
+**Active phase**: P1 — landing-scaffold-and-tokens (unblocked)
 **Blocked**: —
 
 ---
@@ -41,12 +41,12 @@
 
 | ID | Phase | Status | Progress | Size | Last updated |
 |---|---|---|---|---|---|
-| P0 | monorepo-bootstrap | 📋 ToDo | 0/8 | M | — |
+| P0 | monorepo-bootstrap | ✅ Done | 8/8 | M | 2026-06-04 |
 | P1 | landing-scaffold-and-tokens | 📋 ToDo | 0/6 | M | — |
 | P2 | design-system-primitives | 📋 ToDo | 0/9 | L | — |
 | P3 | sections-shell (nav · hero · marquee · problem · footer) | 📋 ToDo | 0/7 | L | — |
 | P4 | sections-signature (pharmacokinetic pin · register · heatmap · pdf) | 📋 ToDo | 0/5 | L | — |
-| P5 | sections-conversion (carousel · privacy · compare · waitlist · pricing · faq · cta) | 📋 ToDo | 0/7 | L | — |
+| P5 | sections-conversion (carousel · privacy · compare · pricing · faq · cta) | 📋 ToDo | 0/6 | L | — |
 | P6 | legal-pages | 📋 ToDo | 0/5 | M | — |
 | P7 | i18n-pt-en-es | 📋 ToDo | 0/6 | L | — |
 | P8 | seo-and-ai-discoverability | 📋 ToDo | 0/6 | L | — |
@@ -231,23 +231,21 @@ P0 ─ P1 ─ P2 ─ P3 ─ P4 ─ P5 ─ P7 ─ P8 ─ P9 ─ P10
 
 ---
 
-### P5 — sections-conversion (carousel · privacy · compare · waitlist · pricing · faq · cta)
+### P5 — sections-conversion (carousel · privacy · compare · pricing · faq · cta)
 
 - **Goal**: Complete the page — the conversion and content half — so the full landing matches the preview end-to-end.
 - **Scope**:
   - In: `Carousel` (5 tabs swapping phone + caption); `Privacy` (3 cards + onboarding-flow strip); `Comparison`
-    table (Bymax vs others, ✓/✗ SVGs, highlighted column); `EarlyAccess`/waitlist (3 cards + email form → Resend
-    route handler, client-side success swap); `Pricing` (3 cards, featured "EARLY ADOPTER" ribbon); `FAQ` (7 native
-    `<details>`); closing `CtaBanner`; mobile `StickyCta` (appears after hero).
+    table (Bymax vs others, ✓/✗ SVGs, highlighted column); `Pricing` (**2 cards** — featured "GRATUITO AGORA" +
+    coming ghost; no waitlist/email — decisão 2026-06-04); `FAQ` (7 native `<details>`); closing `CtaBanner`;
+    mobile `StickyCta` (appears after hero).
   - Out: i18n extraction (P7), JSON-LD/SEO (P8).
 - **Definition of Done**:
   - [ ] All remaining sections render and behave per preview (carousel tabs, accordion, sticky CTA, ribbon).
-  - [ ] Waitlist validates email and posts to a Resend route handler (or a clearly-stubbed endpoint), with the
-        success-pill swap.
+  - [ ] Pricing shows 2 cards: featured with "GRATUITO AGORA" ribbon + coming ghost with inert "Em breve" span.
   - [ ] Full page top-to-bottom is a faithful reproduction of `docs/landing/preview/`.
 - **Context / preconditions**: P3, P4.
-- **Rules-of-phase**: FAQ uses native `<details>` (no JS). Waitlist secret (`RESEND_API_KEY`) via env, never
-  committed. Comparison/pricing copy stays in component until P7 extraction.
+- **Rules-of-phase**: FAQ uses native `<details>` (no JS). Comparison/pricing copy stays in component until P7 extraction. No email collection in this phase (waitlist removed — decisão 2026-06-04).
 - **References**: replication spec §1.9–1.15, §1.18; `BENCHMARK-E-BLUEPRINT.md` (pricing/compare rationale).
 - **Size**: L
 - **Tasks**: `docs/tasks/phase-05-sections-conversion.md`
@@ -350,7 +348,7 @@ P0 ─ P1 ─ P2 ─ P3 ─ P4 ─ P5 ─ P7 ─ P8 ─ P9 ─ P10
 - **Goal**: Gate every PR and ship to production.
 - **Scope**:
   - In: `.github/workflows/ci.yml` (PR gate: `dependency-review` → `type-check` → `lint` → `build`); Vercel
-    project + `vercel.json` + custom domain + per-PR preview deploys; production env vars (`RESEND_API_KEY`, etc.)
+    project + `vercel.json` + custom domain + per-PR preview deploys; production env vars (`NEXT_PUBLIC_SITE_URL`)
     set in Vercel; optional `dependabot.yml`.
   - Out: published npm packages / lib-grade CI (only relevant if `packages/ui` is ever published).
 - **Definition of Done**:
@@ -409,7 +407,7 @@ When a phase moves status:
 
 > Append-only. One line per phase completion.
 
-- _(none yet)_
+- 2026-06-04 — Phase 0 ✅ monorepo-bootstrap: pnpm workspaces + Turborepo, strict tsconfig base, zero-suppression ESLint flat config, Prettier, VS Code settings, Husky/commitlint/lint-staged. Empty-workspace `turbo run lint type-check build` green; all tooling pinned exact, `pnpm audit` clean.
 
 ---
 

@@ -1,6 +1,6 @@
 # Phase 00 — monorepo-bootstrap
 
-> **Status**: 📋 ToDo &nbsp;·&nbsp; **Progress**: 0 / 8 tasks &nbsp;·&nbsp; **Last updated**: 2026-06-03
+> **Status**: ✅ Done &nbsp;·&nbsp; **Progress**: 8 / 8 tasks &nbsp;·&nbsp; **Last updated**: 2026-06-04
 > **Source roadmap**: [`docs/plans/landing-page-plan.md`](../plans/landing-page-plan.md) § "P0 — monorepo-bootstrap"
 > **Source spec**: this repo has no `docs/specs/`. The design inputs that act as the spec live in
 > [`docs/landing/`](../landing/) — `preview/` (pixel/effect source of truth), `DESIGN.md`,
@@ -82,14 +82,14 @@ the single root config instead of duplicating ESLint/Prettier/tsconfig per packa
 
 | ID | Task | Status | Priority | Size | Depends on |
 |---|---|---|---|---|---|
-| 0.1 | pnpm workspace + root `package.json` + `.npmrc` + `.nvmrc` | 📋 ToDo | P0 | M | — |
-| 0.2 | Turborepo — `turbo` devDep + `turbo.json` pipeline | 📋 ToDo | P0 | S | 0.1 |
-| 0.3 | Root `tsconfig.base.json` (strict, shared base) | 📋 ToDo | P0 | S | 0.1 |
-| 0.4 | Root ESLint flat config `eslint.config.mjs` (full plugin set) | 📋 ToDo | P0 | M | 0.1, 0.3 |
-| 0.5 | Prettier `.prettierrc` + `.editorconfig` | 📋 ToDo | P1 | S | 0.1 |
-| 0.6 | `.vscode/settings.json` + `.vscode/extensions.json` | 📋 ToDo | P1 | S | 0.4, 0.5 |
-| 0.7 | Git hooks — `husky` + `commitlint` + `lint-staged` | 📋 ToDo | P1 | M | 0.4, 0.5 |
-| 0.8 | `.gitignore` + `.browserslistrc` + `README.md` + bootstrap verification | 📋 ToDo | P0 | S | 0.1–0.7 |
+| 0.1 | pnpm workspace + root `package.json` + `.npmrc` + `.nvmrc` | ✅ Done | P0 | M | — |
+| 0.2 | Turborepo — `turbo` devDep + `turbo.json` pipeline | ✅ Done | P0 | S | 0.1 |
+| 0.3 | Root `tsconfig.base.json` (strict, shared base) | ✅ Done | P0 | S | 0.1 |
+| 0.4 | Root ESLint flat config `eslint.config.mjs` (full plugin set) | ✅ Done | P0 | M | 0.1, 0.3 |
+| 0.5 | Prettier `.prettierrc` + `.editorconfig` | ✅ Done | P1 | S | 0.1 |
+| 0.6 | `.vscode/settings.json` + `.vscode/extensions.json` | ✅ Done | P1 | S | 0.4, 0.5 |
+| 0.7 | Git hooks — `husky` + `commitlint` + `lint-staged` | ✅ Done | P1 | M | 0.4, 0.5 |
+| 0.8 | `.gitignore` + `.browserslistrc` + `README.md` + bootstrap verification | ✅ Done | P0 | S | 0.1–0.7 |
 
 ---
 
@@ -97,7 +97,7 @@ the single root config instead of duplicating ESLint/Prettier/tsconfig per packa
 
 ### Task 0.1 — pnpm workspace + root `package.json` + `.npmrc` + `.nvmrc`
 
-- **Status**: 📋 ToDo
+- **Status**: ✅ Done
 - **Priority**: P0
 - **Size**: M
 - **Depends on**: —
@@ -113,12 +113,12 @@ the scripts are authored to *call* `turbo run …` and a placeholder script exis
 
 #### Acceptance criteria
 
-- [ ] `pnpm-workspace.yaml` declares exactly `apps/*` and `packages/*` (no other globs).
-- [ ] Root `package.json` is `private: true`, has `packageManager: "pnpm@10.22.0"`, `engines.node: "24.x"` and `engines.pnpm: ">=10.0.0"`.
-- [ ] Root scripts present: `dev`, `build`, `lint`, `lint:fix`, `type-check`, `format`, `format:check`, `clean` — the pipelined ones (`dev`/`build`/`lint`/`type-check`) invoke `turbo run …`.
-- [ ] `.npmrc` and `.nvmrc` exist; `.nvmrc` pins `24`; Node/pnpm versions are internally consistent across all three files.
-- [ ] `pnpm install` succeeds on a clean checkout (empty workspace, lockfile generated/updated).
-- [ ] All universal gates pass for what exists so far (no TS/lint targets yet — `pnpm install` clean is the gate here; full `turbo run lint type-check build` is verified in 0.8).
+- [x] `pnpm-workspace.yaml` declares exactly `apps/*` and `packages/*` (no other globs).
+- [x] Root `package.json` is `private: true`, has `packageManager: "pnpm@10.22.0"`, `engines.node: "24.x"` and `engines.pnpm: ">=10.0.0"`.
+- [x] Root scripts present: `dev`, `build`, `lint`, `lint:fix`, `type-check`, `format`, `format:check`, `clean` — the pipelined ones (`dev`/`build`/`lint`/`type-check`) invoke `turbo run …`.
+- [x] `.npmrc` and `.nvmrc` exist; `.nvmrc` pins `24`; Node/pnpm versions are internally consistent across all three files.
+- [x] `pnpm install` succeeds on a clean checkout (empty workspace, lockfile generated/updated).
+- [x] All universal gates pass for what exists so far (no TS/lint targets yet — `pnpm install` clean is the gate here; full `turbo run lint type-check build` is verified in 0.8).
 
 #### Files to create / modify
 
@@ -233,7 +233,7 @@ REVIEW: pair with `bymax-quality:security-reviewer` to sanity-check the supply-c
 
 ### Task 0.2 — Turborepo (`turbo` devDep + `turbo.json` pipeline)
 
-- **Status**: 📋 ToDo
+- **Status**: ✅ Done
 - **Priority**: P0
 - **Size**: S
 - **Depends on**: 0.1
@@ -248,12 +248,12 @@ This is the orchestration engine that 0.1's root scripts call.
 
 #### Acceptance criteria
 
-- [ ] `turbo` is a root `devDependency`, pinned to an exact version (7-day rule + `pnpm audit` clean).
-- [ ] `turbo.json` declares tasks `build`, `lint`, `type-check`, `dev`.
-- [ ] `build.dependsOn` is `["^build"]`; `build.outputs` is `[".next/**", "!.next/cache/**", "dist/**"]`.
-- [ ] `dev` has `cache: false` and `persistent: true`; `lint`/`type-check` have no `outputs` (or `[]`).
-- [ ] `turbo run build --dry=json` parses the pipeline without error on the empty workspace (0 tasks scheduled).
-- [ ] All universal gates pass for what exists (full no-op pipeline green is verified in 0.8).
+- [x] `turbo` is a root `devDependency`, pinned to an exact version (7-day rule + `pnpm audit` clean).
+- [x] `turbo.json` declares tasks `build`, `lint`, `type-check`, `dev`.
+- [x] `build.dependsOn` is `["^build"]`; `build.outputs` is `[".next/**", "!.next/cache/**", "dist/**"]`.
+- [x] `dev` has `cache: false` and `persistent: true`; `lint`/`type-check` have no `outputs` (or `[]`).
+- [x] `turbo run build --dry=json` parses the pipeline without error on the empty workspace (0 tasks scheduled).
+- [x] All universal gates pass for what exists (full no-op pipeline green is verified in 0.8).
 
 #### Files to create / modify
 
@@ -337,7 +337,7 @@ REVIEW: pair with `bymax-quality:security-reviewer` to confirm the pinned `turbo
 
 ### Task 0.3 — Root `tsconfig.base.json` (strict, shared base)
 
-- **Status**: 📋 ToDo
+- **Status**: ✅ Done
 - **Priority**: P0
 - **Size**: S
 - **Depends on**: 0.1
@@ -352,12 +352,12 @@ only adds package-local `include`/`paths`. Settings: `strict: true`, `target: "E
 
 #### Acceptance criteria
 
-- [ ] `tsconfig.base.json` exists at the repo root and is intended to be `extends`-ed (no `include`/`exclude` that assume a package layout, or minimal/empty ones).
-- [ ] Compiler options include `strict: true`, `target: "ES2022"`, `module: "ESNext"`, `moduleResolution: "Bundler"`, `jsx: "react-jsx"`, and `lib: ["ES2022", "DOM", "DOM.Iterable"]`.
-- [ ] `paths` maps `@/*` → `["src/*"]` with `baseUrl: "."`.
-- [ ] Extra-strict flags on: `noUncheckedIndexedAccess`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `noUnusedLocals`, `noUnusedParameters`, `forceConsistentCasingInFileNames`, `isolatedModules`, `resolveJsonModule`, `esModuleInterop`, `skipLibCheck`.
-- [ ] `tsc --noEmit -p tsconfig.base.json` does not error on the empty workspace (or the base is validated by `tsc --showConfig`).
-- [ ] All universal gates pass for what exists (full `turbo run type-check` no-op is verified in 0.8).
+- [x] `tsconfig.base.json` exists at the repo root and is intended to be `extends`-ed (no `include`/`exclude` that assume a package layout, or minimal/empty ones).
+- [x] Compiler options include `strict: true`, `target: "ES2022"`, `module: "ESNext"`, `moduleResolution: "Bundler"`, `jsx: "react-jsx"`, and `lib: ["ES2022", "DOM", "DOM.Iterable"]`.
+- [x] `paths` maps `@/*` → `["src/*"]` with `baseUrl: "."`.
+- [x] Extra-strict flags on: `noUncheckedIndexedAccess`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `noUnusedLocals`, `noUnusedParameters`, `forceConsistentCasingInFileNames`, `isolatedModules`, `resolveJsonModule`, `esModuleInterop`, `skipLibCheck`.
+- [x] `tsc --noEmit -p tsconfig.base.json` does not error on the empty workspace (or the base is validated by `tsc --showConfig`).
+- [x] All universal gates pass for what exists (full `turbo run type-check` no-op is verified in 0.8).
 
 #### Files to create / modify
 
@@ -450,7 +450,7 @@ REVIEW: pair with `bymax-quality:typescript-reviewer` to confirm the strict flag
 
 ### Task 0.4 — Root ESLint flat config `eslint.config.mjs` (full plugin set)
 
-- **Status**: 📋 ToDo
+- **Status**: ✅ Done
 - **Priority**: P0
 - **Size**: M
 - **Depends on**: 0.1, 0.3
@@ -466,15 +466,15 @@ header note documenting the monorepo `eslint.workingDirectories` expectation (th
 
 #### Acceptance criteria
 
-- [ ] `eslint.config.mjs` is a flat config (ESM `export default [ … ]`) at the repo root.
-- [ ] All plugins wired: `@typescript-eslint`, `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y`, `eslint-plugin-import` (with `import/order` groups + `alphabetize` asc, case-insensitive, `newlines-between: always`), `eslint-plugin-prettier`, `eslint-config-prettier`, `eslint-plugin-better-tailwindcss`.
-- [ ] `@typescript-eslint/no-explicit-any` is `"error"` (NOT `off` as in `bymax.one`).
-- [ ] `@typescript-eslint/ban-ts-comment` forbids `ts-ignore`/`ts-nocheck` (and `ts-expect-error` without description) — i.e. suppression directives are rejected by lint, not relied upon.
-- [ ] `prettier/prettier` rule (and any inline Prettier options) reflects the Bymax style (`singleQuote`, `semi:false`, `tabWidth:2`, `trailingComma:none`, `arrowParens:avoid`) — consistent with Task 0.5's `.prettierrc`.
-- [ ] A header comment documents that, in this monorepo, VS Code uses `eslint.workingDirectories: [{ mode: "auto" }]` (so ESLint resolves each package's `tsconfig`/config locally) — the setting itself is added in Task 0.6.
-- [ ] Global `ignores` cover `.next/**`, `node_modules/**`, `dist/**`, `build/**`, `out/**`, `coverage/**`, `.turbo/**`, and config files as needed.
-- [ ] All dev plugins are pinned (7-day rule) and `pnpm audit` is clean before adding.
-- [ ] All universal gates pass for what exists (full `turbo run lint` no-op is verified in 0.8).
+- [x] `eslint.config.mjs` is a flat config (ESM `export default [ … ]`) at the repo root.
+- [x] All plugins wired: `@typescript-eslint`, `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y`, `eslint-plugin-import` (with `import/order` groups + `alphabetize` asc, case-insensitive, `newlines-between: always`), `eslint-plugin-prettier`, `eslint-config-prettier`, `eslint-plugin-better-tailwindcss`.
+- [x] `@typescript-eslint/no-explicit-any` is `"error"` (NOT `off` as in `bymax.one`).
+- [x] `@typescript-eslint/ban-ts-comment` forbids `ts-ignore`/`ts-nocheck` (and `ts-expect-error` without description) — i.e. suppression directives are rejected by lint, not relied upon.
+- [x] `prettier/prettier` rule (and any inline Prettier options) reflects the Bymax style (`singleQuote`, `semi:false`, `tabWidth:2`, `trailingComma:none`, `arrowParens:avoid`) — consistent with Task 0.5's `.prettierrc`.
+- [x] A header comment documents that, in this monorepo, VS Code uses `eslint.workingDirectories: [{ mode: "auto" }]` (so ESLint resolves each package's `tsconfig`/config locally) — the setting itself is added in Task 0.6.
+- [x] Global `ignores` cover `.next/**`, `node_modules/**`, `dist/**`, `build/**`, `out/**`, `coverage/**`, `.turbo/**`, and config files as needed.
+- [x] All dev plugins are pinned (7-day rule) and `pnpm audit` is clean before adding.
+- [x] All universal gates pass for what exists (full `turbo run lint` no-op is verified in 0.8).
 
 #### Files to create / modify
 
@@ -568,7 +568,7 @@ REVIEW: pair with `bymax-quality:security-reviewer` to vet the supply-chain of e
 
 ### Task 0.5 — Prettier `.prettierrc` + `.editorconfig`
 
-- **Status**: 📋 ToDo
+- **Status**: ✅ Done
 - **Priority**: P1
 - **Size**: S
 - **Depends on**: 0.1
@@ -582,11 +582,11 @@ Add the canonical root Prettier config in the exact Bymax landing style (matchin
 
 #### Acceptance criteria
 
-- [ ] `.prettierrc` exists at the repo root with exactly: `singleQuote: true`, `semi: false`, `tabWidth: 2`, `trailingComma: "none"`, `printWidth: 100`, `arrowParens: "avoid"`, `endOfLine: "lf"`.
-- [ ] `.editorconfig` exists with `root = true`, 2-space indent, `end_of_line = lf`, `charset = utf-8`, trim trailing whitespace, final newline, `max_line_length = 100`, and the `*.md` / `Makefile` / `*.{yml,yaml}` / `*.{json,jsonc}` overrides.
-- [ ] `pnpm format:check` runs (formats nothing or reports already-formatted) without crashing.
-- [ ] The Prettier options match the inline `prettier/prettier` options in `eslint.config.mjs` (no drift).
-- [ ] All universal gates pass for what exists.
+- [x] `.prettierrc` exists at the repo root with exactly: `singleQuote: true`, `semi: false`, `tabWidth: 2`, `trailingComma: "none"`, `printWidth: 100`, `arrowParens: "avoid"`, `endOfLine: "lf"`.
+- [x] `.editorconfig` exists with `root = true`, 2-space indent, `end_of_line = lf`, `charset = utf-8`, trim trailing whitespace, final newline, `max_line_length = 100`, and the `*.md` / `Makefile` / `*.{yml,yaml}` / `*.{json,jsonc}` overrides.
+- [x] `pnpm format:check` runs (formats nothing or reports already-formatted) without crashing.
+- [x] The Prettier options match the inline `prettier/prettier` options in `eslint.config.mjs` (no drift).
+- [x] All universal gates pass for what exists.
 
 #### Files to create / modify
 
@@ -656,7 +656,7 @@ REVIEW: optional `bymax-quality:code-reviewer` spot-check that `.prettierrc` and
 
 ### Task 0.6 — `.vscode/settings.json` + `.vscode/extensions.json`
 
-- **Status**: 📋 ToDo
+- **Status**: ✅ Done
 - **Priority**: P1
 - **Size**: S
 - **Depends on**: 0.4, 0.5
@@ -671,11 +671,11 @@ Tailwind, +the Bymax baseline set).
 
 #### Acceptance criteria
 
-- [ ] `.vscode/settings.json` sets `editor.formatOnSave: true`, `editor.defaultFormatter: "esbenp.prettier-vscode"`, and `editor.codeActionsOnSave: { "source.fixAll.eslint": "explicit" }`.
-- [ ] It sets `[typescriptreact]` (and the other language overrides) to the Prettier formatter, `files.eol: "\n"`, `editor.tabSize: 2`, `eslint.useFlatConfig: true`, and `eslint.workingDirectories: [{ "mode": "auto" }]`.
-- [ ] `.vscode/extensions.json` recommends at minimum `esbenp.prettier-vscode`, `dbaeumer.vscode-eslint`, `bradlc.vscode-tailwindcss` (plus the rest of the Bymax baseline).
-- [ ] Settings JSON is valid (parses) and contains no `tsdk` path with backslashes (use the POSIX `node_modules/typescript/lib`).
-- [ ] All universal gates pass for what exists.
+- [x] `.vscode/settings.json` sets `editor.formatOnSave: true`, `editor.defaultFormatter: "esbenp.prettier-vscode"`, and `editor.codeActionsOnSave: { "source.fixAll.eslint": "explicit" }`.
+- [x] It sets `[typescriptreact]` (and the other language overrides) to the Prettier formatter, `files.eol: "\n"`, `editor.tabSize: 2`, `eslint.useFlatConfig: true`, and `eslint.workingDirectories: [{ "mode": "auto" }]`.
+- [x] `.vscode/extensions.json` recommends at minimum `esbenp.prettier-vscode`, `dbaeumer.vscode-eslint`, `bradlc.vscode-tailwindcss` (plus the rest of the Bymax baseline).
+- [x] Settings JSON is valid (parses) and contains no `tsdk` path with backslashes (use the POSIX `node_modules/typescript/lib`).
+- [x] All universal gates pass for what exists.
 
 #### Files to create / modify
 
@@ -758,7 +758,7 @@ REVIEW: optional `bymax-quality:code-reviewer` confirming the settings match the
 
 ### Task 0.7 — Git hooks (`husky` + `commitlint` + `lint-staged`)
 
-- **Status**: 📋 ToDo
+- **Status**: ✅ Done
 - **Priority**: P1
 - **Size**: M
 - **Depends on**: 0.4, 0.5
@@ -772,13 +772,13 @@ universal templates. Pin every package and `pnpm audit` before adding.
 
 #### Acceptance criteria
 
-- [ ] `husky` installed + initialized; `package.json` has a `prepare: "husky"` script; `.husky/pre-commit` and `.husky/commit-msg` exist and are executable.
-- [ ] `.husky/pre-commit` runs `lint-staged` (via the package-manager-detecting universal hook); `.husky/commit-msg` runs `commitlint --edit "$1"`.
-- [ ] `commitlint.config.cjs` extends `@commitlint/config-conventional` with the universal rule overrides (header-max-length 100, type-enum, subject-case, etc.).
-- [ ] `lint-staged.config.cjs` (or `package.json#lint-staged`) runs `eslint --fix` + `prettier --write` on `*.{ts,tsx,js,jsx,cjs,mjs}` and `prettier --write` on `*.{json,jsonc,md,yml,yaml,css,html}`.
-- [ ] `husky`, `@commitlint/cli`, `@commitlint/config-conventional`, `lint-staged` are pinned (7-day rule) and `pnpm audit` is clean.
-- [ ] A bad commit message is rejected and a well-formed Conventional Commit passes (demonstrable).
-- [ ] All universal gates pass for what exists.
+- [x] `husky` installed + initialized; `package.json` has a `prepare: "husky"` script; `.husky/pre-commit` and `.husky/commit-msg` exist and are executable.
+- [x] `.husky/pre-commit` runs `lint-staged` (via the package-manager-detecting universal hook); `.husky/commit-msg` runs `commitlint --edit "$1"`.
+- [x] `commitlint.config.cjs` extends `@commitlint/config-conventional` with the universal rule overrides (header-max-length 100, type-enum, subject-case, etc.).
+- [x] `lint-staged.config.cjs` (or `package.json#lint-staged`) runs `eslint --fix` + `prettier --write` on `*.{ts,tsx,js,jsx,cjs,mjs}` and `prettier --write` on `*.{json,jsonc,md,yml,yaml,css,html}`.
+- [x] `husky`, `@commitlint/cli`, `@commitlint/config-conventional`, `lint-staged` are pinned (7-day rule) and `pnpm audit` is clean.
+- [x] A bad commit message is rejected and a well-formed Conventional Commit passes (demonstrable).
+- [x] All universal gates pass for what exists.
 
 #### Files to create / modify
 
@@ -876,7 +876,7 @@ REVIEW: pair with `bymax-quality:security-reviewer` to vet the four new packages
 
 ### Task 0.8 — `.gitignore` + `.browserslistrc` + `README.md` + bootstrap verification
 
-- **Status**: 📋 ToDo
+- **Status**: ✅ Done
 - **Priority**: P0
 - **Size**: S
 - **Depends on**: 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7
@@ -891,12 +891,12 @@ how-to-run + workspace layout). Then run the **bootstrap verification**: a clean
 
 #### Acceptance criteria
 
-- [ ] `.gitignore` exists (from `~/.claude/templates/gitignore.universal`) and ignores `node_modules/`, `.next/`, `.turbo/`, build output, env files (`!.env.example`), editor/OS junk.
-- [ ] `.browserslistrc` exists with the Bymax landing target matrix (Chrome ≥ 93, Firefox ≥ 92, Safari ≥ 15.4, Edge ≥ 93, iOS ≥ 15.4, ChromeAndroid ≥ 93, `not dead`, `not IE 11`, `not op_mini all`).
-- [ ] `README.md` exists with: project one-liner, stack, prerequisites (Node 24 / pnpm 10), `pnpm install` + `turbo run …` usage, and the `apps/*` + `packages/*` layout note.
-- [ ] `pnpm install --frozen-lockfile` succeeds on a clean checkout (lockfile committed).
-- [ ] `turbo run lint type-check build` exits 0 (no-op: 0 packages → 0 tasks scheduled). Capture the output showing 0 tasks / success.
-- [ ] All universal gates pass: `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings), `pnpm format:check` clean — all green on the empty workspace. (No app-level build target yet — `turbo run build` is the no-op that stands in for `pnpm --filter @bymax/landing build`, which arrives in P1.)
+- [x] `.gitignore` exists (from `~/.claude/templates/gitignore.universal`) and ignores `node_modules/`, `.next/`, `.turbo/`, build output, env files (`!.env.example`), editor/OS junk.
+- [x] `.browserslistrc` exists with the Bymax landing target matrix (Chrome ≥ 93, Firefox ≥ 92, Safari ≥ 15.4, Edge ≥ 93, iOS ≥ 15.4, ChromeAndroid ≥ 93, `not dead`, `not IE 11`, `not op_mini all`).
+- [x] `README.md` exists with: project one-liner, stack, prerequisites (Node 24 / pnpm 10), `pnpm install` + `turbo run …` usage, and the `apps/*` + `packages/*` layout note.
+- [x] `pnpm install --frozen-lockfile` succeeds on a clean checkout (lockfile committed).
+- [x] `turbo run lint type-check build` exits 0 (no-op: 0 packages → 0 tasks scheduled). Capture the output showing 0 tasks / success.
+- [x] All universal gates pass: `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings), `pnpm format:check` clean — all green on the empty workspace. (No app-level build target yet — `turbo run build` is the no-op that stands in for `pnpm --filter @bymax/landing build`, which arrives in P1.)
 
 #### Files to create / modify
 
@@ -1007,4 +1007,11 @@ REVIEW: pair with `bymax-quality:code-reviewer` for a final pass that every P0 a
 
 > Append-only. One line per task completion. Format: `- <task-id> ✅ YYYY-MM-DD — <one-line summary>`.
 
-<!-- entries will be added as tasks complete -->
+- 0.1 ✅ 2026-06-04 — pnpm workspace + private root package.json (pnpm@10.22.0, Node 24) + .npmrc + .nvmrc; clean install green.
+- 0.2 ✅ 2026-06-04 — Turborepo wired (turbo@2.9.16 pinned) + turbo.json pipeline (build/lint/type-check/dev/clean); dry-run parses, 0 tasks.
+- 0.3 ✅ 2026-06-04 — shared strict tsconfig.base.json (all extra-strict flags, react-jsx, @/* paths); validated via extend-probe.
+- 0.4 ✅ 2026-06-04 — root ESLint flat config (full plugin set, ESLint 9 stack pinned exact); no-explicit-any=error, ban-ts-comment, zero suppressions.
+- 0.5 ✅ 2026-06-04 — Prettier .prettierrc (Bymax style, eol lf) + .editorconfig + .prettierignore (docs/ + lockfile shielded); format:check clean.
+- 0.6 ✅ 2026-06-04 — .vscode/settings.json (format-on-save, flat config, workingDirectories auto, POSIX tsdk) + extensions.json.
+- 0.7 ✅ 2026-06-04 — Husky v9 hooks + commitlint (Conventional Commits) + lint-staged, all pinned; wired hook rejects bad / accepts good msg.
+- 0.8 ✅ 2026-06-04 — .gitignore (+out/+.vercel) + .browserslistrc + README; bootstrap verified: frozen install + empty-workspace turbo pipeline green.

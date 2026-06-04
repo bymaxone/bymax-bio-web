@@ -1,0 +1,16 @@
+# Prettier ignore — keep formatting scoped to project source.
+# (Prettier already auto-ignores node_modules, .git, etc.)
+
+# All authored docs — the design source of truth (preview HTML/CSS/JS) plus the
+# hand-maintained roadmap and task markdown. Managed manually, never auto-formatted.
+docs/
+
+# Generated lockfile and build output.
+pnpm-lock.yaml
+.next/
+.turbo/
+dist/
+build/
+out/
+coverage/
+.vercel/
