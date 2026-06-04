@@ -1,7 +1,7 @@
-# Phase 05 — sections-conversion (carousel · privacy · compare · waitlist · pricing · faq · cta)
+# Phase 05 — sections-conversion (carousel · privacy · compare · pricing · faq · cta)
 
-> **Status**: 📋 ToDo · **Progress**: 0 / 7 tasks · **Last updated**: 2026-06-03
-> **Roadmap phase**: [`docs/plans/landing-page-plan.md` § P5](../plans/landing-page-plan.md#p5--sections-conversion-carousel--privacy--compare--waitlist--pricing--faq--cta)
+> **Status**: 📋 ToDo · **Progress**: 0 / 6 tasks · **Last updated**: 2026-06-04
+> **Roadmap phase**: [`docs/plans/landing-page-plan.md` § P5](../plans/landing-page-plan.md#p5--sections-conversion-carousel--privacy--compare--pricing--faq--cta)
 > **Spec source (pixel/effect truth)**: [`docs/landing/preview/`](../landing/preview/) — `Bymax Bio Landing.html`,
 > `landing.css`, `landing.js`. Secondary: [`docs/landing/BENCHMARK-E-BLUEPRINT.md`](../landing/BENCHMARK-E-BLUEPRINT.md)
 > (pricing/compare rationale).
@@ -38,10 +38,9 @@ section, **matching `docs/landing/preview/` top-to-bottom at every breakpoint** 
    (last step highlighted).
 3. **Comparison** — a 7-row `table.compare` (Bymax `us` column highlighted vs `them`), `ico-yes`/`ico-no` SVGs, the
    `.price-us` "R$ 14,90/mês" highlight row.
-4. **Early-access / waitlist** — 3 benefit cards + the `WaitlistForm` (client email-regex validation, danger border
-   on invalid, success-pill swap) posting to a **real** Resend route handler `app/api/waitlist/route.ts`.
-5. **Pricing** (`#precos`) — 3 `.price-card`s (Grátis / featured "EARLY ADOPTER" ribbon R$0 ~~R$14,90~~ / Premium
-   Anual R$89,90), serif prices, CTAs.
+4. ~~Early-access / waitlist~~ — **removida** (sem coleta de email — decisão 2026-06-04).
+5. **Pricing** (`#precos`) — **2 `.price-card`s**: (1) featured "GRATUITO AGORA" ribbon, R$0 ~~R$14,90~~, nota
+   "Gratuito enquanto você usar o Bymax Bio." + (2) card `coming` (opacidade reduzida) Premium R$14,90/mês "Em breve".
 6. **FAQ** (`#faq`) — 7 native `<details>` (first `open`), CSS-only `+`→`×` rotate, **no JS**. The 7 Q/A are
    **verbatim** (they feed `FAQPage` JSON-LD in P8).
 7. **Closing CtaBanner** — radial-glow `::after`, serif headline, primary CTA — then **compose all P5 sections into
@@ -62,13 +61,8 @@ section, **matching `docs/landing/preview/` top-to-bottom at every breakpoint** 
 3. **The 7 FAQ Q/A are authoritative — port verbatim.** Copy each `<summary>` and `.faq-body` **exactly** from the
    preview (HTML 533–560); do not paraphrase, re-order, or trim. **P8 builds `FAQPage` JSON-LD from these 7 pairs**,
    so the rendered text must match the source word-for-word.
-4. **Resend secret via env only.** The waitlist route reads `process.env.RESEND_API_KEY` (and
-   `process.env.RESEND_FROM_EMAIL` with a sane fallback) — **never** hard-code a key, never commit a key, never echo
-   it. If the key is **absent**, the route stays **graceful**: log the submission server-side and return
-   `{ success: true }` (200) so the UX is never blocked. Mirror the `bymax.one` contact-route pattern.
-5. **Validate input server-side too.** Client regex is a UX nicety, not a trust boundary. The route **re-validates**
-   the email (same `^…@…\.…$` shape) and rejects malformed/missing input with a `400` JSON error before touching
-   Resend. Never interpolate raw user input into anything but the typed email fields.
+4. ~~Resend secret via env only~~ — **regra removida** (waitlist e Resend não fazem parte desta fase — decisão 2026-06-04).
+5. ~~Validate input server-side too~~ — **regra removida** (sem route handler nesta fase).
 6. **Tokens only — never inline a hex.** Every color/spacing/radius is a `@theme` token or the documented
    `rgba(163,255,60,…)` lime scale already in `globals.css`. No new hex literals in any P5 component.
 7. **Copy stays inline (pt-BR).** All section copy lives **in the component** as hard-coded pt-BR strings — **P7
@@ -96,17 +90,14 @@ section, **matching `docs/landing/preview/` top-to-bottom at every breakpoint** 
 | Carousel section markup | `docs/landing/preview/Bymax Bio Landing.html` | lines **308–361** (`section` + `[data-carousel]`) |
 | Privacy section markup | same HTML | lines **363–403** (`section#privacidade`, 3 cards + `.privacy-flow`) |
 | Comparison section markup | same HTML | lines **407–435** (`table.compare`, 7 rows) |
-| Early-access / waitlist markup | same HTML | lines **437–473** (3 cards + `.testimonial-cta` + `form.waitlist[data-waitlist]`) |
 | Pricing section markup | same HTML | lines **477–523** (`section#precos`, 3 `.price-card`) |
 | FAQ section markup + the **7 verbatim Q/A** | same HTML | lines **525–563** (`section#faq`, 7 `<details>`) — **port word-for-word** |
 | Closing CTA markup | same HTML | lines **565–573** (`.cta-banner`) |
-| Carousel / privacy / compare / waitlist CSS | `docs/landing/preview/landing.css` | lines **377–431** (`.carousel*`, `.privacy*`, `.compare*`, `.testimonial-cta`, `.waitlist`, `.input`) |
+| Carousel / privacy / compare CSS | `docs/landing/preview/landing.css` | lines **377–415** (`.carousel*`, `.privacy*`, `.compare*`) |
 | Pricing / FAQ / CTA-banner CSS | same CSS | lines **433–462** (`.pricing-grid`, `.price-card*`, `.featured`, `.faq*`, `.cta-banner`) |
 | `.card`/`.card-icon`, grid-3, section-head/center, eyebrow, pills | same CSS | lines **96–105**, **129–148**, **163–182** |
 | reduced-motion block | same CSS | lines **497–506** |
-| Carousel tab-switch + waitlist client behavior to replicate | `docs/landing/preview/landing.js` | carousel (111–124) · waitlist (137–149) |
-| Resend route-handler reference (graceful-no-key, email regex, env) | `/Users/maximiliano/Documents/MyApps/bymax.one/src/app/api/contact/route.ts` | whole file (~85 lines) |
-| Resend env names + dependency version | `bymax.one` `.env.local` (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`) + `package.json` (`resend ^4.8.0`) | the two env keys + the dep line only |
+| Carousel tab-switch behavior to replicate | `docs/landing/preview/landing.js` | carousel (111–124) |
 
 > Do **not** load whole files beyond what's listed. The preview trio is the source of truth for every value, and the
 > **interim page** to compose into is `apps/landing/src/app/page.tsx` (P7 later moves it under `app/[locale]/`).
@@ -120,10 +111,10 @@ section, **matching `docs/landing/preview/` top-to-bottom at every breakpoint** 
 | 5.1 | `Carousel` (5 tabs swap phone + caption; keyboard tablist) | 📋 ToDo | P0 | M | P3 page composition, P2 |
 | 5.2 | `Privacy` section (3 icon cards + 5-step `.privacy-flow`) | 📋 ToDo | P1 | S | P3, P2 |
 | 5.3 | `Comparison` table (7 rows, us/them, ✓/✗, price highlight) | 📋 ToDo | P1 | S | P3, P2 |
-| 5.4 | Early-access cards + `WaitlistForm` + Resend `api/waitlist` route | 📋 ToDo | P0 | M | P3, P2 |
-| 5.5 | `Pricing` (3 cards + featured "EARLY ADOPTER" ribbon) | 📋 ToDo | P1 | S | P3, P2 |
+| 5.4 | ~~Early-access + WaitlistForm + Resend route~~ | ⛔ Removida | — | — | decisão 2026-06-04 |
+| 5.5 | `Pricing` (2 cards: featured "GRATUITO AGORA" + coming ghost) | 📋 ToDo | P1 | S | P3, P2 |
 | 5.6 | `FAQ` (7 native `<details>`, CSS-only, verbatim copy) | 📋 ToDo | P0 | S | P3, P2 |
-| 5.7 | `CtaBanner` + compose all P5 sections into `page.tsx` + parity pass | 📋 ToDo | P0 | M | 5.1–5.6 |
+| 5.7 | `CtaBanner` + compose all P5 sections into `page.tsx` + parity pass | 📋 ToDo | P0 | M | 5.1–5.3, 5.5–5.6 |
 
 ---
 
@@ -381,211 +372,84 @@ with the `.price-us` "R$ 14,90/mês" highlight vs "R$ 30–60/mês". Fully stati
 
 ---
 
-### 5.4 — Early-access cards + `WaitlistForm` + Resend `api/waitlist` route
+### 5.4 — ~~Early-access cards + `WaitlistForm` + Resend `api/waitlist` route~~ — REMOVIDA
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
-**`bymax-quality:security-reviewer` (MUST review — env/secret handling + route-handler input validation)** →
-`bymax-quality:tester` (email-validation logic) → `bymax-quality:typescript-reviewer` (async route + form state) →
-`bymax-quality:code-reviewer` (before ✅)
-
-**Description**
-Build the "Entre antes do lançamento." early-access section: a `section-head`, a `grid-3` of **3 benefit cards**
-(Premium grátis pra sempre / Voz direta no roadmap / Suporte de gente de verdade), then the `.testimonial-cta` panel
-with a heading + the **`WaitlistForm`**. The form is a `'use client'` island: an email `input` + a primary submit
-`Button`. On submit it **validates the email with a regex** (danger border + focus on invalid, exactly per
-`landing.js` 137–149), POSTs the email to **`/api/waitlist`**, and on success **swaps the form for a success pill**
-("Adicionado! Avisamos no lançamento."). The route handler `app/api/waitlist/route.ts` uses **Resend** (`resend`
-`^4.8.0`) keyed by `process.env.RESEND_API_KEY` — and stays **graceful when the env is absent** (logs + returns
-`{ success: true }`), mirroring the `bymax.one` contact route.
-
-**Acceptance criteria**
-- [ ] `section-head.reveal` (left-aligned) matches HTML 440–444 (eyebrow "Os primeiros a testar", `display-lg` "Entre
-      antes do lançamento.", `body-lg` paragraph).
-- [ ] `grid-3` of 3 `.card.reveal` (reveal-d1/d2) — each a `.card-icon` (star/chat/feedback SVG per HTML 447/452/457),
-      `card-title`, `body-sm`; copy verbatim from HTML 446–460.
-- [ ] `.testimonial-cta.reveal` = a surface-1 panel (HTML 462–471): left = "Avise-me no lançamento" `card-title` + a
-      `caption` "Email usado só pra avisar. Nada de spam."; right = the `WaitlistForm` (`form.waitlist[data-waitlist]`)
-      with an email `input` (placeholder `seu@email.com`, `aria-label` "Seu e-mail", `required`, `type="email"`) + a
-      `btn-primary` submit "Avise-me". Chrome per `landing.css` 427–431.
-- [ ] **Client validation**: on submit (preventDefault), test the email against `^[^\s@]+@[^\s@]+\.[^\s@]+$`; on fail,
-      focus the input + set its border to `--color-danger` and **do not** submit (mirrors `landing.js` 142–143).
-- [ ] **Success swap**: on a successful POST, replace the form with a `pill pill-success` reading **"Adicionado!
-      Avisamos no lançamento."** (matches `landing.js` 144–147). Keep an accessible status (e.g. `role="status"`).
-- [ ] **Route handler** `app/api/waitlist/route.ts` exports `POST`: parses JSON, **re-validates** the email
-      server-side (same regex), returns `400` JSON on missing/invalid input; reads `process.env.RESEND_API_KEY` —
-      **if absent**, logs the submission and returns `{ success: true }` (200) (never blocks the UX); **if present**,
-      `new Resend(key)` and sends a notification email (`from` = `process.env.RESEND_FROM_EMAIL` with a fallback to
-      `'noreply@bymax.one'`; the **destination is env-driven** — `to` = `process.env.RESEND_TO_EMAIL` with a fallback
-      to `'support@bymax.one'`), wrapped in try/catch (email failure does not 500 the request); top-level try/catch
-      returns `500` on unexpected errors. Mirrors `bymax.one/src/app/api/contact/route.ts`.
-- [ ] **No secret in the repo**: `RESEND_API_KEY` is read from env only; nothing is committed; add `RESEND_API_KEY=`
-      (blank), `RESEND_FROM_EMAIL=` and `RESEND_TO_EMAIL=support@bymax.one` (with an inline
-      `# confirm the real waitlist inbox before launch` note) to `.env.example` and confirm `.env*` is git-ignored.
-      The key is never logged/echoed.
-- [ ] `resend` is added to `apps/landing` deps at a pinned `^4.8.0` (7-day rule + `pnpm audit` clean).
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass (incl. email-validation tests + the security review).
-
-**Files to create / modify**
-- ✚ `apps/landing/src/components/sections/EarlyAccess.tsx` — Server Component: the `section-head`, the 3-card
-  `grid-3`, and the `.testimonial-cta` panel; mounts `<WaitlistForm/>` inside the panel.
-- ✚ `apps/landing/src/components/sections/WaitlistForm.client.tsx` — `'use client'`: the `form.waitlist[data-waitlist]`,
-  the client regex validation (danger border + focus), the `fetch('/api/waitlist', { POST, json })`, and the
-  success-pill swap (with `role="status"`). Owns the email regex constant (shared with/duplicated of the route's).
-- ✚ `apps/landing/src/app/api/waitlist/route.ts` — the Resend `POST` route handler (graceful-no-key, server-side
-  re-validation, env-only secret), modeled on `bymax.one/src/app/api/contact/route.ts`.
-- ✎ `apps/landing/.env.example` — add `RESEND_API_KEY=` and `RESEND_FROM_EMAIL=` (blank) plus
-  `RESEND_TO_EMAIL=support@bymax.one` (`# confirm the real waitlist inbox before launch`).
-- ✎ `apps/landing/package.json` — add `"resend": "^4.8.0"`.
-- ✎ `apps/landing/src/app/page.tsx` — mount `<EarlyAccess/>` after the Comparison section, then a `<LimeDivider/>`
-  (HTML 475).
-
-> **Agent prompt (EN)**
-> ```
-> ROLE: senior frontend engineer (forms + secure route handlers) on the Bymax Bio landing.
-> PROJECT: Bymax Bio landing. STACK: Next 16 (App Router, RSC) · React 19 · Tailwind v4 · resend · native CSS only.
->   NO motion/lenis/GSAP.
-> CURRENT PHASE: 5 (sections-conversion) — Task 5.4 of 7 (MIDDLE). This is the ONLY task touching env/secrets +
->   a route handler — it MUST pass bymax-quality:security-reviewer.
-> PRECONDITIONS: P2 Section/Container/Eyebrow/Card/Pill/Button/LimeDivider/Reveal + the icon set exist. Tokens live.
->   Page composed (P3+P4+5.1–5.3). Resend is the Bymax-standard form mailer (see the reference route below).
-> REQUIRED READING (only these slices):
->   - docs/tasks/README.md (gates + self-update; note the security-reviewer requirement for this task).
->   - docs/landing/preview/Bymax Bio Landing.html lines 437–473 (the early-access section: 3 cards + .testimonial-cta
->     + form.waitlist[data-waitlist] — port verbatim).
->   - docs/landing/preview/landing.css lines 417–431 (.testimonial-cta, .waitlist, .input) and 129–148 (.pill-success).
->   - docs/landing/preview/landing.js lines 137–149 (the EXACT client validation + success-pill swap to replicate).
->   - /Users/maximiliano/Documents/MyApps/bymax.one/src/app/api/contact/route.ts (the WHOLE file — the canonical
->     Bymax Resend route: graceful-no-key branch, server-side email regex, RESEND_FROM_EMAIL fallback, try/catch).
-> TASK: Recreate the early-access section: 3 benefit cards + a WaitlistForm (client regex validation + success-pill
->   swap) wired to a real Resend route handler at app/api/waitlist/route.ts that is graceful when the key is absent.
-> DELIVERABLES (exact paths; preview is the truth):
->   1. components/sections/EarlyAccess.tsx — RSC. <Section><Container>:
->      <div className="section-head reveal"> (Eyebrow "Os primeiros a testar" + display-lg + body-lg, HTML 440–444).
->      <div className="grid-3"> 3 × Card (reveal/reveal-d1/reveal-d2): .card-icon (star/chat/feedback paths HTML
->        447/452/457) + card-title + body-sm, copy verbatim HTML 446–460.
->      <div className="testimonial-cta reveal">: left heading "Avise-me no lançamento" + caption; right <WaitlistForm/>.
->   2. components/sections/WaitlistForm.client.tsx — 'use client'. <form className="waitlist" data-waitlist> with an
->      email <input className="input" type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required /> +
->      a primary submit Button "Avise-me". onSubmit: preventDefault; const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
->      if (!re.test(value)) { focus + borderColor = 'var(--color-danger)'; return }. Else POST
->      fetch('/api/waitlist', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({
->      email }) }); on ok → swap the form for <div className="pill pill-success" role="status">Adicionado! Avisamos no
->      lançamento.</div> (mirror landing.js 144–147). Handle the failure case gracefully (keep the form, show the
->      error state). JSDoc.
->   3. app/api/waitlist/route.ts — export async function POST(request: Request). Mirror the contact route EXACTLY in
->      spirit: const { email } = await request.json(); if (!email) → 400; const emailRegex =
->      /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i; if (!emailRegex.test(email)) → 400 'Invalid email format'.
->      const resendApiKey = process.env.RESEND_API_KEY; if (!resendApiKey) { console.log('Waitlist signup (no Resend
->      key):', { email, timestamp: new Date().toISOString() }); return NextResponse.json({ success:true }, {status:
->      200}); }. Else const resend = new Resend(resendApiKey); const fromEmail = process.env.RESEND_FROM_EMAIL ||
->      'noreply@bymax.one'; const toEmail = process.env.RESEND_TO_EMAIL || 'support@bymax.one'; try {
->      await resend.emails.send({ from:`Bymax Bio <${fromEmail}>`, to: toEmail,
->      subject:'Nova inscrição na waitlist', html:`<p>${email}</p>`, replyTo: email }); } catch (e) {
->      console.error('Failed to send waitlist email:', e); } return NextResponse.json({ success:true }, {status:200});
->      Wrap the whole body in try/catch → 500 on unexpected error. The waitlist destination is ENV-DRIVEN
->      (process.env.RESEND_TO_EMAIL, default 'support@bymax.one' — confirm the real inbox before launch); never hard-code an inbox.
->   4. .env.example — add RESEND_API_KEY= and RESEND_FROM_EMAIL= (blank) plus
->      RESEND_TO_EMAIL=support@bymax.one  # confirm the real waitlist inbox before launch. package.json — add "resend":"^4.8.0".
->   5. Mount <EarlyAccess/> then <LimeDivider/> (HTML 475) in apps/landing/src/app/page.tsx after Comparison.
-> CONSTRAINTS:
->   - SECRET via env ONLY (process.env.RESEND_API_KEY) — never hard-code, never commit, never log/echo the key.
->     Graceful when absent (log the submission + return success 200). Re-validate the email SERVER-SIDE; 400 on bad
->     input before touching Resend. Email-send failure must NOT 500 the request (try/catch around send only).
->   - Run `pnpm audit` after adding resend (pinned ^4.8.0, 7-day rule). Tokens only (no hex) — danger border uses
->     var(--color-danger). Only the form is 'use client'; the section is RSC. Reuse P2 Card/Pill/Button/Eyebrow.
->   - Zero suppression. JSDoc exports. English comments (why). Files < 200 lines. WCAG AA (input aria-label, the
->     success swap is role="status").
-> VERIFICATION:
->   - `turbo run type-check` → 0. `turbo run lint` → 0 new. `pnpm --filter @bymax/landing build` → ok.
->   - Tests (bymax-quality:tester) for the email validation: the client regex and the server regex each accept
->     a@b.co / first.last+tag@sub.domain.com and reject ''/'a@b'/'a b@c.com'/'@b.com'/'a@.com'. If the success-swap
->     is factored into a helper, test the ok-vs-error branch.
->   - Manual: submit an invalid email → input border turns danger, no network call; submit a valid email → POST to
->     /api/waitlist, form is replaced by the success pill; with NO RESEND_API_KEY set, the route still returns 200 and
->     logs the email server-side (UX never blocks). prefers-reduced-motion → visible final state.
->   - MANDATORY: hand the route + form off to bymax-quality:security-reviewer (env/secret handling + input
->     validation + no-secret-committed). Hand the async route/form-state off to bymax-quality:typescript-reviewer.
->     Run bymax-quality:code-reviewer before ✅.
-> COMPLETION PROTOCOL: README Self-update protocol (5.4 ✅; boxes; Task index; header; roadmap P5 + Overall %;
->   Completion-log line). No commit unless asked. NEVER commit a real RESEND_API_KEY.
-> ```
+`Status`: ⛔ Removida · `Decisão`: 2026-06-04 — sem coleta de email na landing page.
 
 ---
 
-### 5.5 — `Pricing` (3 cards + featured "EARLY ADOPTER" ribbon)
+### 5.5 — `Pricing` (2 cards: featured "GRATUITO AGORA" + coming ghost)
 
 `Status`: 📋 ToDo · `Priority`: P1 · `Size`: S · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
 `bymax-quality:code-reviewer` (before ✅)
 
+> **Decisão 2026-06-04:** de 3 cards para 2. Sem coleta de email. Copy sem "pra sempre" nem "forever".
+> Premissa: acesso gratuito vinculado à instalação, sem sobre-prometer.
+
 **Description**
-Build the "O premium mais acessível da categoria." pricing section (`#precos`): a **centered** `section-head`, then a
-`.pricing-grid` of **3 `.price-card`s**. (1) **Grátis** — R$ 0 /sempre, 4 features, secondary CTA "Baixar grátis".
-(2) **Premium** — the `.featured` card with the **"EARLY ADOPTER" ribbon** (`::before`), price **R$ 0** with a struck
-~~R$ 14,90~~ /mês, 4 features, primary CTA "Garantir acesso grátis". (3) **Premium Anual** — R$ 89,90 /ano, 3
-features, secondary CTA "Ver no lançamento". Serif prices. Fully static; no JS.
+Build the "Quem chega antes, não paga depois." pricing section (`#precos`): a **centered** `section-head`, then a
+`.pricing-grid` of **2 `.price-card`s**. (1) **Gratuito** — `.price-card.featured`, ribbon "GRATUITO AGORA"
+(`::before`), R$ 0 with struck ~~R$ 14,90~~ /mês, 5 features, note "Gratuito enquanto você usar o Bymax Bio.",
+primary CTA "Baixar grátis". (2) **Premium** — `.price-card.coming` (opacity 0.55), R$ 14,90 /mês, 3 features,
+note "Para novos usuários após o lançamento.", inert `<span>` "Em breve" (`.btn-coming` — not a link). Serif prices.
+Fully static; no JS.
 
 **Acceptance criteria**
-- [ ] `section#precos` with a centered `section-head.center.reveal` matching HTML 480–484 verbatim (eyebrow "Preço
-      transparente", `display-lg`, `body-lg`).
-- [ ] `.pricing-grid` = 3 `.price-card`s (align stretch; collapses to a single max-440px column < 900px,
-      `landing.css` 434–435). Card 1 = `.price-card.reveal`; card 2 = `.price-card.featured.reveal.reveal-d1`;
-      card 3 = `.price-card.reveal.reveal-d2`.
-- [ ] **Featured card ribbon**: the `EARLY ADOPTER` label is the CSS `::before` pseudo (`landing.css` 438) — a
-      lime pill pinned to the card's top edge — **not** an extra DOM node; the featured card has a 2px lime border +
-      surface-2 bg (`landing.css` 437).
-- [ ] Each card: `.price-tier` (Grátis / Premium / Premium Anual), a **serif** `.price-amount` (52px, `landing.css`
-      440) with its `<small>` unit, a `.price-note`, a `.price-features` list (lime check icons), and a full-width
-      bottom `.btn` (`landing.css` 436–446). All copy/prices/CTA labels verbatim from HTML 486–520.
-- [ ] The featured price shows **R$ 0** with a struck **~~R$ 14,90~~** (`<s>` styled `--color-subtle`) + "/mês"
-      (HTML 500). CTAs: secondary "Baixar grátis" / primary "Garantir acesso grátis" / secondary "Ver no lançamento"
-      (use the P2 `Button`).
+- [ ] `section#precos` with a centered `section-head.center.reveal` (eyebrow "Preço transparente", `display-lg`
+      "Quem chega antes, não paga depois.", `body-lg` verbatim from preview HTML).
+- [ ] `.pricing-grid` = **2** `.price-card`s (2-column grid, collapses to 1 column `< 700px`). Card 1 =
+      `.price-card.featured.reveal`; card 2 = `.price-card.coming.reveal.reveal-d1`.
+- [ ] **Featured card**: ribbon "GRATUITO AGORA" via CSS `::before` (no DOM node); 2px lime border + surface-2 bg.
+      Price: R$ 0 + `<small><s>R$ 14,90</s>/mês</small>`. Note: "Gratuito enquanto você usar o Bymax Bio." 5
+      features. CTA: primary Button "Baixar grátis".
+- [ ] **Coming card**: `.price-card.coming` renders at `opacity: 0.55`. Price: R$ 14,90/mês. Note: "Para novos
+      usuários após o lançamento." 3 features. CTA: `<span className="btn btn-secondary btn-coming">Em breve</span>`
+      — `pointer-events: none`, `cursor: default` (not a link or button, inert).
+- [ ] All copy verbatim from `docs/landing/preview/Bymax Bio Landing.html` pricing section.
 - [ ] Reveal-on-scroll via the existing P2 `Reveal` — no new observer. No JS.
 - [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
 - [ ] **Universal gates** pass.
 
 **Files to create / modify**
-- ✚ `apps/landing/src/components/sections/Pricing.tsx` — Server Component: the centered head + the `.pricing-grid`
-  of 3 `.price-card`s. Drive the cards from a small typed `tiers` array (tier, amount, unit, note, features[], CTA
-  label + variant, `featured` flag) to keep markup DRY; reuse the P2 `Button` + check icon. The featured ribbon stays
-  a CSS `::before` (no DOM node).
-- ✎ `apps/landing/src/app/page.tsx` — mount `<Pricing/>` after the EarlyAccess section + its `LimeDivider`.
+- ✚ `apps/landing/src/components/sections/Pricing.tsx` — Server Component: centered head + `.pricing-grid` of 2
+  `.price-card`s. Drive from a small typed `tiers` array (`featured?: boolean`, `coming?: boolean`); reuse P2
+  `Button` + check icon. Featured ribbon = CSS `::before` (no DOM node). Coming CTA = `<span>` not `<Button>`.
+- ✎ `apps/landing/src/app/page.tsx` — mount `<Pricing/>` after the Comparison section (task 5.4 removed — no
+  EarlyAccess or LimeDivider between Comparison and Pricing).
 
 > **Agent prompt (EN)**
 > ```
 > ROLE: senior frontend engineer (pricing/conversion sections) on the Bymax Bio landing.
 > PROJECT: Bymax Bio landing. STACK: Next 16 RSC · React 19 · Tailwind v4 · native CSS only. NO motion/lenis.
-> CURRENT PHASE: 5 (sections-conversion) — Task 5.5 of 7 (MIDDLE). Fully static; no JS.
-> PRECONDITIONS: P2 Section/Container/Eyebrow/Button/Reveal + the inline check icon exist. Tokens live. Page composed.
+> CURRENT PHASE: 5 (sections-conversion) — Task 5.5 of 6 (MIDDLE). Fully static; no JS. 2-card pricing only.
+> PRECONDITIONS: P2 Section/Container/Eyebrow/Button/Reveal + the inline check icon exist. Tokens live. Page
+>   composed (P3+P4+5.1–5.3). Task 5.4 (EarlyAccess/WaitlistForm) was REMOVED — Pricing mounts directly after
+>   the Comparison section; there is no LimeDivider between them.
 > REQUIRED READING (only these slices):
 >   - docs/tasks/README.md (gates + self-update).
->   - docs/landing/preview/Bymax Bio Landing.html lines 477–523 (the 3 price cards — port prices/features/CTAs and
->     the featured card's struck price verbatim).
->   - docs/landing/preview/landing.css lines 433–446 (.pricing-grid, .price-card, .featured + the ::before ribbon,
->     .price-tier, .price-amount serif, .price-note, .price-features, the full-width .btn) and 96–100 (section-head).
-> TASK: Recreate the "O premium mais acessível da categoria." pricing section: 3 cards with the featured "EARLY
->   ADOPTER" ribbon (R$0 with struck R$14,90) and serif prices.
-> DELIVERABLES (exact paths; preview is the truth):
+>   - docs/landing/preview/Bymax Bio Landing.html — pricing section (2 cards, verbatim copy/prices/features/CTAs).
+>   - docs/landing/preview/landing.css — .pricing-grid (2-col), .price-card, .featured + ::before ribbon,
+>     .price-card.coming, .btn-coming, .price-tier, .price-amount, .price-note, .price-features, full-width .btn.
+> TASK: Build the "Quem chega antes, não paga depois." pricing section: 2 cards — featured "GRATUITO AGORA"
+>   (R$0/~~R$14,90~~, note "Gratuito enquanto você usar o Bymax Bio.") + coming ghost (R$14,90, "Em breve" inert span).
+> DELIVERABLES:
 >   1. components/sections/Pricing.tsx — RSC. <Section id="precos"><Container>:
->      <div className="section-head center reveal"> (Eyebrow + display-lg + body-lg, HTML 480–484).
->      <div className="pricing-grid"> 3 × .price-card from a typed tiers array:
->        Grátis: amount "R$ 0" unit " /sempre", note, 4 features, secondary Button "Baixar grátis".
->        Premium (featured, reveal-d1): amount "R$ 0" + <small> with <s>R$ 14,90</s>/mês (HTML 500), note "Grátis para
->          early adopters — pra sempre.", 4 features, primary Button "Garantir acesso grátis". Ribbon = CSS ::before
->          (do NOT add a DOM node for it).
->        Premium Anual (reveal-d2): amount "R$ 89,90" unit " /ano", note, 3 features, secondary Button "Ver no
->          lançamento".
->      Each card: .price-tier, serif .price-amount + <small> unit, .price-note, .price-features (P2 check icon), the
->      full-width Button last. All copy VERBATIM from HTML 486–520.
->   2. Mount <Pricing/> in apps/landing/src/app/page.tsx after EarlyAccess + its LimeDivider.
+>      <div className="section-head center reveal"> (Eyebrow + display-lg + body-lg, verbatim from preview).
+>      <div className="pricing-grid"> 2 × .price-card from a typed tiers array:
+>        Gratuito (featured): .price-amount R$0 + <small><s>R$14,90</s>/mês</small>. Note "Gratuito enquanto você
+>          usar o Bymax Bio." 5 features (verbatim). primary Button "Baixar grátis". Ribbon = CSS ::before only.
+>        Premium (coming, reveal-d1): .price-amount R$14,90/mês. Note "Para novos usuários após o lançamento."
+>          3 features (verbatim). <span className="btn btn-secondary btn-coming">Em breve</span> — NOT a Button.
+>   2. Mount <Pricing/> in apps/landing/src/app/page.tsx after <Comparison/> (no EarlyAccess between them).
 > CONSTRAINTS:
->   - The featured ribbon is the CSS .featured::before — never an extra element. Drive cards from a typed array (DRY);
->     reuse the P2 Button + check icon. Tokens only (no hex) — the struck price uses --color-subtle.
->   - Zero suppression. JSDoc exports. English comments (why). File < 200 lines. WCAG AA.
+>   - 2 cards only. Featured ribbon = CSS ::before (no DOM node). Coming CTA = inert <span> (no link, no onClick).
+>     Drive both cards from a typed array. Tokens only — .coming uses opacity token or the CSS class. WCAG: the
+>     inert span must be aria-hidden or have role="presentation" so screen readers skip the disabled CTA.
+>   - Zero suppression. JSDoc exports. English comments (why). File < 200 lines.
 > VERIFICATION:
 >   - `turbo run type-check` → 0. `turbo run lint` → 0 new. `pnpm --filter @bymax/landing build` → ok.
->   - Manual: 3 cards; the middle one is bordered lime with the "EARLY ADOPTER" pill on its top edge and shows R$0
->     with a struck R$14,90; serif prices; full-width CTAs; < 900px collapses to one centered column.
+>   - Manual: 2 cards; left card bordered lime with "GRATUITO AGORA" pill, R$0 with struck price, note without
+>     "pra sempre"; right card dimmed (opacity ~0.55), "Em breve" not clickable. < 700px collapses to 1 column.
 >   - Run bymax-quality:code-reviewer before ✅.
 > COMPLETION PROTOCOL: README Self-update protocol (5.5 ✅; boxes; Task index; header; roadmap P5 + Overall %;
 >   Completion-log line). No commit unless asked.
@@ -700,15 +564,16 @@ reproduction at desktop / tablet / mobile, the nav anchors all resolve (`#privac
       `right:-80px`, vertically centered, `pointer-events:none`) — content (`.display-md`, `.btn`) sits above it via
       `position:relative; z-index:1` (`landing.css` 460–462).
 - [ ] **`apps/landing/src/app/page.tsx` composes the full document order** (P3 shell already there): … P4 PDF →
-      **`Carousel`** → **`Privacy`** → `LimeDivider` → **`Comparison`** → **`EarlyAccess`** → `LimeDivider` →
-      **`Pricing`** → **`Faq`** → **`CtaBanner`** → `Footer` (P3) → `StickyCta` (P3). The dividers match HTML 405 / 475.
+      **`Carousel`** → **`Privacy`** → `LimeDivider` → **`Comparison`** → **`Pricing`** → **`Faq`** →
+      **`CtaBanner`** → `Footer` (P3) → `StickyCta` (P3). One `LimeDivider` (HTML 405, after Privacy). The second
+      divider (HTML 475) was removed with the EarlyAccess section.
 - [ ] Every nav link + every `#precos`/`#recursos`/`#faq` CTA scrolls to a now-real section (no dead `#` jumps among
       the in-scope anchors).
 - [ ] **Full-page parity pass**: a side-by-side review vs `docs/landing/preview/` confirms every P5 section (and the
       whole top-to-bottom flow) matches at 375 / 768 / 1024 / 1440; reduced-motion neutralizes all motion; no console
-      errors; the two client islands (Carousel, WaitlistForm) behave per preview.
-- [ ] As the **LAST task**, the P5 Definition-of-Done holds (all 7 sections render + behave per preview; waitlist
-      validates + posts; the full page is faithful) — flip the phase header to done only after this audit passes.
+      errors; the one client island (Carousel) behaves per preview.
+- [ ] As the **LAST task**, the P5 Definition-of-Done holds (all 6 sections render + behave per preview; the full
+      page is faithful) — flip the phase header to done only after this audit passes.
 - [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
 - [ ] **Universal gates** pass.
 
@@ -722,32 +587,31 @@ reproduction at desktop / tablet / mobile, the nav anchors all resolve (`#privac
 > ```
 > ROLE: senior frontend engineer (conversion sections + page composition) on the Bymax Bio landing.
 > PROJECT: Bymax Bio landing. STACK: Next 16 RSC · React 19 · Tailwind v4 · native CSS only. NO motion/lenis.
-> CURRENT PHASE: 5 (sections-conversion) — Task 5.7 of 7 (LAST). Builds the closing CTA + composes the whole page +
+> CURRENT PHASE: 5 (sections-conversion) — Task 5.7 of 6 (LAST). Builds the closing CTA + composes the whole page +
 >   runs the final parity pass; closes the phase.
-> PRECONDITIONS: 5.1–5.6 shipped (Carousel, Privacy, Comparison, EarlyAccess, Pricing, Faq). P3 shell (Nav/Hero/
->   Marquee/Problem/Footer/StickyCta) + P4 signature sections already compose in apps/landing/src/app/page.tsx.
+> PRECONDITIONS: 5.1–5.3 + 5.5–5.6 shipped (Carousel, Privacy, Comparison, Pricing, Faq). Task 5.4 REMOVED.
+>   P3 shell (Nav/Hero/Marquee/Problem/Footer/StickyCta) + P4 signature sections already compose in page.tsx.
 >   Tokens + the .cta-banner CSS live.
 > REQUIRED READING (only these slices):
 >   - docs/tasks/README.md (gates + self-update; this is the LAST task — confirm the whole P5 Definition-of-Done
 >     before flipping the header to done).
->   - docs/landing/preview/Bymax Bio Landing.html lines 565–573 (the .cta-banner) and 405 / 475 (the two
->     <div class="container"><div class="lime-divider reveal"></div></div> separators — place them in composition).
+>   - docs/landing/preview/Bymax Bio Landing.html — .cta-banner markup + the ONE lime-divider (HTML 405, after
+>     Privacy/before Comparison). The second divider was removed with EarlyAccess.
 >   - docs/landing/preview/landing.css lines 458–462 (.cta-banner + the ::after radial glow) and 190–191
 >     (.lime-divider).
->   - For the composition audit: skim the preview HTML section order 308→573 (carousel → privacy → divider →
->     comparison → early-access → divider → pricing → faq → cta) — match it exactly.
+>   - For the composition audit: skim the preview HTML section order (carousel → privacy → divider → comparison →
+>     pricing → faq → cta) — match it exactly.
 > TASK: (a) Build the closing CtaBanner (serif headline + primary CTA + CSS radial-glow ::after). (b) Compose all P5
->   sections into apps/landing/src/app/page.tsx in document order with the two LimeDividers, then do a full-page
+>   sections into apps/landing/src/app/page.tsx in document order with ONE LimeDivider, then do a full-page
 >   top-to-bottom parity pass vs the preview.
 > DELIVERABLES (exact paths; preview is the truth):
 >   1. components/sections/CtaBanner.tsx — RSC. <Section><Container>: <div className="cta-banner reveal">: a serif
 >      display-md "Comece seu protocolo hoje." (max-width 560px) + a primary btn-lg Button "Baixar grátis" → #precos.
 >      The radial glow is the CSS .cta-banner::after (no DOM node); ensure content sits above it (z-index:1).
 >   2. apps/landing/src/app/page.tsx — mount <CtaBanner/> after <Faq/>; finalize the full P5 order:
->        … {/* P4 PDF */} <Carousel/> <Privacy/> <LimeDivider/> <Comparison/> <EarlyAccess/> <LimeDivider/>
->        <Pricing/> <Faq/> <CtaBanner/> {/* P3 Footer + StickyCta already here */}
->      (the two LimeDividers correspond to HTML 405 and 475). Verify the in-scope nav anchors (#privacidade/#precos/
->      #faq) now resolve to real sections.
+>        … {/* P4 PDF */} <Carousel/> <Privacy/> <LimeDivider/> <Comparison/> <Pricing/> <Faq/>
+>        <CtaBanner/> {/* P3 Footer + StickyCta already here */}
+>      (one LimeDivider at HTML 405 between Privacy and Comparison). Verify nav anchors (#privacidade/#precos/#faq).
 > CONSTRAINTS:
 >   - The radial glow is the CSS ::after — never an extra element. Reuse P2 Section/Container/Button/Reveal/LimeDivider.
 >     Tokens only (no hex). CtaBanner is fully static (no JS).
@@ -759,9 +623,9 @@ reproduction at desktop / tablet / mobile, the nav anchors all resolve (`#privac
 >     matches; the CTA banner shows the serif headline + the soft lime glow on the right; the Carousel + WaitlistForm
 >     behave per preview; nav anchors scroll correctly; no console errors. Toggle prefers-reduced-motion — all motion
 >     neutralized, final state readable.
->   - Run bymax-quality:code-reviewer before ✅. As the LAST task, audit the P5 Definition-of-Done (all 7 sections
->     render + behave per preview; waitlist validates + posts; full page faithful) before flipping the phase header.
-> COMPLETION PROTOCOL: README Self-update protocol (5.7 ✅; boxes; Task index; header → Progress 7/7 + date; roadmap
+>   - Run bymax-quality:code-reviewer before ✅. As the LAST task, audit the P5 Definition-of-Done (all 6 sections
+>     render + behave per preview; full page faithful) before flipping the phase header.
+> COMPLETION PROTOCOL: README Self-update protocol (5.7 ✅; boxes; Task index; header → Progress 6/6 + date; roadmap
 >   P5 row → ✅ + Overall %; Completion-log line). No commit unless asked.
 > ```
 

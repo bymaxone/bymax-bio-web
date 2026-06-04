@@ -17,7 +17,7 @@
 
 - **P3–P8 done**: the entire landing is built and composed in `apps/landing/src/app/page.tsx` — shell (nav · hero ·
   marquee · problem · footer), signature data sections (PK sticky-pin · register · heatmap · pdf), conversion
-  sections (carousel · privacy · compare · waitlist · pricing · faq · cta · mobile sticky-cta), the three legal
+  sections (carousel · privacy · compare · pricing · faq · cta · mobile sticky-cta), the three legal
   routes, full pt-BR/en/es i18n (next-intl, `localePrefix: 'as-needed'`), and SEO (per-locale metadata, sitemap,
   robots + AI crawlers, llms.txt, JSON-LD). Tokens live as Tailwind v4 `@theme` utilities in `globals.css`; all 5
   global `@keyframes` (`pulse-glow`, `live-pulse`, `gentle-float`, `marquee`, `draw`) + the `prefers-reduced-motion`
@@ -231,7 +231,7 @@ production build and confirm the logo requests are KB, the hero LCP element reso
 
 **Description**
 Full WCAG **AA** accessibility pass across the whole page. Verify/fix: **visible focus rings** on every interactive
-element (links, all `Button` variants, carousel tab `<button>`s, FAQ `<summary>`, the waitlist input + submit, nav
+element (links, all `Button` variants, carousel tab `<button>`s, FAQ `<summary>`, nav
 links) — the brand focus ring is a **lime** outline (`outline: 2px solid var(--color-primary)` + offset), never
 `outline: none` without a replacement. **aria-labels on icon-only / ambiguous controls**: the nav-lang "PT" badge
 (globe SVG + "PT"), any icon-only button. **Color contrast**: lime `#A3FF3C` text/usage and body text on the dark
@@ -251,7 +251,7 @@ on decorative**: the `noise-overlay`, the hero `hero-helix` backdrop, the spotli
 - [ ] **Every** interactive element shows a **visible lime focus ring** on keyboard focus (`:focus-visible` →
       `2px solid var(--color-primary)` + offset); no element has `outline: none` without an equivalent visible
       indicator. Covers: nav links, all `Button` variants (primary/secondary/ghost/-lg), carousel tab buttons, FAQ
-      `<summary>`, waitlist `<input>` + submit, every footer link.
+      `<summary>`, every footer link.
 - [ ] **Icon-only / ambiguous controls have an accessible name**: the nav-lang "PT" badge has `aria-label`
       (e.g. "Idioma: Português") or visible text; any icon-only button has `aria-label`. Axe reports **0**
       "button/link has no discernible text".
@@ -307,7 +307,7 @@ on decorative**: the `noise-overlay`, the hero `hero-helix` backdrop, the spotli
 >     white; eyebrows are NOT headings) and § Responsive Behavior → Touch Targets (≥44px).
 >   - docs/landing/preview/Bymax Bio Landing.html: nav-lang badge (37–40), carousel <button> tabs (317–321), PK
 >     <svg aria-label> (161), marquee aria-label (99), noise-overlay aria-hidden (20), hero-helix aria-hidden (72),
->     waitlist input aria-label (468), decorative check/x SVGs throughout, and the <img alt> values to preserve.
+>     store badge aria-labels, decorative check/x SVGs throughout, and the <img alt> values to preserve.
 >   - docs/landing/preview/landing.css: focus styles on .btn/.input (around 112/429), the button-primary focus spec.
 > TASK: Make the page WCAG AA: visible lime focus rings everywhere; accessible names on icon-only controls; AA color
 >   contrast (fix via token choice, not new hex); correct keyboard order; alt text on all imagery; clean heading
@@ -481,7 +481,7 @@ footer-grid 2-up @900; the **mobile sticky-cta** appears only @≤768; spotlight
 targets ≥ 44px** (buttons, nav links, inputs) and **no horizontal scroll / overflow** at any width. **(B) Fidelity
 diff**: open the React production build and `docs/landing/preview/Bymax Bio Landing.html` side-by-side and diff
 **section-by-section** — nav, hero (copy + 3-phone stage + 3 HUDs + helix + spotlight), marquee, problem, PK pin,
-register, heatmap, pdf, carousel, privacy, compare, waitlist, pricing, faq, cta, footer — for spacing, type scale,
+register, heatmap, pdf, carousel, privacy, compare, pricing, faq, cta, footer — for spacing, type scale,
 color, radii, borders, and **effect behavior**. Any drift is a bug; fix the React side to match the preview (the
 preview is the source of truth). Record a short per-section pass/fail checklist in the completion.
 
@@ -492,11 +492,11 @@ preview is the source of truth). Record a short per-section pass/fail checklist 
 - [ ] **No horizontal scrollbar / no overflow** at any tested width; nothing clips or escapes the viewport;
       `100vw`-related overflow (if any) is eliminated.
 - [ ] **Touch targets ≥ 44px** on touch viewports for buttons, nav links, carousel tabs, FAQ summaries, and the
-      waitlist input/submit (per DESIGN.md § Touch Targets).
+      store badge links and carousel tabs (per DESIGN.md § Touch Targets).
 - [ ] The **mobile sticky-cta** appears only at ≤768px and only after the hero scrolls out of view; it is absent on
       desktop; the spotlight cursor is disabled on touch (`(hover: none)`).
 - [ ] **Section-by-section fidelity diff** vs `docs/landing/preview/` passes for **all** sections (nav · hero ·
-      marquee · problem · pin · register · heatmap · pdf · carousel · privacy · compare · waitlist · pricing · faq ·
+      marquee · problem · pin · register · heatmap · pdf · carousel · privacy · compare · pricing · faq ·
       cta · footer): spacing, type scale, color tokens, radii, borders, shadows, AND effect behavior match. Record the
       checklist.
 - [ ] Any drift found is **fixed on the React side** to match the preview (no preview edits); parity is restored.
@@ -533,7 +533,7 @@ preview is the source of truth). Record a short per-section pass/fail checklist 
 >      @900, privacy-arrow rotate @640, compare/testimonial reflow, sticky-cta @≤768, spotlight off on touch). Fix any
 >      that diverge by restoring the preview's media-query rule in globals.css / the component.
 >   2. A section-by-section fidelity diff (nav · hero[copy+stage+HUDs+helix+spotlight] · marquee · problem · pin ·
->      register · heatmap · pdf · carousel · privacy · compare · waitlist · pricing · faq · cta · footer). For each:
+>      register · heatmap · pdf · carousel · privacy · compare · pricing · faq · cta · footer). For each:
 >      spacing, type scale, color tokens, radii, borders, shadows, AND the effect (hover lift, reveal, pulse, draw,
 >      count-up, sticky switch, carousel swap, marquee, sticky-cta). Note pass/fail; fix the React side to match.
 >   3. Eliminate any horizontal overflow; confirm touch targets ≥44px on touch.

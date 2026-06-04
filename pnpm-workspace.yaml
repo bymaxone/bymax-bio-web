@@ -1,0 +1,6 @@
+# pnpm workspace — declares the two package roots for the Bymax Bio monorepo.
+# apps/*     → applications (the landing app lives in apps/landing)
+# packages/* → shared packages (none yet — components are landing-scoped per the roadmap)
+packages:
+  - 'apps/*'
+  - 'packages/*'

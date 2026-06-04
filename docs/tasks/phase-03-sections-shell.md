@@ -342,17 +342,17 @@ COMPLETION PROTOCOL: docs/tasks/README.md § Self-update protocol (3.5 → ✅ +
 
 #### Description
 
-Build the footer as a Server Component: `<footer class="footer">` (1px top hairline, padding `64px 0 32px`). A `.footer-grid` (`grid-template-columns: 2fr 1fr 1fr 1fr 1fr` → `1fr 1fr` at ≤900px) of 5 columns: **(1) Brand** — helix logo (`next/image`) + lime `Bymax Bio` wordmark + a `body-sm` blurb `Seu protocolo, em tempo real. Tracker privacy-first para GLP-1, peptídeos, TRT e vitaminas injetáveis.` + a P2 `LiveCard` reading `Em pré-lançamento`; **(2) Trackers** — 6 links (Ozempic / Wegovy / Mounjaro / Zepbound / Peptídeos / TRT, all `#` for now); **(3) Produto** — Recursos `#recursos` · Nível na corrente `#nivel` · Privacidade `#privacidade` · Preços `#precos` · FAQ `#faq`; **(4) Ferramentas** — Calculadora de reconstituição · Plotter de nível (both `#`); **(5) Legal** — Privacidade `legal/privacidade.html` · Termos `legal/termos.html` · Aviso Médico `legal/disclaimer.html` *(these become Next routes in P6 — keep the preview hrefs as a TODO note pointing at P6; do not invent routes now)*. Then the `.footer-disclaimer` paragraph (verbatim) and a `.footer-bottom` row: `© 2026 Bymax Bio` (left) + `Feito com privacidade no Brasil · pt · en · es` (right). Column headings (`h4`) are mono uppercase.
+Build the footer as a Server Component: `<footer class="footer">` (1px top hairline, padding `64px 0 32px`). A `.footer-grid` (`grid-template-columns: 2fr 1fr 1fr 1fr 1fr` → `1fr 1fr` at ≤900px) of 5 columns: **(1) Brand** — helix logo (`next/image`) + lime `Bymax Bio` wordmark + a `body-sm` blurb `Seu protocolo, em tempo real. Tracker privacy-first para GLP-1, peptídeos, TRT e vitaminas injetáveis.` + a `.store-badges` block with two custom `.store-badge` links (App Store + Google Play, `href="#"` until store URLs are known, `aria-label` per badge); **(2) Trackers** — 6 links (Ozempic / Wegovy / Mounjaro / Zepbound / Peptídeos / TRT, all `#` for now); **(3) Produto** — Recursos `#recursos` · Nível na corrente `#nivel` · Privacidade `#privacidade` · Preços `#precos` · FAQ `#faq`; **(4) Ferramentas** — Calculadora de reconstituição · Plotter de nível (both `#`); **(5) Legal** — Privacidade `legal/privacidade.html` · Termos `legal/termos.html` · Aviso Médico `legal/disclaimer.html` *(these become Next routes in P6 — keep the preview hrefs as a TODO note pointing at P6; do not invent routes now)*. Then the `.footer-disclaimer` paragraph (verbatim) and a `.footer-bottom` row: `© 2026 Bymax Bio` (left) + `Feito com privacidade no Brasil · pt · en · es` (right). Column headings (`h4`) are mono uppercase.
 
 #### Acceptance criteria
 
 - [ ] Server Component. `.footer-grid` = `2fr 1fr 1fr 1fr 1fr` desktop → `1fr 1fr` at ≤900px; top hairline; correct padding.
-- [ ] Brand column: `next/image` logo (34×34, radius 8px), lime serif `Bymax Bio` wordmark, the verbatim blurb, and a P2 `LiveCard` with text `Em pré-lançamento` (pulsing lime dot from the primitive).
+- [ ] Brand column: `next/image` logo (34×34, radius 8px), lime serif `Bymax Bio` wordmark, the verbatim blurb, and a `.store-badges` block with two `.store-badge` links — App Store (Apple SVG icon + "Download on the / App Store") and Google Play (Play icon + "Get it on / Google Play"), both `href="#"`, both with `aria-label`. CSS classes from `landing.css` (`.store-badges`, `.store-badge`, `.store-badge-icon`, `.store-badge-text`, `.store-badge-caption`, `.store-badge-name`).
 - [ ] Four link columns with **exact** headings (`Trackers`, `Produto`, `Ferramentas`, `Legal`) + exact link labels + hrefs above; hover `--color-body` → `--color-ink`.
 - [ ] Disclaimer paragraph verbatim: `Bymax Bio registra, não prescreve. O app é uma ferramenta de organização pessoal e não substitui aconselhamento, diagnóstico ou tratamento médico. Marcas como Ozempic®, Wegovy®, Mounjaro® e Zepbound® pertencem aos seus respectivos detentores e são citadas apenas para fins de compatibilidade.`
 - [ ] Bottom row: `© 2026 Bymax Bio` + `Feito com privacidade no Brasil · pt · en · es`, mono 12px, space-between, wraps on mobile.
 - [ ] Legal hrefs documented as P6-pending (a short code comment), not silently broken — keep them resolvable to the preview paths or `#` with a `// TODO(P6): wire legal routes` note.
-- [ ] **Pixel/effect parity with the preview at desktop + mobile** (5→2 col reflow, headings, live-card, disclaimer width ~760px).
+- [ ] **Pixel/effect parity with the preview at desktop + mobile** (5→2 col reflow, headings, store badges stacked, disclaimer width ~760px).
 - [ ] **Universal gates** + the manual check below.
 
 #### Files to create / modify
@@ -368,12 +368,12 @@ CURRENT PHASE: 3 (sections-shell) — Task 3.6 of 7 (MIDDLE).
 PRECONDITIONS: P2 done (LiveCard, Container).
 REQUIRED READING (line ranges only):
   - docs/landing/preview/Bymax Bio Landing.html L575–630 (footer.footer: 5 columns + disclaimer + bottom — verbatim copy + hrefs)
-  - docs/landing/preview/landing.css L465–476 (.footer, .footer-grid + 900px reflow, .footer-brand, .footer-brand-name, .footer-col h4/ul/li a, .footer-disclaimer, .footer-bottom) and L150–161 (.live-card)
+  - docs/landing/preview/landing.css L465–476 (.footer, .footer-grid + 900px reflow, .footer-brand, .footer-brand-name, .footer-col h4/ul/li a, .footer-disclaimer, .footer-bottom) and .store-badges/.store-badge/.store-badge-* rules
   - docs/landing/DESIGN.md L752–754 (footer intent)
 TASK: Build apps/landing/src/components/sections/Footer.tsx — Server Component, pixel-faithful.
 DELIVERABLES:
   1. Footer.tsx (Server Component). <footer className="footer"> <Container> <div className="footer-grid"> [brand col, Trackers, Produto, Ferramentas, Legal] </div> <p className="footer-disclaimer"> … </p> <div className="footer-bottom"> … </div> </Container> </footer>.
-  2. Brand col: next/image logo-helix-cut (34×34, radius 8px, alt "Bymax Bio") + <span className="footer-brand-name"> "Bymax Bio" + <p className="body-sm" max-width 280> "Seu protocolo, em tempo real. Tracker privacy-first para GLP-1, peptídeos, TRT e vitaminas injetáveis." + P2 <LiveCard>Em pré-lançamento</LiveCard>.
+  2. Brand col: next/image logo-helix-cut (34×34, radius 8px, alt "Bymax Bio") + <span className="footer-brand-name"> "Bymax Bio" + <p className="body-sm" max-width 280> "Seu protocolo, em tempo real. Tracker privacy-first para GLP-1, peptídeos, TRT e vitaminas injetáveis." + <div className="store-badges"> with two <a href="#" className="store-badge"> — Apple (aria-label "Download on the App Store", Apple SVG + "Download on the"/"App Store") and Google Play (aria-label "Get it on Google Play", Play SVG + "Get it on"/"Google Play"). Use the SVG paths verbatim from the preview HTML. href="#" until store URLs are available.
   3. Define the 4 link columns as data (heading + [{label, href}]) — VERBATIM:
        Trackers: Tracker de Ozempic(#) · Tracker de Wegovy(#) · Tracker de Mounjaro(#) · Tracker de Zepbound(#) · Tracker de Peptídeos(#) · Tracker de TRT(#)
        Produto: Recursos(#recursos) · Nível na corrente(#nivel) · Privacidade(#privacidade) · Preços(#precos) · FAQ(#faq)
@@ -381,10 +381,10 @@ DELIVERABLES:
        Legal: Privacidade(legal/privacidade.html) · Termos(legal/termos.html) · Aviso Médico(legal/disclaimer.html)  // TODO(P6): wire these to real Next routes (/privacidade, /termos, /aviso-medico)
      Render each column: <div className="footer-col"><h4>{heading}</h4><ul>…</ul></div>.
   4. Disclaimer <p className="footer-disclaimer"> verbatim (the full "Bymax Bio registra, não prescreve. …" paragraph with the four ® marks). Bottom row: <span>© 2026 Bymax Bio</span><span>Feito com privacidade no Brasil · pt · en · es</span>.
-CONSTRAINTS: Server Component. Reuse P2 Container + LiveCard. next/image for the logo. Tokens only. Copy verbatim. Keep legal hrefs as the preview paths with a // TODO(P6) comment — do not invent routes. English comments + JSDoc. < 250 lines. Zero suppression.
+CONSTRAINTS: Server Component. Reuse P2 Container. No LiveCard in footer. next/image for the logo. Tokens only. Copy verbatim. Keep legal hrefs as the preview paths with a // TODO(P6) comment — do not invent routes. Store badge hrefs are "#" with a // TODO: replace with App Store / Play Store URL. English comments + JSDoc. < 250 lines. Zero suppression.
 VERIFICATION:
   - type-check 0 · lint 0/0 on Footer.tsx · build succeeds.
-  - Manual: run the app → 5-col footer (→ 2-col at ≤900px), live-card pulsing, disclaimer + bottom row present, headings in mono uppercase. Side-by-side vs docs/landing/preview/.
+  - Manual: run the app → 5-col footer (→ 2-col at ≤900px), two store badges stacked in brand col with hover effect, disclaimer + bottom row present, headings in mono uppercase. Side-by-side vs docs/landing/preview/.
   - Run bymax-quality:code-reviewer; resolve CRITICAL/HIGH before ✅.
 COMPLETION PROTOCOL: docs/tasks/README.md § Self-update protocol (3.6 → ✅ + index row + phase Progress + roadmap row + Completion-log line). Commit only if asked.
 ```

@@ -68,7 +68,7 @@ machine-translated**.
     byte-for-byte preserved. A locale switch must not alter layout (allow for natural text-length differences).
 11. **Namespacing.** Catalogs are namespaced **one top-level key per landing section**, in page order:
     `nav`, `hero`, `marquee`, `problem`, `nivel`, `register`, `heatmap`, `pdf`, `carousel`, `privacy`,
-    `compare`, `waitlist`, `pricing`, `faq`, `cta`, `footer`, `legal`. Arrays (e.g. FAQ items, compare rows,
+    `compare`, `pricing`, `faq`, `cta`, `footer`, `legal`. Arrays (e.g. FAQ items, compare rows,
     pricing features) are modeled with `t.raw('…')` or numbered keys — consistently across all three locales.
 12. **Files < 500 lines; zero suppression.** No `eslint-disable*`, `@ts-ignore`, `@ts-expect-error`, `as any`
     (use `next-intl`'s typed locale via `routing.locales` membership checks, not casts where avoidable). JSDoc on
@@ -344,7 +344,7 @@ in any landing component. Visual output for `/` must be **identical** to before 
 catalog).
 
 **Acceptance criteria.**
-- [ ] `apps/landing/messages/pt-BR.json` contains the full landing copy, namespaced with these top-level keys in page order: `nav`, `hero`, `marquee`, `problem`, `nivel`, `register`, `heatmap`, `pdf`, `carousel`, `privacy`, `compare`, `waitlist`, `pricing`, `faq`, `cta`, `footer`, `legal`.
+- [ ] `apps/landing/messages/pt-BR.json` contains the full landing copy, namespaced with these top-level keys in page order: `nav`, `hero`, `marquee`, `problem`, `nivel`, `register`, `heatmap`, `pdf`, `carousel`, `privacy`, `compare`, `pricing`, `faq`, `cta`, `footer`, `legal`.
 - [ ] Repeated/list content (FAQ Q&A, comparison rows, pricing tiers/feature lists, problem cards, marquee items) is modeled as arrays/objects consumed via `t.raw('…')` or numbered keys — a structure that en/es can mirror exactly.
 - [ ] Every section component under `apps/landing/src/components/sections/*` (plus nav and footer) uses `useTranslations('<namespace>')`; **zero** Portuguese (or any) UI string literals remain in JSX/`aria-label`/`alt`/`title` of these components. (Visually-hidden a11y strings are translated too.)
 - [ ] The **three legal pages** (`(legal)/{privacidade,termos,aviso-medico}`, now under `[locale]`) and their shared chrome have their pt-BR copy cataloged under the `legal` namespace (sub-namespaced per page, e.g. `legal.privacy.*` / `legal.terms.*` / `legal.disclaimer.*`) and read via `useTranslations('legal')`; no Portuguese legal-page literal remains in those components. (The pt-BR legal wording stays byte-identical — it is relocated, not reworded.)
@@ -371,7 +371,7 @@ PRECONDITIONS:
 REQUIRED READING (only these — scope to the section you are extracting):
 - docs/landing/preview/Bymax Bio Landing.html — the visible strings to catalog. Section ids present:
   recursos (problem/features), nivel (pharmacokinetic pin), heatmap, privacidade, precos (pricing), faq, top.
-  Also covers: nav, hero, marquee, register, pdf, carousel, compare, waitlist, cta, footer.
+  Also covers: nav, hero, marquee, register, pdf, carousel, compare, cta, footer.
 - bymax.one/messages/pt-BR.json — the NESTED-namespace structure to imitate (top-level section keys, nested
   objects, arrays for repeated content). Path:
   /Users/maximiliano/Documents/MyApps/bymax.one/messages/pt-BR.json
@@ -385,7 +385,7 @@ for the key shape that en/es will mirror in 7.4.
 
 DELIVERABLES:
 1. apps/landing/messages/pt-BR.json — full catalog. Top-level namespaces, IN THIS ORDER:
-   nav, hero, marquee, problem, nivel, register, heatmap, pdf, carousel, privacy, compare, waitlist, pricing,
+   nav, hero, marquee, problem, nivel, register, heatmap, pdf, carousel, privacy, compare, pricing,
    faq, cta, footer, legal.
    - The `legal` namespace holds the THREE legal pages' copy (now under [locale]): sub-namespace per page, e.g.
      legal.privacy / legal.terms / legal.disclaimer (+ shared legal chrome strings). Catalog every card title +

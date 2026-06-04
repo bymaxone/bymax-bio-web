@@ -53,9 +53,9 @@
 5. **Concurrency**: `group: ci-${{ github.workflow }}-${{ github.ref }}` + `cancel-in-progress: true` to cancel
    superseded runs on a branch.
 6. **`timeout-minutes`** on every job (e.g. `15`) so a hung step can't burn minutes indefinitely.
-7. **No secret is ever committed.** `RESEND_API_KEY` and any SEO/site-URL var live in **Vercel** project env
-   (Production / Preview scopes) and, if a workflow ever needs one, in **GitHub Actions secrets** — never in
-   `vercel.json`, never in a workflow file, never in the repo. Secrets are **not** baked into the build artifact.
+7. **No secret is ever committed.** Any SEO/site-URL var lives in **Vercel** project env (Production / Preview scopes)
+   and, if a workflow ever needs one, in **GitHub Actions secrets** — never in `vercel.json`, never in a workflow
+   file, never in the repo. Secrets are **not** baked into the build artifact.
 8. **`turbo run` for all tasks** — CI and Vercel build invoke tasks through Turbo (cache-aware), not bare `next build`
    / `tsc` / `eslint`. Cache the pnpm store **and** the Turbo cache in CI.
 9. **English comments only** in every YAML / JSON / README; comment the **why** (e.g. why `dependency-review` is
@@ -325,8 +325,8 @@ COMPLETION PROTOCOL (docs/tasks/README.md → "Self-update protocol", in order):
 Wire a Vercel project to this Turborepo monorepo so the landing builds and deploys correctly. Set the project's
 **Root Directory to `apps/landing`** (dashboard setting) and add a minimal **`vercel.json`** with `framework: nextjs`
 and the workspace-aware install/build commands that honor pnpm + Turbo. Configure **production environment variables**
-(`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RESEND_TO_EMAIL`, plus the SEO / site-URL var `NEXT_PUBLIC_SITE_URL`) **in the
-Vercel dashboard only — never committed** and never baked into the build args. Attach the **custom production domain** and confirm HTTPS. This task
+(the SEO / site-URL var `NEXT_PUBLIC_SITE_URL`) **in the Vercel dashboard only — never committed** and never baked
+into the build args. Attach the **custom production domain** and confirm HTTPS. This task
 also confirms the assumed production domain (see "Assumption" below) before pointing DNS.
 
 > ⚠️ **Assumption to confirm with the user before DNS/domain steps**: the production domain is **`bymax.bio`**
@@ -338,9 +338,9 @@ also confirms the assumed production domain (see "Assumption" below) before poin
 - [ ] A Vercel project is linked to this repo with **Root Directory = `apps/landing`** (Project → Settings → General).
 - [ ] `vercel.json` exists (committed) with `"framework": "nextjs"` and workspace-aware commands honoring Turbo
       (install runs from the **repo root** with `--frozen-lockfile`; build runs the landing's build through Turbo).
-- [ ] **No secret is in `vercel.json`** or anywhere in the repo. `RESEND_API_KEY`, `RESEND_FROM_EMAIL`,
-      `RESEND_TO_EMAIL` and the SEO/site-URL var (`NEXT_PUBLIC_SITE_URL`) are set in Vercel → Settings → Environment
-      Variables for the **Production** (and Preview, if needed) environment only.
+- [ ] **No secret is in `vercel.json`** or anywhere in the repo. The SEO/site-URL var (`NEXT_PUBLIC_SITE_URL`) is
+      set in Vercel → Settings → Environment Variables for the **Production** (and Preview, if needed) environment
+      only.
 - [ ] A production deployment succeeds from `main`; the build log shows pnpm `--frozen-lockfile` + Turbo running the build.
 - [ ] The **custom production domain is attached** (pending user confirmation of the host), serves over **HTTPS** with
       a valid certificate, and `www` → apex (or chosen canonical) redirect is configured.
@@ -372,7 +372,7 @@ REQUIRED READING (only these):
     (reinforces: secrets stay in Vercel env, never baked into the build).
   - docs/tasks/README.md → "Self-update protocol".
 TASK: Link a Vercel project to this monorepo (Root Directory apps/landing), add a minimal monorepo-correct
-      vercel.json, set production env vars in the dashboard (RESEND_API_KEY + SEO/site-URL), attach the custom
+      vercel.json, set production env vars in the dashboard (NEXT_PUBLIC_SITE_URL), attach the custom
       domain over HTTPS. Confirm the production host with the user before DNS.
 HOW TO SET UP THE VERCEL MONOREPO ROOT DIRECTORY (do this in the dashboard; it cannot live only in vercel.json):
   1. Vercel → Add New Project → import this Git repo.
@@ -407,21 +407,19 @@ DELIVERABLES (exact path + skeleton):
      NEVER put env values here — env lives in the Vercel dashboard.
   2. Dashboard config (NOT a repo file — document what you set in the README in 10.4):
      - Root Directory = apps/landing.
-     - Env (Production [+ Preview]): RESEND_API_KEY=<from secret store>, RESEND_FROM_EMAIL=<sender, fallback
-       noreply@bymax.one>, RESEND_TO_EMAIL=<waitlist inbox, fallback support@bymax.one — confirm before launch>,
-       NEXT_PUBLIC_SITE_URL=<confirmed prod URL>. Mark NEXT_PUBLIC_* as plaintext (they ship to client by design);
-       keep RESEND_API_KEY / RESEND_FROM_EMAIL / RESEND_TO_EMAIL as server-only (no NEXT_PUBLIC_ prefix).
+     - Env (Production [+ Preview]): NEXT_PUBLIC_SITE_URL=<confirmed prod URL>. Mark NEXT_PUBLIC_* as plaintext
+       (they ship to client by design).
      - Domain: add the CONFIRMED production domain; set www→apex (or chosen) redirect; verify HTTPS cert issued.
 CONSTRAINTS:
   - framework: nextjs. Root Directory apps/landing. Install honors the workspace (--frozen-lockfile from root).
   - Build via Turbo (turbo run build --filter). NO secret committed — env in Vercel only; not baked into build args.
   - Confirm the production domain (assumption: bymax.bio) with the user BEFORE DNS/attach. English comments only.
 VERIFICATION:
-  - `vercel.json` is valid JSON and minimal; repo grep for `RESEND` / API-key patterns finds NOTHING in the repo.
+  - `vercel.json` is valid JSON and minimal; repo grep for API-key patterns finds NOTHING in the repo.
   - A production deploy from main succeeds; build log shows `--frozen-lockfile` + Turbo build.
   - The production domain loads over HTTPS and renders the full landing (hero + sections + /en, /es + legal links).
-  - `bymax-quality:security-reviewer` MUST review: no secret in vercel.json/repo, RESEND_API_KEY is server-only and
-    set only in Vercel env, NEXT_PUBLIC_* contains nothing sensitive, no secret baked into build args/output.
+  - `bymax-quality:security-reviewer` MUST review: no secret in vercel.json/repo, NEXT_PUBLIC_* contains nothing
+    sensitive, no secret baked into build args/output.
 COMPLETION PROTOCOL (docs/tasks/README.md → "Self-update protocol", in order):
   1. Status → ✅ Done + tick checkboxes.  2. Task-index row.  3. Phase Progress (n/4) + Last updated.
   4. P10 row in docs/plans/landing-page-plan.md + Overall %.  5. Completion log: `- 10.3 ✅ YYYY-MM-DD — …`.
@@ -515,9 +513,6 @@ DELIVERABLES:
        Set in **Vercel → Settings → Environment Variables** — **never committed**:
        | Var | Scope | Notes |
        |-----|-------|-------|
-       | `RESEND_API_KEY` | Production (+Preview) | server-only secret (waitlist email); no `NEXT_PUBLIC_` prefix |
-       | `RESEND_FROM_EMAIL` | Production (+Preview) | sender for waitlist email (fallback `noreply@bymax.one`); server-only |
-       | `RESEND_TO_EMAIL` | Production (+Preview) | waitlist destination inbox (fallback `support@bymax.one` — confirm before launch); server-only |
        | `NEXT_PUBLIC_SITE_URL` | Production (+Preview) | canonical/site URL used by SEO (P8); public by design |
        To add one: add it in the Vercel dashboard for the right environment, then redeploy. Do not put secrets in
        `vercel.json` or any workflow file.

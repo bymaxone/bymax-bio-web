@@ -1,0 +1,6 @@
+# Commit-msg — enforces Conventional Commits via commitlint.
+if [ -f "pnpm-lock.yaml" ]; then
+  pnpm exec commitlint --edit "$1"
+else
+  npx --no-install commitlint --edit "$1"
+fi
