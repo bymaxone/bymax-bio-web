@@ -121,6 +121,15 @@
     color: var(--color-primary-soft);
     text-decoration: none;
   }
+
+  /* Keyboard focus ring for bare anchors (nav, footer, brand, store badges).
+     Buttons set their own `focus-visible` outline via utilities, which layer
+     above base and override this with the same lime ring — so no double ring. */
+  a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
 }
 
 /* ───────────────────────────────────────────────────────────────────
@@ -214,6 +223,42 @@
 }
 
 /* ───────────────────────────────────────────────────────────────────
+   Spotlight cursor — a lime radial glow that tracks the pointer over a
+   `.spotlight` surface (the hero). The gradient lives on a `::before` pseudo
+   and reads the `--cursor-x` / `--cursor-y` custom properties that the
+   `SpotlightCursor` client island updates on mousemove; it defaults to the
+   centre so the static (no-JS) render still looks intentional. `isolation`
+   keeps the `screen` blend scoped to the surface, and `> *` lifts real content
+   above the glow. Disabled on touch (`hover: none`) and reduced motion.
+   ─────────────────────────────────────────────────────────────────── */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+    var(--color-lime-a06),
+    transparent 80%
+  );
+  mix-blend-mode: screen;
+}
+.spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: none) {
+  .spotlight::before {
+    display: none;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
    Reduced motion — neutralise every animation/transition and disable smooth
    scroll. Component-specific overrides land with their components.
    ─────────────────────────────────────────────────────────────────── */
@@ -242,6 +287,11 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  /* The pointer spotlight is motion the user opted out of — hide the glow so it
+     never sits as a static off-centre smudge when the JS island stays inert. */
+  .spotlight::before {
+    display: none;
   }
   .helix-svg path {
     stroke-dashoffset: 0;

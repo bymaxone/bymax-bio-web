@@ -17,6 +17,12 @@ type PhoneFrameProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   glow?: boolean
   /** Forwards `next/image` priority (eager-load above-the-fold frames). */
   priority?: boolean
+  /**
+   * `next/image` `sizes` hint — the frame renders far smaller than the
+   * screenshot's intrinsic width, so passing the rendered box width lets the
+   * optimizer serve a right-sized image instead of the full resolution.
+   */
+  sizes?: string
 }
 
 /**
@@ -36,6 +42,7 @@ export function PhoneFrame({
   height,
   glow = false,
   priority = false,
+  sizes,
   className,
   ...rest
 }: PhoneFrameProps) {
@@ -54,6 +61,7 @@ export function PhoneFrame({
         width={width}
         height={height}
         priority={priority}
+        sizes={sizes}
         className="size-full object-cover"
       />
     </div>

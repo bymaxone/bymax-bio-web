@@ -25,7 +25,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="pt-BR"
       className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {/* Fixed fractal-noise film over the whole canvas (see `.noise-overlay`
+            in globals.css) — decorative, sits above content but ignores input. */}
+        <div className="noise-overlay" aria-hidden="true" />
+        {children}
+      </body>
     </html>
   )
 }
