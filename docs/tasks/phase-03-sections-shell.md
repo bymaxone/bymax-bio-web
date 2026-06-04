@@ -1,6 +1,6 @@
 # Phase 03 — sections-shell (nav · hero · marquee · problem · footer)
 
-> **Status**: 📋 ToDo · **Progress**: 0 / 7 tasks · **Last updated**: 2026-06-03
+> **Status**: ✅ Done · **Progress**: 7 / 7 tasks · **Last updated**: 2026-06-04
 > **Roadmap phase**: [`docs/plans/landing-page-plan.md` § P3](../plans/landing-page-plan.md#p3--sections-shell-nav--hero--marquee--problem--footer)
 > **Spec source (pixel/effect truth)**: [`docs/landing/preview/`](../landing/preview/) — `Bymax Bio Landing.html`, `landing.css`, `landing.js` · [`docs/landing/DESIGN.md`](../landing/DESIGN.md)
 > **Format**: follows [`docs/tasks/README.md`](./README.md) to the letter (status legend · Specialist-Agents · global constraints · Self-update protocol · token economy).
@@ -52,13 +52,13 @@
 
 | ID | Task | Status | Priority | Size | Depends on |
 |---|---|---|---|---|---|
-| 3.1 | `Nav` — sticky frosted glass + brand + 5 links + PT badge + CTA | 📋 ToDo | P0 | S | P2 |
-| 3.2 | `Hero` copy column — eyebrow · serif headline · subhead · CTA pair · trust strip | 📋 ToDo | P0 | M | P2 |
-| 3.3 | `Hero` stage — 3 fanned phones + helix backdrop + 3 glass HUDs + spotlight island | 📋 ToDo | P0 | M | 3.2 |
-| 3.4 | `Marquee` — CSS-only duplicated track, 13 brand pills, edge fades, pause-on-hover | 📋 ToDo | P1 | S | P2 |
-| 3.5 | `Problem` — section head + 6-card grid (01–05 + `.card-emph` bridge) | 📋 ToDo | P0 | M | P2 |
-| 3.6 | `Footer` — 5-col grid + live-card + disclaimer + bottom row | 📋 ToDo | P1 | M | P2 |
-| 3.7 | Mobile `StickyCta` (IO after hero) + asset optimization + compose `app/page.tsx` | 📋 ToDo | P0 | M | 3.1–3.6 |
+| 3.1 | `Nav` — sticky frosted glass + brand + 5 links + PT badge + CTA | ✅ Done | P0 | S | P2 |
+| 3.2 | `Hero` copy column — eyebrow · serif headline · subhead · CTA pair · trust strip | ✅ Done | P0 | M | P2 |
+| 3.3 | `Hero` stage — 3 fanned phones + helix backdrop + 3 glass HUDs + spotlight island | ✅ Done | P0 | M | 3.2 |
+| 3.4 | `Marquee` — CSS-only duplicated track, 13 brand pills, edge fades, pause-on-hover | ✅ Done | P1 | S | P2 |
+| 3.5 | `Problem` — section head + 6-card grid (01–05 + `.card-emph` bridge) | ✅ Done | P0 | M | P2 |
+| 3.6 | `Footer` — 5-col grid + live-card + disclaimer + bottom row | ✅ Done | P1 | M | P2 |
+| 3.7 | Mobile `StickyCta` (IO after hero) + asset optimization + compose `app/page.tsx` | ✅ Done | P0 | M | 3.1–3.6 |
 
 > Execute in dependency order: 3.1 → 3.2 → 3.3 → (3.4, 3.5, 3.6 parallel-safe) → 3.7. One task at a time; finish the phase before starting P4.
 
@@ -68,7 +68,7 @@
 
 ### 3.1 — `Nav` (sticky frosted glass)
 
-**Status**: 📋 ToDo · **Priority**: P0 · **Size**: S · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
+**Status**: ✅ Done · **Priority**: P0 · **Size**: S · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -76,13 +76,13 @@ Build the sticky, frosted-glass top navigation as a **Server Component**. Froste
 
 #### Acceptance criteria
 
-- [ ] Renders as a Server Component (no `'use client'`); sticky at top, frosted blur visible over scrolled content, 1px bottom hairline, 66px height.
-- [ ] Brand logo uses `next/image` (optimized — see 3.7), `alt="Bymax Bio"`, 30×30, `border-radius` 7px; brand wordmark in `--font-display` 22px `--color-ink-strong`.
-- [ ] 5 links present with exact labels + hrefs above; hover shifts `--color-body` → `--color-ink`. Primary CTA reuses P2 `Button` (variant primary), label `Baixar grátis`, href `#precos`.
-- [ ] "PT" badge is a static `<span>` (globe inline SVG `aria-hidden`, mono 12px, hairline border, `radius-sm`) — **no** click handler / switch logic.
-- [ ] Below 900px the nav links **and** the PT badge are hidden; brand + CTA stay; no hamburger button exists. (Matches `@media (max-width: 900px)`.)
-- [ ] **Pixel/effect parity with the preview at desktop + mobile** (frosted glass, spacing, link styling, the 900px collapse).
-- [ ] **Universal gates**: `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings on touched files), `pnpm --filter @bymax/landing build` succeeds; concrete browser check below passes.
+- [x] Renders as a Server Component (no `'use client'`); sticky at top, frosted blur visible over scrolled content, 1px bottom hairline, 66px height.
+- [x] Brand logo uses `next/image` (optimized — see 3.7), `alt="Bymax Bio"`, 30×30, `border-radius` 7px; brand wordmark in `--font-display` 22px `--color-ink-strong`.
+- [x] 5 links present with exact labels + hrefs above; hover shifts `--color-body` → `--color-ink`. Primary CTA reuses P2 `Button` (variant primary), label `Baixar grátis`, href `#precos`.
+- [x] "PT" badge is a static `<span>` (globe inline SVG `aria-hidden`, mono 12px, hairline border, `radius-sm`) — **no** click handler / switch logic.
+- [x] Below 900px the nav links **and** the PT badge are hidden; brand + CTA stay; no hamburger button exists. (Matches `@media (max-width: 900px)`.)
+- [x] **Pixel/effect parity with the preview at desktop + mobile** (frosted glass, spacing, link styling, the 900px collapse).
+- [x] **Universal gates**: `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings on touched files), `pnpm --filter @bymax/landing build` succeeds; concrete browser check below passes.
 
 #### Files to create / modify
 
@@ -131,7 +131,7 @@ COMPLETION PROTOCOL: apply docs/tasks/README.md § Self-update protocol — set 
 
 ### 3.2 — `Hero` copy column
 
-**Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
+**Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -139,13 +139,13 @@ Build the left **copy column** of the hero as a Server Component (the right stag
 
 #### Acceptance criteria
 
-- [ ] Server Component. Eyebrow uses P2 `Pill` (eyebrow), exact text `GLP-1 · Peptídeos · TRT · Vitaminas`.
-- [ ] Headline renders two lines; line 2 is the **lime italic** `.serif-em` span (`--font-display`, `font-style: italic`, `--color-primary`). Verbatim copy `Seu protocolo,` / `em tempo real.`
-- [ ] Subhead verbatim: `Registre cada aplicação, veja o nível do medicamento na sua corrente e exporte um relatório pronto pro seu médico. 100% no seu aparelho — sem cadastro.` (note the em dash + "sem cadastro").
-- [ ] CTA pair reuses P2 `Button -lg`: primary `Baixar grátis` → `#precos`; secondary `Ver o app` + down-arrow SVG → `#recursos`.
-- [ ] `.hero-trust` strip: 4 items with the exact labels + the 2 inline SVGs (check + lock) in `--color-primary`, separated by 3px `--color-subtle` dots; the SVGs are decorative (`aria-hidden`).
-- [ ] **Pixel/effect parity with the preview at desktop + mobile** (type scale, the lime italic line, CTA layout wrap, trust-strip spacing).
-- [ ] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
+- [x] Server Component. Eyebrow uses P2 `Pill` (eyebrow), exact text `GLP-1 · Peptídeos · TRT · Vitaminas`.
+- [x] Headline renders two lines; line 2 is the **lime italic** `.serif-em` span (`--font-display`, `font-style: italic`, `--color-primary`). Verbatim copy `Seu protocolo,` / `em tempo real.`
+- [x] Subhead verbatim: `Registre cada aplicação, veja o nível do medicamento na sua corrente e exporte um relatório pronto pro seu médico. 100% no seu aparelho — sem cadastro.` (note the em dash + "sem cadastro").
+- [x] CTA pair reuses P2 `Button -lg`: primary `Baixar grátis` → `#precos`; secondary `Ver o app` + down-arrow SVG → `#recursos`.
+- [x] `.hero-trust` strip: 4 items with the exact labels + the 2 inline SVGs (check + lock) in `--color-primary`, separated by 3px `--color-subtle` dots; the SVGs are decorative (`aria-hidden`).
+- [x] **Pixel/effect parity with the preview at desktop + mobile** (type scale, the lime italic line, CTA layout wrap, trust-strip spacing).
+- [x] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
 
 #### Files to create / modify
 
@@ -179,7 +179,7 @@ COMPLETION PROTOCOL: apply docs/tasks/README.md § Self-update protocol (set 3.2
 
 ### 3.3 — `Hero` stage (3 phones + helix + HUDs + spotlight island)
 
-**Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: 3.2 · **Agent**: `general-purpose` → review `bymax-quality:typescript-reviewer` (spotlight island props) → review `bymax-quality:code-reviewer`
+**Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: 3.2 · **Agent**: `general-purpose` → review `bymax-quality:typescript-reviewer` (spotlight island props) → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -187,13 +187,13 @@ Build the hero **right stage** plus the `Hero` section wrapper that composes `He
 
 #### Acceptance criteria
 
-- [ ] `Hero.tsx` wrapper = `<header class="hero spotlight" id="top">` with `.hero-grid` (1.05fr/1fr → 1fr below 1024px) composing `HeroCopy` + the stage; copy column has `z-index: 2` over the stage.
-- [ ] Helix backdrop: `next/image` of the cropped helix logo, `gentle-float 9s` animation, lime `drop-shadow`, `aria-hidden`/`alt=""`, hidden below 640px; **animation off under reduced-motion**.
-- [ ] 3 phones via P2 `PhoneFrame`, correct screens + transforms (left −9° behind, right +9°, center front with `0 40px 90px` + lime glow), correct `next/image` screenshots with the preview's `alt` text; widths/aspect match (`252px` center, `210px` sides; shrink at 560px).
-- [ ] 3 `GlassHud` cards via P2 `GlassHud`, each in P2 `Reveal` (`d1`/`d2`/`d3`), correct labels + values + lime unit `<small>`; positioned as preview (`hud-1` top-left, `hud-2` mid-right, `hud-3` bottom-left).
-- [ ] Spotlight = a minimal `'use client'` island; updates `--cursor-x/--cursor-y` on `mousemove` of the hero; **no-ops** when `(hover: none)` or `prefers-reduced-motion: reduce`; cleans up its listener on unmount. The radial-gradient itself is the P1 `.spotlight::before` rule (do not duplicate it in JS).
-- [ ] **Pixel/effect parity with the preview at desktop + mobile** (phone fan, HUD positions + reveal stagger, helix float, spotlight follow; mobile stacks copy-over-stage, helix hidden ≤640px).
-- [ ] **Universal gates** + the manual check below.
+- [x] `Hero.tsx` wrapper = `<header class="hero spotlight" id="top">` with `.hero-grid` (1.05fr/1fr → 1fr below 1024px) composing `HeroCopy` + the stage; copy column has `z-index: 2` over the stage.
+- [x] Helix backdrop: `next/image` of the cropped helix logo, `gentle-float 9s` animation, lime `drop-shadow`, `aria-hidden`/`alt=""`, hidden below 640px; **animation off under reduced-motion**.
+- [x] 3 phones via P2 `PhoneFrame`, correct screens + transforms (left −9° behind, right +9°, center front with `0 40px 90px` + lime glow), correct `next/image` screenshots with the preview's `alt` text; widths/aspect match (`252px` center, `210px` sides; shrink at 560px).
+- [x] 3 `GlassHud` cards via P2 `GlassHud`, each in P2 `Reveal` (`d1`/`d2`/`d3`), correct labels + values + lime unit `<small>`; positioned as preview (`hud-1` top-left, `hud-2` mid-right, `hud-3` bottom-left).
+- [x] Spotlight = a minimal `'use client'` island; updates `--cursor-x/--cursor-y` on `mousemove` of the hero; **no-ops** when `(hover: none)` or `prefers-reduced-motion: reduce`; cleans up its listener on unmount. The radial-gradient itself is the P1 `.spotlight::before` rule (do not duplicate it in JS).
+- [x] **Pixel/effect parity with the preview at desktop + mobile** (phone fan, HUD positions + reveal stagger, helix float, spotlight follow; mobile stacks copy-over-stage, helix hidden ≤640px).
+- [x] **Universal gates** + the manual check below.
 
 #### Files to create / modify
 
@@ -236,7 +236,7 @@ COMPLETION PROTOCOL: docs/tasks/README.md § Self-update protocol (3.3 → ✅, 
 
 ### 3.4 — `Marquee` (CSS-only)
 
-**Status**: 📋 ToDo · **Priority**: P1 · **Size**: S · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
+**Status**: ✅ Done · **Priority**: P1 · **Size**: S · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -244,13 +244,13 @@ Build the brand marquee as a **pure-CSS, Server Component** band — **no JS**. 
 
 #### Acceptance criteria
 
-- [ ] Server Component, **zero JS** — animation is CSS `@keyframes marquee` on `.marquee-track`.
-- [ ] Exactly 13 brand items, in the exact order + exact spelling above (with `®` on the six GLP-1 brands), **duplicated** so the track is 26 spans and the loop is seamless (`-50%` translate).
-- [ ] Edge fades on both sides (120px canvas→transparent gradients); top + bottom 1px hairline borders; section padding `--space-xl` vertical.
-- [ ] Pauses on hover; **animation off under `prefers-reduced-motion`** (P1 reduced-motion block pauses `.marquee-track` — verify).
-- [ ] `aria-label="Funciona com todo protocolo"` on the section; the duplicate set is decorative (not double-announced — duplicates are visual; acceptable as plain text, but ensure no misleading semantics).
-- [ ] **Pixel/effect parity with the preview at desktop + mobile** (speed, fades, pause-on-hover, pill styling).
-- [ ] **Universal gates** + the manual check below.
+- [x] Server Component, **zero JS** — animation is CSS `@keyframes marquee` on `.marquee-track`.
+- [x] Exactly 13 brand items, in the exact order + exact spelling above (with `®` on the six GLP-1 brands), **duplicated** so the track is 26 spans and the loop is seamless (`-50%` translate).
+- [x] Edge fades on both sides (120px canvas→transparent gradients); top + bottom 1px hairline borders; section padding `--space-xl` vertical.
+- [x] Pauses on hover; **animation off under `prefers-reduced-motion`** (P1 reduced-motion block pauses `.marquee-track` — verify).
+- [x] `aria-label="Funciona com todo protocolo"` on the section; the duplicate set is decorative (not double-announced — duplicates are visual; acceptable as plain text, but ensure no misleading semantics).
+- [x] **Pixel/effect parity with the preview at desktop + mobile** (speed, fades, pause-on-hover, pill styling).
+- [x] **Universal gates** + the manual check below.
 
 #### Files to create / modify
 
@@ -284,7 +284,7 @@ COMPLETION PROTOCOL: docs/tasks/README.md § Self-update protocol (3.4 → ✅ +
 
 ### 3.5 — `Problem` section (6-card grid + bridge)
 
-**Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
+**Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -292,14 +292,14 @@ Build the problem/agitation section as a Server Component: `<section class="sect
 
 #### Acceptance criteria
 
-- [ ] Server Component, `id="recursos"` (the nav `Recursos` anchor + `#recursos` CTA target resolve here).
-- [ ] Section head via P2 primitives with the exact eyebrow / headline / sub copy above (verbatim, incl. em dashes).
-- [ ] `.problem-grid` = 3 cols desktop → 2 at ≤1024px → 1 at ≤640px. Six cards total.
-- [ ] Cards 01–05 reuse P2 `Card`: lime mono `.card-num` (`01`…`05`), `.card-title`, `body-sm` body — all copy verbatim from the preview (the 5 titles + paragraphs).
-- [ ] 6th card uses P2 `Card` emphasized (`card-emph`, surface-2 + lime-faint border), centered, containing the italic `.problem-bridge` line `O Bymax resolve cada um — no seu aparelho.`.
-- [ ] Reveal stagger matches the preview (cards animate up on scroll, staggered; instant under reduced-motion via P2 `Reveal`).
-- [ ] **Pixel/effect parity with the preview at desktop + mobile** (grid reflow, card numbering, the emphasized bridge, reveal stagger).
-- [ ] **Universal gates** + the manual check below.
+- [x] Server Component, `id="recursos"` (the nav `Recursos` anchor + `#recursos` CTA target resolve here).
+- [x] Section head via P2 primitives with the exact eyebrow / headline / sub copy above (verbatim, incl. em dashes).
+- [x] `.problem-grid` = 3 cols desktop → 2 at ≤1024px → 1 at ≤640px. Six cards total.
+- [x] Cards 01–05 reuse P2 `Card`: lime mono `.card-num` (`01`…`05`), `.card-title`, `body-sm` body — all copy verbatim from the preview (the 5 titles + paragraphs).
+- [x] 6th card uses P2 `Card` emphasized (`card-emph`, surface-2 + lime-faint border), centered, containing the italic `.problem-bridge` line `O Bymax resolve cada um — no seu aparelho.`.
+- [x] Reveal stagger matches the preview (cards animate up on scroll, staggered; instant under reduced-motion via P2 `Reveal`).
+- [x] **Pixel/effect parity with the preview at desktop + mobile** (grid reflow, card numbering, the emphasized bridge, reveal stagger).
+- [x] **Universal gates** + the manual check below.
 
 #### Files to create / modify
 
@@ -338,7 +338,7 @@ COMPLETION PROTOCOL: docs/tasks/README.md § Self-update protocol (3.5 → ✅ +
 
 ### 3.6 — `Footer` (5-col grid + disclaimer + bottom)
 
-**Status**: 📋 ToDo · **Priority**: P1 · **Size**: M · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
+**Status**: ✅ Done · **Priority**: P1 · **Size**: M · **Depends on**: P2 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -346,14 +346,14 @@ Build the footer as a Server Component: `<footer class="footer">` (1px top hairl
 
 #### Acceptance criteria
 
-- [ ] Server Component. `.footer-grid` = `2fr 1fr 1fr 1fr 1fr` desktop → `1fr 1fr` at ≤900px; top hairline; correct padding.
-- [ ] Brand column: `next/image` logo (34×34, radius 8px), lime serif `Bymax Bio` wordmark, the verbatim blurb, and a `.store-badges` block with two `.store-badge` links — App Store (Apple SVG icon + "Download on the / App Store") and Google Play (Play icon + "Get it on / Google Play"), both `href="#"`, both with `aria-label`. CSS classes from `landing.css` (`.store-badges`, `.store-badge`, `.store-badge-icon`, `.store-badge-text`, `.store-badge-caption`, `.store-badge-name`).
-- [ ] Four link columns with **exact** headings (`Trackers`, `Produto`, `Ferramentas`, `Legal`) + exact link labels + hrefs above; hover `--color-body` → `--color-ink`.
-- [ ] Disclaimer paragraph verbatim: `Bymax Bio registra, não prescreve. O app é uma ferramenta de organização pessoal e não substitui aconselhamento, diagnóstico ou tratamento médico. Marcas como Ozempic®, Wegovy®, Mounjaro® e Zepbound® pertencem aos seus respectivos detentores e são citadas apenas para fins de compatibilidade.`
-- [ ] Bottom row: `© 2026 Bymax Bio` + `Feito com privacidade no Brasil · pt · en · es`, mono 12px, space-between, wraps on mobile.
-- [ ] Legal hrefs documented as P6-pending (a short code comment), not silently broken — keep them resolvable to the preview paths or `#` with a `// TODO(P6): wire legal routes` note.
-- [ ] **Pixel/effect parity with the preview at desktop + mobile** (5→2 col reflow, headings, store badges stacked, disclaimer width ~760px).
-- [ ] **Universal gates** + the manual check below.
+- [x] Server Component. `.footer-grid` = `2fr 1fr 1fr 1fr 1fr` desktop → `1fr 1fr` at ≤900px; top hairline; correct padding.
+- [x] Brand column: `next/image` logo (34×34, radius 8px), lime serif `Bymax Bio` wordmark, the verbatim blurb, and a `.store-badges` block with two `.store-badge` links — App Store (Apple SVG icon + "Download on the / App Store") and Google Play (Play icon + "Get it on / Google Play"), both `href="#"`, both with `aria-label`. CSS classes from `landing.css` (`.store-badges`, `.store-badge`, `.store-badge-icon`, `.store-badge-text`, `.store-badge-caption`, `.store-badge-name`).
+- [x] Four link columns with **exact** headings (`Trackers`, `Produto`, `Ferramentas`, `Legal`) + exact link labels + hrefs above; hover `--color-body` → `--color-ink`.
+- [x] Disclaimer paragraph verbatim: `Bymax Bio registra, não prescreve. O app é uma ferramenta de organização pessoal e não substitui aconselhamento, diagnóstico ou tratamento médico. Marcas como Ozempic®, Wegovy®, Mounjaro® e Zepbound® pertencem aos seus respectivos detentores e são citadas apenas para fins de compatibilidade.`
+- [x] Bottom row: `© 2026 Bymax Bio` + `Feito com privacidade no Brasil · pt · en · es`, mono 12px, space-between, wraps on mobile.
+- [x] Legal hrefs documented as P6-pending (a short code comment), not silently broken — keep them resolvable to the preview paths or `#` with a `// TODO(P6): wire legal routes` note.
+- [x] **Pixel/effect parity with the preview at desktop + mobile** (5→2 col reflow, headings, store badges stacked, disclaimer width ~760px).
+- [x] **Universal gates** + the manual check below.
 
 #### Files to create / modify
 
@@ -393,7 +393,7 @@ COMPLETION PROTOCOL: docs/tasks/README.md § Self-update protocol (3.6 → ✅ +
 
 ### 3.7 — Mobile `StickyCta` + asset optimization + compose `app/page.tsx`
 
-**Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: 3.1–3.6 · **Agent**: `general-purpose` → review `bymax-quality:typescript-reviewer` (IO island) → review `bymax-quality:code-reviewer`
+**Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: 3.1–3.6 · **Agent**: `general-purpose` → review `bymax-quality:typescript-reviewer` (IO island) → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -401,13 +401,13 @@ Three things: **(a)** the mobile **`StickyCta`** — a `'use client'` island, `<
 
 #### Acceptance criteria
 
-- [ ] `StickyCta` is a `'use client'` island using `IntersectionObserver` on `.hero`: adds `show` (slide-up) when the hero leaves the viewport, removes it when the hero is back; observer disconnects on unmount. Label + primary CTA (`Baixar grátis` → `#precos`) match the preview. Hidden (`display:none`) above the `≤768px` breakpoint exactly as the preview.
-- [ ] **No raw `<img>` anywhere** in the P3 components — all imagery is `next/image`. The three large logo PNGs are served optimized (AVIF/WebP, sized to box); verify in DevTools the transferred logo bytes are **kilobytes, not ~1.3 MB**. `next.config` allows AVIF/WebP formats if needed.
-- [ ] Decorative images (`hero-helix`) keep `alt=""` + `aria-hidden`; content images keep the preview's descriptive `alt`.
-- [ ] `app/page.tsx` composes, in order: `Nav`, `Hero`, `Marquee`, `Problem`, **(placeholders `#nivel` / `#privacidade`)**, `Footer` (the `#precos`/`#faq` anchors may live on placeholder sections for now), `StickyCta`. Every nav link + every `#precos`/`#recursos` CTA scrolls to an existing anchor (no dead `#` jumps among the in-scope ones).
-- [ ] Smooth anchor scroll with the `-66px` nav offset works (P1 set `scroll-behavior: smooth` + the `scroll-margin-top`; if the preview's JS-based `-66` offset is needed for exactness, add a tiny shared client helper OR rely on CSS `scroll-margin-top: 66px` on the anchor targets — pick the CSS route to stay Server-first, and document the choice).
-- [ ] **Pixel/effect parity with the preview at desktop + mobile**: full shell scrolls top-to-bottom matching the preview's shell; sticky CTA appears after the hero on mobile and is absent on desktop.
-- [ ] **Universal gates** + the manual check below. (Optionally a tiny test for the IO show/hide logic if extracted into a hook — `bymax-quality:tester`.)
+- [x] `StickyCta` is a `'use client'` island using `IntersectionObserver` on `.hero`: adds `show` (slide-up) when the hero leaves the viewport, removes it when the hero is back; observer disconnects on unmount. Label + primary CTA (`Baixar grátis` → `#precos`) match the preview. Hidden (`display:none`) above the `≤768px` breakpoint exactly as the preview.
+- [x] **No raw `<img>` anywhere** in the P3 components — all imagery is `next/image`. The three large logo PNGs are served optimized (AVIF/WebP, sized to box); verify in DevTools the transferred logo bytes are **kilobytes, not ~1.3 MB**. `next.config` allows AVIF/WebP formats if needed.
+- [x] Decorative images (`hero-helix`) keep `alt=""` + `aria-hidden`; content images keep the preview's descriptive `alt`.
+- [x] `app/page.tsx` composes, in order: `Nav`, `Hero`, `Marquee`, `Problem`, **(placeholders `#nivel` / `#privacidade`)**, `Footer` (the `#precos`/`#faq` anchors may live on placeholder sections for now), `StickyCta`. Every nav link + every `#precos`/`#recursos` CTA scrolls to an existing anchor (no dead `#` jumps among the in-scope ones).
+- [x] Smooth anchor scroll with the `-66px` nav offset works (P1 set `scroll-behavior: smooth` + the `scroll-margin-top`; if the preview's JS-based `-66` offset is needed for exactness, add a tiny shared client helper OR rely on CSS `scroll-margin-top: 66px` on the anchor targets — pick the CSS route to stay Server-first, and document the choice).
+- [x] **Pixel/effect parity with the preview at desktop + mobile**: full shell scrolls top-to-bottom matching the preview's shell; sticky CTA appears after the hero on mobile and is absent on desktop.
+- [x] **Universal gates** + the manual check below. (Optionally a tiny test for the IO show/hide logic if extracted into a hook — `bymax-quality:tester`.)
 
 #### Files to create / modify
 
@@ -453,4 +453,10 @@ COMPLETION PROTOCOL: docs/tasks/README.md § Self-update protocol — set 3.7 �
 
 > Append-only. One line per task completion: `- <N.x> ✅ YYYY-MM-DD — <one-line summary>`.
 
-- _(none yet)_
+- 3.1 ✅ 2026-06-04 — `Nav`: sticky frosted Server-Component bar (brand + 5 links + decorative PT badge + primary CTA), links/badge collapse < 900px, no hamburger.
+- 3.2 ✅ 2026-06-04 — `HeroCopy`: eyebrow pill + lime-italic serif headline + subhead + lg CTA pair + trust strip, verbatim pt-BR, decorative trust icons.
+- 3.3 ✅ 2026-06-04 — `Hero`/`HeroStage` + `SpotlightCursor` island: 3 fanned PhoneFrames, floating helix, 3 reveal-staggered GlassHuds, rAF-throttled cursor glow gated on hover + reduced-motion (`.spotlight` ported to globals).
+- 3.4 ✅ 2026-06-04 — `Marquee`: pure-CSS Server Component, 13 brands ×2 (26 spans), edge fades, hover-pause, reduced-motion stop, duplicate set aria-hidden.
+- 3.5 ✅ 2026-06-04 — `Problem`: `#recursos` 6-card grid (3/2/1 reflow) with numbered cards + emphasized bridge, reveal stagger, equal-height cells.
+- 3.6 ✅ 2026-06-04 — `Footer`: 5→2-col grid, brand + store badges (verbatim Apple/Play SVGs) + 4 link columns + disclaimer + bottom row, verbatim pt-BR.
+- 3.7 ✅ 2026-06-04 — `StickyCta` IO island + `page.tsx` compose (+ placeholder anchors) + `next/image` optimization (logo PNGs served as KB AVIF/WebP) + noise-overlay in layout.
