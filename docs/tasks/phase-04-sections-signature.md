@@ -1,6 +1,6 @@
 # Phase 04 — sections-signature (pharmacokinetic pin · register · heatmap · pdf)
 
-> **Status**: 📋 ToDo · **Progress**: 0 / 5 tasks · **Last updated**: 2026-06-03
+> **Status**: ✅ Done · **Progress**: 5 / 5 tasks · **Last updated**: 2026-06-04
 > **Roadmap phase**: [`docs/plans/landing-page-plan.md` § P4](../plans/landing-page-plan.md#p4--sections-signature-pharmacokinetic-pin--register--heatmap--pdf)
 > **Spec source (pixel/effect truth)**: [`docs/landing/preview/`](../landing/preview/) — `Bymax Bio Landing.html`,
 > `landing.css`, `landing.js`. Secondary: [`docs/landing/DESIGN.md`](../landing/DESIGN.md) (Tier-2 animations).
@@ -103,11 +103,11 @@ logic), composed into the landing page between the P3 problem section and the P5
 
 | ID | Task | Status | Priority | Size | Depends on |
 |---|---|---|---|---|---|
-| 4.1 | Pharmacokinetic sticky-pin shell + scroll-progress switcher | 📋 ToDo | P0 | M | P3 page composition |
-| 4.2 | PK SVG chart with scroll-triggered line draw | 📋 ToDo | P0 | M | 4.1 |
-| 4.3 | Register section (grid-2 copy + PhoneFrame + 2 reminder HUDs) | 📋 ToDo | P1 | S | P3, P2 (PhoneFrame/GlassHud) |
-| 4.4 | Adherence heatmap (JSX cells + staggered fill + 2 counters) | 📋 ToDo | P0 | M | P3, P2 (MetricCounter) |
-| 4.5 | PDF-for-doctor mock (grid-2 copy + rotated light card) | 📋 ToDo | P1 | S | P3 |
+| 4.1 | Pharmacokinetic sticky-pin shell + scroll-progress switcher | ✅ Done | P0 | M | P3 page composition |
+| 4.2 | PK SVG chart with scroll-triggered line draw | ✅ Done | P0 | M | 4.1 |
+| 4.3 | Register section (grid-2 copy + PhoneFrame + 2 reminder HUDs) | ✅ Done | P1 | S | P3, P2 (PhoneFrame/GlassHud) |
+| 4.4 | Adherence heatmap (JSX cells + staggered fill + 2 counters) | ✅ Done | P0 | M | P3, P2 (MetricCounter) |
+| 4.5 | PDF-for-doctor mock (grid-2 copy + rotated light card) | ✅ Done | P1 | S | P3 |
 
 ---
 
@@ -115,7 +115,7 @@ logic), composed into the landing page between the P3 problem section and the P5
 
 ### 4.1 — Pharmacokinetic sticky-pin shell + scroll-progress switcher
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: P3 page composition · `Agent`: `general-purpose`
+`Status`: ✅ Done · `Priority`: P0 · `Size`: M · `Depends on`: P3 page composition · `Agent`: `general-purpose`
 (build) → `bymax-quality:typescript-reviewer` (scroll-progress logic) → `bymax-quality:tester`
 (progress/idx math) → `bymax-quality:code-reviewer` (before ✅)
 
@@ -127,25 +127,25 @@ The chart goes in 4.2; here, leave the left `.pin-visual` column as a slot (4.2 
 thing collapses to a **static vertical stack** (no sticky, all frames visible, dots hidden). Client island.
 
 **Acceptance criteria**
-- [ ] Renders `section.pin#nivel` 300vh tall; inner `.pin-sticky` is `position: sticky; top: 66px`,
+- [x] Renders `section.pin#nivel` 300vh tall; inner `.pin-sticky` is `position: sticky; top: 66px`,
       `height: calc(100vh - 66px)`, two equal columns, centered, matching `landing.css` 306–323.
-- [ ] Three `.pin-text` frames are absolutely stacked in a 300px-tall `.pin-frame`; exactly one has `.active`
+- [x] Three `.pin-text` frames are absolutely stacked in a 300px-tall `.pin-frame`; exactly one has `.active`
       (opacity 1 / `translateY(0)`), others fade with the 500ms transition; `.frame-num` reads `01 / 03` … `03 / 03`;
       copy matches HTML 189–204 verbatim.
-- [ ] Scroll switcher computes `prog` from `getBoundingClientRect()`:
+- [x] Scroll switcher computes `prog` from `getBoundingClientRect()`:
       `total = section.offsetHeight - innerHeight`, `prog = clamp(-rect.top/total, 0, 0.999)`,
       `idx = floor(prog * frameCount)`; sets `.active` on text frame `idx` and dot `idx`. Identical behavior to
       `landing.js` 94–109. Runs once on mount and on every scroll.
-- [ ] Scroll handler is `{ passive: true }` and **rAF-throttled** (single coalesced rAF via a `ticking` flag); the
+- [x] Scroll handler is `{ passive: true }` and **rAF-throttled** (single coalesced rAF via a `ticking` flag); the
       listener is removed on unmount.
-- [ ] `.pin-progress` = three 34×2px bars; active bar is lime; advances in lockstep with the active frame.
-- [ ] **< 1024px**: `.pin` height auto, `.pin-sticky` static single column, all `.pin-text` relative + visible,
+- [x] `.pin-progress` = three 34×2px bars; active bar is lime; advances in lockstep with the active frame.
+- [x] **< 1024px**: `.pin` height auto, `.pin-sticky` static single column, all `.pin-text` relative + visible,
       `.pin-progress` hidden (matches `landing.css` 318–323). No scroll math needed there (it still runs harmlessly,
       or is short-circuited via a matchMedia guard — your call, but the visual must match).
-- [ ] **Reduced-motion**: frame `.active` switching still works but with no transition; nothing breaks. On the
+- [x] **Reduced-motion**: frame `.active` switching still works but with no transition; nothing breaks. On the
       mobile static stack this is automatic. Matches preview behavior.
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass (see below).
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass (see below).
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/PharmacokineticPin.tsx` — section shell (Server Component wrapper that
@@ -220,7 +220,7 @@ thing collapses to a **static vertical stack** (no sticky, all frames visible, d
 
 ### 4.2 — PK SVG chart with scroll-triggered line draw
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: 4.1 · `Agent`: `general-purpose` (build) →
+`Status`: ✅ Done · `Priority`: P0 · `Size`: M · `Depends on`: 4.1 · `Agent`: `general-purpose` (build) →
 `bymax-quality:typescript-reviewer` (path-length logic) → `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
@@ -232,23 +232,23 @@ line-draw uses `--len` from `getTotalLength()` (or a precomputed constant) and a
 IntersectionObserver (threshold 0.4), exactly like `landing.js` 33–47 + `@keyframes draw` (`landing.css` 344–346).
 
 **Acceptance criteria**
-- [ ] SVG `viewBox="0 0 460 240"`, `width="100%"`, `preserveAspectRatio="xMidYMid meet"`, carries an `aria-label`
+- [x] SVG `viewBox="0 0 460 240"`, `width="100%"`, `preserveAspectRatio="xMidYMid meet"`, carries an `aria-label`
       (e.g. "Curva de concentração estimada na corrente"); all inner shapes `aria-hidden`/decorative.
-- [ ] All elements reproduced with the **exact** coordinates/`d` from HTML 161–184: 4 grid lines, the `.pk-band`
+- [x] All elements reproduced with the **exact** coordinates/`d` from HTML 161–184: 4 grid lines, the `.pk-band`
       path, the `.pk-line.draw-line` path, the dashed `.pk-proj` path, the `.pk-now` vertical line, the `.pk-dot`
       circle (cx 250 cy 79 r 5), and the three `<text class="pk-axis">` labels.
-- [ ] Styling matches `landing.css` 327–343: lime 2.5px round line, soft-lime `6 6`-dashed projection, lime-13%
+- [x] Styling matches `landing.css` 327–343: lime 2.5px round line, soft-lime `6 6`-dashed projection, lime-13%
       band fill, hairline grid, hairline-strong `3 3`-dashed now-line, lime dot with the lime drop-shadow filter.
-- [ ] `.pk-card` header: mono uppercase label, 38px display value `11,7` + lime ` mg`, a `pill-success` "No pico";
+- [x] `.pk-card` header: mono uppercase label, 38px display value `11,7` + lime ` mg`, a `pill-success` "No pico";
       legend row = solid "Medido", dashed "Projeção", band-swatch "Margem" (HTML 154–185, CSS 327–336).
-- [ ] **Line draw**: `--len` is set to the measured/precomputed length of the `.pk-line` path; on the path entering
+- [x] **Line draw**: `--len` is set to the measured/precomputed length of the `.pk-line` path; on the path entering
       view (IO threshold 0.4) the `.in` class is added → `@keyframes draw 1.6s ease forwards` runs the
       `stroke-dashoffset` from `--len` → 0. Draws **once** (unobserve after firing).
-- [ ] **Reduced-motion**: `.draw-line { stroke-dashoffset: 0 }` (final, fully-drawn) and no animation — matches
+- [x] **Reduced-motion**: `.draw-line { stroke-dashoffset: 0 }` (final, fully-drawn) and no animation — matches
       `landing.css` 502. No IO-gated reveal in that mode (final state on first paint).
-- [ ] `--len` is **never** left unset (no fully-drawn line flashing on load before JS); document precompute-vs-measure.
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass.
+- [x] `--len` is **never** left unset (no fully-drawn line flashing on load before JS); document precompute-vs-measure.
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass.
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/PkChart.tsx` — the `.pk-card` + inline SVG markup (can be a Server
@@ -310,7 +310,7 @@ IntersectionObserver (threshold 0.4), exactly like `landing.js` 33–47 + `@keyf
 
 ### 4.3 — Register section (grid-2 copy + PhoneFrame + 2 reminder HUDs)
 
-`Status`: 📋 ToDo · `Priority`: P1 · `Size`: S · `Depends on`: P3, P2 (`PhoneFrame`/`GlassHud`) · `Agent`:
+`Status`: ✅ Done · `Priority`: P1 · `Size`: S · `Depends on`: P3, P2 (`PhoneFrame`/`GlassHud`) · `Agent`:
 `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
@@ -321,19 +321,19 @@ two floating reminder `GlassHud`s — "Hora da aplicação" (top-left) and "Pese
 reuse the P2 primitives. Reveal-on-scroll uses the existing P2 `Reveal` wrapper (no new observer).
 
 **Acceptance criteria**
-- [ ] `.container.grid-2`, `align-items:center`, `gap` = `--space-5xl`; collapses to one column < 768px
+- [x] `.container.grid-2`, `align-items:center`, `gap` = `--space-5xl`; collapses to one column < 768px
       (`landing.css` 105). Copy column matches HTML 214–223 verbatim (eyebrow, headline w/ `<br>`, paragraph, the 3
       `.price-features` items incl. the inline "Agora · 3h atrás · Ontem" emphasis).
-- [ ] `.price-features` list = lime 16px check SVG + 14px body text per item (`landing.css` 443–445), using the P2
+- [x] `.price-features` list = lime 16px check SVG + 14px body text per item (`landing.css` 443–445), using the P2
       inline check icon (HTML 219–221 path `M20 6L9 17l-5-5`).
-- [ ] Right column = `.hero-stage` (height ~600px) with the `PhoneFrame` (screen-register image, `width:262px`,
+- [x] Right column = `.hero-stage` (height ~600px) with the `PhoneFrame` (screen-register image, `width:262px`,
       un-rotated/centered) + two `GlassHud`s positioned per HTML 226–233 (top:8%/left:-4% and
       bottom:12%/right:-4%); HUD label "Lembrete", value 17px ("Hora da aplicação" / "Pese-se hoje"); HUD chrome per
       `landing.css` 267–282.
-- [ ] Phone image uses `next/image` (optimized, correct dimensions, alt text from HTML 225); no raw `<img>` 1.x MB.
-- [ ] Reveal-on-scroll via the existing P2 `Reveal` (`reveal`/`reveal-d1`) — no new IntersectionObserver here.
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass.
+- [x] Phone image uses `next/image` (optimized, correct dimensions, alt text from HTML 225); no raw `<img>` 1.x MB.
+- [x] Reveal-on-scroll via the existing P2 `Reveal` (`reveal`/`reveal-d1`) — no new IntersectionObserver here.
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass.
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/RegisterSection.tsx` — Server Component composing the grid, copy,
@@ -380,7 +380,7 @@ reuse the P2 primitives. Reveal-on-scroll uses the existing P2 `Reveal` wrapper 
 
 ### 4.4 — Adherence heatmap (JSX cells + staggered fill + 2 counters)
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: P3, P2 (`MetricCounter`) · `Agent`:
+`Status`: ✅ Done · `Priority`: P0 · `Size`: M · `Depends on`: P3, P2 (`MetricCounter`) · `Agent`:
 `general-purpose` (build) → `bymax-quality:typescript-reviewer` (stagger/IO logic) → `bymax-quality:tester`
 (count-up math) → `bymax-quality:code-reviewer` (before ✅)
 
@@ -393,25 +393,25 @@ the eyebrow, headline, paragraph, and a `.metrics-row` with two `MetricCounter`s
 view. The card header is "Adesão diária" + a "▲ 12%" mono badge; the `.heatmap-legend` runs Menos → Mais.
 
 **Acceptance criteria**
-- [ ] `.container.grid-2` (align-items center, `gap` `--space-5xl`); left = `.screenshot-card` with the
+- [x] `.container.grid-2` (align-items center, `gap` `--space-5xl`); left = `.screenshot-card` with the
       "Adesão diária"/"▲ 12%" header, the `.heatmap`, and the `.heatmap-legend`; right = copy + `.metrics-row`.
       Markup matches HTML 238–271.
-- [ ] **90 cells rendered in JSX** from a typed `pattern: number[]` (length 90, values 0–4) ported **exactly** from
+- [x] **90 cells rendered in JSX** from a typed `pattern: number[]` (length 90, values 0–4) ported **exactly** from
       HTML 644. The grid is `repeat(15, 1fr)`, `gap:4px`, square cells, 3px radius, `surface-2` empty bg
       (`landing.css` 355–360). Cell level → class `l1`/`l2`/`l3`/`l4` (`l0` = empty).
-- [ ] **Staggered fill** on view: IO threshold 0.3 fires once; for each cell, if level ≠ 0, add `l{level}` after
+- [x] **Staggered fill** on view: IO threshold 0.3 fires once; for each cell, if level ≠ 0, add `l{level}` after
       `i * 9ms`. Identical to `landing.js` 76–92. Fires once (disconnect after).
-- [ ] `.heatmap-legend` = "Menos" + 5 swatches (surface-2 → lime via the documented rgba scale) + "Mais"
+- [x] `.heatmap-legend` = "Menos" + 5 swatches (surface-2 → lime via the documented rgba scale) + "Mais"
       (HTML 247–253, CSS 361–362).
-- [ ] `.metrics-row` (column, `gap` `--space-xl`, each `.metric` with a 2px lime-hairline left border): two
+- [x] `.metrics-row` (column, `gap` `--space-xl`, each `.metric` with a 2px lime-hairline left border): two
       `MetricCounter`s — `86` suffix `%` and `78` suffix ` dias` — counting up from 0 over 1500ms ease-out-cubic on
       view (IO threshold 0.6), captions from HTML 262/266 (`landing.css` 81, 348–352; `landing.js` 49–74).
-- [ ] **Reduced-motion**: heatmap fills immediately (`i*0ms`, final pattern visible) and counters show final values
+- [x] **Reduced-motion**: heatmap fills immediately (`i*0ms`, final pattern visible) and counters show final values
       (no animation) — matches `landing.js` 55/83 reduced branch.
-- [ ] Heatmap container is accessible (`aria-label`, e.g. "Heatmap de adesão de 90 dias"); cells decorative
+- [x] Heatmap container is accessible (`aria-label`, e.g. "Heatmap de adesão de 90 dias"); cells decorative
       (aria-hidden).
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass (incl. count-up tests).
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass (incl. count-up tests).
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/AdherenceHeatmap.tsx` — Server Component: the grid-2, the
@@ -479,7 +479,7 @@ view. The card header is "Adesão diária" + a "▲ 12%" mono badge; the `.heatm
 
 ### 4.5 — PDF-for-doctor mock (grid-2 copy + rotated light card)
 
-`Status`: 📋 ToDo · `Priority`: P1 · `Size`: S · `Depends on`: P3 · `Agent`: `general-purpose` (build) →
+`Status`: ✅ Done · `Priority`: P1 · `Size`: S · `Depends on`: P3 · `Agent`: `general-purpose` (build) →
 `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
@@ -491,19 +491,19 @@ chart (last bar `.hi`). Fully static. The PDF card uses an intentional **non-bra
 encapsulate those colors, do not pollute the brand tokens.
 
 **Acceptance criteria**
-- [ ] `.container.grid-2` (align-items center, `gap` `--space-5xl`); collapses to one column < 768px. Copy column
+- [x] `.container.grid-2` (align-items center, `gap` `--space-5xl`); collapses to one column < 768px. Copy column
       matches HTML 278–288 verbatim (eyebrow, headline, paragraph, the 3 `.price-features` items, the `pill pill-tag`
       mono "Bymax Bio registra, não prescreve.").
-- [ ] `.pdf-mock` reproduces HTML 290–303: `.pdf-head` (title "Relatório de protocolo" + right-aligned meta
+- [x] `.pdf-mock` reproduces HTML 290–303: `.pdf-head` (title "Relatório de protocolo" + right-aligned meta
       "BYMAX BIO / 01 mar – 30 mai 2026 / Gerado no aparelho"), four `.pdf-row`s (Medicamento/Aplicações/Adesão/
       Variação de peso with their values), a `.pdf-section-label` "Peso · últimos 90 dias", and `.pdf-bars` with 7
       bars at the exact heights (88/80/72/66/58/52/44%) — last bar gets `.hi`.
-- [ ] Styling matches `landing.css` 365–375: light paper card `rotate(-1.5deg)`, the print typography (display title,
+- [x] Styling matches `landing.css` 365–375: light paper card `rotate(-1.5deg)`, the print typography (display title,
       mono meta/values), the bar chart greens. The light/print colors are encapsulated as named CSS vars / a scoped
       block documented as "intentional non-brand print palette" (the sanctioned exception in the phase rules).
-- [ ] Reveal-on-scroll via the existing P2 `Reveal` (`reveal`/`reveal-d1`) — no new observer.
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass.
+- [x] Reveal-on-scroll via the existing P2 `Reveal` (`reveal`/`reveal-d1`) — no new observer.
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass.
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/PdfForDoctor.tsx` — Server Component: grid-2 copy (with the `Pill` tag) +
@@ -554,4 +554,8 @@ encapsulate those colors, do not pollute the brand tokens.
 
 > Append-only. One line per task completion: `- <N.x> ✅ YYYY-MM-DD — <one-line summary>`.
 
-- _(none yet)_
+- 4.1 ✅ 2026-06-04 — Pharmacokinetic sticky-pin shell + scroll-progress switcher (300vh pin, `top: var(--nav-offset)`, rAF-throttled passive scroll via `useStickyPinProgress` + pure `computePinIndex`, data-driven frame/dot cross-fade, <1024px static stack).
+- 4.2 ✅ 2026-06-04 — PK SVG chart (`viewBox 0 0 460 240`) with the MEASURED line drawing on scroll via `useDrawOnView` (`getTotalLength` → `--len`, IO 0.4, `@keyframes draw`), band/projection/now/dot/axes/legend, `role="img"` label.
+- 4.3 ✅ 2026-06-04 — Register section: grid-2 copy + centered `PhoneFrame` (next/image) + two reminder `GlassHud`s (added `valueClassName` for the 17px value), reveal via the shared wrapper.
+- 4.4 ✅ 2026-06-04 — Adherence heatmap: 90 JSX cells from the typed `HEATMAP_PATTERN`, staggered IO fill (threshold 0.3, `i*9ms`, once) via per-cell islands, two `MetricCounter`s (86% / 78 dias), Menos→Mais legend.
+- 4.5 ✅ 2026-06-04 — PDF-for-doctor mock: grid-2 copy + rotated light `.pdf-mock` card using the scoped, documented non-brand print palette in globals.css; 4 rows + 7-bar mini chart (last `.hi`).
