@@ -31,8 +31,8 @@
 
 > Update every time a phase moves status. Recompute % from the table below.
 
-**Overall progress**: 🔄 1 / 11 phases done (9%)
-**Active phase**: P1 — landing-scaffold-and-tokens (unblocked)
+**Overall progress**: 🔄 2 / 11 phases done (18%)
+**Active phase**: P2 — design-system-primitives (unblocked)
 **Blocked**: —
 
 ---
@@ -42,7 +42,7 @@
 | ID | Phase | Status | Progress | Size | Last updated |
 |---|---|---|---|---|---|
 | P0 | monorepo-bootstrap | ✅ Done | 8/8 | M | 2026-06-04 |
-| P1 | landing-scaffold-and-tokens | 📋 ToDo | 0/6 | M | — |
+| P1 | landing-scaffold-and-tokens | ✅ Done | 6/6 | M | 2026-06-04 |
 | P2 | design-system-primitives | 📋 ToDo | 0/9 | L | — |
 | P3 | sections-shell (nav · hero · marquee · problem · footer) | 📋 ToDo | 0/7 | L | — |
 | P4 | sections-signature (pharmacokinetic pin · register · heatmap · pdf) | 📋 ToDo | 0/5 | L | — |
@@ -408,6 +408,7 @@ When a phase moves status:
 > Append-only. One line per phase completion.
 
 - 2026-06-04 — Phase 0 ✅ monorepo-bootstrap: pnpm workspaces + Turborepo, strict tsconfig base, zero-suppression ESLint flat config, Prettier, VS Code settings, Husky/commitlint/lint-staged. Empty-workspace `turbo run lint type-check build` green; all tooling pinned exact, `pnpm audit` clean.
+- 2026-06-04 — Phase 1 ✅ landing-scaffold-and-tokens: `apps/landing` Next 16 App Router app (Tailwind v4 `@theme` mirroring the preview tokens 1:1, self-hosted next/font, 5 keyframes + reduced-motion, `cn()` + Vitest at 100%, `/dev/tokens` proof page). Build SSG green, `next dev` boots, fonts self-hosted (no Google CDN), audit clean after a postcss security override.
 
 ---
 

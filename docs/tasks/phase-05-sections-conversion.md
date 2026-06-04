@@ -6,7 +6,7 @@
 > `landing.css`, `landing.js`. Secondary: [`docs/landing/BENCHMARK-E-BLUEPRINT.md`](../landing/BENCHMARK-E-BLUEPRINT.md)
 > (pricing/compare rationale).
 >
-> **Project**: Bymax Bio landing. **Stack**: Next 16 · React 19 · Tailwind v4 · next-intl (later) · resend ·
+> **Project**: Bymax Bio landing. **Stack**: Next 16 · React 19 · Tailwind v4 · next-intl (later) ·
 > native CSS only (NO motion/lenis/GSAP).
 
 ---
@@ -52,8 +52,8 @@ section, **matching `docs/landing/preview/` top-to-bottom at every breakpoint** 
 
 > Concrete, code-review-enforceable. Lifted from the roadmap P5 rules + Global conventions + resolved Decisions.
 
-1. **Native CSS + minimal client islands.** Only **two** interactive islands in this phase: the **Carousel** tab
-   switcher and the **WaitlistForm**. Everything else (Privacy, Comparison, Pricing, FAQ, CtaBanner) is a Server
+1. **Native CSS + minimal client islands.** Only **one** interactive island in this phase: the **Carousel** tab
+   switcher. Everything else (Privacy, Comparison, Pricing, FAQ, CtaBanner) is a Server
    Component with **zero JS**. Entrance reveals reuse the existing P2 `Reveal` — no new IntersectionObservers.
 2. **FAQ is JS-free.** The accordion is native `<details>`/`<summary>`; the `+`→`×` toggle is **pure CSS** via
    `.faq-item[open] .faq-summary::after { transform: rotate(45deg) }` (`landing.css` 454–455). **No `'use client'`,
@@ -620,8 +620,8 @@ reproduction at desktop / tablet / mobile, the nav anchors all resolve (`#privac
 > VERIFICATION:
 >   - `turbo run type-check` → 0. `turbo run lint` → 0 new. `pnpm --filter @bymax/landing build` → ok.
 >   - Manual full-page pass at 375 / 768 / 1024 / 1440 side-by-side with docs/landing/preview/: every P5 section
->     matches; the CTA banner shows the serif headline + the soft lime glow on the right; the Carousel + WaitlistForm
->     behave per preview; nav anchors scroll correctly; no console errors. Toggle prefers-reduced-motion — all motion
+>     matches; the CTA banner shows the serif headline + the soft lime glow on the right; the Carousel
+>     behaves per preview; nav anchors scroll correctly; no console errors. Toggle prefers-reduced-motion — all motion
 >     neutralized, final state readable.
 >   - Run bymax-quality:code-reviewer before ✅. As the LAST task, audit the P5 Definition-of-Done (all 6 sections
 >     render + behave per preview; full page faithful) before flipping the phase header.

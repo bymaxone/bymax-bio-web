@@ -4,3 +4,8 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+
+# Security override — force a patched postcss over next's transitive 8.4.31 pin
+# (GHSA-qx2v-qp2m-jg93: XSS in CSS stringify). Build-time only; keeps audit clean.
+overrides:
+  postcss: 8.5.15
