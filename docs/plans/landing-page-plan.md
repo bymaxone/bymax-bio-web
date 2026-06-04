@@ -1,0 +1,424 @@
+# Roadmap — Bymax Bio Landing Page
+
+> **Source "spec"**: this repo has no `docs/specs/` file. The approved design inputs that act as the
+> spec are, in priority order:
+> 1. [`docs/landing/preview/`](../landing/preview/) — the **finished, hand-built** HTML/CSS/JS page. **This is the
+>    pixel-and-effect source of truth. Replicating it exactly is the #1 acceptance criterion.**
+> 2. [`docs/landing/DESIGN.md`](../landing/DESIGN.md) — locked design system (tokens, components, animation tiers).
+> 3. [`docs/landing/BENCHMARK-E-BLUEPRINT.md`](../landing/BENCHMARK-E-BLUEPRINT.md) — competitive strategy + section rationale.
+> 4. [`docs/landing/STACK.md`](../landing/STACK.md) — proposed stack (see **Decisions** — we deviate on animation libs).
+>
+> **Last updated**: 2026-06-03 · **Status**: 📋 Draft, awaiting approval
+> **Reference projects studied**: `bymax.one` (Next 16 landing — SEO/i18n/lint), `bymax-fitness-ai` (a prior
+> pnpm-workspaces example — different layout, **no Turborepo**, droplet deploy; consulted, not a structural/CI precedent).
+
+---
+
+## Status legend
+
+| Emoji | Meaning |
+|---|---|
+| 📋 | ToDo |
+| 🔄 | In Progress |
+| 👀 | Review |
+| ✅ | Done |
+| ⛔ | Blocked |
+| 🟡 | Partial |
+
+---
+
+## Progress
+
+> Update every time a phase moves status. Recompute % from the table below.
+
+**Overall progress**: 📋 0 / 11 phases done (0%)
+**Active phase**: —
+**Blocked**: —
+
+---
+
+## Phase dashboard
+
+| ID | Phase | Status | Progress | Size | Last updated |
+|---|---|---|---|---|---|
+| P0 | monorepo-bootstrap | 📋 ToDo | 0/8 | M | — |
+| P1 | landing-scaffold-and-tokens | 📋 ToDo | 0/6 | M | — |
+| P2 | design-system-primitives | 📋 ToDo | 0/9 | L | — |
+| P3 | sections-shell (nav · hero · marquee · problem · footer) | 📋 ToDo | 0/7 | L | — |
+| P4 | sections-signature (pharmacokinetic pin · register · heatmap · pdf) | 📋 ToDo | 0/5 | L | — |
+| P5 | sections-conversion (carousel · privacy · compare · waitlist · pricing · faq · cta) | 📋 ToDo | 0/7 | L | — |
+| P6 | legal-pages | 📋 ToDo | 0/5 | M | — |
+| P7 | i18n-pt-en-es | 📋 ToDo | 0/6 | L | — |
+| P8 | seo-and-ai-discoverability | 📋 ToDo | 0/6 | L | — |
+| P9 | performance-a11y-qa | 📋 ToDo | 0/5 | M | — |
+| P10 | ci-and-deploy | 📋 ToDo | 0/4 | M | — |
+
+---
+
+## Dependency graph
+
+```
+P0 ─ P1 ─ P2 ─ P3 ─ P4 ─ P5 ─ P7 ─ P8 ─ P9 ─ P10
+                │                      │
+                └──── P6 ──────────────┘
+                 (legal — parallel to P3–P5, needs P2 chrome)
+```
+
+### Parallelization notes
+
+- **P0 → P1 → P2** are strictly sequential (bootstrap → app + tokens → primitives). Everything depends on them.
+- **P3, P4, P5** build the single landing page in three coherent slabs. They are sequential *by convention*
+  (shared page file), but P4 and P5 are independent in content and could be split across two developers if the
+  page composition is stubbed first.
+- **P6 (legal)** can run in parallel with P3–P5 as soon as **P2** (shared chrome: nav, footer, section, card) exists.
+- **P7 (i18n)** needs **P5** done — all copy must exist before it is extracted into message catalogs.
+- **P8 (SEO)** needs **P7** (hreflang/canonical derive from the locale set) and **P5** (the FAQ feeds `FAQPage` JSON-LD).
+- **P9 (QA)** gates on P3–P8. **P10 (CI/deploy)**: the CI gate can be scaffolded any time after P0; production
+  deploy happens after P9.
+
+---
+
+## Global conventions
+
+> Project-wide rules every phase respects. Adapted from `bymax.one` configs (with `bymax-fitness-ai` consulted only —
+> different layout, no Turbo), `/bymax-workflow:standards`, and this repo's `docs/landing/DESIGN.md`. The matching Obsidian standard
+> is `03 - Resources/Landing Pages/Bymax Landing Page Standard.md`.
+
+| Area | Rule |
+|---|---|
+| Monorepo | pnpm workspaces + **Turborepo** (task pipeline + caching), `apps/*` + `packages/*`. |
+| Package manager | `pnpm@10.x` (pinned via `packageManager`). Commit `pnpm-lock.yaml`. |
+| Node | 24 LTS (`engines.node`). |
+| Framework | Next.js 16 (App Router) + React 19 + TypeScript 5.9 strict. **SSG / Server Components by default**; `'use client'` only for the interactive islands. |
+| Styling | Tailwind v4 (`@theme` tokens in CSS, no `tailwind.config.js`). Tokens mirror `DESIGN.md` 1:1. |
+| Dependencies | **Minimize for supply-chain safety.** Prefer native Next/Web APIs over libs. 7-day rule (pin a version only if ≥7 days old) + `pnpm audit` before every add. See Decisions for the motion/lenis removal. |
+| TypeScript | `strict: true`, `moduleResolution: bundler`, `@/*` path alias. No `any`. |
+| Naming | Components `PascalCase.tsx` (one major piece per file) · other files `camelCase.ts` · folders lowercase/`camelCase` · hooks `useX`. |
+| File size | Small files. Components ideally < 200 lines; hard cap 500 — extract hooks/subcomponents past that. |
+| Comments | **English only**, professional. JSDoc on every export. Comment the *why*. |
+| Lint | ESLint flat config + `@typescript-eslint`, `react`, `react-hooks`, `jsx-a11y`, `import` (ordered+alphabetized), `prettier`, `better-tailwindcss`. |
+| Format | Prettier — `singleQuote`, no semicolons, `tabWidth 2`, `trailingComma: none`, `printWidth 100`, `arrowParens: avoid` (matches `bymax.one`). |
+| Editor | `.vscode/settings.json` — format-on-save + `source.fixAll.eslint` + Prettier default formatter + `eslint.workingDirectories: [{mode:auto}]`. |
+| Suppression | **Banned**: `eslint-disable*`, `@ts-ignore`, `@ts-expect-error`, `as any`. Fix the root cause. |
+| Commits | Conventional Commits. Never commit without explicit user request; never commit secrets. |
+| Accessibility | WCAG AA min. Full `prefers-reduced-motion` parity (the preview already ships it). Keyboard + focus rings + aria on icon-only controls. |
+| Fidelity | **Every section, token, and effect must match `docs/landing/preview/`.** Reference the replication spec captured during P-work. |
+
+---
+
+## Phase details
+
+### P0 — monorepo-bootstrap
+
+- **Goal**: Stand up the empty monorepo skeleton with all tooling green, so any app added later inherits the
+  Bymax quality gates on day one.
+- **Scope**:
+  - In: `pnpm-workspace.yaml` (`apps/*`, `packages/*`); root `package.json` (private, `packageManager`, `engines`,
+    scripts via `turbo run …`); `turbo.json` (pipeline `build`/`lint`/`type-check`/`dev`, `dependsOn: ['^build']`);
+    root `tsconfig.base.json`; root `eslint.config.mjs` (flat,
+    full plugin set); root `.prettierrc`; `.vscode/{settings.json,extensions.json}`; `.npmrc`; `.gitignore`;
+    `.browserslistrc`; `.nvmrc`; `README.md` skeleton.
+  - Out: any app code, any UI, CI workflow (P10), husky/commitlint (optional, deferred).
+- **Definition of Done**:
+  - [ ] `pnpm install` succeeds on a clean clone.
+  - [ ] `turbo run lint type-check build` runs cleanly across the workspace.
+  - [ ] Format-on-save + ESLint-fix-on-save verified in VS Code from the committed `.vscode/`.
+  - [ ] Root configs match the documented Bymax landing standard (Obsidian).
+- **Context / preconditions**: repo currently holds only `docs/` and `.git`. Fresh start.
+- **Rules-of-phase**: root-level shared configs (not per-package duplication — improves on `bymax-fitness-ai`).
+  Turborepo task pipeline (`dependsOn: ['^build']`). Pin every tool version (7-day rule).
+- **References**: `bymax.one` (`eslint.config.mjs`, `.prettierrc`, `.vscode`), `bymax-fitness-ai`
+  (`pnpm-workspace.yaml`, root scripts), `DESIGN.md`.
+- **Size**: M
+- **Tasks**: `/bymax-workflow:phase-tasks landing-page P0` → `docs/tasks/phase-00-monorepo-bootstrap.md`
+
+---
+
+### P1 — landing-scaffold-and-tokens
+
+- **Goal**: Create `apps/landing` (Next 16) and encode the entire `DESIGN.md`/preview token system + fonts +
+  global keyframes so every later phase styles from tokens, never hex.
+- **Scope**:
+  - In: `apps/landing` Next 16 App Router app; `next/font/google` self-hosting Instrument Serif + DM Sans +
+    JetBrains Mono wired to `--font-*`; `globals.css` with Tailwind v4 `@theme` mirroring all colors, spacing,
+    radii, the recurring lime-rgba scale, z-index scale; base `body`/`html` (smooth scroll + `scroll-margin-top`);
+    the 5 global `@keyframes` (`pulse-glow`, `live-pulse`, `gentle-float`, `marquee`, `draw`); the `noise-overlay`; the `prefers-reduced-motion` base block; `cn()` helper
+    (`clsx` + `tailwind-merge`) in `lib/`; a throwaway `/dev/tokens` page proving tokens render.
+  - Out: real sections, real components (P2+).
+- **Definition of Done**:
+  - [ ] App boots with `pnpm --filter @bymax/landing dev`.
+  - [ ] All `DESIGN.md` tokens available as Tailwind utilities; `/dev/tokens` shows swatches/type scale matching preview.
+  - [ ] Fonts self-hosted (no Google CDN request), zero CLS on the font load.
+  - [ ] `lime #A3FF3C` on `canvas #08070D` renders; reduced-motion neutralizes animations.
+- **Context / preconditions**: P0 done.
+- **Rules-of-phase**: tokens are the single source of truth — **never inline a hex**. Replace the preview's
+  Google-Fonts `<link>` with `next/font`. Port `landing.css` token/keyframe layers largely as-is into the global layer.
+- **References**: `docs/landing/preview/landing.css` (`:root`), `DESIGN.md` (Colors/Typography/Animation), `STACK.md` (`@theme` mapping).
+- **Size**: M
+- **Tasks**: `docs/tasks/phase-01-landing-scaffold-and-tokens.md`
+
+---
+
+### P2 — design-system-primitives
+
+- **Goal**: Build the reusable, token-driven primitives the whole page composes from, so sections are assembly,
+  not bespoke CSS.
+- **Scope**:
+  - In: `Button` (primary/secondary/ghost + `-lg`, pulse-glow), `Pill` (eyebrow/success/tag), `Card`
+    (feature/emphasized), `Section` + `Container` + `Eyebrow` + `LimeDivider`, `Reveal` (IntersectionObserver
+    fade-up client wrapper + stagger), `MetricCounter` (rAF count-up client), `PhoneFrame`, `GlassHud` (frosted
+    HUD card), `LiveCard`, inline-SVG icon set (no icon-font; consider dropping `lucide-react` — preview uses
+    inline SVG). Each primitive: typed props, JSDoc, < 200 lines.
+  - Out: page sections (P3–P5).
+- **Definition of Done**:
+  - [ ] Every primitive renders on a `/dev/kitchen-sink` page, visually matching the preview's equivalents.
+  - [ ] Client primitives respect `prefers-reduced-motion`.
+  - [ ] Primitives live in `apps/landing/src/components/ui` and are reused across every section (shared **within the landing only** — no `packages/ui`).
+- **Context / preconditions**: P1 tokens exist.
+- **Rules-of-phase**: Server Component unless interactivity forces `'use client'`. One IntersectionObserver/rAF
+  utility hook reused across primitives — no per-component observers duplicated. No animation library.
+- **References**: `DESIGN.md` (Components), preview replication spec (effects §3).
+- **Size**: L
+- **Tasks**: `docs/tasks/phase-02-design-system-primitives.md`
+
+---
+
+### P3 — sections-shell (nav · hero · marquee · problem · footer)
+
+- **Goal**: Establish the page shell and the most important screen — the hero — pixel-matching the preview.
+- **Scope**:
+  - In: sticky frosted `Nav`; `Hero` (eyebrow, serif headline, subhead, CTA pair, trust strip; 3 fanned
+    `PhoneFrame`s; 3 `GlassHud` cards; floating helix backdrop; spotlight-cursor client layer); `Marquee`
+    (CSS-only duplicated track, brand pills); `Problem` 6-card grid with bridge card; `Footer` (5 columns +
+    disclaimer + bottom). Optimized assets (phone PNGs + logo via `next/image` AVIF/WebP).
+  - Out: interactive data sections (P4), conversion sections (P5), real locale switching (P7).
+- **Definition of Done**:
+  - [ ] Nav/Hero/Marquee/Problem/Footer match the preview at desktop, tablet, mobile.
+  - [ ] Hero glass HUD cards + spotlight + helix float behave as in preview; reduced-motion safe.
+  - [ ] Marquee loops seamlessly with edge fades, pauses on hover, CSS-only.
+  - [ ] Large logo PNGs replaced with optimized, correctly-sized images (no 1.3 MB payloads).
+- **Context / preconditions**: P2 primitives.
+- **Rules-of-phase**: hero is the page's argument — fidelity first. The "PT" badge is decorative until P7 (no
+  switch logic yet). Mobile nav: match preview behavior (links hide < 900px — decide hamburger vs minimal in tasks).
+- **References**: replication spec §1.1–1.4, §1.16–1.17; `DESIGN.md` hero/nav/footer.
+- **Size**: L
+- **Tasks**: `docs/tasks/phase-03-sections-shell.md`
+
+---
+
+### P4 — sections-signature (pharmacokinetic pin · register · heatmap · pdf)
+
+- **Goal**: Reproduce the four signature, JS-driven sections that carry the product's "wow" — the differentiators.
+- **Scope**:
+  - In: **Pharmacokinetic sticky-pin** (300vh container, sticky frame, scroll-progress frame switcher, SVG
+    chart with `getTotalLength()` path-draw, confidence band, dashed projection); **Register in 4 taps** (2D
+    body-map screen + floating reminder HUDs); **Adherence heatmap** (90 cells from the pattern array, staggered
+    fill-in on scroll, count-up metrics); **PDF-for-doctor** mock (rotated light card). All effects ported to
+    small `'use client'` components using IntersectionObserver / `requestAnimationFrame` / scroll listeners.
+  - Out: carousel/pricing/etc (P5).
+- **Definition of Done**:
+  - [ ] Sticky-pin: text frames cross-fade and progress dots advance with scroll exactly as preview; collapses to
+        static stack < 1024px.
+  - [ ] PK chart line draws on scroll; heatmap cells fill staggered; counters count up — all once, reduced-motion off.
+  - [ ] All four sections match preview at every breakpoint.
+  - [ ] Zero animation library used (native APIs only).
+- **Context / preconditions**: P3 page composition exists.
+- **Rules-of-phase**: keep the `66px` nav-offset in sync. rAF-throttle scroll handlers. Heatmap cells render in
+  JSX (no inline `<script>`). Prefer precomputing path length to drop runtime reads where clean.
+- **References**: replication spec §1.5–1.8 and §3–4 (effects + JS), `DESIGN.md` Tier-2 animations.
+- **Size**: L
+- **Tasks**: `docs/tasks/phase-04-sections-signature.md`
+
+---
+
+### P5 — sections-conversion (carousel · privacy · compare · waitlist · pricing · faq · cta)
+
+- **Goal**: Complete the page — the conversion and content half — so the full landing matches the preview end-to-end.
+- **Scope**:
+  - In: `Carousel` (5 tabs swapping phone + caption); `Privacy` (3 cards + onboarding-flow strip); `Comparison`
+    table (Bymax vs others, ✓/✗ SVGs, highlighted column); `EarlyAccess`/waitlist (3 cards + email form → Resend
+    route handler, client-side success swap); `Pricing` (3 cards, featured "EARLY ADOPTER" ribbon); `FAQ` (7 native
+    `<details>`); closing `CtaBanner`; mobile `StickyCta` (appears after hero).
+  - Out: i18n extraction (P7), JSON-LD/SEO (P8).
+- **Definition of Done**:
+  - [ ] All remaining sections render and behave per preview (carousel tabs, accordion, sticky CTA, ribbon).
+  - [ ] Waitlist validates email and posts to a Resend route handler (or a clearly-stubbed endpoint), with the
+        success-pill swap.
+  - [ ] Full page top-to-bottom is a faithful reproduction of `docs/landing/preview/`.
+- **Context / preconditions**: P3, P4.
+- **Rules-of-phase**: FAQ uses native `<details>` (no JS). Waitlist secret (`RESEND_API_KEY`) via env, never
+  committed. Comparison/pricing copy stays in component until P7 extraction.
+- **References**: replication spec §1.9–1.15, §1.18; `BENCHMARK-E-BLUEPRINT.md` (pricing/compare rationale).
+- **Size**: L
+- **Tasks**: `docs/tasks/phase-05-sections-conversion.md`
+
+---
+
+### P6 — legal-pages
+
+- **Goal**: Ship the three legal pages with shared chrome, matching the preview's `legal/` prose.
+- **Scope**:
+  - In: `/privacidade`, `/termos`, `/aviso-medico` routes; shared legal layout (minimal nav "← Voltar ao site" +
+    legal footer); card-based prose; "última atualização" meta. Source canonical text from the app's i18n bundles
+    where they exist, else from the preview's `legal/*.html`.
+  - Out: `/support` page (named in DESIGN.md/STACK.md but has no preview source — `/aviso-medico` is the third legal route). **Legal-page translations are IN scope for P7** (decided 2026-06-03: translate privacy/terms/disclaimer to en/es).
+- **Definition of Done**:
+  - [ ] Three legal routes render with shared chrome, linked from the footer.
+  - [ ] Content matches the preview's privacy (14 cards), terms (16 cards), disclaimer (13 cards).
+  - [ ] Real integrations named in privacy (PostHog, Sentry, RevenueCat) verified against the app before publishing.
+- **Context / preconditions**: P2 chrome (nav/footer/section/card).
+- **Rules-of-phase**: legal copy is authoritative — do not paraphrase; pull verbatim. Static, no JS.
+- **References**: `docs/landing/preview/legal/*.html`, app `docs/legal/*` if present.
+- **Size**: M
+- **Tasks**: `docs/tasks/phase-06-legal-pages.md`
+
+---
+
+### P7 — i18n-pt-en-es
+
+- **Goal**: Make the landing trilingual (pt-BR default, en, es) with next-intl, matching the Bymax i18n standard.
+- **Scope**:
+  - In: `next-intl` (`i18n/routing.ts`, request config, `proxy.ts` middleware, `[locale]` segment,
+    `generateStaticParams`); extract **all** UI copy into `messages/{pt-BR,en,es}.json` (key parity enforced);
+    functional `LanguageSwitcher`; `localePrefix: 'as-needed'` (pt-BR at `/`, `/en`, `/es`); source en/es copy from
+    the app's curated i18n bundles (not machine translation).
+    Legal pages (`privacidade`/`termos`/`aviso-medico`) move under the `[locale]` segment and are translated to en/es (curated, not machine); their copy joins the message catalogs with the same key-parity check.
+  - Out: per-drug landing pages / comparison pages (future scope, not this roadmap).
+- **Definition of Done**:
+  - [ ] `/`, `/en`, `/es` render fully translated; switcher preserves the current path.
+  - [ ] All three message catalogs have identical key sets (parity check passes).
+  - [ ] Each locale statically generated (SSG); no hard-coded UI strings remain in components.
+- **Context / preconditions**: P5 (all copy exists to extract).
+- **Rules-of-phase**: middleware file is `proxy.ts` (Next 16 convention). Locale set is the single source of truth
+  in `routing.ts`. Curated copy per language — no auto-translation.
+- **References**: `bymax.one` (`i18n.ts`, `src/i18n/routing.ts`, `proxy.ts`, `messages/`), app i18n bundles
+  (`src/shared/i18n/bundles/*`).
+- **Size**: L
+- **Tasks**: `docs/tasks/phase-07-i18n-pt-en-es.md`
+
+---
+
+### P8 — seo-and-ai-discoverability
+
+- **Goal**: Professional SEO for Google **and** AI answer engines (ChatGPT, Claude, Perplexity, Gemini).
+- **Scope**:
+  - In: per-locale `generateMetadata` (title/description/keywords/canonical + hreflang/OpenGraph/Twitter);
+    `sitemap.ts` + `robots.ts` (allow `/`, disallow internals, **named allow rules for the 9 AI crawlers `GPTBot`,
+    `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-Web`, `anthropic-ai`, `Google-Extended`, `PerplexityBot`,
+    `CCBot`**); `llms.txt` (+ optionally `llms-full.txt`);
+    JSON-LD (`SoftwareApplication` + `Organization` + `FAQPage` built from the 7 FAQs); favicons + web manifest
+    (reuse `src/assets/images/web/` from the app); resource hints; `metadataBase`.
+  - Out: backlink/off-page SEO; the `theglp1list` community-vote funnel (product/ops, not the landing build).
+- **Definition of Done**:
+  - [ ] Lighthouse SEO = 100; Rich Results test validates `SoftwareApplication` + `FAQPage`.
+  - [ ] `/sitemap.xml`, `/robots.txt`, `/llms.txt` served correctly; hreflang+canonical present per locale.
+  - [ ] Named AI crawlers explicitly allowed; OG/Twitter preview renders correctly (debuggers pass).
+- **Context / preconditions**: P7 (locales) and P5 (FAQ).
+- **Rules-of-phase**: SEO via Next Metadata API + metadata route handlers (native, no libs). Replace all
+  placeholder domain/brand/social handles. Keep canonical on the production host consistently.
+- **References**: `bymax.one` SEO playbook (`generateMetadata`, `sitemap.ts`, `robots.ts`, JSON-LD),
+  `bymax-fitness-ai` landing (4 JSON-LD blocks incl. `SoftwareApplication`).
+- **Size**: L
+- **Tasks**: `docs/tasks/phase-08-seo-and-ai-discoverability.md`
+
+---
+
+### P9 — performance-a11y-qa
+
+- **Goal**: Hit the premium-SaaS quality bar and lock fidelity before launch.
+- **Scope**:
+  - In: image optimization audit (AVIF/WebP, correct sizes, lazy below-fold); `next/font` + `optimizeCss`;
+    full `prefers-reduced-motion` audit; accessibility pass (focus rings, aria-labels on icon buttons, color
+    contrast, keyboard order, alt text); responsive QA at 375/768/1024/1440; cross-section fidelity diff vs preview;
+    file-size (<500 lines) + English-comment + zero-suppression audit.
+  - Out: new features.
+- **Definition of Done**:
+  - [ ] Lighthouse: Performance ≥ 95, Accessibility ≥ 95, SEO = 100, Best Practices ≥ 95.
+  - [ ] Core Web Vitals within `STACK.md` targets (LCP < 1.8s, CLS < 0.1, total page < 500 KB).
+  - [ ] `turbo run lint type-check` clean, zero suppressions; no file > 500 lines; all comments English.
+  - [ ] Side-by-side review confirms effect parity with `docs/landing/preview/`.
+- **Context / preconditions**: P3–P8.
+- **Rules-of-phase**: no regressions to fidelity for the sake of a metric — both must pass.
+- **References**: `STACK.md` performance targets, `DESIGN.md` accessibility/reduced-motion.
+- **Size**: M
+- **Tasks**: `docs/tasks/phase-09-performance-a11y-qa.md`
+
+---
+
+### P10 — ci-and-deploy
+
+- **Goal**: Gate every PR and ship to production.
+- **Scope**:
+  - In: `.github/workflows/ci.yml` (PR gate: `dependency-review` → `type-check` → `lint` → `build`); Vercel
+    project + `vercel.json` + custom domain + per-PR preview deploys; production env vars (`RESEND_API_KEY`, etc.)
+    set in Vercel; optional `dependabot.yml`.
+  - Out: published npm packages / lib-grade CI (only relevant if `packages/ui` is ever published).
+- **Definition of Done**:
+  - [ ] CI runs on PRs and blocks on lint/type/build/dependency-review failures.
+  - [ ] Production deploy is live on the chosen domain with HTTPS; preview deploys post per PR.
+  - [ ] No secret committed; env configured in Vercel.
+- **Context / preconditions**: P9 green.
+- **Rules-of-phase**: CI mirrors local gates exactly. `--frozen-lockfile` in CI.
+- **References**: `bymax-fitness-ai` `.github/workflows` (deploy precedent) + vault `GitHub-Actions/Bymax-Conventions`.
+- **Size**: M
+- **Tasks**: `docs/tasks/phase-10-ci-and-deploy.md`
+
+---
+
+## Decisions & open questions
+
+> Items 1–9 were **resolved with the user on 2026-06-03**.
+
+1. **Monorepo = pnpm workspaces + Turborepo, `apps/*` + `packages/*`.** ✅ *Decided: Turborepo from the start.*
+   `turbo.json` declares the `build`/`lint`/`type-check`/`dev` pipeline (`dependsOn: ['^build']`); root scripts run
+   via `turbo run …` (task caching now + clean orchestration as future `apps/*`/`packages/*` are added). Note: with a single app today this is a deliberate bet on the planned `apps/web` + `apps/api`; until `packages/*` exist the `dependsOn: ['^build']` pipeline is a thin task-runner — accepted overhead for future-proofing.
+2. **No `motion`/`lenis` — native only.** ✅ *Decided: replicate the preview with native CSS +
+   IntersectionObserver/`requestAnimationFrame`.* The preview uses **zero** animation libraries, so this matches it
+   exactly **and** minimizes supply-chain surface. Keep `clsx` + `tailwind-merge`; prefer inline-SVG icons over
+   `lucide-react`. Supersedes `STACK.md` (which listed motion+lenis) on this point.
+3. **Shared components are landing-scoped.** ✅ *Decided: components are shared only within the landing* —
+   co-located in `apps/landing/src/components` (a `ui/` subfolder for primitives). No `packages/ui` is planned;
+   they lift out cleanly if a future app ever needs them.
+4. **i18n pt-BR/en/es now (P7).** ✅ *Decided: all three locales at launch* via next-intl, curated copy per
+   language (sourced from the app's i18n bundles), `localePrefix: 'as-needed'` (pt-BR at `/`).
+5. **AI-engine SEO additions (P8).** `bymax.one` has no `llms.txt` and no named AI-crawler rules; we add both plus
+   `SoftwareApplication` + `FAQPage` JSON-LD to court ChatGPT/Claude/Perplexity. *✅ Decided 2026-06-03 — additive; the named allow-list is the 9-bot set defined in P8.*
+6. **Tailwind v4 + Node 24 LTS.** v4 per `STACK.md`/fitness landing (`bymax.one` is still v3). Node 24 LTS
+   (Active LTS; matches `bymax.one`'s 24.x — fitness is 20.x — we standardize on **24** across `.nvmrc`/`engines.node`/CI). *✅ Decided 2026-06-03 (Node 24, aligning with `bymax.one`).*
+7. **App folder name.** Landing lives at `apps/landing` (leaving `apps/web` for a future authenticated app and
+   `apps/api` for a future backend). *✅ Decided 2026-06-03.*
+8. **Analytics on the landing = none (site does not track).** ✅ *Decided 2026-06-03.* The privacy page's PostHog/Sentry telemetry disclosures refer to the **mobile app**; the marketing site ships no product analytics (at most Vercel Analytics). The privacy copy must carry a scope note to that effect (handled in P6).
+9. **License = proprietary.** ✅ *Decided 2026-06-03.* No OSS LICENSE file; this is a private marketing repo (P0 must not invent one).
+
+---
+
+## Update protocol
+
+When a phase moves status:
+
+1. Edit its row in the **Phase dashboard** — status emoji + progress + last-updated.
+2. Update the **Overall progress** counter and percentage.
+3. Update **Active phase** and **Blocked** at the top.
+4. If ✅ Done, append a one-line entry to the **Completion log** below.
+5. If a downstream phase becomes unblocked, flip it 📋 → 🔄 (or just notify).
+6. Commit with `chore(roadmap): landing-page phase <N> → <status>`.
+
+---
+
+## Completion log
+
+> Append-only. One line per phase completion.
+
+- _(none yet)_
+
+---
+
+## Sign-off
+
+When this roadmap is approved, scaffold the first phase's task file:
+
+```
+/bymax-workflow:phase-tasks landing-page P0
+```
+
+Then repeat per phase (`P1`, `P2`, …) — **one phase at a time**, waiting for approval between each.

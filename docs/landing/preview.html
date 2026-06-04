@@ -1,0 +1,2308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bymax Bio — Design System Preview</title>
+  <meta name="description" content="Catálogo visual completo do design system Bymax Bio: tokens, componentes e seções da landing page. Referência standalone para agentes AI implementarem o site." />
+  <meta name="theme-color" content="#08070D" />
+
+  <!-- Google Fonts — Instrument Serif (display), DM Sans (body), JetBrains Mono (eyebrow/code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────────────────────────────
+       DESIGN TOKENS — sourced from DESIGN.md (single source of truth)
+       ───────────────────────────────────────────────────────────────── */
+    :root {
+      /* Brand & accent */
+      --color-primary: #A3FF3C;
+      --color-primary-soft: #C6F36B;
+      --color-primary-deep: #6abf20;
+      --color-primary-faint: rgba(163, 255, 60, 0.12);
+      --color-on-primary: #08070D;
+
+      /* Text on dark */
+      --color-ink: #F2F2F2;
+      --color-ink-strong: #FFFFFF;
+      --color-body: #BDBDBD;
+      --color-mute: #8B949E;
+      --color-subtle: #62666D;
+
+      /* Surface ladder */
+      --color-canvas: #08070D;
+      --color-surface-1: #131015;
+      --color-surface-2: #1A1820;
+      --color-surface-3: #221F28;
+      --color-surface-4: #2A2733;
+
+      /* Hairlines */
+      --color-hairline: #26252E;
+      --color-hairline-strong: #3D3A47;
+      --color-hairline-tertiary: #48454F;
+
+      /* Semantic */
+      --color-success: #27A644;
+      --color-warning: #FFB800;
+      --color-danger: #F87171;
+
+      /* Typography families */
+      --font-display: 'Instrument Serif', 'New York', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+
+      /* Spacing */
+      --space-xxs: 2px;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 12px;
+      --space-lg: 16px;
+      --space-xl: 24px;
+      --space-2xl: 32px;
+      --space-3xl: 48px;
+      --space-4xl: 64px;
+      --space-5xl: 96px;
+      --space-6xl: 128px;
+
+      /* Radius */
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-xxl: 24px;
+      --radius-pill: 9999px;
+      --radius-full: 9999px;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       RESET + BASE
+       ───────────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--color-primary-soft); text-decoration: none; }
+    a:hover { color: var(--color-primary); }
+    button { cursor: pointer; font: inherit; border: none; background: none; color: inherit; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--color-hairline);
+      margin: var(--space-5xl) 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       TYPOGRAPHY UTILITIES
+       ───────────────────────────────────────────────────────────────── */
+    .display-xxl { font-family: var(--font-display); font-size: clamp(56px, 9vw, 112px); font-weight: 400; line-height: 1.02; letter-spacing: -3.5px; color: var(--color-ink-strong); }
+    .display-xl  { font-family: var(--font-display); font-size: clamp(44px, 7vw, 80px); font-weight: 400; line-height: 1.05; letter-spacing: -2.5px; color: var(--color-ink-strong); }
+    .display-lg  { font-family: var(--font-display); font-size: clamp(36px, 5vw, 56px); font-weight: 400; line-height: 1.10; letter-spacing: -1.5px; color: var(--color-ink); }
+    .display-md  { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 400; line-height: 1.15; letter-spacing: -1.0px; color: var(--color-ink); }
+    .headline    { font-family: var(--font-body); font-size: 28px; font-weight: 600; line-height: 1.20; letter-spacing: -0.4px; color: var(--color-ink); }
+    .card-title  { font-family: var(--font-body); font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.3px; color: var(--color-ink); }
+    .subhead     { font-family: var(--font-body); font-size: 20px; font-weight: 400; line-height: 1.40; letter-spacing: -0.1px; color: var(--color-body); }
+    .body-lg     { font-family: var(--font-body); font-size: 18px; font-weight: 400; line-height: 1.55; color: var(--color-body); }
+    .body        { font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 1.55; color: var(--color-body); }
+    .body-sm     { font-family: var(--font-body); font-size: 14px; font-weight: 400; line-height: 1.50; color: var(--color-body); }
+    .caption     { font-family: var(--font-body); font-size: 12px; font-weight: 500; line-height: 1.40; color: var(--color-mute); }
+    .eyebrow     { font-family: var(--font-mono); font-size: 13px; font-weight: 500; line-height: 1.30; letter-spacing: 2.5px; text-transform: uppercase; color: var(--color-primary-soft); }
+    .mono        { font-family: var(--font-mono); font-size: 13px; font-weight: 400; line-height: 1.50; color: var(--color-ink); }
+    .mono-counter { font-family: var(--font-mono); font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.0; letter-spacing: -1.0px; color: var(--color-ink-strong); }
+
+    /* ─────────────────────────────────────────────────────────────────
+       LAYOUT UTILITIES
+       ───────────────────────────────────────────────────────────────── */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-3xl);
+    }
+    @media (max-width: 768px) {
+      .container { padding: 0 var(--space-lg); }
+    }
+    .section-band {
+      padding: var(--space-5xl) 0;
+    }
+    .stack-md > * + * { margin-top: var(--space-md); }
+    .stack-lg > * + * { margin-top: var(--space-lg); }
+    .stack-xl > * + * { margin-top: var(--space-xl); }
+    .stack-2xl > * + * { margin-top: var(--space-2xl); }
+    .stack-3xl > * + * { margin-top: var(--space-3xl); }
+    .row {
+      display: flex;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-xl);
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+    }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-lg);
+    }
+    @media (max-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-6 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .grid-6 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       PREVIEW NAV — sticky top bar with anchor links to each section
+       ───────────────────────────────────────────────────────────────── */
+    .preview-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 7, 13, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-hairline);
+      padding: var(--space-md) 0;
+    }
+    .preview-nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xl);
+    }
+    .preview-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--color-ink-strong);
+    }
+    .preview-nav-brand img { width: 32px; height: 32px; }
+    .preview-nav-links {
+      display: flex;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .preview-nav-links a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: var(--color-body);
+      text-transform: uppercase;
+    }
+    .preview-nav-links a:hover { color: var(--color-primary-soft); }
+    @media (max-width: 768px) {
+      .preview-nav-links { display: none; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       BUTTONS
+       ───────────────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+    .btn-primary:hover {
+      background: var(--color-primary-soft);
+      color: var(--color-on-primary);
+    }
+    .btn-primary:active { background: var(--color-primary-deep); }
+    .btn-primary-lg {
+      font-size: 16px;
+      padding: 14px 24px;
+    }
+    .btn-secondary {
+      background: var(--color-canvas);
+      color: var(--color-ink);
+      border-color: var(--color-hairline);
+    }
+    .btn-secondary:hover {
+      background: var(--color-surface-1);
+      border-color: var(--color-hairline-strong);
+      color: var(--color-ink);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-primary-soft);
+    }
+    .btn-ghost:hover {
+      background: var(--color-surface-1);
+      color: var(--color-primary);
+    }
+    .btn-pill {
+      background: var(--color-canvas);
+      color: var(--color-body);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(163, 255, 60, 0); }
+      50% { box-shadow: 0 0 0 8px rgba(163, 255, 60, 0.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-primary { animation: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       CARDS
+       ───────────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+    .card:hover {
+      border-color: var(--color-hairline-strong);
+      transform: translateY(-2px);
+    }
+    .card-featured {
+      background: var(--color-surface-2);
+      border: 2px solid var(--color-primary-faint);
+    }
+    .card-screenshot {
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+    .card-pricing {
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .card-pricing-featured {
+      background: var(--color-surface-2);
+      border: 2px solid var(--color-primary);
+      position: relative;
+    }
+    .card-pricing-featured::before {
+      content: "RECOMENDADO";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+    .card-testimonial {
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-2xl);
+    }
+    .card-cta {
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-xl);
+      padding: var(--space-4xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2xl);
+      flex-wrap: wrap;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       INPUTS
+       ───────────────────────────────────────────────────────────────── */
+    .input {
+      background: var(--color-surface-1);
+      color: var(--color-ink);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      width: 100%;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px var(--color-primary-faint);
+    }
+    .input::placeholder { color: var(--color-subtle); }
+
+    /* ─────────────────────────────────────────────────────────────────
+       CODE
+       ───────────────────────────────────────────────────────────────── */
+    .code-mockup {
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--color-ink);
+      overflow-x: auto;
+      position: relative;
+    }
+    .code-mockup .comment { color: var(--color-mute); }
+    .code-mockup .keyword { color: var(--color-primary-soft); }
+    .code-mockup .string  { color: #e8d97f; }
+    .code-mockup .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--color-surface-2);
+      color: var(--color-mute);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+    .code-chip {
+      display: inline-block;
+      background: var(--color-surface-2);
+      color: var(--color-primary-soft);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       PILLS & BADGES
+       ───────────────────────────────────────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .pill-success {
+      background: rgba(39, 166, 68, 0.15);
+      color: var(--color-success);
+      border: 1px solid var(--color-success);
+    }
+    .pill-eyebrow {
+      background: var(--color-surface-1);
+      color: var(--color-primary-soft);
+      border: 1px solid var(--color-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+    }
+    .pill-success::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-success);
+      box-shadow: 0 0 8px var(--color-success);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       LIME DIVIDER
+       ───────────────────────────────────────────────────────────────── */
+    .lime-divider {
+      height: 1px;
+      background: var(--color-primary);
+      border-top: 1px solid var(--color-primary);
+      border-bottom: 1px solid var(--color-primary);
+      margin: var(--space-5xl) 0;
+      box-shadow: 0 0 24px rgba(163, 255, 60, 0.25);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       COLOR SWATCH GRID
+       ───────────────────────────────────────────────────────────────── */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--space-md);
+    }
+    .swatch {
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .swatch-color { height: 80px; }
+    .swatch-meta {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .swatch-name {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-mute);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       TYPE SPECIMEN ROW
+       ───────────────────────────────────────────────────────────────── */
+    .type-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-bottom: 1px solid var(--color-hairline);
+      align-items: baseline;
+    }
+    .type-row-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-mute);
+      line-height: 1.6;
+    }
+    .type-row-meta .token-name {
+      color: var(--color-primary-soft);
+      display: block;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 768px) {
+      .type-row { grid-template-columns: 1fr; gap: var(--space-sm); }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       PREVIEW SECTION HEADERS
+       ───────────────────────────────────────────────────────────────── */
+    .preview-section {
+      padding: var(--space-4xl) 0;
+      border-top: 1px solid var(--color-hairline);
+    }
+    .preview-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 400;
+      line-height: 1.10;
+      letter-spacing: -1.5px;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--color-ink);
+    }
+    .preview-section .section-eyebrow {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .preview-section .section-intro {
+      max-width: 720px;
+      margin: 0 0 var(--space-3xl) 0;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--color-body);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       FAKE APP SCREENSHOT (SVG dashboard mockup placeholder)
+       ───────────────────────────────────────────────────────────────── */
+    .app-mockup {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(163, 255, 60, 0.08), transparent 50%),
+        var(--color-surface-2);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .app-mockup-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--color-hairline);
+    }
+    .app-mockup-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--color-surface-4);
+    }
+    .app-mockup-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    .app-mockup-card {
+      background: var(--color-canvas);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .app-mockup-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--color-mute);
+      text-transform: uppercase;
+    }
+    .app-mockup-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+    .app-mockup-bar {
+      height: 4px;
+      background: var(--color-hairline);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      position: relative;
+    }
+    .app-mockup-bar::after {
+      content: "";
+      position: absolute;
+      left: 0; top: 0;
+      width: 65%;
+      height: 100%;
+      background: var(--color-primary);
+      border-radius: var(--radius-pill);
+    }
+    .app-mockup-chart {
+      grid-column: span 2;
+      background: var(--color-canvas);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-sm);
+      padding: var(--space-md);
+      min-height: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-mockup-chart svg { width: 100%; height: 80px; display: block; }
+
+    /* ─────────────────────────────────────────────────────────────────
+       LOGO MARQUEE (social proof strip)
+       ───────────────────────────────────────────────────────────────── */
+    .marquee {
+      overflow: hidden;
+      padding: var(--space-xl) 0;
+      border-top: 1px solid var(--color-hairline);
+      border-bottom: 1px solid var(--color-hairline);
+    }
+    .marquee-track {
+      display: flex;
+      gap: var(--space-4xl);
+      animation: marquee-scroll 30s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      font-family: var(--font-body);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-subtle);
+      white-space: nowrap;
+    }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       HERO (signature section)
+       ───────────────────────────────────────────────────────────────── */
+    .hero {
+      padding: var(--space-6xl) 0;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+    }
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .hero-headline {
+      margin: var(--space-lg) 0 var(--space-xl) 0;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--color-primary);
+    }
+    .hero-subhead {
+      max-width: 520px;
+      margin-bottom: var(--space-2xl);
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-visual img {
+      max-width: 480px;
+      width: 100%;
+      filter: drop-shadow(0 0 80px rgba(163, 255, 60, 0.15));
+      animation: gentle-float 8s ease-in-out infinite;
+    }
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       FOOTER
+       ───────────────────────────────────────────────────────────────── */
+    .footer {
+      background: var(--color-canvas);
+      border-top: 1px solid var(--color-hairline);
+      padding: var(--space-4xl) 0 var(--space-3xl);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: var(--space-2xl);
+    }
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-mute);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .footer-col li a {
+      font-size: 14px;
+      color: var(--color-body);
+    }
+    .footer-col li a:hover { color: var(--color-ink); }
+    .footer-bottom {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--color-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 12px;
+      color: var(--color-mute);
+      font-family: var(--font-mono);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .footer-brand img { width: 40px; height: 40px; }
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--color-primary);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       SCROLL REVEAL (vanilla — no JS framework)
+       ───────────────────────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 600ms ease-out, transform 600ms ease-out;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       UTILITY HELPERS
+       ───────────────────────────────────────────────────────────────── */
+    .text-center { text-align: center; }
+    .text-lime { color: var(--color-primary); }
+    .text-soft { color: var(--color-primary-soft); }
+    .text-strong { color: var(--color-ink-strong); }
+    .text-body { color: var(--color-body); }
+    .text-mute { color: var(--color-mute); }
+    .mb-md { margin-bottom: var(--space-md); }
+    .mb-lg { margin-bottom: var(--space-lg); }
+    .mb-xl { margin-bottom: var(--space-xl); }
+    .mb-2xl { margin-bottom: var(--space-2xl); }
+    .mt-3xl { margin-top: var(--space-3xl); }
+
+    /* ─────────────────────────────────────────────────────────────────
+       NOISE OVERLAY — filmic grain (Sanity-borrowed)
+       ───────────────────────────────────────────────────────────────── */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: overlay;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       SPOTLIGHT CURSOR — radial gradient following mouse (Vercel-style)
+       ───────────────────────────────────────────────────────────────── */
+    .spotlight {
+      position: relative;
+      isolation: isolate;
+    }
+    .spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        400px circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+        rgba(163, 255, 60, 0.06),
+        transparent 80%
+      );
+      mix-blend-mode: screen;
+      transition: opacity 300ms ease;
+    }
+    .spotlight > * { position: relative; z-index: 1; }
+    @media (hover: none), (prefers-reduced-motion: reduce) {
+      .spotlight::before { display: none; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       LIVE DATA CARD — pulsing pill
+       ───────────────────────────────────────────────────────────────── */
+    .live-card {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-ink);
+    }
+    .live-card::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      box-shadow: 0 0 8px var(--color-primary);
+      animation: live-pulse 2s ease-in-out infinite;
+    }
+    @keyframes live-pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       HELIX SVG PATH DRAW
+       ───────────────────────────────────────────────────────────────── */
+    .helix-svg {
+      width: 240px;
+      height: 360px;
+      margin: 0 auto;
+      display: block;
+    }
+    .helix-svg path {
+      fill: none;
+      stroke: var(--color-primary);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      filter: drop-shadow(0 0 6px rgba(163, 255, 60, 0.6));
+    }
+    .helix-svg.drawn path {
+      animation: helix-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    .helix-svg path:nth-of-type(2) { animation-delay: 0.3s; }
+    .helix-svg circle {
+      fill: var(--color-primary);
+      opacity: 0;
+      transition: opacity 600ms ease 1.8s;
+      filter: drop-shadow(0 0 4px rgba(163, 255, 60, 0.8));
+    }
+    .helix-svg.drawn circle { opacity: 1; }
+    @keyframes helix-draw {
+      to { stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .helix-svg path { stroke-dashoffset: 0; animation: none; }
+      .helix-svg circle { opacity: 1; transition: none; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       TEXT REVEAL MASK — line-by-line (NOT letter-by-letter)
+       ───────────────────────────────────────────────────────────────── */
+    .reveal-line {
+      display: block;
+      overflow: hidden;
+    }
+    .reveal-line > span {
+      display: inline-block;
+      transform: translateY(110%);
+      transition: transform 800ms cubic-bezier(0.32, 0, 0.32, 1);
+    }
+    .reveal-line.in > span { transform: translateY(0); }
+    .reveal-line:nth-child(2) > span { transition-delay: 120ms; }
+    .reveal-line:nth-child(3) > span { transition-delay: 240ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-line > span { transform: none; transition: none; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       STICKY PIN SECTION — pinned visual + morphing text
+       ───────────────────────────────────────────────────────────────── */
+    .pin-frame {
+      position: relative;
+      min-height: 300vh;
+    }
+    .pin-sticky {
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      padding: var(--space-4xl) 0;
+    }
+    .pin-visual {
+      position: relative;
+    }
+    .pin-text-stack {
+      position: relative;
+      min-height: 280px;
+    }
+    .pin-text {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+    .pin-text.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pin-text-progress {
+      display: inline-flex;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .pin-text-progress span {
+      width: 24px; height: 2px;
+      background: var(--color-hairline);
+      transition: background 300ms ease;
+    }
+    .pin-text-progress span.active { background: var(--color-primary); }
+    @media (max-width: 1024px) {
+      .pin-sticky { grid-template-columns: 1fr; }
+      .pin-frame { min-height: auto; }
+      .pin-sticky { position: relative; top: 0; height: auto; }
+      .pin-text { position: relative; opacity: 1; transform: none; }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       APP SCREEN CAROUSEL — tabs + framed screenshot
+       ───────────────────────────────────────────────────────────────── */
+    .carousel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .carousel-tabs {
+      display: flex;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--color-hairline);
+      flex-wrap: wrap;
+    }
+    .carousel-tab {
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-body);
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: color 200ms ease, border-color 200ms ease;
+      margin-bottom: -1px;
+    }
+    .carousel-tab.active {
+      color: var(--color-ink);
+      border-bottom-color: var(--color-primary);
+    }
+    .carousel-tab:hover:not(.active) { color: var(--color-ink); }
+    .carousel-frame {
+      position: relative;
+      min-height: 480px;
+    }
+    .carousel-panel {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 300ms ease;
+    }
+    .carousel-panel.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       COMPARISON SLIDER — drag-to-reveal before/after
+       ───────────────────────────────────────────────────────────────── */
+    .comparison {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      user-select: none;
+      cursor: ew-resize;
+      background: var(--color-surface-1);
+    }
+    .comparison-image {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 72px;
+      color: var(--color-primary);
+    }
+    .comparison-image.after {
+      background: linear-gradient(135deg, #1a1820 0%, #221F28 100%);
+      color: var(--color-primary);
+    }
+    .comparison-image.before {
+      background: linear-gradient(135deg, #131015 0%, #1a1820 100%);
+      color: var(--color-body);
+      clip-path: inset(0 var(--comparison-x, 50%) 0 0);
+    }
+    .comparison-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: calc(100% - var(--comparison-x, 50%));
+      width: 2px;
+      background: var(--color-primary);
+      pointer-events: none;
+    }
+    .comparison-handle {
+      position: absolute;
+      top: 50%;
+      left: calc(100% - var(--comparison-x, 50%));
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      border: 3px solid var(--color-canvas);
+      color: var(--color-on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: ew-resize;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+    .comparison-label {
+      position: absolute;
+      top: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-ink);
+      background: rgba(8, 7, 13, 0.7);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .comparison-label.left  { left: var(--space-md); }
+    .comparison-label.right { right: var(--space-md); }
+
+    /* ─────────────────────────────────────────────────────────────────
+       FAQ ACCORDION
+       ───────────────────────────────────────────────────────────────── */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .faq-item {
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 200ms ease;
+    }
+    .faq-item[open] { border-color: var(--color-hairline-strong); }
+    .faq-summary {
+      padding: var(--space-lg) var(--space-xl);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      list-style: none;
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+    .faq-summary::-webkit-details-marker { display: none; }
+    .faq-summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 24px;
+      color: var(--color-primary-soft);
+      transition: transform 200ms ease;
+    }
+    .faq-item[open] .faq-summary::after { transform: rotate(45deg); }
+    .faq-body {
+      padding: 0 var(--space-xl) var(--space-lg);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--color-body);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       VIDEO PLAYER
+       ───────────────────────────────────────────────────────────────── */
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--color-canvas);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .video-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(163, 255, 60, 0.08), transparent 60%);
+    }
+    .video-play {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 0 40px rgba(163, 255, 60, 0.3);
+      animation: video-pulse 3s ease-in-out infinite;
+    }
+    @keyframes video-pulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(163, 255, 60, 0.3); }
+      50% { box-shadow: 0 0 60px rgba(163, 255, 60, 0.5); }
+    }
+    .video-meta {
+      position: absolute;
+      bottom: var(--space-md);
+      left: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-ink);
+      background: rgba(8, 7, 13, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       WAITLIST FORM
+       ───────────────────────────────────────────────────────────────── */
+    .waitlist {
+      display: flex;
+      gap: var(--space-md);
+      max-width: 480px;
+      flex-wrap: wrap;
+    }
+    .waitlist .input { flex: 1; min-width: 200px; }
+    .waitlist-note {
+      font-size: 12px;
+      color: var(--color-mute);
+      margin-top: var(--space-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Filmic noise overlay — Sanity-borrowed, breaks digital-perfect feel -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PREVIEW NAV
+       ───────────────────────────────────────────────────────────────── -->
+  <nav class="preview-nav">
+    <div class="container">
+      <div class="preview-nav-brand">
+        <img src="../../../src/assets/images/source/bymax-bio-logo-transparent.png" alt="Bymax Bio" />
+        <span>Bymax Bio · Design System</span>
+      </div>
+      <div class="preview-nav-links">
+        <a href="#colors">Cores</a>
+        <a href="#typography">Type</a>
+        <a href="#buttons">Botões</a>
+        <a href="#cards">Cards</a>
+        <a href="#hero">Hero</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       INTRO BAND
+       ───────────────────────────────────────────────────────────────── -->
+  <section class="container section-band">
+    <span class="eyebrow">DESIGN SYSTEM · v1.0</span>
+    <h1 class="display-xl mb-lg mt-3xl">Catálogo visual <em style="font-style: italic; color: var(--color-primary);">vivo</em>.</h1>
+    <p class="body-lg" style="max-width: 720px;">
+      Cada token, componente e seção definidos em <span class="code-chip">DESIGN.md</span> renderizados ao vivo.
+      Use esse arquivo como referência visual ao construir a landing — todos os hex, font sizes e spacings batem com a especificação.
+    </p>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       SECTION: COLORS
+       ───────────────────────────────────────────────────────────────── -->
+  <section id="colors" class="preview-section">
+    <div class="container">
+      <span class="eyebrow section-eyebrow">01 · Foundations</span>
+      <h2>Paleta de cores</h2>
+      <p class="section-intro">Lime <span class="code-chip">#A3FF3C</span> é o único accent. Surface ladder em 5 níveis (canvas → surface-4). Cinco inks pra hierarquia de texto. Semantic só pra status pills.</p>
+
+      <h3 class="card-title mb-md text-strong">Brand & accent</h3>
+      <div class="swatch-grid mb-2xl">
+        <div class="swatch"><div class="swatch-color" style="background: #A3FF3C;"></div><div class="swatch-meta"><span class="swatch-name">primary</span><span class="swatch-hex">#A3FF3C</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #C6F36B;"></div><div class="swatch-meta"><span class="swatch-name">primary-soft</span><span class="swatch-hex">#C6F36B</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #6abf20;"></div><div class="swatch-meta"><span class="swatch-name">primary-deep</span><span class="swatch-hex">#6abf20</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: rgba(163, 255, 60, 0.12);"></div><div class="swatch-meta"><span class="swatch-name">primary-faint</span><span class="swatch-hex">rgba(.. 0.12)</span></div></div>
+      </div>
+
+      <h3 class="card-title mb-md text-strong">Surface ladder</h3>
+      <div class="swatch-grid mb-2xl">
+        <div class="swatch"><div class="swatch-color" style="background: #08070D;"></div><div class="swatch-meta"><span class="swatch-name">canvas</span><span class="swatch-hex">#08070D</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #131015;"></div><div class="swatch-meta"><span class="swatch-name">surface-1</span><span class="swatch-hex">#131015</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #1A1820;"></div><div class="swatch-meta"><span class="swatch-name">surface-2</span><span class="swatch-hex">#1A1820</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #221F28;"></div><div class="swatch-meta"><span class="swatch-name">surface-3</span><span class="swatch-hex">#221F28</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #2A2733;"></div><div class="swatch-meta"><span class="swatch-name">surface-4</span><span class="swatch-hex">#2A2733</span></div></div>
+      </div>
+
+      <h3 class="card-title mb-md text-strong">Hairlines</h3>
+      <div class="swatch-grid mb-2xl">
+        <div class="swatch"><div class="swatch-color" style="background: #26252E;"></div><div class="swatch-meta"><span class="swatch-name">hairline</span><span class="swatch-hex">#26252E</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #3D3A47;"></div><div class="swatch-meta"><span class="swatch-name">hairline-strong</span><span class="swatch-hex">#3D3A47</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #48454F;"></div><div class="swatch-meta"><span class="swatch-name">hairline-tertiary</span><span class="swatch-hex">#48454F</span></div></div>
+      </div>
+
+      <h3 class="card-title mb-md text-strong">Text (ink)</h3>
+      <div class="swatch-grid mb-2xl">
+        <div class="swatch"><div class="swatch-color" style="background: #FFFFFF;"></div><div class="swatch-meta"><span class="swatch-name">ink-strong</span><span class="swatch-hex">#FFFFFF</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #F2F2F2;"></div><div class="swatch-meta"><span class="swatch-name">ink</span><span class="swatch-hex">#F2F2F2</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #BDBDBD;"></div><div class="swatch-meta"><span class="swatch-name">body</span><span class="swatch-hex">#BDBDBD</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #8B949E;"></div><div class="swatch-meta"><span class="swatch-name">mute</span><span class="swatch-hex">#8B949E</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #62666D;"></div><div class="swatch-meta"><span class="swatch-name">subtle</span><span class="swatch-hex">#62666D</span></div></div>
+      </div>
+
+      <h3 class="card-title mb-md text-strong">Semantic (rare — status pills only)</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background: #27A644;"></div><div class="swatch-meta"><span class="swatch-name">success</span><span class="swatch-hex">#27A644</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #FFB800;"></div><div class="swatch-meta"><span class="swatch-name">warning</span><span class="swatch-hex">#FFB800</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: #F87171;"></div><div class="swatch-meta"><span class="swatch-name">danger</span><span class="swatch-hex">#F87171</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       SECTION: TYPOGRAPHY
+       ───────────────────────────────────────────────────────────────── -->
+  <section id="typography" class="preview-section">
+    <div class="container">
+      <span class="eyebrow section-eyebrow">02 · Foundations</span>
+      <h2>Typography</h2>
+      <p class="section-intro">Três famílias com papéis fixos: <strong style="color: var(--color-ink);">Instrument Serif</strong> pra display ≥28px, <strong style="color: var(--color-ink);">DM Sans</strong> pra headings ≤22px + body + buttons, <strong style="color: var(--color-ink);">JetBrains Mono</strong> pra eyebrows + code + counters.</p>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">display-xxl</span>
+          112px · 400 · -3.5px · Instrument Serif
+        </div>
+        <div class="display-xxl">Seu protocolo.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">display-xl</span>
+          80px · 400 · -2.5px · Instrument Serif
+        </div>
+        <div class="display-xl">Em tempo real.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">display-lg</span>
+          56px · 400 · -1.5px · Instrument Serif
+        </div>
+        <div class="display-lg">Tracker que vira ferramenta clínica.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">display-md</span>
+          40px · 400 · -1.0px · Instrument Serif
+        </div>
+        <div class="display-md">Privacidade radical, por padrão.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">headline</span>
+          28px · 600 · -0.4px · DM Sans
+        </div>
+        <div class="headline">Como o Bymax Bio funciona</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">card-title</span>
+          22px · 600 · -0.3px · DM Sans
+        </div>
+        <div class="card-title">Exporte PDF pro médico</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">subhead</span>
+          20px · 400 · -0.1px · DM Sans
+        </div>
+        <div class="subhead">Registre peptídeos, hormônios e injetáveis. Seus dados ficam no aparelho.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">body-lg</span>
+          18px · 400 · DM Sans
+        </div>
+        <div class="body-lg">Parágrafo de introdução depois do headline. Define escopo, contexto, próximo passo. Não passa de três frases.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">body</span>
+          16px · 400 · DM Sans
+        </div>
+        <div class="body">Texto corpo padrão. Bymax Bio é uma ferramenta de registro — não recomenda doses, não interpreta exames. Quem usa GLP-1 sabe quanto vale ter tudo organizado quando senta na frente do endocrinologista.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">body-sm</span>
+          14px · 400 · DM Sans
+        </div>
+        <div class="body-sm">Card body, captions, nav links secundários. Hierarquia funcional.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">caption</span>
+          12px · 500 · DM Sans
+        </div>
+        <div class="caption">Última atualização · 16 maio 2026 · v1.0</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">eyebrow</span>
+          13px · 500 · +2.5px · JetBrains Mono
+        </div>
+        <div class="eyebrow">POR QUE BYMAX BIO</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">mono</span>
+          13px · 400 · JetBrains Mono
+        </div>
+        <div class="mono">pnpm dlx eas build --profile production</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-row-meta">
+          <span class="token-name">mono-counter</span>
+          48px · 500 · -1.0px · JetBrains Mono
+        </div>
+        <div class="mono-counter">99.7%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       SECTION: BUTTONS
+       ───────────────────────────────────────────────────────────────── -->
+  <section id="buttons" class="preview-section">
+    <div class="container">
+      <span class="eyebrow section-eyebrow">03 · Components</span>
+      <h2>Botões</h2>
+      <p class="section-intro">Botão primário tem pulse animation sutil de glow lime — único componente com motion built-in. Hover dos secundários é shift de surface; nunca shadow.</p>
+
+      <div class="row mb-2xl">
+        <button class="btn btn-primary">Baixar grátis</button>
+        <button class="btn btn-primary btn-primary-lg">Baixar grátis</button>
+        <button class="btn btn-secondary">Ver demo</button>
+        <button class="btn btn-ghost">Ler docs →</button>
+        <button class="btn-pill">Beta</button>
+      </div>
+
+      <h3 class="card-title mb-md text-strong">Estados</h3>
+      <div class="row mb-lg">
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary" style="background: var(--color-primary-soft);">Hover</button>
+        <button class="btn btn-primary" style="background: var(--color-primary-deep);">Pressed</button>
+        <button class="btn btn-primary" style="outline: 2px solid var(--color-primary); outline-offset: 2px;">Focused</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       SECTION: CARDS
+       ───────────────────────────────────────────────────────────────── -->
+  <section id="cards" class="preview-section">
+    <div class="container">
+      <span class="eyebrow section-eyebrow">04 · Components</span>
+      <h2>Cards</h2>
+      <p class="section-intro">Hairline border default. Featured eleva pra surface-2 + borda lime. Product screenshot é o ÚNICO com shadow soft (rule break intencional pra parecer flutuando).</p>
+
+      <div class="grid-3 mb-2xl">
+        <div class="card">
+          <span class="eyebrow mb-md" style="display:block;">CARD FEATURE</span>
+          <div class="card-title mb-md">Registro em 4 toques</div>
+          <p class="body-sm">Medicamento pré-selecionado, dose livre, sítio no boneco 2D, nota opcional. Toast com haptic ao salvar.</p>
+        </div>
+        <div class="card card-featured">
+          <span class="eyebrow mb-md" style="display:block;">FEATURED</span>
+          <div class="card-title mb-md">Correlação dose × efeitos</div>
+          <p class="body-sm">Heatmap que mostra quais efeitos colaterais piorararam em qual dose. Único no mercado GLP-1.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow mb-md" style="display:block;">CARD FEATURE</span>
+          <div class="card-title mb-md">Exportar PDF</div>
+          <p class="body-sm">Relatório formatado pronto pra consulta médica. Filtros por período (30/90/180/custom).</p>
+        </div>
+      </div>
+
+      <h3 class="card-title mb-md text-strong">Product screenshot panel (com shadow flutuante)</h3>
+      <div class="card-screenshot mb-2xl">
+        <div class="app-mockup">
+          <div class="app-mockup-header">
+            <div class="app-mockup-dot"></div>
+            <div class="app-mockup-dot"></div>
+            <div class="app-mockup-dot"></div>
+            <span class="caption" style="margin-left: 12px;">bymax bio · dashboard</span>
+          </div>
+          <div class="app-mockup-body">
+            <div class="app-mockup-card">
+              <span class="app-mockup-label">PRÓXIMA APLICAÇÃO</span>
+              <span class="app-mockup-value">2d 14h</span>
+              <div class="app-mockup-bar"></div>
+            </div>
+            <div class="app-mockup-card">
+              <span class="app-mockup-label">PESO HOJE</span>
+              <span class="app-mockup-value">82.4 kg</span>
+              <div class="app-mockup-bar"></div>
+            </div>
+            <div class="app-mockup-chart">
+              <span class="app-mockup-label">PESO × DOSE — 90D</span>
+              <svg viewBox="0 0 400 80" preserveAspectRatio="none">
+                <path d="M0,55 Q50,50 100,45 T200,38 T300,30 T400,25" stroke="#A3FF3C" stroke-width="2" fill="none" stroke-linecap="round" />
+                <circle cx="80"  cy="48" r="3" fill="#A3FF3C" />
+                <circle cx="160" cy="42" r="3" fill="#A3FF3C" />
+                <circle cx="240" cy="35" r="3" fill="#A3FF3C" />
+                <circle cx="320" cy="28" r="3" fill="#A3FF3C" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="card-title mb-md text-strong">Testimonial</h3>
+      <div class="card-testimonial">
+        <p class="body-lg" style="color: var(--color-ink); margin: 0 0 var(--space-md) 0;">
+          "Finalmente um app de tracker que entende protocolo. Levo o PDF pro endócrino e a consulta dura metade do tempo."
+        </p>
+        <p class="caption">Maria L. · Usuária de Mounjaro há 6 meses</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       SECTION: INPUTS / CODE / PILLS
+       ───────────────────────────────────────────────────────────────── -->
+  <section id="inputs" class="preview-section">
+    <div class="container">
+      <span class="eyebrow section-eyebrow">05 · Components</span>
+      <h2>Inputs, code & pills</h2>
+
+      <div class="grid-3 mb-2xl" style="align-items: start;">
+        <div>
+          <h3 class="card-title mb-md text-strong">Text input</h3>
+          <div class="stack-md">
+            <input type="email" class="input" placeholder="seu@email.com" />
+            <input type="text" class="input" placeholder="Focused state" autofocus />
+          </div>
+        </div>
+
+        <div>
+          <h3 class="card-title mb-md text-strong">Pills & badges</h3>
+          <div class="stack-md">
+            <div class="row">
+              <span class="pill pill-success">Disponível agora</span>
+              <span class="pill pill-eyebrow">EM BETA</span>
+            </div>
+            <div class="row">
+              <button class="btn-pill">Categoria</button>
+              <button class="btn-pill">Filtro</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="card-title mb-md text-strong">Inline code chip</h3>
+          <p class="body-sm">
+            Roda <span class="code-chip">pnpm install</span> e depois
+            <span class="code-chip">pnpm dev</span> pra começar.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="card-title mb-md text-strong">Code mockup (terminal)</h3>
+      <div class="code-mockup">
+        <button class="copy-btn">Copy</button>
+<pre style="margin:0; font: inherit;"><span class="comment"># Instalar e rodar a landing</span>
+$ pnpm create next-app@latest bymax-bio-web
+$ <span class="keyword">cd</span> bymax-bio-web
+$ pnpm add motion lenis lucide-react clsx tailwind-merge
+$ pnpm dev
+
+  <span class="comment">▲ Next.js 16.2.6 (turbo)</span>
+  - Local:    http://localhost:<span class="string">3000</span>
+  - Network:  http://192.168.1.10:<span class="string">3000</span>
+
+  <span class="keyword">✓</span> Ready in <span class="string">1.2s</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       LIME DIVIDER — between foundations and live patterns
+       ───────────────────────────────────────────────────────────────── -->
+  <div class="container">
+    <div class="lime-divider"></div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       LIVE EXAMPLES SECTION INTRO
+       ───────────────────────────────────────────────────────────────── -->
+  <section class="container section-band text-center">
+    <span class="eyebrow">PARTE 02</span>
+    <h2 class="display-xl mt-3xl">Live <em style="font-style: italic; color: var(--color-primary);">examples</em>.</h2>
+    <p class="body-lg mt-3xl" style="max-width: 720px; margin-left: auto; margin-right: auto;">
+      Os mesmos tokens, compostos em padrões de seção prontos. É exatamente o que a landing real vai exibir.
+    </p>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PATTERN 1 — HERO (with spotlight cursor effect)
+       ───────────────────────────────────────────────────────────────── -->
+  <section id="hero" class="hero spotlight">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="pill pill-eyebrow">TRACKER DE PEPTÍDEOS · GLP-1 · TRT</span>
+          <h1 class="display-xl hero-headline">
+            <span class="reveal-line"><span>Seu protocolo,</span></span>
+            <span class="reveal-line"><span><em>em tempo real.</em></span></span>
+          </h1>
+          <p class="subhead hero-subhead">
+            Registre peptídeos, hormônios e injetáveis. Privacidade radical — seus dados ficam no aparelho. Exporte PDF pronto pra próxima consulta.
+          </p>
+          <div class="hero-cta-row" style="align-items: center;">
+            <a href="#" class="btn btn-primary btn-primary-lg">Baixar grátis</a>
+            <a href="#" class="btn btn-ghost">Ver como funciona →</a>
+            <span class="live-card">12 pessoas baixaram nas últimas 24h</span>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <img src="../../../src/assets/images/source/bymax-bio-logo-transparent.png" alt="Bymax Bio" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PATTERN 2 — SOCIAL PROOF MARQUEE
+       ───────────────────────────────────────────────────────────────── -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">Ozempic®</span>
+      <span class="marquee-item">Wegovy®</span>
+      <span class="marquee-item">Mounjaro®</span>
+      <span class="marquee-item">Zepbound®</span>
+      <span class="marquee-item">Saxenda®</span>
+      <span class="marquee-item">Victoza®</span>
+      <span class="marquee-item">Rybelsus®</span>
+      <span class="marquee-item">Tirzepatida</span>
+      <span class="marquee-item">BPC-157</span>
+      <span class="marquee-item">TB-500</span>
+      <!-- repeat for seamless loop -->
+      <span class="marquee-item">Ozempic®</span>
+      <span class="marquee-item">Wegovy®</span>
+      <span class="marquee-item">Mounjaro®</span>
+      <span class="marquee-item">Zepbound®</span>
+      <span class="marquee-item">Saxenda®</span>
+      <span class="marquee-item">Victoza®</span>
+      <span class="marquee-item">Rybelsus®</span>
+      <span class="marquee-item">Tirzepatida</span>
+      <span class="marquee-item">BPC-157</span>
+      <span class="marquee-item">TB-500</span>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PATTERN 3 — FEATURE TRIPLET
+       ───────────────────────────────────────────────────────────────── -->
+  <section id="features" class="container section-band">
+    <div class="text-center" style="max-width: 720px; margin: 0 auto var(--space-3xl);">
+      <span class="eyebrow">POR QUE BYMAX BIO</span>
+      <h2 class="display-lg mt-3xl">Três coisas que outros<br/>trackers não entregam.</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="card-title mb-md">Correlação dose × efeitos</div>
+        <p class="body-sm">Heatmap visual da intensidade dos efeitos colaterais em função da dose semanal. Único no segmento.</p>
+      </div>
+      <div class="card card-featured reveal">
+        <div class="card-title mb-md">PDF pronto pro médico</div>
+        <p class="body-sm">Relatório formatado com aplicações, peso, medidas, efeitos. Filtros por período. Compartilha via WhatsApp ou email.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-title mb-md">Local-first, sem cadastro</div>
+        <p class="body-sm">Zero servidor, zero conta, zero email. Seus dados nascem e morrem no seu aparelho. Apague tudo a qualquer momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PATTERN 4 — PRODUCT SHOWCASE
+       ───────────────────────────────────────────────────────────────── -->
+  <section class="container section-band">
+    <div class="grid-3" style="grid-template-columns: 1fr 1.4fr; gap: var(--space-4xl); align-items: center;">
+      <div class="reveal">
+        <span class="eyebrow mb-md" style="display:block;">DASHBOARD</span>
+        <h2 class="display-md mt-3xl mb-lg">Tudo que importa em uma rolagem.</h2>
+        <p class="body">
+          Próxima aplicação ao vivo, peso da semana, streak de adesão, efeitos rastreados. Zero navegação pra entender o estado do dia.
+        </p>
+        <a href="#" class="btn btn-ghost mt-3xl" style="margin-top: var(--space-xl);">Explorar features →</a>
+      </div>
+      <div class="card-screenshot reveal">
+        <div class="app-mockup">
+          <div class="app-mockup-header">
+            <div class="app-mockup-dot"></div>
+            <div class="app-mockup-dot"></div>
+            <div class="app-mockup-dot"></div>
+            <span class="caption" style="margin-left: 12px;">bymax bio</span>
+          </div>
+          <div class="app-mockup-body">
+            <div class="app-mockup-card">
+              <span class="app-mockup-label">STREAK</span>
+              <span class="app-mockup-value">14d</span>
+            </div>
+            <div class="app-mockup-card">
+              <span class="app-mockup-label">EFEITOS</span>
+              <span class="app-mockup-value">2/3</span>
+            </div>
+            <div class="app-mockup-chart">
+              <span class="app-mockup-label">DOSE × PESO</span>
+              <svg viewBox="0 0 400 80" preserveAspectRatio="none">
+                <path d="M0,55 Q50,50 100,45 T200,38 T300,30 T400,25" stroke="#A3FF3C" stroke-width="2" fill="none" stroke-linecap="round" />
+                <path d="M0,40 L80,42 L160,38 L240,28 L320,22 L400,18" stroke="#C6F36B" stroke-width="1" fill="none" stroke-dasharray="3 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PATTERN 6 — METRICS STRIP
+       ───────────────────────────────────────────────────────────────── -->
+  <section class="container section-band">
+    <div class="text-center mb-2xl">
+      <span class="eyebrow">EM NÚMEROS</span>
+    </div>
+    <div class="grid-4">
+      <div class="text-center reveal">
+        <div class="mono-counter" data-count-to="3425">0</div>
+        <span class="caption mt-3xl" style="margin-top: var(--space-md); display: inline-block;">testes verdes</span>
+      </div>
+      <div class="text-center reveal">
+        <div class="mono-counter" data-count-to="100">0</div>
+        <span class="caption mt-3xl" style="margin-top: var(--space-md); display: inline-block;">% coverage</span>
+      </div>
+      <div class="text-center reveal">
+        <div class="mono-counter" data-count-to="3">0</div>
+        <span class="caption mt-3xl" style="margin-top: var(--space-md); display: inline-block;">idiomas (pt-BR, en, es)</span>
+      </div>
+      <div class="text-center reveal">
+        <div class="mono-counter" data-count-to="0">0</div>
+        <span class="caption mt-3xl" style="margin-top: var(--space-md); display: inline-block;">dados no servidor</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIME DIVIDER -->
+  <div class="container">
+    <div class="lime-divider"></div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PATTERN 10 — PRICING GRID
+       ───────────────────────────────────────────────────────────────── -->
+  <section id="pricing" class="container section-band">
+    <div class="text-center" style="max-width: 720px; margin: 0 auto var(--space-3xl);">
+      <span class="eyebrow">PREÇOS</span>
+      <h2 class="display-lg mt-3xl">Simples. Honesto.</h2>
+      <p class="subhead mt-3xl">Comece grátis. Quando precisar do PDF pro médico ou dos gráficos avançados, vire Pro.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card-pricing reveal">
+        <div>
+          <div class="headline mb-md">Free</div>
+          <div class="display-md text-strong">R$ 0</div>
+          <p class="body-sm mt-3xl">Pra começar e manter o hábito.</p>
+        </div>
+        <ul class="stack-md" style="list-style: none; padding: 0; margin: 0;">
+          <li class="body-sm">✓ Medicamentos ilimitados</li>
+          <li class="body-sm">✓ Histórico 30 dias</li>
+          <li class="body-sm">✓ Peso + 1 medida</li>
+          <li class="body-sm">✓ 3 efeitos colaterais</li>
+          <li class="body-sm">✓ Lembretes básicos</li>
+        </ul>
+        <button class="btn btn-secondary" style="margin-top: auto;">Baixar grátis</button>
+      </div>
+
+      <div class="card-pricing card-pricing-featured reveal">
+        <div>
+          <div class="headline mb-md">Pro Anual</div>
+          <div class="display-md text-strong">R$ 199<span class="body-sm text-mute" style="margin-left: 8px;">/ano</span></div>
+          <p class="body-sm mt-3xl">7 dias grátis. R$ 16,60/mês equivalente.</p>
+        </div>
+        <ul class="stack-md" style="list-style: none; padding: 0; margin: 0;">
+          <li class="body-sm">✓ <strong style="color: var(--color-ink);">Tudo do Free</strong></li>
+          <li class="body-sm">✓ Histórico ilimitado</li>
+          <li class="body-sm">✓ Export PDF formatado</li>
+          <li class="body-sm">✓ Correlação dose × efeitos</li>
+          <li class="body-sm">✓ 4 medidas corporais</li>
+          <li class="body-sm">✓ Estimador nível plasmático</li>
+        </ul>
+        <button class="btn btn-primary" style="margin-top: auto;">Começar trial</button>
+      </div>
+
+      <div class="card-pricing reveal">
+        <div>
+          <div class="headline mb-md">Pro Mensal</div>
+          <div class="display-md text-strong">R$ 39<span class="body-sm text-mute" style="margin-left: 8px;">/mês</span></div>
+          <p class="body-sm mt-3xl">Pra quem prefere ir mês a mês.</p>
+        </div>
+        <ul class="stack-md" style="list-style: none; padding: 0; margin: 0;">
+          <li class="body-sm">✓ <strong style="color: var(--color-ink);">Tudo do Free</strong></li>
+          <li class="body-sm">✓ Histórico ilimitado</li>
+          <li class="body-sm">✓ Export PDF</li>
+          <li class="body-sm">✓ Correlações avançadas</li>
+        </ul>
+        <button class="btn btn-secondary" style="margin-top: auto;">Assinar mensal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PARTE 03 — ADVANCED PATTERNS (post-MVP improvements)
+       ───────────────────────────────────────────────────────────────── -->
+  <div class="container">
+    <div class="lime-divider"></div>
+  </div>
+
+  <section class="container section-band text-center">
+    <span class="eyebrow">PARTE 03</span>
+    <h2 class="display-xl mt-3xl">Advanced <em style="font-style: italic; color: var(--color-primary);">patterns</em>.</h2>
+    <p class="body-lg mt-3xl" style="max-width: 720px; margin-left: auto; margin-right: auto;">
+      Componentes e animações premium 2025-2026. Os 7 patterns abaixo elevam a landing de "boa" pra "marca de mercado".
+    </p>
+  </section>
+
+  <!-- HELIX SVG PATH-DRAW DEMO -->
+  <section class="container section-band">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4xl); align-items: center;">
+      <div class="reveal">
+        <span class="eyebrow">SVG PATH DRAW</span>
+        <h3 class="display-md mt-3xl mb-lg">A hélice se desenha sozinha.</h3>
+        <p class="body">
+          Brand moment do hero — o stroke do DNA se traça em 2.4s usando <code class="code-chip">stroke-dashoffset</code> animado. Cinemático sem ser cliché. Disabled em <code class="code-chip">prefers-reduced-motion</code>.
+        </p>
+        <p class="body mt-3xl"><button onclick="document.querySelectorAll('.helix-svg').forEach(s => { s.classList.remove('drawn'); void s.offsetWidth; s.classList.add('drawn'); })" class="btn btn-ghost">↻ Re-animar</button></p>
+      </div>
+      <div class="reveal">
+        <svg class="helix-svg drawn" viewBox="0 0 240 360" xmlns="http://www.w3.org/2000/svg" aria-label="DNA helix">
+          <!-- DNA helix - 2 strands as sine waves -->
+          <path d="M 60 20 Q 180 80 60 140 Q 180 200 60 260 Q 180 320 60 340" />
+          <path d="M 180 20 Q 60 80 180 140 Q 60 200 180 260 Q 60 320 180 340" />
+          <!-- bridges (nodes between strands) -->
+          <circle cx="120" cy="80"  r="6" />
+          <circle cx="120" cy="140" r="6" />
+          <circle cx="120" cy="200" r="6" />
+          <circle cx="120" cy="260" r="6" />
+          <circle cx="120" cy="320" r="6" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY PIN SECTION DEMO -->
+  <section class="container">
+    <div class="text-center mb-2xl">
+      <span class="eyebrow">STICKY PIN</span>
+      <h2 class="display-lg mt-3xl">Visual fica. Texto morfa.</h2>
+      <p class="body mt-3xl">Role aqui dentro pra ver o efeito — o card à esquerda fica pinned enquanto o texto à direita alterna entre 3 frames.</p>
+    </div>
+    <div class="pin-frame">
+      <div class="pin-sticky">
+        <div class="pin-visual">
+          <div class="card-screenshot">
+            <div class="app-mockup">
+              <div class="app-mockup-header">
+                <div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div>
+                <span class="caption" style="margin-left: 12px;" id="pin-screen-label">bymax bio · dashboard</span>
+              </div>
+              <div class="app-mockup-body">
+                <div class="app-mockup-card">
+                  <span class="app-mockup-label" id="pin-metric-label">PRÓXIMA APLICAÇÃO</span>
+                  <span class="app-mockup-value" id="pin-metric-value">2d 14h</span>
+                </div>
+                <div class="app-mockup-card">
+                  <span class="app-mockup-label">PESO</span>
+                  <span class="app-mockup-value">82.4kg</span>
+                </div>
+                <div class="app-mockup-chart">
+                  <span class="app-mockup-label" id="pin-chart-label">PESO × DOSE</span>
+                  <svg viewBox="0 0 400 80" preserveAspectRatio="none">
+                    <path d="M0,55 Q50,50 100,45 T200,38 T300,30 T400,25" stroke="#A3FF3C" stroke-width="2" fill="none" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pin-text-stack">
+          <div class="pin-text active" data-pin="0">
+            <div class="pin-text-progress"><span class="active"></span><span></span><span></span></div>
+            <span class="eyebrow">FRAME 01</span>
+            <h3 class="display-md mt-3xl mb-lg">Registra em 4 toques.</h3>
+            <p class="body">Medicamento pré-selecionado, dose livre, sítio no boneco 2D, nota opcional. Toast com haptic ao salvar — sem fricção.</p>
+          </div>
+          <div class="pin-text" data-pin="1">
+            <div class="pin-text-progress"><span></span><span class="active"></span><span></span></div>
+            <span class="eyebrow">FRAME 02</span>
+            <h3 class="display-md mt-3xl mb-lg">Correlaciona dose × peso.</h3>
+            <p class="body">Heatmap mostra como cada dose semanal impactou seu peso ao longo de 90 dias. O insight clínico que outros apps não entregam.</p>
+          </div>
+          <div class="pin-text" data-pin="2">
+            <div class="pin-text-progress"><span></span><span></span><span class="active"></span></div>
+            <span class="eyebrow">FRAME 03</span>
+            <h3 class="display-md mt-3xl mb-lg">Exporta pronto pro médico.</h3>
+            <p class="body">PDF formatado com aplicações, peso, efeitos, nutrição. Compartilha via WhatsApp em 1 tap. Sua consulta dura metade do tempo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP SCREEN CAROUSEL DEMO -->
+  <section class="container section-band">
+    <div class="mb-2xl">
+      <span class="eyebrow">CAROUSEL</span>
+      <h2 class="display-lg mt-3xl">5 telas. 5 momentos.</h2>
+    </div>
+    <div class="carousel">
+      <div class="carousel-tabs" role="tablist">
+        <button class="carousel-tab active" data-tab="0">Dashboard</button>
+        <button class="carousel-tab" data-tab="1">Aplicação</button>
+        <button class="carousel-tab" data-tab="2">Progresso</button>
+        <button class="carousel-tab" data-tab="3">Métricas</button>
+        <button class="carousel-tab" data-tab="4">Export</button>
+      </div>
+      <div class="carousel-frame">
+        <div class="carousel-panel active" data-panel="0">
+          <div class="card-screenshot"><div class="app-mockup">
+            <div class="app-mockup-header"><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><span class="caption" style="margin-left: 12px;">dashboard</span></div>
+            <div class="app-mockup-body">
+              <div class="app-mockup-card"><span class="app-mockup-label">PRÓXIMA</span><span class="app-mockup-value">2d 14h</span></div>
+              <div class="app-mockup-card"><span class="app-mockup-label">STREAK</span><span class="app-mockup-value">14d</span></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="carousel-panel" data-panel="1">
+          <div class="card-screenshot"><div class="app-mockup">
+            <div class="app-mockup-header"><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><span class="caption" style="margin-left: 12px;">nova aplicação</span></div>
+            <div class="app-mockup-body">
+              <div class="app-mockup-card"><span class="app-mockup-label">MEDICAMENTO</span><span class="app-mockup-value">Ozempic</span></div>
+              <div class="app-mockup-card"><span class="app-mockup-label">DOSE</span><span class="app-mockup-value">0.5 mg</span></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="carousel-panel" data-panel="2">
+          <div class="card-screenshot"><div class="app-mockup">
+            <div class="app-mockup-header"><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><span class="caption" style="margin-left: 12px;">progresso · 90d</span></div>
+            <div class="app-mockup-body">
+              <div class="app-mockup-chart" style="grid-column: span 2;">
+                <span class="app-mockup-label">PESO × DOSE OVERLAY</span>
+                <svg viewBox="0 0 400 80"><path d="M0,55 Q50,50 100,45 T200,38 T300,30 T400,25" stroke="#A3FF3C" stroke-width="2" fill="none" /><path d="M0,40 L80,42 L160,38 L240,28 L320,22 L400,18" stroke="#C6F36B" stroke-width="1" fill="none" stroke-dasharray="3 3" /></svg>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <div class="carousel-panel" data-panel="3">
+          <div class="card-screenshot"><div class="app-mockup">
+            <div class="app-mockup-header"><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><span class="caption" style="margin-left: 12px;">métricas</span></div>
+            <div class="app-mockup-body">
+              <div class="app-mockup-card"><span class="app-mockup-label">CINTURA</span><span class="app-mockup-value">82cm</span></div>
+              <div class="app-mockup-card"><span class="app-mockup-label">EFEITOS</span><span class="app-mockup-value">2/3</span></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="carousel-panel" data-panel="4">
+          <div class="card-screenshot"><div class="app-mockup">
+            <div class="app-mockup-header"><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><div class="app-mockup-dot"></div><span class="caption" style="margin-left: 12px;">export pdf</span></div>
+            <div class="app-mockup-body">
+              <div class="app-mockup-card" style="grid-column: span 2;"><span class="app-mockup-label">PRONTO PRA COMPARTILHAR</span><span class="app-mockup-value" style="font-size: 18px;">bymax-relatorio-90d.pdf</span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON SLIDER DEMO -->
+  <section class="container section-band">
+    <div class="mb-2xl">
+      <span class="eyebrow">COMPARISON SLIDER</span>
+      <h2 class="display-lg mt-3xl">Arraste pra ver a diferença.</h2>
+      <p class="body mt-3xl">Pattern visual pra progresso (antes/depois de 12 semanas). Drag a alça lime pros lados.</p>
+    </div>
+    <div class="comparison" id="comparison-demo">
+      <div class="comparison-image after">12 semanas</div>
+      <div class="comparison-image before">início</div>
+      <div class="comparison-divider"></div>
+      <div class="comparison-handle">⇆</div>
+      <div class="comparison-label left">ANTES</div>
+      <div class="comparison-label right">DEPOIS</div>
+    </div>
+  </section>
+
+  <!-- VIDEO PLAYER + WAITLIST -->
+  <section class="container section-band">
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-3xl); align-items: start;">
+      <div>
+        <span class="eyebrow">VIDEO PLAYER</span>
+        <h2 class="display-md mt-3xl mb-lg">Demo de 30 segundos.</h2>
+        <p class="body mb-2xl">Player customizado dark com lime accent. Controls aparecem no hover.</p>
+        <div class="video-frame">
+          <div class="video-play">▶</div>
+          <span class="video-meta">00:00 / 00:30</span>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">WAITLIST</span>
+        <h2 class="display-md mt-3xl mb-lg">Avise quando o web app chegar.</h2>
+        <p class="body mb-2xl">Email só pra avisar. Sem spam, sem marketing automation.</p>
+        <form class="waitlist" onsubmit="event.preventDefault(); this.innerHTML = '<span class=\'pill pill-success\'>✓ Adicionado! Avisaremos no lançamento.</span>';">
+          <input type="email" class="input" placeholder="seu@email.com" required />
+          <button type="submit" class="btn btn-primary">Avise-me</button>
+        </form>
+        <p class="waitlist-note">Email usado só pra avisar. Nada de spam.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section class="container section-band">
+    <div class="text-center mb-2xl" style="max-width: 720px; margin-left: auto; margin-right: auto;">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="display-lg mt-3xl">Perguntas frequentes.</h2>
+    </div>
+    <div class="faq-list" style="max-width: 880px; margin: 0 auto;">
+      <details class="faq-item" open>
+        <summary class="faq-summary">Os dados ficam no servidor de vocês?</summary>
+        <div class="faq-body">Não. Bymax Bio é local-first — tudo que você registra fica armazenado no banco SQLite do próprio aparelho. Sem cadastro, sem login, sem sincronia em nuvem. Você pode apagar tudo em Configurações a qualquer momento.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-summary">Preciso de receita médica?</summary>
+        <div class="faq-body">Bymax Bio é uma ferramenta de REGISTRO, não prescreve nem recomenda doses. Use sob orientação do seu médico — o app organiza o que você já está tomando, não substitui consulta.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-summary">Quanto custa?</summary>
+        <div class="faq-body">Grátis pra começar e manter o hábito. Pro Anual em R$ 199 (7 dias grátis) desbloqueia histórico ilimitado, PDF formatado, correlações avançadas e estimador plasmático. Veja a página de pricing.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-summary">Funciona com Ozempic / Wegovy / Mounjaro?</summary>
+        <div class="faq-body">Sim — catálogo nativo com Ozempic®, Wegovy®, Mounjaro®, Zepbound®, Rybelsus®, Saxenda®, Victoza®, Tirzepatida, TRT, BPC-157, TB-500, CJC-1295, Ipamorelin, HGH, B12, D3. Você também pode adicionar medicamentos custom.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-summary">Posso exportar pra mostrar pro meu endócrino?</summary>
+        <div class="faq-body">Sim — relatório PDF formatado com aplicações, peso, medidas, efeitos colaterais, nutrição. Filtros por período (30/90/180 dias ou custom). Compartilha via WhatsApp, email ou AirDrop em 1 tap.</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="lime-divider"></div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PATTERN 12 — CTA BANNER
+       ───────────────────────────────────────────────────────────────── -->
+  <section class="container section-band">
+    <div class="card-cta reveal">
+      <div>
+        <h2 class="display-md mb-md">Pronto pra organizar seu protocolo?</h2>
+        <p class="body">Baixe grátis. Sem cadastro. Sem email.</p>
+      </div>
+      <a href="#" class="btn btn-primary btn-primary-lg">Baixar agora</a>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       PATTERN 13 — FOOTER
+       ───────────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../../../src/assets/images/source/bymax-bio-logo-transparent.png" alt="Bymax Bio" />
+            <span class="footer-brand-name">Bymax Bio</span>
+          </div>
+          <p class="body-sm" style="max-width: 320px;">
+            Tracker de peptídeos, hormônios e injetáveis. Local-first, privacidade radical, pronto pra consulta médica.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Produto</h4>
+          <ul>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacidade</a></li>
+            <li><a href="#">Termos</a></li>
+            <li><a href="#">Disclaimer médico</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Social</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/bymax.bio/">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@bymax.bio">TikTok</a></li>
+            <li><a href="https://x.com/bymaxbio">X.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Bymax · bymax.bio</span>
+        <span>Made with care. Not generic.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─────────────────────────────────────────────────────────────────
+       VANILLA JS — scroll reveal + counter animate
+       (No framework. Drop into Next.js + Framer Motion later.)
+       ───────────────────────────────────────────────────────────────── -->
+  <script>
+    // Scroll reveal — IntersectionObserver on .reveal elements
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Counter animate — bump from 0 to data-count-to over 1.5s when in view
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.countTo, 10) || 0;
+        const duration = 1500;
+        const start = performance.now();
+        const isPercent = el.textContent.includes('%') || target === 100;
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+          const current = Math.floor(eased * target);
+          el.textContent = isPercent && target === 100 ? `${current}%` : current.toLocaleString('pt-BR');
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('[data-count-to]').forEach((el) => counterObserver.observe(el));
+
+    // Smooth-scroll behavior is handled via CSS `scroll-behavior: smooth` on html.
+    // Lenis would replace this in the actual Next.js implementation for premium feel.
+
+    // ─────────────────────────────────────────────────────────────────
+    // SPOTLIGHT CURSOR — radial gradient following mouse on .spotlight
+    // ─────────────────────────────────────────────────────────────────
+    const supportsHover = window.matchMedia('(hover: hover)').matches;
+    const noReducedMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (supportsHover && noReducedMotion) {
+      document.querySelectorAll('.spotlight').forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          el.style.setProperty('--cursor-x', `${x}%`);
+          el.style.setProperty('--cursor-y', `${y}%`);
+        });
+      });
+    }
+
+    // ─────────────────────────────────────────────────────────────────
+    // TEXT REVEAL MASK — line-by-line on hero headline
+    // ─────────────────────────────────────────────────────────────────
+    const lineObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          lineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.reveal-line').forEach((el) => lineObserver.observe(el));
+
+    // ─────────────────────────────────────────────────────────────────
+    // HELIX SVG DRAW — re-trigger on scroll into view
+    // ─────────────────────────────────────────────────────────────────
+    const helixObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          // Force re-animation by removing and re-adding the class
+          entry.target.classList.remove('drawn');
+          void entry.target.offsetWidth;
+          entry.target.classList.add('drawn');
+        }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.helix-svg').forEach((el) => helixObserver.observe(el));
+
+    // ─────────────────────────────────────────────────────────────────
+    // STICKY PIN SECTION — scroll progress drives active frame
+    // ─────────────────────────────────────────────────────────────────
+    document.querySelectorAll('.pin-frame').forEach((frame) => {
+      const texts = frame.querySelectorAll('.pin-text');
+      const screenLabel = document.getElementById('pin-screen-label');
+      const metricLabel = document.getElementById('pin-metric-label');
+      const metricValue = document.getElementById('pin-metric-value');
+      const chartLabel = document.getElementById('pin-chart-label');
+      const labels = [
+        { screen: 'bymax bio · dashboard', metric: 'PRÓXIMA APLICAÇÃO', value: '2d 14h', chart: 'PESO × DOSE' },
+        { screen: 'bymax bio · correlação', metric: 'DOSE ATUAL', value: '0.5 mg', chart: 'CORRELAÇÃO' },
+        { screen: 'bymax bio · export', metric: 'RELATÓRIO',  value: '90 dias',  chart: 'PRONTO PRA MÉDICO' },
+      ];
+
+      let lastIdx = -1;
+      function onScroll() {
+        const rect = frame.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // Progress 0 -> 1 across the frame
+        const start = rect.top;
+        const total = rect.height - vh;
+        const progress = Math.max(0, Math.min(1, -start / total));
+        const idx = Math.min(2, Math.floor(progress * 3));
+
+        if (idx !== lastIdx) {
+          texts.forEach((t) => t.classList.remove('active'));
+          texts[idx]?.classList.add('active');
+          if (screenLabel && labels[idx]) {
+            screenLabel.textContent = labels[idx].screen;
+            metricLabel.textContent = labels[idx].metric;
+            metricValue.textContent = labels[idx].value;
+            chartLabel.textContent = labels[idx].chart;
+          }
+          lastIdx = idx;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    });
+
+    // ─────────────────────────────────────────────────────────────────
+    // CAROUSEL TABS — click to switch panel
+    // ─────────────────────────────────────────────────────────────────
+    document.querySelectorAll('.carousel').forEach((carousel) => {
+      const tabs = carousel.querySelectorAll('.carousel-tab');
+      const panels = carousel.querySelectorAll('.carousel-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = tab.dataset.tab;
+          tabs.forEach((t) => t.classList.remove('active'));
+          panels.forEach((p) => p.classList.remove('active'));
+          tab.classList.add('active');
+          carousel.querySelector(`.carousel-panel[data-panel="${idx}"]`)?.classList.add('active');
+        });
+      });
+    });
+
+    // ─────────────────────────────────────────────────────────────────
+    // COMPARISON SLIDER — drag handle to reveal before/after
+    // ─────────────────────────────────────────────────────────────────
+    document.querySelectorAll('.comparison').forEach((slider) => {
+      let dragging = false;
+
+      function update(clientX) {
+        const rect = slider.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(100, ((rect.right - clientX) / rect.width) * 100));
+        slider.style.setProperty('--comparison-x', `${pct}%`);
+      }
+
+      slider.addEventListener('mousedown', (e) => { dragging = true; update(e.clientX); });
+      window.addEventListener('mousemove', (e) => { if (dragging) update(e.clientX); });
+      window.addEventListener('mouseup',   () => { dragging = false; });
+
+      slider.addEventListener('touchstart', (e) => { dragging = true; update(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchmove',  (e) => { if (dragging) update(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend',   () => { dragging = false; });
+
+      // Initialize centered
+      slider.style.setProperty('--comparison-x', '50%');
+    });
+  </script>
+</body>
+</html>

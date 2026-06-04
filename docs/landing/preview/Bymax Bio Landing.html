@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bymax Bio — Seu protocolo, em tempo real.</title>
+  <meta name="description" content="Tracker privacy-first para GLP-1, peptídeos, TRT e vitaminas injetáveis. Registre cada aplicação, veja o nível do medicamento na sua corrente e exporte um relatório pronto pro médico. 100% no seu aparelho — sem cadastro." />
+  <meta name="theme-color" content="#08070D" />
+  <meta property="og:title" content="Bymax Bio — Seu protocolo, em tempo real." />
+  <meta property="og:description" content="O único tracker que acompanha todo o seu protocolo — não só a caneta. Privacidade radical, 100% no aparelho." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="nav-brand">
+      <img src="assets/logo-helix-cut.png" alt="Bymax Bio" />
+      <span>Bymax Bio</span>
+    </a>
+    <div class="nav-links">
+      <a href="#recursos">Recursos</a>
+      <a href="#nivel">Nível na corrente</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#precos">Preços</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <span class="nav-lang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 16 0 18M12 3c-2.5 2.5-2.5 16 0 18"/></svg>
+        PT
+      </span>
+      <a href="#precos" class="btn btn-primary">Baixar grátis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero spotlight" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill-eyebrow">GLP-1 · Peptídeos · TRT · Vitaminas</span>
+      <h1 class="hero-headline display-xxl">Seu protocolo,<br><span class="serif-em">em tempo real.</span></h1>
+      <p class="hero-sub subhead">Registre cada aplicação, veja o nível do medicamento na sua corrente e exporte um relatório pronto pro seu médico. 100% no seu aparelho — sem cadastro.</p>
+      <div class="hero-cta">
+        <a href="#precos" class="btn btn-primary btn-lg">Baixar grátis</a>
+        <a href="#recursos" class="btn btn-secondary btn-lg">Ver o app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Grátis</span>
+        <span class="dot"></span>
+        <span class="t">iOS + Android</span>
+        <span class="dot"></span>
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Sem login</span>
+        <span class="dot"></span>
+        <span class="t">3 idiomas</span>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <!-- DNA helix logo backdrop -->
+      <div class="hero-helix" aria-hidden="true">
+        <img src="assets/logo-helix-crop.png" alt="" class="helix-logo" />
+      </div>
+
+      <!-- fan of 3 phones (real app screens) -->
+      <div class="phone phone-left"><img src="assets/screen-progress.png" alt="Tela de progresso do Bymax Bio" loading="lazy" /></div>
+      <div class="phone phone-right"><img src="assets/screen-register.png" alt="Tela de registro de aplicação do Bymax Bio" loading="lazy" /></div>
+      <div class="phone phone-center"><img src="assets/screen-home.png" alt="Dashboard do Bymax Bio" /></div>
+
+      <!-- glass HUD cards -->
+      <div class="hud hud-1 reveal reveal-d1">
+        <span class="hud-label">Próxima dose</span>
+        <span class="hud-value">11h <small>54min</small></span>
+      </div>
+      <div class="hud hud-2 reveal reveal-d2">
+        <span class="hud-label">Nível estimado</span>
+        <span class="hud-value">11,7<small>mg</small></span>
+      </div>
+      <div class="hud hud-3 reveal reveal-d3">
+        <span class="hud-label">Adesão · 90d</span>
+        <span class="hud-value">86<small>%</small></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ MARQUEE ═══ -->
+<section class="marquee" aria-label="Funciona com todo protocolo">
+  <div class="marquee-track">
+    <span class="marquee-item">Ozempic®</span><span class="marquee-item">Wegovy®</span><span class="marquee-item">Mounjaro®</span><span class="marquee-item">Zepbound®</span><span class="marquee-item">Rybelsus®</span><span class="marquee-item">Saxenda®</span><span class="marquee-item">BPC-157</span><span class="marquee-item">TB-500</span><span class="marquee-item">CJC-1295</span><span class="marquee-item">Ipamorelin</span><span class="marquee-item">Testosterona</span><span class="marquee-item">B12</span><span class="marquee-item">D3</span>
+    <span class="marquee-item">Ozempic®</span><span class="marquee-item">Wegovy®</span><span class="marquee-item">Mounjaro®</span><span class="marquee-item">Zepbound®</span><span class="marquee-item">Rybelsus®</span><span class="marquee-item">Saxenda®</span><span class="marquee-item">BPC-157</span><span class="marquee-item">TB-500</span><span class="marquee-item">CJC-1295</span><span class="marquee-item">Ipamorelin</span><span class="marquee-item">Testosterona</span><span class="marquee-item">B12</span><span class="marquee-item">D3</span>
+  </div>
+</section>
+
+<!-- ═══ PROBLEM / AGITATION ═══ -->
+<section class="section" id="recursos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Por que um tracker de verdade</span>
+      <h2 class="display-lg">Gerenciar um protocolo é mais difícil do que parece.</h2>
+      <p class="body-lg">Caneta, peptídeo, hormônio ou vitamina — a parte difícil nunca é a aplicação. É tudo o que acontece em volta dela.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="card reveal">
+        <span class="card-num">01</span>
+        <h3 class="card-title">O timing da dose</h3>
+        <p class="body-sm">Quando aplicar, o que muda se atrasar um dia, e quando o efeito começa a enfraquecer. Difícil de sentir, fácil de medir.</p>
+      </div>
+      <div class="card reveal reveal-d1">
+        <span class="card-num">02</span>
+        <h3 class="card-title">Efeitos que ninguém avisou</h3>
+        <p class="body-sm">Náusea, fadiga, constipação. Registrar a severidade ao longo das semanas mostra o padrão antes de virar problema.</p>
+      </div>
+      <div class="card reveal reveal-d2">
+        <span class="card-num">03</span>
+        <h3 class="card-title">Perder músculo junto com o peso</h3>
+        <p class="body-sm">A balança cai, mas nem todo quilo é gordura. Acompanhar medidas e bem-estar dá o quadro completo.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card-num">04</span>
+        <h3 class="card-title">A rotação de sítio</h3>
+        <p class="body-sm">Aplicar sempre no mesmo lugar machuca. Um mapa 2D do corpo lembra onde foi a última — e sugere a próxima.</p>
+      </div>
+      <div class="card reveal reveal-d1">
+        <span class="card-num">05</span>
+        <h3 class="card-title">Dados espalhados</h3>
+        <p class="body-sm">Planilhas, prints, apps que vendem sua informação de saúde. Seu protocolo merece um lugar só — e privado.</p>
+      </div>
+      <div class="card card-emph reveal reveal-d2" style="display:flex;align-items:center;">
+        <p class="problem-bridge" style="margin:0;">O Bymax resolve cada um — no seu aparelho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="lime-divider reveal"></div></div>
+
+<!-- ═══ PHARMACOKINETIC STICKY-PIN ═══ -->
+<section class="pin" id="nivel">
+    <div class="pin-sticky">
+      <div class="pin-visual">
+        <div class="pk-card">
+          <div class="pk-head">
+            <div>
+              <div class="pk-gauge-label">Nível estimado · Retatrutida</div>
+              <div class="pk-gauge-value">11,7<small> mg</small></div>
+            </div>
+            <span class="pill pill-success">No pico</span>
+          </div>
+          <svg class="pk-chart-svg" viewBox="0 0 460 240" width="100%" preserveAspectRatio="xMidYMid meet" aria-label="Curva de concentração estimada na corrente">
+            <!-- grid -->
+            <line class="pk-grid" x1="20" y1="40" x2="440" y2="40"/>
+            <line class="pk-grid" x1="20" y1="90" x2="440" y2="90"/>
+            <line class="pk-grid" x1="20" y1="140" x2="440" y2="140"/>
+            <line class="pk-grid" x1="20" y1="190" x2="440" y2="190"/>
+            <!-- confidence band -->
+            <path class="pk-band" d="M20 175 L70 150 L120 95 L170 70 L220 58 Q235 56 250 62 L250 96 Q235 88 220 92 L170 104 L120 128 L70 172 L20 192 Z"/>
+            <!-- real line (solid, draws) -->
+            <path class="pk-line draw-line" d="M20 184 L70 161 L120 112 L170 87 L220 64 Q235 60 250 79"/>
+            <!-- projected decay (dashed) -->
+            <path class="pk-proj" d="M250 79 Q300 110 340 140 T440 178"/>
+            <!-- now marker -->
+            <line class="pk-now" x1="250" y1="30" x2="250" y2="200"/>
+            <circle class="pk-dot" cx="250" cy="79" r="5"/>
+            <text class="pk-axis" x="248" y="216" text-anchor="middle">Hoje</text>
+            <text class="pk-axis" x="20" y="216">Dose</text>
+            <text class="pk-axis" x="440" y="216" text-anchor="end">Próxima</text>
+          </svg>
+          <div class="pk-legend">
+            <span><i></i>Medido</span>
+            <span><i class="dashed"></i>Projeção</span>
+            <span><i class="band"></i>Margem</span>
+          </div>
+        </div>
+      </div>
+      <div class="pin-text-stack">
+        <span class="eyebrow">Inteligência farmacocinética</span>
+        <div class="pin-frame">
+          <div class="pin-text active">
+            <span class="frame-num">01 / 03</span>
+            <h2 class="display-md">Sobe, atinge o pico, decai.</h2>
+            <p class="body-lg">O Bymax estima a concentração do medicamento na sua corrente a partir das suas aplicações — e desenha a curva inteira, dose após dose.</p>
+          </div>
+          <div class="pin-text">
+            <span class="frame-num">02 / 03</span>
+            <h2 class="display-md">Saiba quando o efeito cai.</h2>
+            <p class="body-lg">A projeção tracejada mostra o decaimento até a próxima dose. Sem adivinhação — você vê exatamente onde está na curva.</p>
+          </div>
+          <div class="pin-text">
+            <span class="frame-num">03 / 03</span>
+            <h2 class="display-md">Antecipe o melhor momento.</h2>
+            <p class="body-lg">Entenda por que a fome volta antes da próxima aplicação — e converse com seu médico sobre timing com dados, não palpites.</p>
+          </div>
+        </div>
+        <div class="pin-progress"><span class="active"></span><span></span><span></span></div>
+      </div>
+    </div>
+</section>
+
+<!-- ═══ REGISTER IN 4 TAPS + 2D DOLL ═══ -->
+<section class="section">
+  <div class="container grid-2" style="align-items:center;gap:var(--space-5xl);">
+    <div class="reveal">
+      <span class="eyebrow" style="display:block;margin-bottom:var(--space-lg);">Registro sem fricção</span>
+      <h2 class="display-lg" style="margin-bottom:var(--space-lg);">Registre uma aplicação<br>em 4 toques.</h2>
+      <p class="body-lg" style="margin-bottom:var(--space-xl);">Medicamento, dose, data e hora, e o sítio no corpo. Um boneco 2D mostra onde você aplicou da última vez e sugere a rotação inteligente — frente ou costas, braço ou coxa.</p>
+      <ul class="price-features" style="margin-bottom:var(--space-xl);">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Atalhos: <span style="color:var(--color-ink)">Agora · 3h atrás · Ontem</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Reuse a última dose com um toque</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Mapa 2D de sítio com rotação sugerida</li>
+      </ul>
+    </div>
+    <div class="hero-stage reveal reveal-d1" style="height:600px;">
+      <div class="phone phone-center" style="position:relative;transform:none;width:262px;"><img src="assets/screen-register.png" alt="Registrar aplicação — boneco 2D de sítio de injeção" loading="lazy" /></div>
+      <div class="hud" style="top:8%;left:-4%;">
+        <span class="hud-label">Lembrete</span>
+        <span class="hud-value" style="font-size:17px;">Hora da aplicação</span>
+      </div>
+      <div class="hud" style="bottom:12%;right:-4%;">
+        <span class="hud-label">Lembrete</span>
+        <span class="hud-value" style="font-size:17px;">Pese-se hoje</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADHERENCE AS EVIDENCE ═══ -->
+<section class="section">
+  <div class="container grid-2" style="align-items:center;gap:var(--space-5xl);">
+    <div class="reveal screenshot-card" style="padding:var(--space-2xl);background:var(--color-surface-1);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);">
+        <h3 class="card-title" style="font-family:var(--font-display);font-size:26px;font-weight:400;white-space:nowrap;">Adesão diária</h3>
+        <span class="mono" style="color:var(--color-primary);white-space:nowrap;">▲ 12%</span>
+      </div>
+      <div class="heatmap" id="heatmap"></div>
+      <div class="heatmap-legend">Menos
+        <i style="background:var(--color-surface-2)"></i>
+        <i style="background:rgba(163,255,60,0.2)"></i>
+        <i style="background:rgba(163,255,60,0.42)"></i>
+        <i style="background:rgba(163,255,60,0.68)"></i>
+        <i style="background:var(--color-primary)"></i>
+      Mais</div>
+    </div>
+    <div class="reveal reveal-d1">
+      <span class="eyebrow" style="display:block;margin-bottom:var(--space-lg);">Consistência vira evidência</span>
+      <h2 class="display-lg" style="margin-bottom:var(--space-lg);">90 dias de protocolo, em um relance.</h2>
+      <p class="body-lg" style="margin-bottom:var(--space-2xl);">Cada célula acende quando você registra. O heatmap transforma sua disciplina em um padrão visível — e em prova objetiva pra levar ao consultório.</p>
+      <div class="metrics-row">
+        <div class="metric">
+          <span class="mono-counter" data-count="86" data-suffix="%">0%</span>
+          <span class="caption">Adesão média · últimos 90 dias</span>
+        </div>
+        <div class="metric">
+          <span class="mono-counter" data-count="78" data-decimals="0" data-suffix=" dias">0</span>
+          <span class="caption">Registrados sem falhar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="lime-divider reveal"></div></div>
+
+<!-- ═══ PDF FOR DOCTOR ═══ -->
+<section class="section">
+  <div class="container grid-2" style="align-items:center;gap:var(--space-5xl);">
+    <div class="reveal">
+      <span class="eyebrow" style="display:block;margin-bottom:var(--space-lg);">Pronto pra consulta</span>
+      <h2 class="display-lg" style="margin-bottom:var(--space-lg);">Um relatório pronto pro seu médico.</h2>
+      <p class="body-lg" style="margin-bottom:var(--space-xl);">Exporte tudo — aplicações, peso, medidas e efeitos — em um PDF limpo ou em CSV. Sem fricção, sem paywall escondendo seus próprios dados.</p>
+      <ul class="price-features" style="margin-bottom:var(--space-xl);">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> PDF formatado + 5 arquivos CSV</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Filtro por período: 30 / 90 / 180 dias</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Compartilhe por WhatsApp, e-mail ou AirDrop</li>
+      </ul>
+      <span class="pill pill-tag" style="font-family:var(--font-mono);">Bymax Bio registra, não prescreve.</span>
+    </div>
+    <div class="reveal reveal-d1" style="padding:var(--space-lg);">
+      <div class="pdf-mock">
+        <div class="pdf-head">
+          <div class="pdf-title">Relatório de protocolo</div>
+          <div class="pdf-meta">BYMAX BIO<br>01 mar – 30 mai 2026<br>Gerado no aparelho</div>
+        </div>
+        <div class="pdf-row"><span class="k">Medicamento</span><span class="v">Retatrutida</span></div>
+        <div class="pdf-row"><span class="k">Aplicações</span><span class="v">12</span></div>
+        <div class="pdf-row"><span class="k">Adesão</span><span class="v">86%</span></div>
+        <div class="pdf-row"><span class="k">Variação de peso</span><span class="v">−2,2 kg</span></div>
+        <div class="pdf-section-label">Peso · últimos 90 dias</div>
+        <div class="pdf-bars">
+          <span style="height:88%"></span><span style="height:80%"></span><span style="height:72%"></span><span style="height:66%"></span><span style="height:58%"></span><span style="height:52%"></span><span class="hi" style="height:44%"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAROUSEL — TUDO NUM LUGAR ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tudo num lugar</span>
+      <h2 class="display-lg">Uma volta pelo app.</h2>
+    </div>
+    <div class="reveal" data-carousel>
+      <div class="carousel-tabs">
+        <button class="carousel-tab active">Dashboard</button>
+        <button class="carousel-tab">Aplicação</button>
+        <button class="carousel-tab">Progresso</button>
+        <button class="carousel-tab">Métricas</button>
+        <button class="carousel-tab">Catálogo</button>
+      </div>
+      <div class="carousel-stage">
+        <div class="carousel-phone">
+          <img class="active" src="assets/screen-home.png" alt="Dashboard" />
+          <img src="assets/screen-register.png" alt="Aplicação" />
+          <img src="assets/screen-progress.png" alt="Progresso" />
+          <img src="assets/screen-metrics.png" alt="Métricas" />
+          <img src="assets/screen-settings.png" alt="Catálogo de medicamentos" />
+        </div>
+        <div class="carousel-caption">
+          <div class="carousel-panel-text active">
+            <span class="frame-num">Dashboard</span>
+            <h3 class="display-md" style="margin-bottom:var(--space-md);">Veja o próximo passo do seu dia.</h3>
+            <p class="body-lg">Próxima dose com countdown, resumo da semana, peso e efeitos — e o botão de registrar sempre à mão.</p>
+          </div>
+          <div class="carousel-panel-text">
+            <span class="frame-num">Aplicação</span>
+            <h3 class="display-md" style="margin-bottom:var(--space-md);">Registre a aplicação e o sítio.</h3>
+            <p class="body-lg">Quatro toques e um boneco 2D para rotacionar o local de injeção com inteligência.</p>
+          </div>
+          <div class="carousel-panel-text">
+            <span class="frame-num">Progresso</span>
+            <h3 class="display-md" style="margin-bottom:var(--space-md);">Acompanhe o peso e as medidas.</h3>
+            <p class="body-lg">Heatmap de adesão, curva de peso e cintura, quadril, peito e braço — tudo correlacionado.</p>
+          </div>
+          <div class="carousel-panel-text">
+            <span class="frame-num">Métricas</span>
+            <h3 class="display-md" style="margin-bottom:var(--space-md);">Monitore efeitos e bem-estar.</h3>
+            <p class="body-lg">Peso, medidas, efeitos colaterais (1–5), nutrição e ciclo — um menu radial para registrar em segundos.</p>
+          </div>
+          <div class="carousel-panel-text">
+            <span class="frame-num">Catálogo</span>
+            <h3 class="display-md" style="margin-bottom:var(--space-md);">Não é só GLP-1.</h3>
+            <p class="body-lg">21 medicamentos curados — peptídeos, hormônios e injetáveis — além dos seus customizados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRIVACY ═══ -->
+<section class="section" id="privacidade">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Privacidade por padrão</span>
+      <h2 class="display-lg">Seus dados nunca saem do seu aparelho.</h2>
+      <p class="body-lg">Outros apps falam de privacidade. O Bymax é o mais extremo da categoria: não existe conta pra criar.</p>
+    </div>
+    <div class="grid-3" style="margin-bottom:var(--space-2xl);">
+      <div class="card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3 class="card-title">Sem cadastro, sem login</h3>
+        <p class="body-sm">Nenhum e-mail, nenhuma senha, nenhum servidor. Você abre o app e começa.</p>
+      </div>
+      <div class="card reveal reveal-d1">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></div>
+        <h3 class="card-title">100% local</h3>
+        <p class="body-sm">Tudo guardado no aparelho, em banco local. Funciona offline e nada é enviado.</p>
+      </div>
+      <div class="card reveal reveal-d2">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></div>
+        <h3 class="card-title">Apague tudo quando quiser</h3>
+        <p class="body-sm">Seus dados são seus. Um toque limpa tudo, sem pedir permissão a ninguém.</p>
+      </div>
+    </div>
+    <div class="reveal" style="background:var(--color-surface-1);border:1px solid var(--color-hairline);border-radius:var(--radius-lg);padding:var(--space-xl);">
+      <span class="caption" style="font-family:var(--font-mono);letter-spacing:1.5px;text-transform:uppercase;">Onboarding · sem tela de “criar conta”</span>
+      <div class="privacy-flow">
+        <div class="privacy-step"><span class="num">01</span><div class="lbl">Boas-vindas</div></div>
+        <span class="privacy-arrow">→</span>
+        <div class="privacy-step"><span class="num">02</span><div class="lbl">Idioma</div></div>
+        <span class="privacy-arrow">→</span>
+        <div class="privacy-step"><span class="num">03</span><div class="lbl">Como funciona</div></div>
+        <span class="privacy-arrow">→</span>
+        <div class="privacy-step"><span class="num">04</span><div class="lbl">1º medicamento</div></div>
+        <span class="privacy-arrow">→</span>
+        <div class="privacy-step" style="border-color:var(--color-primary-faint);background:var(--color-surface-2);"><span class="num">05</span><div class="lbl">Pronto</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="lime-divider reveal"></div></div>
+
+<!-- ═══ COMPARISON ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Onde o Bymax é diferente</span>
+      <h2 class="display-lg">O que nenhum outro tracker junta.</h2>
+    </div>
+    <div class="compare-wrap reveal">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Recurso</th>
+            <th class="us">Bymax Bio</th>
+            <th class="them">Outros trackers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="feat">Multi-protocolo (GLP-1 + peptídeos + TRT + vitaminas)</td><td class="us"><svg class="ico-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></td><td class="them">Só GLP-1</td></tr>
+          <tr><td class="feat">Nível do medicamento na corrente</td><td class="us"><svg class="ico-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></td><td class="them">Às vezes (pago)</td></tr>
+          <tr><td class="feat">Sem cadastro · 100% no aparelho</td><td class="us"><svg class="ico-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></td><td class="them"><svg class="ico-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg></td></tr>
+          <tr><td class="feat">PDF/CSV pronto pro médico, sem paywall</td><td class="us"><svg class="ico-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></td><td class="them">Geralmente pago</td></tr>
+          <tr><td class="feat">Mapa 2D de sítio de injeção</td><td class="us"><svg class="ico-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></td><td class="them"><svg class="ico-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg></td></tr>
+          <tr><td class="feat">Português nativo (não tradução automática)</td><td class="us"><svg class="ico-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></td><td class="them">Raro</td></tr>
+          <tr><td class="feat">Premium</td><td class="us"><span class="price-us">R$ 14,90<small style="font-size:13px;color:var(--color-mute)">/mês</small></span></td><td class="them">R$ 30–60/mês</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EARLY ACCESS / SOCIAL ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Os primeiros a testar</span>
+      <h2 class="display-lg">Entre antes do lançamento.</h2>
+      <p class="body-lg">O Bymax Bio está em pré-lançamento. Quem entra agora ajuda a moldar o app — e mantém o Premium grátis para sempre.</p>
+    </div>
+    <div class="grid-3" style="margin-bottom:var(--space-xl);">
+      <div class="card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 14.8 2 10.4h7.6z"/></svg></div>
+        <h3 class="card-title">Premium grátis pra sempre</h3>
+        <p class="body-sm">Early adopters mantêm acesso completo sem pagar nada, mesmo depois do paywall entrar.</p>
+      </div>
+      <div class="card reveal reveal-d1">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3 class="card-title">Voz direta no roadmap</h3>
+        <p class="body-sm">Suas sugestões viram features. Construímos o tracker com quem realmente usa um protocolo.</p>
+      </div>
+      <div class="card reveal reveal-d2">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H7l-3 3z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3 class="card-title">Suporte de gente de verdade</h3>
+        <p class="body-sm">Fala direto com quem faz o app. Sem bot, sem fila — só ajuda honesta.</p>
+      </div>
+    </div>
+    <div class="testimonial-cta reveal">
+      <div>
+        <h3 class="card-title" style="margin-bottom:4px;">Avise-me no lançamento</h3>
+        <p class="caption">Email usado só pra avisar. Nada de spam.</p>
+      </div>
+      <form class="waitlist" data-waitlist>
+        <input class="input" type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required />
+        <button class="btn btn-primary" type="submit">Avise-me</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="lime-divider reveal"></div></div>
+
+<!-- ═══ PRICING ═══ -->
+<section class="section" id="precos">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Preço transparente</span>
+      <h2 class="display-lg">O premium mais acessível da categoria.</h2>
+      <p class="body-lg">A maioria esconde o preço. A gente mostra: a partir de R$ 14,90/mês. E pra quem entra agora, é grátis.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <span class="price-tier">Grátis</span>
+        <div class="price-amount">R$ 0<small> /sempre</small></div>
+        <p class="price-note">Tudo o que importa pra começar.</p>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Registro de aplicações e lembretes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Nível do medicamento na corrente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Heatmap de adesão e peso</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Exportação básica</li>
+        </ul>
+        <a href="#" class="btn btn-secondary">Baixar grátis</a>
+      </div>
+      <div class="price-card featured reveal reveal-d1">
+        <span class="price-tier">Premium</span>
+        <div class="price-amount">R$ 0<small> <s style="color:var(--color-subtle)">R$ 14,90</s>/mês</small></div>
+        <p class="price-note">Grátis para early adopters — pra sempre.</p>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Tudo do Grátis, e mais:</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Multi-protocolo ilimitado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Correlações dose × efeito × bem-estar</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> PDF/CSV completo + temas</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Garantir acesso grátis</a>
+      </div>
+      <div class="price-card reveal reveal-d2">
+        <span class="price-tier">Premium Anual</span>
+        <div class="price-amount">R$ 89,90<small> /ano</small></div>
+        <p class="price-note">Economize 50% — para depois do lançamento.</p>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Todos os recursos Premium</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Equivale a R$ 7,49/mês</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Sem trial-bait, cancele quando quiser</li>
+        </ul>
+        <a href="#" class="btn btn-secondary">Ver no lançamento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2 class="display-lg">Tudo o que você precisa saber.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal" open>
+        <summary class="faq-summary">O Bymax Bio é grátis mesmo?</summary>
+        <div class="faq-body">Sim. O registro de aplicações, lembretes, nível na corrente, heatmap de adesão e exportação básica são grátis para sempre. O Premium adiciona multi-protocolo ilimitado, correlações avançadas e export completo — e é grátis para quem entra na fase de early adopter.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-summary">Quais medicamentos ele acompanha?</summary>
+        <div class="faq-body">GLP-1 (Ozempic®, Wegovy®, Mounjaro®, Zepbound®, Rybelsus®, Saxenda® e compostos), peptídeos (BPC-157, TB-500, CJC-1295, Ipamorelin), hormônios (testosterona/TRT, HGH) e vitaminas injetáveis (B12, D3). São 21 medicamentos curados, e você pode adicionar os seus.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-summary">Meus dados ficam em segurança?</summary>
+        <div class="faq-body">Seus dados nunca saem do aparelho. Não há cadastro, login nem servidor — tudo é guardado localmente. O app funciona offline e você pode apagar tudo a qualquer momento.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-summary">O Bymax dá conselho médico?</summary>
+        <div class="faq-body">Não. Bymax Bio registra, não prescreve. Ele organiza seus dados e os apresenta de forma clara — inclusive em PDF pro seu médico — mas qualquer decisão sobre dose ou tratamento é entre você e um profissional de saúde.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-summary">Como funciona o nível do medicamento na corrente?</summary>
+        <div class="faq-body">A partir das suas aplicações e da meia-vida estimada de cada medicamento, o app desenha a curva de concentração: a linha sólida é o que foi medido, a faixa é a margem de estimativa e a projeção tracejada mostra o decaimento até a próxima dose. É uma estimativa para entender seu padrão — não um exame de sangue.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-summary">Funciona em iPhone e Android?</summary>
+        <div class="faq-body">Sim, em ambos. E a interface é nativa em português, inglês e espanhol — com copy curada por idioma, não tradução automática.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-summary">Posso exportar para levar ao consultório?</summary>
+        <div class="faq-body">Sim. Exporte um relatório PDF formatado e arquivos CSV, filtrados por 30, 90 ou 180 dias, e compartilhe por WhatsApp, e-mail ou AirDrop em segundos.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLOSING CTA ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2 class="display-md">Comece seu protocolo hoje.</h2>
+      <a href="#precos" class="btn btn-primary btn-lg">Baixar grátis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <img src="assets/logo-helix-cut.png" alt="Bymax Bio" />
+          <span class="footer-brand-name">Bymax Bio</span>
+        </div>
+        <p class="body-sm" style="max-width:280px;">Seu protocolo, em tempo real. Tracker privacy-first para GLP-1, peptídeos, TRT e vitaminas injetáveis.</p>
+        <div style="margin-top:var(--space-lg);"><span class="live-card">Em pré-lançamento</span></div>
+      </div>
+      <div class="footer-col">
+        <h4>Trackers</h4>
+        <ul>
+          <li><a href="#">Tracker de Ozempic</a></li>
+          <li><a href="#">Tracker de Wegovy</a></li>
+          <li><a href="#">Tracker de Mounjaro</a></li>
+          <li><a href="#">Tracker de Zepbound</a></li>
+          <li><a href="#">Tracker de Peptídeos</a></li>
+          <li><a href="#">Tracker de TRT</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <ul>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#nivel">Nível na corrente</a></li>
+          <li><a href="#privacidade">Privacidade</a></li>
+          <li><a href="#precos">Preços</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ferramentas</h4>
+        <ul>
+          <li><a href="#">Calculadora de reconstituição</a></li>
+          <li><a href="#">Plotter de nível</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal/privacidade.html">Privacidade</a></li>
+          <li><a href="legal/termos.html">Termos</a></li>
+          <li><a href="legal/disclaimer.html">Aviso Médico</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Bymax Bio registra, não prescreve. O app é uma ferramenta de organização pessoal e não substitui aconselhamento, diagnóstico ou tratamento médico. Marcas como Ozempic®, Wegovy®, Mounjaro® e Zepbound® pertencem aos seus respectivos detentores e são citadas apenas para fins de compatibilidade.</p>
+    <div class="footer-bottom">
+      <span>© 2026 Bymax Bio</span>
+      <span>Feito com privacidade no Brasil · pt · en · es</span>
+    </div>
+  </div>
+</footer>
+
+<!-- mobile sticky CTA -->
+<div class="sticky-cta">
+  <span class="sc-label">Seu protocolo, em tempo real.</span>
+  <a href="#precos" class="btn btn-primary">Baixar grátis</a>
+</div>
+
+<script src="landing.js"></script>
+<script>
+  /* build adherence heatmap cells (15 cols × 6 rows = 90 days) */
+  (function () {
+    var hm = document.getElementById('heatmap');
+    if (!hm) return;
+    var pattern = [0,2,3,4,1,0,3,4,2,3,4,4,1,2,3, 4,3,2,0,4,3,4,2,1,3,4,4,2,3,4, 2,4,3,4,1,0,3,4,4,2,3,1,4,3,4, 3,2,4,4,3,4,2,1,3,4,0,2,4,3,4, 4,3,2,4,4,1,3,4,2,3,4,4,3,0,2, 3,4,4,2,3,4,4,1,2,4,3,4,2,3,4];
+    for (var i = 0; i < 90; i++) {
+      var c = document.createElement('div');
+      c.className = 'cell';
+      c.setAttribute('data-lvl', pattern[i]);
+      hm.appendChild(c);
+    }
+  })();
+</script>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#08070D"/>
+    <path d="M38 22 C 68 35, 68 47, 38 60 C 8 73, 8 85, 38 92" fill="none" stroke="#A3FF3C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M62 22 C 32 35, 32 47, 62 60 C 92 73, 92 85, 62 92" fill="none" stroke="#A3FF3C" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</template>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+# Política de Privacidade — Bymax Bio
+
+**Última atualização**: [preencher com data no lançamento]
+**URL pública**: bymax.bio/privacy (a ser ativada antes da submissão às lojas)
+
+Texto base abaixo. Revisão final com advogado recomendada antes do lançamento em jurisdições múltiplas (BR, US, UE).
+
+---
+
+## 1. Quem somos
+
+Bymax Bio é um aplicativo de registro de protocolos de saúde (peptídeos, hormônios e vitaminas injetáveis), desenvolvido por **Maximiliano Salvatti**.
+
+**Contato de privacidade**: privacidade@bymax.bio
+
+**Controlador de dados (LGPD Art. 5, VI)**: Maximiliano Salvatti.
+
+## 2. Dados que NÃO coletamos
+
+Bymax Bio foi desenhado com privacidade por padrão. **NÃO coletamos**:
+
+- Nome, sobrenome
+- E-mail
+- Telefone
+- CPF ou documentos
+- Foto
+- Localização (GPS)
+- Contatos
+- Histórico de navegação externo
+- Dados biométricos
+
+## 3. Dados que coletamos (com seu consentimento)
+
+### 3.1 Dados armazenados apenas no seu aparelho
+
+Registros que você faz no app permanecem exclusivamente no seu dispositivo:
+
+- Aplicações registradas (data, dose, sítio, medicamento)
+- Peso, medidas corporais, fotos (se existirem)
+- Efeitos colaterais e intensidade
+- Métricas de nutrição
+- Medicamentos ativos (do catálogo curado ou customizados)
+- Configurações (idioma, tema, preferências de notificação)
+
+**Esses dados nunca são enviados para servidores.** Saem do dispositivo apenas quando você explicitamente exporta PDF/CSV e compartilha.
+
+### 3.2 Identificador anônimo
+
+No primeiro uso, o app gera um UUID aleatório (`local_user_id`) que fica salvo localmente. Esse identificador:
+
+- É usado como chave interna nas tabelas do app
+- É passado para o **RevenueCat** como `appUserID` para atribuir futuras compras in-app
+- É enviado **hasheado (SHA-256)** para serviços de telemetria, não em claro
+
+Não é vinculável a você como pessoa natural.
+
+### 3.3 Telemetria anônima (opt-in)
+
+Com seu consentimento explícito durante o onboarding, coletamos:
+
+- **Eventos de uso anônimos** (ex: "aplicação registrada", "exportação gerada") — sem conteúdo pessoal, sem nome de medicamento, sem dose
+- **Relatórios de erro técnico** — sem conteúdo pessoal, stack traces sanitizadas
+
+Você pode desligar a qualquer momento em **Ajustes → Privacidade**.
+
+## 4. Terceiros que processam dados
+
+| Terceiro            | Propósito                                      | Dados enviados                                             | Base legal                     | Jurisdição |
+| ------------------- | ---------------------------------------------- | ---------------------------------------------------------- | ------------------------------ | ---------- |
+| **PostHog**         | Analytics de uso anônimo                       | Eventos nomeados (ex: `application_logged`), UUID hasheado | Consentimento (Art. 7, I LGPD) | EUA        |
+| **Sentry**          | Relatórios de erro técnico                     | Stack traces sanitizadas, UUID hasheado                    | Consentimento                  | EUA        |
+| **RevenueCat**      | Gerenciamento de compras in-app (quando ativo) | UUID, recibo de compra da Apple/Google                     | Contrato (Art. 7, V LGPD)      | EUA        |
+| **Apple App Store** | Distribuição e pagamentos                      | Conforme Apple Privacy Policy                              | Contrato                       | EUA        |
+| **Google Play**     | Distribuição e pagamentos                      | Conforme Google Privacy Policy                             | Contrato                       | EUA        |
+
+Transferência internacional: LGPD Art. 33 permite com consentimento.
+
+## 5. Seus direitos (LGPD Art. 18, GDPR Art. 15-21)
+
+Você pode, a qualquer momento:
+
+- **Acessar** seus dados — tudo visível no próprio app
+- **Corrigir** dados — editando registros no app
+- **Exportar** dados — PDF ou CSV em Ajustes → Exportar
+- **Apagar** todos os dados — Ajustes → "Apagar todos os dados" (ação irreversível)
+- **Revogar consentimento** de telemetria — Ajustes → Privacidade
+- **Solicitar informações** adicionais — privacidade@bymax.bio
+
+Respondemos em até **15 dias corridos** (LGPD Art. 19).
+
+## 6. Retenção
+
+Dados ficam no seu dispositivo enquanto você usar o app. Ao desinstalar, SQLite e MMKV são removidos pelo sistema operacional.
+
+Telemetria em PostHog e Sentry tem retenção padrão desses serviços (consulte suas políticas).
+
+## 7. Segurança
+
+- Dados armazenados em SQLite e MMKV do próprio app (não expostos a outros apps)
+- Comunicações com terceiros usam TLS
+- Não usamos senhas (não há cadastro)
+- Script de CI verifica ausência de PII em eventos de telemetria
+
+## 8. Crianças
+
+Bymax Bio é classificado **17+**. Não é destinado a menores de 17 anos. Não coletamos deliberadamente dados de crianças. Se descobrir que um menor forneceu dados, apague o app — dados ficam só no dispositivo.
+
+## 9. Mudanças nesta política
+
+Podemos atualizar esta política. Alterações significativas serão notificadas na próxima abertura do app. Versão em vigor está sempre datada no topo.
+
+## 10. Lei aplicável
+
+- Brasil: **Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018)**
+- União Europeia: **General Data Protection Regulation (GDPR)**
+- EUA: leis estaduais aplicáveis (CCPA/CPRA onde houver)
+
+Foro: Comarca de [cidade], Brasil (a preencher).
+
+## 11. Contato
+
+privacidade@bymax.bio
+
+---
+
+_Esta política de privacidade é redigida em português brasileiro. Versões em EN e ES estão disponíveis em `bymax.bio/privacy` após tradução profissional._
