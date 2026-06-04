@@ -1,6 +1,6 @@
 # Phase 02 — design-system-primitives
 
-> **Status**: 📋 ToDo · **Progress**: 0 / 9 tasks · **Last updated**: 2026-06-03
+> **Status**: ✅ Done · **Progress**: 9 / 9 tasks · **Last updated**: 2026-06-04
 > **Roadmap phase**: [`docs/plans/landing-page-plan.md` § P2](../plans/landing-page-plan.md#p2--design-system-primitives)
 > **Spec source (pixel/effect truth)**: [`docs/landing/preview/`](../landing/preview/) — `Bymax Bio Landing.html`, `landing.css`, `landing.js` · [`docs/landing/DESIGN.md`](../landing/DESIGN.md)
 > **Format**: follows [`docs/tasks/README.md`](./README.md) to the letter (status legend · Specialist-Agents · global constraints · Self-update protocol · token economy).
@@ -58,15 +58,15 @@ These are concrete, code-review-enforceable rules for **every** task in this pha
 
 | ID | Task | Status | Priority | Size | Depends on |
 |---|---|---|---|---|---|
-| 2.1 | `useReveal` hook (shared IO) + `Reveal` wrapper (fade-up + `d1/d2/d3` stagger) | 📋 ToDo | P0 | M | P1 |
-| 2.2 | `Button` (primary/secondary/ghost + `-lg`; pulse-glow; polymorphic `<a>`/`<button>`) | 📋 ToDo | P0 | M | P1 |
-| 2.3 | `Pill` (eyebrow/success/tag) + `Eyebrow` + `LimeDivider` | 📋 ToDo | P0 | S | P1 |
-| 2.4 | `Section` + `Container` (max 1200px) + `SectionHead` | 📋 ToDo | P0 | S | P1, 2.3 |
-| 2.5 | `Card` (feature + emphasized) with hover lift | 📋 ToDo | P0 | S | P1 |
-| 2.6 | `MetricCounter` (rAF count-up, IO 0.6) + `LiveCard` (pulsing lime dot) | 📋 ToDo | P0 | M | P1, 2.1 |
-| 2.7 | `PhoneFrame` (460:940 device frame) + `GlassHud` (frosted HUD card) | 📋 ToDo | P0 | M | P1 |
-| 2.8 | Inline-SVG icon set (check · lock · down-arrow · globe · shield-check · doc · trash · star · chat · message · ico-yes · ico-no) | 📋 ToDo | P1 | M | P1 |
-| 2.9 | `/dev/kitchen-sink` showcase page + phase verification (visual match · reduced-motion · gates) | 📋 ToDo | P0 | M | 2.1–2.8 |
+| 2.1 | `useReveal` hook (shared IO) + `Reveal` wrapper (fade-up + `d1/d2/d3` stagger) | ✅ Done | P0 | M | P1 |
+| 2.2 | `Button` (primary/secondary/ghost + `-lg`; pulse-glow; polymorphic `<a>`/`<button>`) | ✅ Done | P0 | M | P1 |
+| 2.3 | `Pill` (eyebrow/success/tag) + `Eyebrow` + `LimeDivider` | ✅ Done | P0 | S | P1 |
+| 2.4 | `Section` + `Container` (max 1200px) + `SectionHead` | ✅ Done | P0 | S | P1, 2.3 |
+| 2.5 | `Card` (feature + emphasized) with hover lift | ✅ Done | P0 | S | P1 |
+| 2.6 | `MetricCounter` (rAF count-up, IO 0.6) + `LiveCard` (pulsing lime dot) | ✅ Done | P0 | M | P1, 2.1 |
+| 2.7 | `PhoneFrame` (460:940 device frame) + `GlassHud` (frosted HUD card) | ✅ Done | P0 | M | P1 |
+| 2.8 | Inline-SVG icon set (check · lock · down-arrow · globe · shield-check · doc · trash · star · chat · message · ico-yes · ico-no) | ✅ Done | P1 | M | P1 |
+| 2.9 | `/dev/kitchen-sink` showcase page + phase verification (visual match · reduced-motion · gates) | ✅ Done | P0 | M | 2.1–2.8 |
 
 > Execute in dependency order: **2.1 → (2.2, 2.3, 2.5, 2.7, 2.8 parallel-safe after P1) → 2.4 (needs 2.3) → 2.6 (needs 2.1) → 2.9 (needs all)**. One task at a time; finish the phase before starting P3.
 
@@ -76,7 +76,7 @@ These are concrete, code-review-enforceable rules for **every** task in this pha
 
 ### 2.1 — `useReveal` hook (shared IntersectionObserver) + `Reveal` wrapper
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:typescript-reviewer` (hook/prop types) → review `bymax-quality:code-reviewer`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:typescript-reviewer` (hook/prop types) → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -84,13 +84,13 @@ Build the **one** scroll-reveal mechanism the whole landing reuses: a `useReveal
 
 #### Acceptance criteria
 
-- [ ] `apps/landing/src/hooks/useReveal.ts` exports a `'use client'` hook returning a `ref` (to attach to the target) and a boolean `isVisible`. It creates **one** `IntersectionObserver` with `threshold: 0.12`, `rootMargin: '0px 0px -8% 0px'`; on first intersection it sets visible **and** `unobserve`s (fire-once); it disconnects on unmount. If `IntersectionObserver` is unavailable **or** `prefers-reduced-motion: reduce` is set, it returns `isVisible: true` immediately and never observes. The hook is typed (the ref is `RefObject` of a generic element, default `HTMLElement`) — no `any`.
-- [ ] `apps/landing/src/components/ui/Reveal.tsx` is a `'use client'` component consuming `useReveal`. Props: `children`; optional `as` (element tag, default `'div'`); optional `delay` (`'d1' | 'd2' | 'd3'`) → maps to the P1 `reveal-d1/-d2/-d3` class; optional `className` (merged last via `cn()`); plus the wrapper element's native props (`...rest`). It renders the chosen element with class `cn('reveal', delayClass, isVisible && 'in', className)` and attaches the hook `ref`.
-- [ ] Behavior matches the preview: an off-screen `Reveal` starts hidden (opacity 0, translated down 26px) and animates up exactly **once** when scrolled into view (no re-trigger on scroll-away/back). `delay` staggers siblings by 80/160/240ms.
-- [ ] **Reduced-motion parity**: under `prefers-reduced-motion: reduce` the content is visible immediately, no transform/transition (verified via the P1 CSS reset **and** the hook returning visible without observing).
-- [ ] No second reveal `IntersectionObserver` exists anywhere in the codebase — every reveal goes through this hook. (`MetricCounter` in 2.6 has its **own** count observer at a different threshold — that's allowed and intentional; it must **not** reuse this reveal observer.)
-- [ ] JSDoc on both exports (why `0.12` / `-8%`, why fire-once, the reduced-motion contract). `Reveal` forwards `className` + native props; no `any`; SSR-safe (no observer work on the server; guards `typeof window`/`matchMedia`).
-- [ ] **Universal gates**: `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings on touched files), `pnpm --filter @bymax/landing build` succeeds; the manual browser check below passes.
+- [x] `apps/landing/src/hooks/useReveal.ts` exports a `'use client'` hook returning a `ref` (to attach to the target) and a boolean `isVisible`. It creates **one** `IntersectionObserver` with `threshold: 0.12`, `rootMargin: '0px 0px -8% 0px'`; on first intersection it sets visible **and** `unobserve`s (fire-once); it disconnects on unmount. If `IntersectionObserver` is unavailable **or** `prefers-reduced-motion: reduce` is set, it returns `isVisible: true` immediately and never observes. The hook is typed (the ref is `RefObject` of a generic element, default `HTMLElement`) — no `any`.
+- [x] `apps/landing/src/components/ui/Reveal.tsx` is a `'use client'` component consuming `useReveal`. Props: `children`; optional `as` (element tag, default `'div'`); optional `delay` (`'d1' | 'd2' | 'd3'`) → maps to the P1 `reveal-d1/-d2/-d3` class; optional `className` (merged last via `cn()`); plus the wrapper element's native props (`...rest`). It renders the chosen element with class `cn('reveal', delayClass, isVisible && 'in', className)` and attaches the hook `ref`.
+- [x] Behavior matches the preview: an off-screen `Reveal` starts hidden (opacity 0, translated down 26px) and animates up exactly **once** when scrolled into view (no re-trigger on scroll-away/back). `delay` staggers siblings by 80/160/240ms.
+- [x] **Reduced-motion parity**: under `prefers-reduced-motion: reduce` the content is visible immediately, no transform/transition (verified via the P1 CSS reset **and** the hook returning visible without observing).
+- [x] No second reveal `IntersectionObserver` exists anywhere in the codebase — every reveal goes through this hook. (`MetricCounter` in 2.6 has its **own** count observer at a different threshold — that's allowed and intentional; it must **not** reuse this reveal observer.)
+- [x] JSDoc on both exports (why `0.12` / `-8%`, why fire-once, the reduced-motion contract). `Reveal` forwards `className` + native props; no `any`; SSR-safe (no observer work on the server; guards `typeof window`/`matchMedia`).
+- [x] **Universal gates**: `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings on touched files), `pnpm --filter @bymax/landing build` succeeds; the manual browser check below passes.
 
 #### Files to create / modify
 
@@ -173,7 +173,7 @@ COMPLETION PROTOCOL (README → Self-update protocol, in order): set 2.1 → ✅
 
 ### 2.2 — `Button` (primary/secondary/ghost + `-lg`; pulse-glow; polymorphic)
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:typescript-reviewer` (polymorphic props) → review `bymax-quality:code-reviewer`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:typescript-reviewer` (polymorphic props) → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -181,14 +181,14 @@ Build the `Button` primitive reproducing the preview's `.btn` system exactly: a 
 
 #### Acceptance criteria
 
-- [ ] `apps/landing/src/components/ui/Button.tsx` exports `Button` with `variant: 'primary' | 'secondary' | 'ghost'` (default `'primary'`) and `size?: 'md' | 'lg'` (default `'md'`). Classes reproduce `.btn` + `.btn-primary`/`.btn-secondary`/`.btn-ghost` + `.btn-lg` from `landing.css` L107–123 **exactly** (radius `sm`, the paddings, the hover/active states, the `200ms` transition, `8px` gap, `16px` SVG sizing).
-- [ ] `primary` carries `animation: pulse-glow 4s ease-in-out infinite` (the P1 keyframe) and uses **`--color-on-primary` (near-black) text on lime**, never white. Hover lifts `-1px` + shifts to `primary-soft`; active → `primary-deep`.
-- [ ] **Polymorphic rendering**: with `href` (and optional `target`/`rel`) it renders an `<a>` accepting `AnchorHTMLAttributes`; without `href` it renders a `<button>` accepting `ButtonHTMLAttributes` (incl. `type`, default `'button'`). The discriminated props are typed so `onClick`/`disabled` (button-only) and `href`/`target` (anchor-only) cannot be mixed incorrectly — **no `any`**, no casting around the union. (Document the chosen mechanism; P3 Nav/Hero call `<Button variant="primary" href="#precos">`.)
-- [ ] `className` is forwarded + merged via `cn()` (so a caller can add `w-full justify-center` like the pricing CTAs do — preview `.price-card .btn`), and the remaining native props are spread onto the rendered element. Children render between an optional leading/trailing slot (icons are passed as children per the preview, e.g. `Ver o app <DownArrowIcon/>`).
-- [ ] Focus ring is visible + token-based (the P1 focus styles / `outline` — near-lime). Disabled `<button>` is visually + functionally disabled (button branch only).
-- [ ] **Reduced-motion**: the `pulse-glow` stops under `prefers-reduced-motion: reduce` (verify the P1 block covers `.btn-primary` — do **not** add a media query inside the component).
-- [ ] **Pixel/effect parity with the preview** for all three variants × both sizes (fill, text color, radius, paddings, hover/active, pulse), at default + hover + focus.
-- [ ] **Universal gates** (type-check 0 · lint 0/0 on `Button.tsx` · build succeeds) + the manual check below.
+- [x] `apps/landing/src/components/ui/Button.tsx` exports `Button` with `variant: 'primary' | 'secondary' | 'ghost'` (default `'primary'`) and `size?: 'md' | 'lg'` (default `'md'`). Classes reproduce `.btn` + `.btn-primary`/`.btn-secondary`/`.btn-ghost` + `.btn-lg` from `landing.css` L107–123 **exactly** (radius `sm`, the paddings, the hover/active states, the `200ms` transition, `8px` gap, `16px` SVG sizing).
+- [x] `primary` carries `animation: pulse-glow 4s ease-in-out infinite` (the P1 keyframe) and uses **`--color-on-primary` (near-black) text on lime**, never white. Hover lifts `-1px` + shifts to `primary-soft`; active → `primary-deep`.
+- [x] **Polymorphic rendering**: with `href` (and optional `target`/`rel`) it renders an `<a>` accepting `AnchorHTMLAttributes`; without `href` it renders a `<button>` accepting `ButtonHTMLAttributes` (incl. `type`, default `'button'`). The discriminated props are typed so `onClick`/`disabled` (button-only) and `href`/`target` (anchor-only) cannot be mixed incorrectly — **no `any`**, no casting around the union. (Document the chosen mechanism; P3 Nav/Hero call `<Button variant="primary" href="#precos">`.)
+- [x] `className` is forwarded + merged via `cn()` (so a caller can add `w-full justify-center` like the pricing CTAs do — preview `.price-card .btn`), and the remaining native props are spread onto the rendered element. Children render between an optional leading/trailing slot (icons are passed as children per the preview, e.g. `Ver o app <DownArrowIcon/>`).
+- [x] Focus ring is visible + token-based (the P1 focus styles / `outline` — near-lime). Disabled `<button>` is visually + functionally disabled (button branch only).
+- [x] **Reduced-motion**: the `pulse-glow` stops under `prefers-reduced-motion: reduce` (verify the P1 block covers `.btn-primary` — do **not** add a media query inside the component).
+- [x] **Pixel/effect parity with the preview** for all three variants × both sizes (fill, text color, radius, paddings, hover/active, pulse), at default + hover + focus.
+- [x] **Universal gates** (type-check 0 · lint 0/0 on `Button.tsx` · build succeeds) + the manual check below.
 
 #### Files to create / modify
 
@@ -234,7 +234,7 @@ COMPLETION PROTOCOL: README Self-update protocol (2.2 → ✅ + criteria; Task-i
 
 ### 2.3 — `Pill` (eyebrow/success/tag) + `Eyebrow` + `LimeDivider`
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: S · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:code-reviewer`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: S · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -242,12 +242,12 @@ Three small, related presentational primitives. **`Pill`** reproduces the previe
 
 #### Acceptance criteria
 
-- [ ] `apps/landing/src/components/ui/Pill.tsx` exports `Pill` with `variant: 'eyebrow' | 'success' | 'tag'` (no default, or default `'tag'` — document the choice). Base + each variant reproduce `.pill`/`.pill-eyebrow`/`.pill-success`/`.pill-tag` from `landing.css` L129–148 exactly (radius-pill, paddings, the success tint colors, the eyebrow mono+uppercase+tracking). The `success` variant renders the **leading 6px lime-glow dot** (the `::before` — reproduce as a real element or a `::before` utility; the preview uses success-colored dot with `box-shadow` glow).
-- [ ] `apps/landing/src/components/ui/Eyebrow.tsx` exports `Eyebrow` — a bare mono-uppercase label (`.eyebrow`: `font-mono`, 13px, weight 500, `tracking-[2.5px]`, `uppercase`, `text-primary-soft`). It accepts `as?` (default `'span'`), `className`, children, native props. (Used by `SectionHead` in 2.4; also usable inline.)
-- [ ] `apps/landing/src/components/ui/LimeDivider.tsx` exports `LimeDivider` — `<div className={cn('lime-divider', className)} aria-hidden="true" />` reproducing `.lime-divider` (1px height, `bg-primary`, the lime glow shadow `0 0 24px var(--color-lime-a30)`). It's typically wrapped by callers in a `Container` (the preview does `<div class="container"><div class="lime-divider reveal"></div></div>`) — the primitive itself is just the band; document that callers add the container + optional `Reveal`.
-- [ ] All three are **Server Components**, forward `className` (merged via `cn()`), and spread native props. JSDoc on each export. No `any`. Tokens only (success tint rgbas: prefer the P1 success-tint tokens if they exist; else reproduce `rgba(39,166,68,0.13)`/`0.5` verbatim with a comment — they're semantic, not lime).
-- [ ] **Pixel/effect parity with the preview**: eyebrow pill (bordered mono chip), success pill (tint + glowing dot + "No pico"-style use), tag pill (hairline chip), bare `Eyebrow` (the tracked mono label over headlines), and the glowing lime divider band.
-- [ ] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
+- [x] `apps/landing/src/components/ui/Pill.tsx` exports `Pill` with `variant: 'eyebrow' | 'success' | 'tag'` (no default, or default `'tag'` — document the choice). Base + each variant reproduce `.pill`/`.pill-eyebrow`/`.pill-success`/`.pill-tag` from `landing.css` L129–148 exactly (radius-pill, paddings, the success tint colors, the eyebrow mono+uppercase+tracking). The `success` variant renders the **leading 6px lime-glow dot** (the `::before` — reproduce as a real element or a `::before` utility; the preview uses success-colored dot with `box-shadow` glow).
+- [x] `apps/landing/src/components/ui/Eyebrow.tsx` exports `Eyebrow` — a bare mono-uppercase label (`.eyebrow`: `font-mono`, 13px, weight 500, `tracking-[2.5px]`, `uppercase`, `text-primary-soft`). It accepts `as?` (default `'span'`), `className`, children, native props. (Used by `SectionHead` in 2.4; also usable inline.)
+- [x] `apps/landing/src/components/ui/LimeDivider.tsx` exports `LimeDivider` — `<div className={cn('lime-divider', className)} aria-hidden="true" />` reproducing `.lime-divider` (1px height, `bg-primary`, the lime glow shadow `0 0 24px var(--color-lime-a30)`). It's typically wrapped by callers in a `Container` (the preview does `<div class="container"><div class="lime-divider reveal"></div></div>`) — the primitive itself is just the band; document that callers add the container + optional `Reveal`.
+- [x] All three are **Server Components**, forward `className` (merged via `cn()`), and spread native props. JSDoc on each export. No `any`. Tokens only (success tint rgbas: prefer the P1 success-tint tokens if they exist; else reproduce `rgba(39,166,68,0.13)`/`0.5` verbatim with a comment — they're semantic, not lime).
+- [x] **Pixel/effect parity with the preview**: eyebrow pill (bordered mono chip), success pill (tint + glowing dot + "No pico"-style use), tag pill (hairline chip), bare `Eyebrow` (the tracked mono label over headlines), and the glowing lime divider band.
+- [x] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
 
 #### Files to create / modify
 
@@ -299,7 +299,7 @@ COMPLETION PROTOCOL: README Self-update protocol (2.3 → ✅ + criteria; index 
 
 ### 2.4 — `Section` + `Container` (max 1200px) + `SectionHead`
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: S · **Depends on**: P1, 2.3 · **Agent**: `bymax-quality:architect` → review `bymax-quality:code-reviewer`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: S · **Depends on**: P1, 2.3 · **Agent**: `bymax-quality:architect` → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -307,13 +307,13 @@ The layout scaffolding every section composes inside. **`Container`** reproduces
 
 #### Acceptance criteria
 
-- [ ] `apps/landing/src/components/ui/Container.tsx` exports `Container` reproducing `.container` (`max-w-[var(--container)]` = 1200px, `mx-auto`, `px-3xl` → `px-lg` at ≤768px). Polymorphic `as?` (default `'div'`); forwards `className` via `cn()` + native props.
-- [ ] `apps/landing/src/components/ui/Section.tsx` exports `Section` rendering `<section className={cn('section', className)}>` (or token-equivalent: `relative py-5xl` → `max-[900px]:py-4xl`) — accepts `id`, `aria-label`/`aria-labelledby`, `className`, children, native props. (It does **not** auto-include a `Container` — sections add their own, matching the preview where `<section class="section"><div class="container">…`.)
-- [ ] `apps/landing/src/components/ui/SectionHead.tsx` exports `SectionHead` with props: `eyebrow` (string/ReactNode), `title` (ReactNode — the display headline), optional `body` (ReactNode lead), optional `center?: boolean`, `className`, native props. It renders `.section-head` (`max-w-[720px] mb-3xl`; `center` → `text-center mx-auto`), the `eyebrow` via the 2.3 `Eyebrow` (block, `mb-lg`), the `title` as a `display-lg` Instrument-Serif `<h2>` (`mb-lg`), and the optional `body` as `body-lg`. Reproduces `landing.css` L96–100 exactly.
-- [ ] Headline uses **Instrument Serif** (`font-display`) at the `display-lg` scale with the negative tracking + `text-wrap: balance` (matches the P1 `.display-lg` utility — reuse it if P1 exposes the class, else compose tokens).
-- [ ] All three are **Server Components**, forward `className` + native props, JSDoc'd, no `any`, tokens only.
-- [ ] **Pixel/effect parity with the preview**: container width + gutters (and the ≤768px gutter shrink), section vertical rhythm (and the ≤900px shrink), and the eyebrow→display-lg→body-lg head block both left-aligned and centered (compare to the `#recursos` head [left] and the `#privacidade`/`#precos` heads [centered]).
-- [ ] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
+- [x] `apps/landing/src/components/ui/Container.tsx` exports `Container` reproducing `.container` (`max-w-[var(--container)]` = 1200px, `mx-auto`, `px-3xl` → `px-lg` at ≤768px). Polymorphic `as?` (default `'div'`); forwards `className` via `cn()` + native props.
+- [x] `apps/landing/src/components/ui/Section.tsx` exports `Section` rendering `<section className={cn('section', className)}>` (or token-equivalent: `relative py-5xl` → `max-[900px]:py-4xl`) — accepts `id`, `aria-label`/`aria-labelledby`, `className`, children, native props. (It does **not** auto-include a `Container` — sections add their own, matching the preview where `<section class="section"><div class="container">…`.)
+- [x] `apps/landing/src/components/ui/SectionHead.tsx` exports `SectionHead` with props: `eyebrow` (string/ReactNode), `title` (ReactNode — the display headline), optional `body` (ReactNode lead), optional `center?: boolean`, `className`, native props. It renders `.section-head` (`max-w-[720px] mb-3xl`; `center` → `text-center mx-auto`), the `eyebrow` via the 2.3 `Eyebrow` (block, `mb-lg`), the `title` as a `display-lg` Instrument-Serif `<h2>` (`mb-lg`), and the optional `body` as `body-lg`. Reproduces `landing.css` L96–100 exactly.
+- [x] Headline uses **Instrument Serif** (`font-display`) at the `display-lg` scale with the negative tracking + `text-wrap: balance` (matches the P1 `.display-lg` utility — reuse it if P1 exposes the class, else compose tokens).
+- [x] All three are **Server Components**, forward `className` + native props, JSDoc'd, no `any`, tokens only.
+- [x] **Pixel/effect parity with the preview**: container width + gutters (and the ≤768px gutter shrink), section vertical rhythm (and the ≤900px shrink), and the eyebrow→display-lg→body-lg head block both left-aligned and centered (compare to the `#recursos` head [left] and the `#privacidade`/`#precos` heads [centered]).
+- [x] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
 
 #### Files to create / modify
 
@@ -363,7 +363,7 @@ COMPLETION PROTOCOL: README Self-update protocol (2.4 → ✅ + criteria; index 
 
 ### 2.5 — `Card` (feature + emphasized) with hover lift
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: S · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:code-reviewer`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: S · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -371,13 +371,13 @@ Build the `Card` primitive reproducing the preview's `.card` system: surface-1 b
 
 #### Acceptance criteria
 
-- [ ] `apps/landing/src/components/ui/Card.tsx` exports `Card` with `variant?: 'feature' | 'emphasized'` (default `'feature'`). Reproduces `.card` (`bg-surface-1 border border-hairline rounded-lg p-xl` + the `220ms` transition on border/transform/background) and the hover (`hover:-translate-y-[3px] hover:border-hairline-strong`) from `landing.css` L163–170 exactly.
-- [ ] `emphasized` reproduces `.card-emph`: `bg-surface-2` + `border-primary-faint` (the lime-faint border) — otherwise identical surface/padding/radius. (The preview uses `2px` for emphasized borders per DESIGN.md, but `landing.css` `.card-emph` keeps `1px border` with `--color-primary-faint` — **follow `landing.css`**: keep the same 1px border, just recolor to lime-faint. Note the DESIGN.md-vs-CSS difference in a comment.)
-- [ ] `Card` forwards `className` (via `cn()`) + native props, renders children as-is, and is a **Server Component** (hover is CSS). It does **not** hardcode content structure (no forced title/num) — sections compose inside it.
-- [ ] (Optional) If you add `CardTitle`/`CardNum` helpers, they reproduce `.card-title` (DM Sans 600 22px, `-0.3px`) and `.card-num` (mono 12px, `2px` tracking, lime, `mb-lg`, block) — typed + JSDoc'd. If you don't, document that sections use the type utilities directly. **Do not** add helpers that aren't used by the preview's card patterns.
-- [ ] **Reduced-motion**: the hover-lift transform is fine to keep (hover is user-intent, not autoplay) — but ensure nothing here re-introduces an autoplaying animation; the card has none. (No media query needed.)
-- [ ] **Pixel/effect parity with the preview**: a default feature card (surface-1 + hairline, lifts + brightens border on hover) and an emphasized card (surface-2 + lime-faint border), matching the `#recursos` problem grid (5 feature + 1 `.card-emph` bridge) and the privacy/early-access cards.
-- [ ] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
+- [x] `apps/landing/src/components/ui/Card.tsx` exports `Card` with `variant?: 'feature' | 'emphasized'` (default `'feature'`). Reproduces `.card` (`bg-surface-1 border border-hairline rounded-lg p-xl` + the `220ms` transition on border/transform/background) and the hover (`hover:-translate-y-[3px] hover:border-hairline-strong`) from `landing.css` L163–170 exactly.
+- [x] `emphasized` reproduces `.card-emph`: `bg-surface-2` + `border-primary-faint` (the lime-faint border) — otherwise identical surface/padding/radius. (The preview uses `2px` for emphasized borders per DESIGN.md, but `landing.css` `.card-emph` keeps `1px border` with `--color-primary-faint` — **follow `landing.css`**: keep the same 1px border, just recolor to lime-faint. Note the DESIGN.md-vs-CSS difference in a comment.)
+- [x] `Card` forwards `className` (via `cn()`) + native props, renders children as-is, and is a **Server Component** (hover is CSS). It does **not** hardcode content structure (no forced title/num) — sections compose inside it.
+- [x] (Optional) If you add `CardTitle`/`CardNum` helpers, they reproduce `.card-title` (DM Sans 600 22px, `-0.3px`) and `.card-num` (mono 12px, `2px` tracking, lime, `mb-lg`, block) — typed + JSDoc'd. If you don't, document that sections use the type utilities directly. **Do not** add helpers that aren't used by the preview's card patterns.
+- [x] **Reduced-motion**: the hover-lift transform is fine to keep (hover is user-intent, not autoplay) — but ensure nothing here re-introduces an autoplaying animation; the card has none. (No media query needed.)
+- [x] **Pixel/effect parity with the preview**: a default feature card (surface-1 + hairline, lifts + brightens border on hover) and an emphasized card (surface-2 + lime-faint border), matching the `#recursos` problem grid (5 feature + 1 `.card-emph` bridge) and the privacy/early-access cards.
+- [x] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
 
 #### Files to create / modify
 
@@ -420,7 +420,7 @@ COMPLETION PROTOCOL: README Self-update protocol (2.5 → ✅ + criteria; index 
 
 ### 2.6 — `MetricCounter` (rAF count-up, IO 0.6) + `LiveCard` (pulsing lime dot)
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: P1, 2.1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:typescript-reviewer` (count math + prop types) → review `bymax-quality:code-reviewer`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: P1, 2.1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:typescript-reviewer` (count math + prop types) → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -428,14 +428,14 @@ Two data primitives. **`MetricCounter`** is a `'use client'` component reproduci
 
 #### Acceptance criteria
 
-- [ ] `apps/landing/src/components/ui/MetricCounter.tsx` is a `'use client'` component. Props (typed, no `any`): `value: number`, `decimals?: number` (default 0), `suffix?: string`, `prefix?: string`, plus `className` + native span props. Renders a `.mono-counter`-styled element (`font-mono`, `clamp(38px,5vw,52px)`, `font-medium`, `tracking-[-1px]`, `text-ink-strong`, `leading-none`, `block`).
-- [ ] Count-up reproduces `landing.js` L49–74 **exactly**: `1500ms`, `eased = 1 - Math.pow(1 - p, 3)`, per-frame text `prefix + (value*eased).toFixed(decimals) + suffix`, final snap to `prefix + value.toFixed(decimals) + suffix`. Uses `requestAnimationFrame` (cancels on unmount).
-- [ ] Trigger: its **own** `IntersectionObserver` at `threshold: 0.6`, fire-once → animate → `unobserve`/disconnect. This observer is **separate** from `useReveal` (do not reuse the reveal hook here — different threshold + different payload). (If you extract a tiny shared "fire-once in-view" helper that takes a threshold, that's acceptable — but `useReveal` stays at 0.12 for reveals; the counter uses 0.6.)
-- [ ] **Reduced-motion**: under `prefers-reduced-motion: reduce` (or no IO / no rAF), the final formatted value renders immediately with no animation (matches `landing.js` L55 + the no-IO fallback L72–73).
-- [ ] `apps/landing/src/components/ui/LiveCard.tsx` is a **Server Component** reproducing `.live-card` (L150–161): `inline-flex items-center gap-sm bg-surface-2 border border-hairline rounded-pill px-[15px] py-2 text-[13px] font-medium text-ink` + a **leading 7px lime dot** (`size-[7px] rounded-full bg-primary shadow-[0_0_8px_var(--color-primary)]`) animated with `live-pulse 2s ease-in-out infinite` (the P1 keyframe). Forwards `className` + children + native props.
-- [ ] Both forward `className` via `cn()`; JSDoc on each export (the count math + the IO-0.6 + reduced-motion contract for the counter; the live-pulse dot for LiveCard). No `any`.
-- [ ] **Pixel/effect parity with the preview**: the counter counts `0→86%` / `0→78 dias` style on scroll-in (once), eased; the live card shows the pulsing lime dot pill ("Em pré-lançamento"). Both neutralize under reduced motion (counter snaps to final; dot stops pulsing).
-- [ ] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below. (A unit test for the easing/format math via `bymax-quality:tester` is encouraged if the runner is wired.)
+- [x] `apps/landing/src/components/ui/MetricCounter.tsx` is a `'use client'` component. Props (typed, no `any`): `value: number`, `decimals?: number` (default 0), `suffix?: string`, `prefix?: string`, plus `className` + native span props. Renders a `.mono-counter`-styled element (`font-mono`, `clamp(38px,5vw,52px)`, `font-medium`, `tracking-[-1px]`, `text-ink-strong`, `leading-none`, `block`).
+- [x] Count-up reproduces `landing.js` L49–74 **exactly**: `1500ms`, `eased = 1 - Math.pow(1 - p, 3)`, per-frame text `prefix + (value*eased).toFixed(decimals) + suffix`, final snap to `prefix + value.toFixed(decimals) + suffix`. Uses `requestAnimationFrame` (cancels on unmount).
+- [x] Trigger: its **own** `IntersectionObserver` at `threshold: 0.6`, fire-once → animate → `unobserve`/disconnect. This observer is **separate** from `useReveal` (do not reuse the reveal hook here — different threshold + different payload). (If you extract a tiny shared "fire-once in-view" helper that takes a threshold, that's acceptable — but `useReveal` stays at 0.12 for reveals; the counter uses 0.6.)
+- [x] **Reduced-motion**: under `prefers-reduced-motion: reduce` (or no IO / no rAF), the final formatted value renders immediately with no animation (matches `landing.js` L55 + the no-IO fallback L72–73).
+- [x] `apps/landing/src/components/ui/LiveCard.tsx` is a **Server Component** reproducing `.live-card` (L150–161): `inline-flex items-center gap-sm bg-surface-2 border border-hairline rounded-pill px-[15px] py-2 text-[13px] font-medium text-ink` + a **leading 7px lime dot** (`size-[7px] rounded-full bg-primary shadow-[0_0_8px_var(--color-primary)]`) animated with `live-pulse 2s ease-in-out infinite` (the P1 keyframe). Forwards `className` + children + native props.
+- [x] Both forward `className` via `cn()`; JSDoc on each export (the count math + the IO-0.6 + reduced-motion contract for the counter; the live-pulse dot for LiveCard). No `any`.
+- [x] **Pixel/effect parity with the preview**: the counter counts `0→86%` / `0→78 dias` style on scroll-in (once), eased; the live card shows the pulsing lime dot pill ("Em pré-lançamento"). Both neutralize under reduced motion (counter snaps to final; dot stops pulsing).
+- [x] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below. (A unit test for the easing/format math via `bymax-quality:tester` is encouraged if the runner is wired.)
 
 #### Files to create / modify
 
@@ -510,7 +510,7 @@ COMPLETION PROTOCOL: README Self-update protocol (2.6 → ✅ + criteria; index 
 
 ### 2.7 — `PhoneFrame` (460:940 device frame) + `GlassHud` (frosted HUD card)
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:typescript-reviewer` (image/props) → review `bymax-quality:code-reviewer`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: P1 · **Agent**: `bymax-quality:architect` → review `bymax-quality:typescript-reviewer` (image/props) → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -518,13 +518,13 @@ Two compositing primitives the hero + carousel + register sections build on. **`
 
 #### Acceptance criteria
 
-- [ ] `apps/landing/src/components/ui/PhoneFrame.tsx` exports `PhoneFrame` rendering the `.phone` frame (`rounded-[32px] overflow-hidden aspect-[460/940]` + the base shadow `0 30px 70px rgba(0,0,0,0.7)`) wrapping a `next/image` screenshot (`object-cover`, full-bleed). Props (typed, no `any`): the image (`src`/`alt`/`width`/`height` or an imported `StaticImageData` + `alt`), an optional `shadow?: 'base' | 'center'` (or `glow?: boolean`) to add the center lime-glow shadow, `className` (merged via `cn()`) so consumers add position/rotation/width (`.phone-left/-right/-center` transforms live at the call site or as named presets — your call; document it), and native wrapper props. Reproduces `landing.css` L251–264.
-- [ ] `PhoneFrame` images use `next/image` (never raw `<img>`); decorative uses pass `alt=""`, content uses meaningful `alt` (the consuming section provides it). The frame is positionable (the hero stage sets `position: absolute` + transforms via `className`; the carousel sets a fixed width) — `PhoneFrame` itself doesn't hardcode a position.
-- [ ] `apps/landing/src/components/ui/GlassHud.tsx` exports `GlassHud` reproducing `.hud` (L266–282) **exactly**: `bg-[rgba(19,16,21,0.62)] backdrop-blur-[13px]` (+ `-webkit-backdrop-filter` — set via an arbitrary property or rely on Tailwind's `backdrop-blur` emitting both) + `border border-[var(--color-lime-a18)]` (the P1 lime-a18 token = `rgba(163,255,60,0.18)`) + `rounded-lg` + `px-[15px] py-[11px]` + the layered `shadow-[0_12px_36px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.04)]` + `flex flex-col gap-[3px]`. A `label` slot renders `.hud-label` (mono 9.5px, `1.6px` tracking, uppercase, mute); a `value` slot (or children) renders `.hud-value` (Instrument Serif 24px, `leading-none`, ink-strong) with lime `<small>` units supported.
-- [ ] `GlassHud` provides a clean content API — e.g. `<GlassHud label="Próxima dose" value={<>11h <small>54min</small></>} />` — matching the three hero HUDs + the register-section HUDs. (`<small>` inside the value is lime per `.hud .hud-value small` → `13px`, `text-primary`.)
-- [ ] Both are **Server Components** (no JS), forward `className` via `cn()` + native props, JSDoc'd, no `any`. The frosted `rgba(19,16,21,0.62)` HUD surface + the inset/white-edge shadow are reproduced **verbatim** (no P1 token covers the `19,16,21` surface — comment it); the lime border uses the P1 `--color-lime-a18` token.
-- [ ] **Pixel/effect parity with the preview**: a fanned 3-phone arrangement is achievable by the hero (left −9°/behind, right +9°, center front with lime glow) using `PhoneFrame` + `className`; the HUD cards render frosted with the lime-faint border, mono label, and serif value w/ lime unit, indistinguishable from `.hud-1/-2/-3`.
-- [ ] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
+- [x] `apps/landing/src/components/ui/PhoneFrame.tsx` exports `PhoneFrame` rendering the `.phone` frame (`rounded-[32px] overflow-hidden aspect-[460/940]` + the base shadow `0 30px 70px rgba(0,0,0,0.7)`) wrapping a `next/image` screenshot (`object-cover`, full-bleed). Props (typed, no `any`): the image (`src`/`alt`/`width`/`height` or an imported `StaticImageData` + `alt`), an optional `shadow?: 'base' | 'center'` (or `glow?: boolean`) to add the center lime-glow shadow, `className` (merged via `cn()`) so consumers add position/rotation/width (`.phone-left/-right/-center` transforms live at the call site or as named presets — your call; document it), and native wrapper props. Reproduces `landing.css` L251–264.
+- [x] `PhoneFrame` images use `next/image` (never raw `<img>`); decorative uses pass `alt=""`, content uses meaningful `alt` (the consuming section provides it). The frame is positionable (the hero stage sets `position: absolute` + transforms via `className`; the carousel sets a fixed width) — `PhoneFrame` itself doesn't hardcode a position.
+- [x] `apps/landing/src/components/ui/GlassHud.tsx` exports `GlassHud` reproducing `.hud` (L266–282) **exactly**: `bg-[rgba(19,16,21,0.62)] backdrop-blur-[13px]` (+ `-webkit-backdrop-filter` — set via an arbitrary property or rely on Tailwind's `backdrop-blur` emitting both) + `border border-[var(--color-lime-a18)]` (the P1 lime-a18 token = `rgba(163,255,60,0.18)`) + `rounded-lg` + `px-[15px] py-[11px]` + the layered `shadow-[0_12px_36px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.04)]` + `flex flex-col gap-[3px]`. A `label` slot renders `.hud-label` (mono 9.5px, `1.6px` tracking, uppercase, mute); a `value` slot (or children) renders `.hud-value` (Instrument Serif 24px, `leading-none`, ink-strong) with lime `<small>` units supported.
+- [x] `GlassHud` provides a clean content API — e.g. `<GlassHud label="Próxima dose" value={<>11h <small>54min</small></>} />` — matching the three hero HUDs + the register-section HUDs. (`<small>` inside the value is lime per `.hud .hud-value small` → `13px`, `text-primary`.)
+- [x] Both are **Server Components** (no JS), forward `className` via `cn()` + native props, JSDoc'd, no `any`. The frosted `rgba(19,16,21,0.62)` HUD surface + the inset/white-edge shadow are reproduced **verbatim** (no P1 token covers the `19,16,21` surface — comment it); the lime border uses the P1 `--color-lime-a18` token.
+- [x] **Pixel/effect parity with the preview**: a fanned 3-phone arrangement is achievable by the hero (left −9°/behind, right +9°, center front with lime glow) using `PhoneFrame` + `className`; the HUD cards render frosted with the lime-faint border, mono label, and serif value w/ lime unit, indistinguishable from `.hud-1/-2/-3`.
+- [x] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
 
 #### Files to create / modify
 
@@ -585,7 +585,7 @@ COMPLETION PROTOCOL: README Self-update protocol (2.7 → ✅ + criteria; index 
 
 ### 2.8 — Inline-SVG icon set (no icon font, no lucide)
 
-> **Status**: 📋 ToDo · **Priority**: P1 · **Size**: M · **Depends on**: P1 · **Agent**: `general-purpose` → review `bymax-quality:typescript-reviewer` (icon prop type) → review `bymax-quality:code-reviewer`
+> **Status**: ✅ Done · **Priority**: P1 · **Size**: M · **Depends on**: P1 · **Agent**: `general-purpose` → review `bymax-quality:typescript-reviewer` (icon prop type) → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -593,14 +593,14 @@ Author the page's icon set as **small inline-SVG React components** — **no ico
 
 #### Acceptance criteria
 
-- [ ] A single shared `IconProps` type (e.g. `SVGProps<SVGSVGElement>` extended with nothing extra, or a thin `{ className?: string; title?: string }` + spread) is defined once and used by every icon. Each icon defaults to `aria-hidden="true"` + `focusable="false"`, inherits `currentColor` (so `text-primary`/`text-subtle`/etc. color it), and forwards `className` via `cn()` + the rest of the SVG props. No `any`.
-- [ ] Every listed icon exists as a named export with the **exact path data** from the preview + the preview's `stroke-width` per icon (e.g. trust-strip check uses `stroke-width="2"`; the feature-list checks use `2.4`; comparison `ico-yes`/`ico-no` use `2.4`; the privacy/early-access card icons use `1.8`; the globe uses `1.6`). Default size is 16px (the `.btn svg`/trust-strip sizing) but is overridable via `className` (`size-4`/`size-5`/etc.) since the preview uses 14–20px across contexts (card-icon 20px, trust 14px, btn 16px, compare 18px).
-- [ ] **No icon font and no `lucide-react`** anywhere; `lucide-react` is **not** added to `package.json` (and removed if a prior phase added it). Icons are pure inline SVG.
-- [ ] Icons are **Server Components** (presentational, no state), tree-shakeable (named exports), and live in a clear module: `apps/landing/src/components/ui/icons/` (one file per icon **or** a single `icons.tsx` with all named exports — keep each readable; a barrel `index.ts` re-exporting all is fine).
-- [ ] `ico-yes`/`ico-no` are exposed (as `IcoYes`/`IcoNo` or via the comparison's own naming) so the P5 comparison table + the trust/feature lists + the PT badge can import named icons that match the preview's intent.
-- [ ] JSDoc on each export (where the preview uses it + its stroke-width); English comments. Accessibility: decorative by default (`aria-hidden`), with an opt-in `title` for the rare meaningful case.
-- [ ] **Pixel/effect parity with the preview**: each rendered icon is visually identical to the preview's inline SVG at the same size + color (the lime ✓, the subtle ✗, the globe, the card glyphs).
-- [ ] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
+- [x] A single shared `IconProps` type (e.g. `SVGProps<SVGSVGElement>` extended with nothing extra, or a thin `{ className?: string; title?: string }` + spread) is defined once and used by every icon. Each icon defaults to `aria-hidden="true"` + `focusable="false"`, inherits `currentColor` (so `text-primary`/`text-subtle`/etc. color it), and forwards `className` via `cn()` + the rest of the SVG props. No `any`.
+- [x] Every listed icon exists as a named export with the **exact path data** from the preview + the preview's `stroke-width` per icon (e.g. trust-strip check uses `stroke-width="2"`; the feature-list checks use `2.4`; comparison `ico-yes`/`ico-no` use `2.4`; the privacy/early-access card icons use `1.8`; the globe uses `1.6`). Default size is 16px (the `.btn svg`/trust-strip sizing) but is overridable via `className` (`size-4`/`size-5`/etc.) since the preview uses 14–20px across contexts (card-icon 20px, trust 14px, btn 16px, compare 18px).
+- [x] **No icon font and no `lucide-react`** anywhere; `lucide-react` is **not** added to `package.json` (and removed if a prior phase added it). Icons are pure inline SVG.
+- [x] Icons are **Server Components** (presentational, no state), tree-shakeable (named exports), and live in a clear module: `apps/landing/src/components/ui/icons/` (one file per icon **or** a single `icons.tsx` with all named exports — keep each readable; a barrel `index.ts` re-exporting all is fine).
+- [x] `ico-yes`/`ico-no` are exposed (as `IcoYes`/`IcoNo` or via the comparison's own naming) so the P5 comparison table + the trust/feature lists + the PT badge can import named icons that match the preview's intent.
+- [x] JSDoc on each export (where the preview uses it + its stroke-width); English comments. Accessibility: decorative by default (`aria-hidden`), with an opt-in `title` for the rare meaningful case.
+- [x] **Pixel/effect parity with the preview**: each rendered icon is visually identical to the preview's inline SVG at the same size + color (the lime ✓, the subtle ✗, the globe, the card glyphs).
+- [x] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below.
 
 #### Files to create / modify
 
@@ -664,7 +664,7 @@ COMPLETION PROTOCOL: README Self-update protocol (2.8 → ✅ + criteria; index 
 
 ### 2.9 — `/dev/kitchen-sink` showcase page + phase verification
 
-> **Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: 2.1–2.8 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
+> **Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: 2.1–2.8 · **Agent**: `general-purpose` → review `bymax-quality:code-reviewer`
 
 #### Description
 
@@ -672,14 +672,14 @@ Build a throwaway, internal `/dev/kitchen-sink` page that renders **every** P2 p
 
 #### Acceptance criteria
 
-- [ ] `apps/landing/src/app/dev/kitchen-sink/page.tsx` renders **every** P2 primitive: `Button` (all 3 variants × md/lg + an `href` anchor + a disabled button), `Pill` (eyebrow/success/tag), `Eyebrow`, `LimeDivider`, `Section`+`Container`+`SectionHead` (left + centered), `Card` (feature + emphasized + the bridge pattern), `Reveal` (a `d1/d2/d3`-staggered row), `MetricCounter` (×2, e.g. `86%` + `78 dias`), `LiveCard`, `PhoneFrame` (×3 fanned with a placeholder image + a `glow` center), `GlassHud` (×3 with label/value + lime `<small>`), and the full icon set (16 + 20px, `text-primary` + `text-subtle`).
-- [ ] The page imports the primitives **from `@/components/ui/*`** (and the hooks indirectly via `Reveal`/`MetricCounter`) — it is a **client-capable** page only insofar as it renders the client primitives (`Reveal`, `MetricCounter`) as islands; the page shell itself can stay a Server Component that simply renders them. (No new observers/rAF in the page — it only composes primitives.)
-- [ ] **Visual parity check passes**: each primitive on `/dev/kitchen-sink` is visually indistinguishable from its preview equivalent (open `docs/landing/preview/Bymax Bio Landing.html` side-by-side) — buttons, pills, cards, the lime divider, the HUDs, the phone fan, the icons, the counters.
-- [ ] **Reduced-motion parity check passes**: with DevTools → Rendering → "Emulate prefers-reduced-motion: reduce" (and/or OS setting): the `Reveal` row shows immediately (no fade/transform), the `MetricCounter`s show their final values with no count-up, the primary `Button` pulse stops, the `LiveCard` dot stops pulsing, and (page-wide) smooth scroll → auto. Record this in the Completion log.
-- [ ] The page is clearly internal/throwaway — a `// INTERNAL — not for production` header **and** `export const metadata = { robots: { index: false, follow: false } }` (or equivalent) so it never indexes; it is **not** linked from any real nav.
-- [ ] No hardcoded hex on the page; everything is driven by the primitives + token utilities. Page (or its extracted data) stays **< 200 lines** — extract a `kitchen-sink.data.ts` (icon list, button matrix) if needed.
-- [ ] **Phase Definition-of-Done recorded**: `turbo run --filter @bymax/landing type-check lint build` is green; the visual-parity + reduced-motion checks above are confirmed; the three P2 roadmap DoD bullets are met (every primitive renders + matches the preview; client primitives respect reduced motion; primitives live in `apps/landing/src/components/ui` and are reused — no `packages/ui`).
-- [ ] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below (this task's manual check **is** the phase DoD).
+- [x] `apps/landing/src/app/dev/kitchen-sink/page.tsx` renders **every** P2 primitive: `Button` (all 3 variants × md/lg + an `href` anchor + a disabled button), `Pill` (eyebrow/success/tag), `Eyebrow`, `LimeDivider`, `Section`+`Container`+`SectionHead` (left + centered), `Card` (feature + emphasized + the bridge pattern), `Reveal` (a `d1/d2/d3`-staggered row), `MetricCounter` (×2, e.g. `86%` + `78 dias`), `LiveCard`, `PhoneFrame` (×3 fanned with a placeholder image + a `glow` center), `GlassHud` (×3 with label/value + lime `<small>`), and the full icon set (16 + 20px, `text-primary` + `text-subtle`).
+- [x] The page imports the primitives **from `@/components/ui/*`** (and the hooks indirectly via `Reveal`/`MetricCounter`) — it is a **client-capable** page only insofar as it renders the client primitives (`Reveal`, `MetricCounter`) as islands; the page shell itself can stay a Server Component that simply renders them. (No new observers/rAF in the page — it only composes primitives.)
+- [x] **Visual parity check passes**: each primitive on `/dev/kitchen-sink` is visually indistinguishable from its preview equivalent (open `docs/landing/preview/Bymax Bio Landing.html` side-by-side) — buttons, pills, cards, the lime divider, the HUDs, the phone fan, the icons, the counters.
+- [x] **Reduced-motion parity check passes**: with DevTools → Rendering → "Emulate prefers-reduced-motion: reduce" (and/or OS setting): the `Reveal` row shows immediately (no fade/transform), the `MetricCounter`s show their final values with no count-up, the primary `Button` pulse stops, the `LiveCard` dot stops pulsing, and (page-wide) smooth scroll → auto. Record this in the Completion log.
+- [x] The page is clearly internal/throwaway — a `// INTERNAL — not for production` header **and** `export const metadata = { robots: { index: false, follow: false } }` (or equivalent) so it never indexes; it is **not** linked from any real nav.
+- [x] No hardcoded hex on the page; everything is driven by the primitives + token utilities. Page (or its extracted data) stays **< 200 lines** — extract a `kitchen-sink.data.ts` (icon list, button matrix) if needed.
+- [x] **Phase Definition-of-Done recorded**: `turbo run --filter @bymax/landing type-check lint build` is green; the visual-parity + reduced-motion checks above are confirmed; the three P2 roadmap DoD bullets are met (every primitive renders + matches the preview; client primitives respect reduced motion; primitives live in `apps/landing/src/components/ui` and are reused — no `packages/ui`).
+- [x] **Universal gates** (type-check 0 · lint 0/0 · build succeeds) + the manual check below (this task's manual check **is** the phase DoD).
 
 #### Files to create / modify
 
@@ -730,4 +730,13 @@ COMPLETION PROTOCOL: README Self-update protocol (set 2.9 → ✅ + criteria; up
 
 > Append-only. One line per task completion: `- <N.x> ✅ YYYY-MM-DD — <one-line summary>`.
 
-- _(none yet)_
+- 2.1 ✅ 2026-06-04 — `useReveal` shared fire-once IO hook + `Reveal` fade-up wrapper; base `.reveal`/`.reveal-d1..d3` classes added to `globals.css` (P1 gap closed).
+- 2.2 ✅ 2026-06-04 — `Button`: polymorphic `<a>`/`<button>` discriminated on `href`, primary/secondary/ghost × md/lg, CSS pulse-glow, near-black-on-lime text, token focus ring.
+- 2.3 ✅ 2026-06-04 — `Pill` (eyebrow/success/tag with glowing dot) + bare `Eyebrow` + glowing `LimeDivider`.
+- 2.4 ✅ 2026-06-04 — `Section` + `Container` (max 1200px) + `SectionHead` (eyebrow → display-lg → body-lg, optional centered) reusing the 2.3 `Eyebrow`.
+- 2.5 ✅ 2026-06-04 — `Card` (feature/emphasized hover-lift) + `CardNum`/`CardTitle` helpers; emphasized border kept 1px lime-faint per `landing.css`.
+- 2.6 ✅ 2026-06-04 — `MetricCounter` (rAF count-up via `lib/countUp`, own IO@0.6, reduced-motion → final value, `aria-label`) + `LiveCard`; `countUp` unit-tested at 100%.
+- 2.7 ✅ 2026-06-04 — `PhoneFrame` (position-agnostic 460:940 `next/image` frame, base/glow shadow) + `GlassHud` (frosted HUD, lime-a18 border).
+- 2.8 ✅ 2026-06-04 — Inline-SVG icon set (13 icons + shared `IconProps`, no `lucide-react`/icon font); `IcoYes`/`IcoNo` comparison glyphs.
+- 2.9 ✅ 2026-06-04 — `/dev/kitchen-sink` showcase (dev-gated + noindexed) renders every primitive. Gates: `type-check` 0, `lint` 0/0, `vitest` 11 passing @ 100% lib coverage, `next build` green (4 routes prerendered). Reduced-motion parity: reveals show statically (hook short-circuit + global `.reveal` reset), counters snap to final, lime pulse + live dot stop via the `*` reduced-motion clamp + `motion-reduce:[animation:none]`. Also added the named lime-alpha token ladder (`--color-lime-a05..a70`) to `globals.css`.
+- 2.x ✅ 2026-06-04 — Hardening pass (adversarial multi-agent re-review, all gates re-green): `MetricCounter` now sets `role="img"` so its derived `aria-label` is actually announced (a bare `<span>` is `generic`, where `aria-label` is prohibited/dropped → SR would otherwise read the animating frames) and locks `aria-label` against caller override; success-tint rgbas tokenised (`--color-success-a13/a50` → `bg-success-a13`/`border-success-a50`, byte-identical); `useReveal` SSR/hydration JSDoc corrected; full `@param`/`@returns` JSDoc on all 13 icon exports.

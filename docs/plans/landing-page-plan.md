@@ -31,8 +31,8 @@
 
 > Update every time a phase moves status. Recompute % from the table below.
 
-**Overall progress**: 🔄 2 / 11 phases done (18%)
-**Active phase**: P2 — design-system-primitives (unblocked)
+**Overall progress**: 🔄 3 / 11 phases done (27%)
+**Active phase**: P3 — sections-shell (unblocked)
 **Blocked**: —
 
 ---
@@ -43,7 +43,7 @@
 |---|---|---|---|---|---|
 | P0 | monorepo-bootstrap | ✅ Done | 8/8 | M | 2026-06-04 |
 | P1 | landing-scaffold-and-tokens | ✅ Done | 6/6 | M | 2026-06-04 |
-| P2 | design-system-primitives | 📋 ToDo | 0/9 | L | — |
+| P2 | design-system-primitives | ✅ Done | 9/9 | L | 2026-06-04 |
 | P3 | sections-shell (nav · hero · marquee · problem · footer) | 📋 ToDo | 0/7 | L | — |
 | P4 | sections-signature (pharmacokinetic pin · register · heatmap · pdf) | 📋 ToDo | 0/5 | L | — |
 | P5 | sections-conversion (carousel · privacy · compare · pricing · faq · cta) | 📋 ToDo | 0/6 | L | — |
@@ -409,6 +409,7 @@ When a phase moves status:
 
 - 2026-06-04 — Phase 0 ✅ monorepo-bootstrap: pnpm workspaces + Turborepo, strict tsconfig base, zero-suppression ESLint flat config, Prettier, VS Code settings, Husky/commitlint/lint-staged. Empty-workspace `turbo run lint type-check build` green; all tooling pinned exact, `pnpm audit` clean.
 - 2026-06-04 — Phase 1 ✅ landing-scaffold-and-tokens: `apps/landing` Next 16 App Router app (Tailwind v4 `@theme` mirroring the preview tokens 1:1, self-hosted next/font, 5 keyframes + reduced-motion, `cn()` + Vitest at 100%, `/dev/tokens` proof page). Build SSG green, `next dev` boots, fonts self-hosted (no Google CDN), audit clean after a postcss security override.
+- 2026-06-04 — Phase 2 ✅ design-system-primitives: the token-driven primitive library under `apps/landing/src/components/ui` (`Button`, `Pill`, `Eyebrow`, `LimeDivider`, `Card`+`CardNum`/`CardTitle`, `Section`+`Container`+`SectionHead`, `Reveal`, `MetricCounter`, `LiveCard`, `PhoneFrame`, `GlassHud`, inline-SVG icon set) + the shared `useReveal` hook and `lib/countUp` math, all proven on `/dev/kitchen-sink`. `globals.css` gained the named lime-alpha token ladder (`--color-lime-a05..a70`) and the base `.reveal` classes (P1 gap). No new deps (no `lucide`). Gates: `type-check` 0, `lint` 0/0, `vitest` 11 passing @ 100% lib coverage, `next build` green; security/code/typescript reviews applied (incl. scrubbing plan refs, `MetricCounter` start-time sentinel + `aria-label`, icon `aria-label`, phone-left `opacity-[0.92]`).
 
 ---
 

@@ -17,6 +17,21 @@
   --color-primary-glow-0: rgba(163, 255, 60, 0);
   --color-primary-glow-7: rgba(163, 255, 60, 0.07);
 
+  /* Named lime alpha ladder — the recurring translucent-lime values the preview
+     hardcodes for glows, frosted borders, heat cells, and tinted fills. Tokenised
+     here (a05 → a70) so components reference `var(--color-lime-aNN)` / `*-lime-aNN`
+     utilities instead of inlining a raw rgba. a12 is `--color-primary-faint`. */
+  --color-lime-a05: rgba(163, 255, 60, 0.05);
+  --color-lime-a06: rgba(163, 255, 60, 0.06);
+  --color-lime-a08: rgba(163, 255, 60, 0.08);
+  --color-lime-a13: rgba(163, 255, 60, 0.13);
+  --color-lime-a18: rgba(163, 255, 60, 0.18);
+  --color-lime-a20: rgba(163, 255, 60, 0.2);
+  --color-lime-a30: rgba(163, 255, 60, 0.3);
+  --color-lime-a42: rgba(163, 255, 60, 0.42);
+  --color-lime-a68: rgba(163, 255, 60, 0.68);
+  --color-lime-a70: rgba(163, 255, 60, 0.7);
+
   /* Ink / text */
   --color-ink: #f2f2f2;
   --color-ink-strong: #ffffff;
@@ -38,6 +53,11 @@
 
   /* Semantic */
   --color-success: #27a644;
+  /* Success alpha tints — the green-chip fill/border the preview hardcodes for
+     `.pill-success`. Tokenised (a13/a50) so components reference `*-success-aNN`
+     utilities instead of inlining a raw rgba, mirroring the lime alpha ladder. */
+  --color-success-a13: rgba(39, 166, 68, 0.13);
+  --color-success-a50: rgba(39, 166, 68, 0.5);
   --color-warning: #ffb800;
   --color-danger: #f87171;
 
@@ -163,6 +183,34 @@
   mix-blend-mode: overlay;
   opacity: 0.025;
   background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   Scroll reveal — fade-up primitive driven by the `useReveal` hook, which
+   adds `.in` once the element enters the viewport. Ported verbatim from the
+   preview (landing.css). The base hidden state lives here so the markup stays
+   a single `reveal` class; reduced motion neutralises it below and the hook
+   short-circuits to visible without ever observing.
+   ─────────────────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 650ms ease-out,
+    transform 650ms ease-out;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-d1 {
+  transition-delay: 80ms;
+}
+.reveal-d2 {
+  transition-delay: 160ms;
+}
+.reveal-d3 {
+  transition-delay: 240ms;
 }
 
 /* ───────────────────────────────────────────────────────────────────
