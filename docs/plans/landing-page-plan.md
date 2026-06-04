@@ -31,8 +31,8 @@
 
 > Update every time a phase moves status. Recompute % from the table below.
 
-**Overall progress**: 🔄 4 / 11 phases done (36%)
-**Active phase**: P4 — sections-signature (unblocked)
+**Overall progress**: 🔄 5 / 11 phases done (45%)
+**Active phase**: P5 — sections-conversion (unblocked)
 **Blocked**: —
 
 ---
@@ -45,7 +45,7 @@
 | P1 | landing-scaffold-and-tokens | ✅ Done | 6/6 | M | 2026-06-04 |
 | P2 | design-system-primitives | ✅ Done | 9/9 | L | 2026-06-04 |
 | P3 | sections-shell (nav · hero · marquee · problem · footer) | ✅ Done | 7/7 | L | 2026-06-04 |
-| P4 | sections-signature (pharmacokinetic pin · register · heatmap · pdf) | 📋 ToDo | 0/5 | L | — |
+| P4 | sections-signature (pharmacokinetic pin · register · heatmap · pdf) | ✅ Done | 5/5 | L | 2026-06-04 |
 | P5 | sections-conversion (carousel · privacy · compare · pricing · faq · cta) | 📋 ToDo | 0/6 | L | — |
 | P6 | legal-pages | 📋 ToDo | 0/5 | M | — |
 | P7 | i18n-pt-en-es | 📋 ToDo | 0/6 | L | — |
@@ -410,6 +410,7 @@ When a phase moves status:
 - 2026-06-04 — Phase 0 ✅ monorepo-bootstrap: pnpm workspaces + Turborepo, strict tsconfig base, zero-suppression ESLint flat config, Prettier, VS Code settings, Husky/commitlint/lint-staged. Empty-workspace `turbo run lint type-check build` green; all tooling pinned exact, `pnpm audit` clean.
 - 2026-06-04 — Phase 1 ✅ landing-scaffold-and-tokens: `apps/landing` Next 16 App Router app (Tailwind v4 `@theme` mirroring the preview tokens 1:1, self-hosted next/font, 5 keyframes + reduced-motion, `cn()` + Vitest at 100%, `/dev/tokens` proof page). Build SSG green, `next dev` boots, fonts self-hosted (no Google CDN), audit clean after a postcss security override.
 - 2026-06-04 — Phase 2 ✅ design-system-primitives: the token-driven primitive library under `apps/landing/src/components/ui` (`Button`, `Pill`, `Eyebrow`, `LimeDivider`, `Card`+`CardNum`/`CardTitle`, `Section`+`Container`+`SectionHead`, `Reveal`, `MetricCounter`, `LiveCard`, `PhoneFrame`, `GlassHud`, inline-SVG icon set) + the shared `useReveal` hook and `lib/countUp` math, all proven on `/dev/kitchen-sink`. `globals.css` gained the named lime-alpha token ladder (`--color-lime-a05..a70`) and the base `.reveal` classes (P1 gap). No new deps (no `lucide`). Gates: `type-check` 0, `lint` 0/0, `vitest` 11 passing @ 100% lib coverage, `next build` green; security/code/typescript reviews applied (incl. scrubbing plan refs, `MetricCounter` start-time sentinel + `aria-label`, icon `aria-label`, phone-left `opacity-[0.92]`).
+- 2026-06-04 — Phase 4 ✅ sections-signature: the four signature data sections composed into `app/page.tsx` between the problem grid and the P5 slot — the pharmacokinetic sticky-pin (`#nivel`, 300vh Server Component with a behavior-only `PinScrollSync` client island for rAF-throttled scroll + pure `computePinIndex`, `PkChart` SVG with the `useDrawOnView` line-draw), the register section (PhoneFrame + two reminder GlassHuds), the adherence heatmap (90 JSX cells from a typed pattern + staggered IO fill + two MetricCounters), and the rotated PDF-for-doctor mock (scoped non-brand print palette). globals.css gained the `.draw-line` base rules and the documented `.pdf-mock` print block; `GlassHud` gained an optional `valueClassName`. Native APIs only (no motion/lenis). Gates: type-check 0, lint 0/0, vitest 19 passing @ 100% lib coverage (incl. `pinProgress`), `next build` SSG green, Prettier clean, zero suppression / zero plan-refs; security + typescript + code reviews applied.
 - 2026-06-04 — Phase 3 ✅ sections-shell: the page shell + hero composed in `app/page.tsx` — `Nav`, `Hero` (`HeroCopy` + `HeroStage` + `SpotlightCursor` island), `Marquee`, `Problem` (`#recursos`), `Footer`, mobile `StickyCta`, plus placeholder anchors so every nav/CTA hash resolves. Server Components by default; only the cursor glow and the sticky-CTA IO toggle are `'use client'`. `globals.css` gained the `.spotlight` cursor-glow rules + a base `a:focus-visible` ring; `PhoneFrame` extended with a `sizes` hint; `next.config.ts` set `images.formats` (AVIF/WebP) + baseline security headers; the noise-overlay moved into the layout. All imagery via `next/image` — the ~1.3 MB logo PNGs now serve as KB AVIF/WebP sized to box. Gates: `type-check` 0, `lint` 0/0, `next build` SSG green, Prettier clean, zero suppression / zero plan-refs; security + code reviews applied (nav `aria-label`, focus rings, image `sizes`, security headers, inert legal links).
 
 ---

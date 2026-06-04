@@ -199,6 +199,35 @@ export function MessageIcon(props: IconProps) {
 }
 
 /**
+ * Upward trend triangle — the heatmap card's "▲ 12%" delta marker. Unlike the
+ * stroked line-icons it is a **filled** glyph, so it has its own shell with
+ * `fill="currentColor"` (and no stroke). Decorative by default; pass `title` to
+ * make it meaningful.
+ *
+ * @param props.title - optional accessible name (adds `<title>` + `role="img"`); omit for decorative.
+ * @param props.className - size/color classes merged after the default `size-4` via {@link cn}.
+ * @param props - remaining {@link IconProps} forwarded to the `<svg>`.
+ * @returns the filled up-triangle `<svg>` glyph.
+ */
+export function TrendUpIcon({ title, className, ...rest }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden={title ? undefined : true}
+      role={title ? 'img' : undefined}
+      aria-label={title}
+      focusable={false}
+      className={cn('size-4', className)}
+      {...rest}
+    >
+      {title ? <title>{title}</title> : null}
+      <path d="M12 5l7 12H5z" />
+    </svg>
+  )
+}
+
+/**
  * Comparison "yes" — the lime check at stroke 2.4 (used in the compare table).
  *
  * @param props.className - extra classes merged after the lime `text-primary` color via {@link cn}.

@@ -7,6 +7,12 @@ type GlassHudProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   label: ReactNode
   /** Serif value (`.hud-value`) — wrap units in `<small>` to render them lime. */
   value: ReactNode
+  /**
+   * Extra classes for the value span, merged last via {@link cn}. The default is
+   * the hero's 24px; the reminder HUDs in the register section pass a smaller
+   * `text-[17px]` so a longer label fits the chip.
+   */
+  valueClassName?: string
 }
 
 /**
@@ -25,7 +31,7 @@ type GlassHudProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
  * @param props.className - position/extra classes merged last via {@link cn}.
  * @returns the frosted HUD card.
  */
-export function GlassHud({ label, value, className, ...rest }: GlassHudProps) {
+export function GlassHud({ label, value, valueClassName, className, ...rest }: GlassHudProps) {
   return (
     <div
       className={cn(
@@ -35,7 +41,12 @@ export function GlassHud({ label, value, className, ...rest }: GlassHudProps) {
       {...rest}
     >
       <span className="font-mono text-[9.5px] uppercase tracking-[1.6px] text-mute">{label}</span>
-      <span className="font-display text-[24px] leading-none text-ink-strong [&_small]:text-[13px] [&_small]:text-primary">
+      <span
+        className={cn(
+          'font-display text-[24px] leading-none text-ink-strong [&_small]:text-[13px] [&_small]:text-primary',
+          valueClassName
+        )}
+      >
         {value}
       </span>
     </div>

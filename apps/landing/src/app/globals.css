@@ -181,6 +181,18 @@
   }
 }
 
+/* Self-drawing SVG line (the pharmacokinetic chart). `--len` — the path's total
+   length — is set per element by the `useDrawOnView` hook; the dash trick hides
+   the stroke until `.in` runs the `draw` keyframe. The reduced-motion override
+   below forces the final, fully-drawn state. */
+.draw-line {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+}
+.draw-line.in {
+  animation: draw 1.6s ease forwards;
+}
+
 /* ───────────────────────────────────────────────────────────────────
    Grain overlay — fixed fractal-noise film over the dark canvas.
    ─────────────────────────────────────────────────────────────────── */
@@ -256,6 +268,94 @@
   .spotlight::before {
     display: none;
   }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   PDF-for-doctor mock — an INTENTIONAL NON-BRAND print palette. The mock is a
+   light "printed paper" card on the dark canvas, so its paper / ink / grey / bar
+   colors are document colors, deliberately outside the brand `@theme` tokens.
+   They are named here and scoped to `.pdf-mock` so they never leak into the rest
+   of the page (the single sanctioned hex exception for this section). Layout and
+   typography reference the brand spacing / font tokens; only the colors are local.
+   ─────────────────────────────────────────────────────────────────── */
+.pdf-mock {
+  --pdf-paper: #fbfbf8;
+  --pdf-ink: #15140f;
+  --pdf-meta: #6a6a60;
+  --pdf-rule: #e3e2d8;
+  --pdf-label: #8a8a7e;
+  --pdf-bar: #cdd9bf;
+  --pdf-bar-hi: #6abf20;
+
+  border-radius: var(--radius-md);
+  padding: 26px;
+  font-family: var(--font-body);
+  background: var(--pdf-paper);
+  color: var(--pdf-ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  transform: rotate(-1.5deg);
+}
+.pdf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--pdf-ink);
+}
+.pdf-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.pdf-meta {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--pdf-meta);
+}
+.pdf-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 12px;
+  border-bottom: 1px solid var(--pdf-rule);
+}
+.pdf-row .k {
+  white-space: nowrap;
+  color: var(--pdf-meta);
+}
+.pdf-row .v {
+  white-space: nowrap;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+.pdf-section-label {
+  margin: 16px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--pdf-label);
+}
+.pdf-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 60px;
+  margin-top: 6px;
+}
+.pdf-bars span {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: var(--pdf-bar);
+}
+.pdf-bars span.hi {
+  background: var(--pdf-bar-hi);
 }
 
 /* ───────────────────────────────────────────────────────────────────
