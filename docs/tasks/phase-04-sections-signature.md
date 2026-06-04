@@ -554,7 +554,7 @@ encapsulate those colors, do not pollute the brand tokens.
 
 > Append-only. One line per task completion: `- <N.x> ✅ YYYY-MM-DD — <one-line summary>`.
 
-- 4.1 ✅ 2026-06-04 — Pharmacokinetic sticky-pin shell + scroll-progress switcher (300vh pin, `top: var(--nav-offset)`, rAF-throttled passive scroll via `useStickyPinProgress` + pure `computePinIndex`, data-driven frame/dot cross-fade, <1024px static stack).
+- 4.1 ✅ 2026-06-04 — Pharmacokinetic sticky-pin shell + scroll-progress switcher (300vh pin, `top: var(--nav-offset)`, Server Component with a behavior-only `PinScrollSync` client island doing rAF-throttled passive scroll + pure `computePinIndex`, data-driven frame/dot cross-fade, <1024px static stack).
 - 4.2 ✅ 2026-06-04 — PK SVG chart (`viewBox 0 0 460 240`) with the MEASURED line drawing on scroll via `useDrawOnView` (`getTotalLength` → `--len`, IO 0.4, `@keyframes draw`), band/projection/now/dot/axes/legend, `role="img"` label.
 - 4.3 ✅ 2026-06-04 — Register section: grid-2 copy + centered `PhoneFrame` (next/image) + two reminder `GlassHud`s (added `valueClassName` for the 17px value), reveal via the shared wrapper.
 - 4.4 ✅ 2026-06-04 — Adherence heatmap: 90 JSX cells from the typed `HEATMAP_PATTERN`, staggered IO fill (threshold 0.3, `i*9ms`, once) via per-cell islands, two `MetricCounter`s (86% / 78 dias), Menos→Mais legend.
