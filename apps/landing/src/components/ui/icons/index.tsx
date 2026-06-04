@@ -1,0 +1,221 @@
+import { type ReactNode, type SVGProps } from 'react'
+
+import { cn } from '@/lib/cn'
+
+/**
+ * Shared icon props. Extends the native `<svg>` props so callers can pass
+ * `className` (size/color via `currentColor`), `strokeWidth`, handlers, etc. A
+ * `title` opts the icon into being meaningful (adds `<title>` + `role="img"`);
+ * without it the icon is decorative (`aria-hidden`).
+ */
+export type IconProps = Omit<SVGProps<SVGSVGElement>, 'children'> & { title?: string }
+
+/**
+ * Internal `<svg>` shell shared by every icon: 24×24 viewBox, no fill, stroke
+ * inherits `currentColor`, round caps/joins, 16px default size, decorative by
+ * default. Every attribute is overridable via `...rest` (e.g. per-icon
+ * `strokeWidth`, or a caller's `className`).
+ */
+function IconBase({ title, className, children, ...rest }: IconProps & { children: ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden={title ? undefined : true}
+      role={title ? 'img' : undefined}
+      aria-label={title}
+      focusable={false}
+      className={cn('size-4', className)}
+      {...rest}
+    >
+      {title ? <title>{title}</title> : null}
+      {children}
+    </svg>
+  )
+}
+
+/**
+ * Check / tick — trust strip + feature lists + comparison "yes" (stroke 2; 2.4 in lists).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function CheckIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M20 6L9 17l-5-5" />
+    </IconBase>
+  )
+}
+
+/**
+ * Close / cross — comparison "no" (stroke 2; 2.4 in the table).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function CloseIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M18 6L6 18M6 6l12 12" />
+    </IconBase>
+  )
+}
+
+/**
+ * Padlock — the "Sem login" trust item (stroke 2).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function LockIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 018 0v4" />
+    </IconBase>
+  )
+}
+
+/**
+ * Down arrow — the "Ver o app" CTA glyph (stroke 2).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function DownArrowIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 5v14M19 12l-7 7-7-7" />
+    </IconBase>
+  )
+}
+
+/**
+ * Globe — the language ("PT") badge (stroke 1.6).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function GlobeIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.6} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.5 2.5 16 0 18M12 3c-2.5 2.5-2.5 16 0 18" />
+    </IconBase>
+  )
+}
+
+/**
+ * Shield with check — the privacy card glyph (stroke 1.8).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function ShieldCheckIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.8} {...props}>
+      <path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z" />
+      <path d="M9 12l2 2 4-4" />
+    </IconBase>
+  )
+}
+
+/**
+ * Document — the "100% local" privacy glyph (stroke 1.8).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function DocIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.8} {...props}>
+      <rect x="4" y="4" width="16" height="16" rx="2" />
+      <path d="M8 10h8M8 14h5" />
+    </IconBase>
+  )
+}
+
+/**
+ * Trash can — the "Apague tudo" privacy glyph (stroke 1.8).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function TrashIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.8} {...props}>
+      <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+      <path d="M10 11v5M14 11v5" />
+    </IconBase>
+  )
+}
+
+/**
+ * Five-point star — the "Premium grátis" early-access glyph (stroke 1.8).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function StarIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.8} {...props}>
+      <path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 14.8 2 10.4h7.6z" />
+    </IconBase>
+  )
+}
+
+/**
+ * Speech bubble — the "Voz no roadmap" early-access glyph (stroke 1.8).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function ChatIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.8} {...props}>
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+    </IconBase>
+  )
+}
+
+/**
+ * Message card — the "Suporte" early-access glyph (stroke 1.8).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function MessageIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.8} {...props}>
+      <path d="M4 4h16v12H7l-3 3z" />
+      <path d="M8 9h8M8 12h5" />
+    </IconBase>
+  )
+}
+
+/**
+ * Comparison "yes" — the lime check at stroke 2.4 (used in the compare table).
+ *
+ * @param props.className - extra classes merged after the lime `text-primary` color via {@link cn}.
+ * @param props - remaining {@link IconProps} forwarded to {@link CheckIcon} (e.g. `title` to make it meaningful).
+ * @returns the lime check `<svg>` glyph.
+ */
+export function IcoYes({ className, ...props }: IconProps) {
+  return <CheckIcon strokeWidth={2.4} className={cn('text-primary', className)} {...props} />
+}
+
+/**
+ * Comparison "no" — the subtle cross at stroke 2.4 (used in the compare table).
+ *
+ * @param props.className - extra classes merged after the subtle `text-subtle` color via {@link cn}.
+ * @param props - remaining {@link IconProps} forwarded to {@link CloseIcon} (e.g. `title` to make it meaningful).
+ * @returns the subtle cross `<svg>` glyph.
+ */
+export function IcoNo({ className, ...props }: IconProps) {
+  return <CloseIcon strokeWidth={2.4} className={cn('text-subtle', className)} {...props} />
+}
