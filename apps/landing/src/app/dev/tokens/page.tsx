@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation'
 
 import type { Metadata } from 'next'
 
+import { cn } from '@/lib/cn'
+
 /**
  * Internal token-proof page (not linked from the site, not indexed). Renders
  * the design tokens as swatches, a type scale, and radius chips so a human can
@@ -54,7 +56,7 @@ export default function TokensPage() {
   if (process.env.NODE_ENV !== 'development') notFound()
 
   return (
-    <main className="bg-canvas text-ink min-h-screen p-8 font-body">
+    <main className={cn('bg-canvas text-ink min-h-screen p-8 font-body')}>
       <h1 className="font-display text-ink-strong mb-8 text-5xl">Design tokens</h1>
 
       <section className="mb-12">

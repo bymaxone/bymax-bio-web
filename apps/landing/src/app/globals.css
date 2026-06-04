@@ -74,6 +74,7 @@
   --space-5xl: 96px;
   --space-6xl: 128px;
   --container: 1200px;
+  --nav-offset: 66px;
 }
 
 /* ───────────────────────────────────────────────────────────────────
@@ -82,6 +83,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-offset);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -179,5 +181,28 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Component-specific neutralisation — forward-declared so motion is fully off
+     from day one; the matching components ship later. Mirrors the preview. */
+  .btn-primary,
+  .live-card::before,
+  .marquee-track {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .helix-svg path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .helix-svg .rung {
+    opacity: 0.7;
+  }
+  .draw-line {
+    stroke-dashoffset: 0 !important;
   }
 }
