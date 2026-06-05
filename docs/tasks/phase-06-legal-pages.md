@@ -1,6 +1,6 @@
 # Phase 06 — legal-pages
 
-> **Status**: 📋 ToDo · **Progress**: 0/5 tasks · **Last updated**: 2026-06-03
+> **Status**: ✅ Done · **Progress**: 5/5 tasks · **Last updated**: 2026-06-05
 > **Roadmap phase**: [`docs/plans/landing-page-plan.md` → P6 — legal-pages](../plans/landing-page-plan.md#p6--legal-pages)
 > **Spec source (authoritative for copy + chrome)**: [`docs/landing/preview/legal/`](../landing/preview/legal/)
 > (`privacidade.html`, `termos.html`, `disclaimer.html`, `legal.css`) · design spec:
@@ -98,11 +98,11 @@ economy, self-update protocol).
 
 | ID | Task | Status | Priority | Size | Depends on |
 |---|---|---|---|---|---|
-| 6.1 | Legal route group + shared chrome (`LegalNav` · `LegalFooter` · `LegalCard` · `(legal)` layout) | 📋 ToDo | P0 | M | P2 |
-| 6.2 | `/privacidade` page — intro + 14 `LegalCard`s, verbatim (PostHog/Sentry/RevenueCat; `Privacy-first` pill) | 📋 ToDo | P0 | M | 6.1 |
-| 6.3 | `/termos` page — intro + 16 `LegalCard`s, verbatim | 📋 ToDo | P0 | M | 6.1 |
-| 6.4 | `/aviso-medico` page — intro + 13 `LegalCard`s (`alert` variant), verbatim | 📋 ToDo | P0 | M | 6.1 |
-| 6.5 | Wire footer legal links to the routes + phase verification | 📋 ToDo | P1 | S | 6.1, 6.2, 6.3, 6.4 |
+| 6.1 | Legal route group + shared chrome (`LegalNav` · `LegalFooter` · `LegalCard` · `(legal)` layout) | ✅ Done | P0 | M | P2 |
+| 6.2 | `/privacidade` page — intro + 14 `LegalCard`s, verbatim (PostHog/Sentry/RevenueCat; `Privacy-first` pill) | ✅ Done | P0 | M | 6.1 |
+| 6.3 | `/termos` page — intro + 16 `LegalCard`s, verbatim | ✅ Done | P0 | M | 6.1 |
+| 6.4 | `/aviso-medico` page — intro + 13 `LegalCard`s (`alert` variant), verbatim | ✅ Done | P0 | M | 6.1 |
+| 6.5 | Wire footer legal links to the routes + phase verification | ✅ Done | P1 | S | 6.1, 6.2, 6.3, 6.4 |
 
 ---
 
@@ -110,7 +110,7 @@ economy, self-update protocol).
 
 ### 6.1 — Legal route group + shared chrome
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: P2 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
+`Status`: ✅ Done · `Priority`: P0 · `Size`: M · `Depends on`: P2 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
 Create the `(legal)` route group and the three pieces of shared chrome every legal page composes from, all as
@@ -122,21 +122,21 @@ layout that frames `LegalNav` + a centered max-width `<main>` reading column + `
 bodies yet (6.2–6.4 add those).
 
 **Acceptance criteria**
-- [ ] An `(legal)` route group exists with a `layout.tsx` that renders `<LegalNav/>` → `<main>` (centered,
+- [x] An `(legal)` route group exists with a `layout.tsx` that renders `<LegalNav/>` → `<main>` (centered,
       max-width ~800px reading column, `canvas` bg) → `<LegalFooter/>`, all server-rendered.
-- [ ] `LegalNav` is a sticky, blurred bar (matches `.legal-nav`: translucent canvas + backdrop-blur + bottom
+- [x] `LegalNav` is a sticky, blurred bar (matches `.legal-nav`: translucent canvas + backdrop-blur + bottom
       hairline) with the brand lockup (helix logo via `next/image` + "Bymax Bio") on the left and a
       "← Voltar ao site" `button-ghost`-style link (inline back-arrow SVG) to `/` on the right.
-- [ ] `LegalFooter` renders the 3 links — **Privacidade → `/privacidade`**, **Termos de Uso → `/termos`**,
+- [x] `LegalFooter` renders the 3 links — **Privacidade → `/privacidade`**, **Termos de Uso → `/termos`**,
       **Aviso Médico → `/aviso-medico`** — takes a `current` prop that highlights + sets `aria-current="page"`
       on the active link, and shows "© 2026 Bymax Bio" in mono (`mute`/`subtle`).
-- [ ] `LegalCard` renders a leading icon (default = `shield`; `variant="alert"` = info-circle for the
+- [x] `LegalCard` renders a leading icon (default = `shield`; `variant="alert"` = info-circle for the
       disclaimer), an **uppercase** `<h2>` (DM Sans 14px/600, +1.2px tracking) and a body slot styled per
       `.legal-card` prose (paragraphs `body`/15px, `<strong>` → `ink`, links → `primary-soft`, bullet lists with
       lime markers). Typed props + JSDoc; < 200 lines.
-- [ ] No `'use client'` / no JS islands anywhere in `(legal)` or `components/legal`; tokens only (no inline hex);
+- [x] No `'use client'` / no JS islands anywhere in `(legal)` or `components/legal`; tokens only (no inline hex);
       visual parity with the preview chrome at desktop + mobile.
-- [ ] **Universal gates** (last): `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings
+- [x] **Universal gates** (last): `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings
       on touched files), `pnpm --filter @bymax/landing build` (succeeds), plus a browser check of a temporary
       empty legal route showing the chrome. Reviewed by `bymax-quality:code-reviewer`.
 
@@ -255,7 +255,7 @@ COMPLETION PROTOCOL (see docs/tasks/README.md → Self-update protocol):
 
 ### 6.2 — `/privacidade` page
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: 6.1 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
+`Status`: ✅ Done · `Priority`: P0 · `Size`: M · `Depends on`: 6.1 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
 Build the `/privacidade` Server Component page inside `(legal)`: the `legal-head` (eyebrow "Legal · Privacidade"
@@ -266,24 +266,24 @@ integration names (**PostHog**, **Sentry**, **RevenueCat**) exactly as written, 
 canonical privacy policy before marking done.
 
 **Acceptance criteria**
-- [ ] `/privacidade` renders under `(legal)` as a static Server Component using the 6.1 chrome.
-- [ ] Head: eyebrow "Legal · Privacidade", `<h1>` "Política de Privacidade", meta row = the success `Pill`
+- [x] `/privacidade` renders under `(legal)` as a static Server Component using the 6.1 chrome.
+- [x] Head: eyebrow "Legal · Privacidade", `<h1>` "Política de Privacidade", meta row = the success `Pill`
       labelled **"Privacy-first"** + "Última atualização: 29 de abril de 2026".
-- [ ] Intro paragraph is the verbatim `.legal-intro` text (LGPD 13.709/2018 + GDPR mention).
-- [ ] Exactly **14** `LegalCard`s in the preview's order: *Quem somos · Dados que coletamos · Como usamos seus
+- [x] Intro paragraph is the verbatim `.legal-intro` text (LGPD 13.709/2018 + GDPR mention).
+- [x] Exactly **14** `LegalCard`s in the preview's order: *Quem somos · Dados que coletamos · Como usamos seus
       dados · Base legal · Compartilhamento com terceiros · Telemetria e relatórios de erro · Dados de saúde
       reprodutiva · Transferências internacionais · Seus direitos · Retenção de dados · Segurança · Crianças ·
       Alterações nesta política · Contato* — each with verbatim copy (every `<strong>`, every bullet, the
       `mailto:support@bymax.one` links).
-- [ ] The "Compartilhamento com terceiros" card names **PostHog** (telemetria anônima), **Sentry** (relatórios de
+- [x] The "Compartilhamento com terceiros" card names **PostHog** (telemetria anônima), **Sentry** (relatórios de
       erro) and **RevenueCat** (gerenciamento de assinaturas) **verbatim** — and these are **verified to match**
       `bymax-bio-mobile/docs/legal/privacy-policy.md` (§ Compartilhamento) before ✅.
-- [ ] **Analytics-scope note in the copy**: a scope note clarifies that the telemetry disclosures (PostHog/Sentry)
+- [x] **Analytics-scope note in the copy**: a scope note clarifies that the telemetry disclosures (PostHog/Sentry)
       refer to the **Bymax Bio mobile app**; the marketing site itself ships **no product analytics** (at most Vercel
       Analytics). RevenueCat is mobile-IAP only — keep it out of any site-level claim.
-- [ ] `<LegalFooter current="privacy"/>` highlights the Privacidade link; content matches the preview verbatim;
+- [x] `<LegalFooter current="privacy"/>` highlights the Privacidade link; content matches the preview verbatim;
       static, no JS.
-- [ ] **Universal gates** (last): `turbo run type-check` (0), `turbo run lint` (0 new), `pnpm --filter
+- [x] **Universal gates** (last): `turbo run type-check` (0), `turbo run lint` (0 new), `pnpm --filter
       @bymax/landing build` succeeds, plus a browser check vs the preview. Reviewed by
       `bymax-quality:code-reviewer`.
 
@@ -378,7 +378,7 @@ docs/plans/landing-page-plan.md, append `- 6.2 ✅ YYYY-MM-DD — …` to the Co
 
 ### 6.3 — `/termos` page
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: 6.1 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
+`Status`: ✅ Done · `Priority`: P0 · `Size`: M · `Depends on`: 6.1 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
 Build the `/termos` Server Component page inside `(legal)`: the `legal-head` (eyebrow "Legal · Termos" + serif
@@ -387,19 +387,19 @@ the `legal-intro` (with the inline link to the privacy page), then the **16** `L
 from `termos.html`, in order, and `<LegalFooter current="terms"/>`.
 
 **Acceptance criteria**
-- [ ] `/termos` renders under `(legal)` as a static Server Component using the 6.1 chrome.
-- [ ] Head: eyebrow "Legal · Termos", `<h1>` "Termos de Uso", meta row = "Última atualização: 29 de abril de
+- [x] `/termos` renders under `(legal)` as a static Server Component using the 6.1 chrome.
+- [x] Head: eyebrow "Legal · Termos", `<h1>` "Termos de Uso", meta row = "Última atualização: 29 de abril de
       2026" only (no success pill).
-- [ ] Intro is the verbatim `.legal-intro` text, including the inline `<a href="/privacidade">Política de
+- [x] Intro is the verbatim `.legal-intro` text, including the inline `<a href="/privacidade">Política de
       Privacidade</a>` link (point it at the Next route `/privacidade`, not the `.html` file).
-- [ ] Exactly **16** `LegalCard`s in the preview's order: *Natureza do serviço · Elegibilidade · Conta e acesso ·
+- [x] Exactly **16** `LegalCard`s in the preview's order: *Natureza do serviço · Elegibilidade · Conta e acesso ·
       Responsabilidade do usuário · Conduta proibida · Propriedade intelectual · Conteúdo de terceiros ·
       Assinaturas · Modificações · Isenções de garantia · Limitação de responsabilidade · Indenização · Rescisão ·
       Lei aplicável e foro · Disposições gerais · Contato* — each verbatim (every `<strong>`, every bullet, every
       link).
-- [ ] `<LegalFooter current="terms"/>` highlights the Termos de Uso link; content matches the preview verbatim;
+- [x] `<LegalFooter current="terms"/>` highlights the Termos de Uso link; content matches the preview verbatim;
       static, no JS.
-- [ ] **Universal gates** (last): `turbo run type-check` (0), `turbo run lint` (0 new), `pnpm --filter
+- [x] **Universal gates** (last): `turbo run type-check` (0), `turbo run lint` (0 new), `pnpm --filter
       @bymax/landing build` succeeds, plus a browser check vs the preview. Reviewed by
       `bymax-quality:code-reviewer`.
 
@@ -458,7 +458,7 @@ docs/plans/landing-page-plan.md, append `- 6.3 ✅ YYYY-MM-DD — …`; commit o
 
 ### 6.4 — `/aviso-medico` page
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: 6.1 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
+`Status`: ✅ Done · `Priority`: P0 · `Size`: M · `Depends on`: 6.1 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
 Build the `/aviso-medico` Server Component page inside `(legal)`: the `legal-head` (eyebrow "Legal · Aviso
@@ -468,19 +468,19 @@ from `disclaimer.html`, in order, and `<LegalFooter current="disclaimer"/>`. Not
 `/aviso-medico` even though the preview file is named `disclaimer.html`.
 
 **Acceptance criteria**
-- [ ] `/aviso-medico` renders under `(legal)` as a static Server Component using the 6.1 chrome.
-- [ ] Head: eyebrow "Legal · Aviso Médico", `<h1>` "Aviso médico", meta row = "Última atualização: 29 de abril de
+- [x] `/aviso-medico` renders under `(legal)` as a static Server Component using the 6.1 chrome.
+- [x] Head: eyebrow "Legal · Aviso Médico", `<h1>` "Aviso médico", meta row = "Última atualização: 29 de abril de
       2026" only.
-- [ ] Intro is the verbatim `.legal-intro` text ("…finalidade exclusivamente informativa e organizacional, e não
+- [x] Intro is the verbatim `.legal-intro` text ("…finalidade exclusivamente informativa e organizacional, e não
       constituem aconselhamento médico, diagnóstico ou tratamento.").
-- [ ] Exactly **13** `LegalCard`s with `variant="alert"` (info-circle icon) in the preview's order: *Função do
+- [x] Exactly **13** `LegalCard`s with `variant="alert"` (info-circle icon) in the preview's order: *Função do
       aplicativo · Sempre consulte seu médico · Em caso de emergência · Decisões clínicas · Dose e prescrição ·
       Calculadoras educacionais · Riscos dos medicamentos rastreados · Saúde feminina e ciclo menstrual ·
       Gestação e amamentação · Limitações dos registros · Notificações e lembretes · Sua responsabilidade ·
       Dúvidas* — each verbatim (preserve the SAMU 192 emergency line exactly).
-- [ ] `<LegalFooter current="disclaimer"/>` highlights the Aviso Médico link; content matches the preview
+- [x] `<LegalFooter current="disclaimer"/>` highlights the Aviso Médico link; content matches the preview
       verbatim; static, no JS.
-- [ ] **Universal gates** (last): `turbo run type-check` (0), `turbo run lint` (0 new), `pnpm --filter
+- [x] **Universal gates** (last): `turbo run type-check` (0), `turbo run lint` (0 new), `pnpm --filter
       @bymax/landing build` succeeds, plus a browser check vs the preview. Reviewed by
       `bymax-quality:code-reviewer`.
 
@@ -542,7 +542,7 @@ docs/plans/landing-page-plan.md, append `- 6.4 ✅ YYYY-MM-DD — …`; commit o
 
 ### 6.5 — Wire footer legal links to the routes + phase verification
 
-`Status`: 📋 ToDo · `Priority`: P1 · `Size`: S · `Depends on`: 6.1, 6.2, 6.3, 6.4 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
+`Status`: ✅ Done · `Priority`: P1 · `Size`: S · `Depends on`: 6.1, 6.2, 6.3, 6.4 · `Agent`: `general-purpose` (build) → `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
 Point the **landing page's** main `Footer` legal links (built in P3) at the three new routes — `/privacidade`,
@@ -553,17 +553,17 @@ internally cross-link the legal pages to one another (already done via `LegalFoo
 TODO + a follow-up note so P3 wires the landing footer — do not block.
 
 **Acceptance criteria**
-- [ ] The landing `Footer` (P3) legal links resolve to `/privacidade`, `/termos`, `/aviso-medico` (Next `<Link>`,
+- [x] The landing `Footer` (P3) legal links resolve to `/privacidade`, `/termos`, `/aviso-medico` (Next `<Link>`,
       no `.html`). If P3's `Footer` is not present yet, the legal routes still inter-link via `LegalFooter` and a
       tracked TODO documents the pending landing-footer wiring.
-- [ ] All three routes render with **consistent shared chrome** (same `LegalNav`, same footer, same reading
+- [x] All three routes render with **consistent shared chrome** (same `LegalNav`, same footer, same reading
       column) and each shows a correct "Última atualização: 29 de abril de 2026" meta.
-- [ ] Each page's `LegalFooter` highlights the correct current link, and every legal link (footer + intro
+- [x] Each page's `LegalFooter` highlights the correct current link, and every legal link (footer + intro
       cross-links) navigates correctly (privacy↔terms intro link works).
-- [ ] Final parity spot-check: privacy = 14 cards, terms = 16 cards, disclaimer = 13 alert cards, all verbatim;
+- [x] Final parity spot-check: privacy = 14 cards, terms = 16 cards, disclaimer = 13 alert cards, all verbatim;
       PostHog/Sentry/RevenueCat naming confirmed; **static, no JS** on all three routes (verify the route ships no
       client bundle).
-- [ ] **Universal gates** (last): `turbo run type-check` (0), `turbo run lint` (0 new), `pnpm --filter
+- [x] **Universal gates** (last): `turbo run type-check` (0), `turbo run lint` (0 new), `pnpm --filter
       @bymax/landing build` succeeds, plus a full click-through browser check. Reviewed by
       `bymax-quality:code-reviewer`.
 
@@ -635,4 +635,9 @@ was not yet present, record the pending P3 wiring as a follow-up note rather tha
 
 > Append-only. One line per task completion: `- <N.x> ✅ YYYY-MM-DD — <one-line summary>`.
 
-- _(none yet)_
+- 6.1 ✅ 2026-06-05 — `(legal)` route group + shared zero-JS chrome: `LegalNav` (sticky frosted bar, brand → `/`, "← Voltar ao site" ghost link), `LegalFooter` (3 cross-links, current highlighted + `aria-current`, "© 2026 Bymax Bio" mono), `LegalCard` prose primitive (`shield`/`document`/`alert` glyph variants, token-driven `.legal-card` prose via arbitrary descendant variants — no `globals.css` change), and the layout (nav + page-owned `<main>`/footer for correct landmarks). 4 legal glyphs added to the shared icon set. legal.css ported 1:1 to tokens.
+- 6.2 ✅ 2026-06-05 — `/privacidade`: static Server Component, head (eyebrow + serif h1 + `Privacy-first` success pill + last-updated) + intro + the 14 verbatim cards (shield) + `LegalFooter current="privacy"`. PostHog/Sentry/RevenueCat verified against the canonical `privacy-policy.md`; added the required analytics-scope note (mobile-app-only / site ships no product analytics).
+- 6.3 ✅ 2026-06-05 — `/termos`: static Server Component, head (no pill) + intro with the inline `<Link href="/privacidade">` + the 16 verbatim cards (document glyph) + `LegalFooter current="terms"`.
+- 6.4 ✅ 2026-06-05 — `/aviso-medico`: static Server Component, head + intro + the 13 verbatim `alert` cards (info-circle glyph, SAMU 192 line preserved) + `LegalFooter current="disclaimer"`.
+- 6.5 ✅ 2026-06-05 — Wired the landing `Footer` legal column to `/privacidade` · `/termos` · `/aviso-medico` (Next `<Link>` for root-relative hrefs, `<a>` kept for hash anchors; "Termos" → "Termos de Uso"). Phase verification: all 3 routes prerender static (○, zero client JS), card counts 14/16/13 confirmed at the HTML level, compiled CSS carries the prose rules, browser parity vs the preview confirmed. Gates: type-check 0, lint 0/0, Prettier clean, build SSG green, zero suppression / zero plan-refs; security + code + TypeScript reviews applied.
+- post-review ✅ 2026-06-05 — code-review "fix-all": tokenized the frosted-glass surfaces from raw `bg-[rgba(...)]` to the canonical Tailwind v4 alpha-modifier form **consistently across all 4 siblings** — `Nav` + `LegalNav` → `bg-canvas/78`, `StickyCta` → `bg-canvas/85`, `GlassHud` → `bg-surface-1/62` — and corrected the 3 JSDoc comments that still claimed "verbatim" / "no design token". Parity is exact: `bg-<color>/NN` compiles to `color-mix(in oklab, var(--color-X) NN%, transparent)`, which equals `rgba(X, .NN)` because mixing with `transparent` (alpha 0) zeroes its premultiplied contribution and the un-premultiply recovers the colour — proven + screenshot-diffed + a 3-lens adversarial verification workflow (color-spec refuter / standards re-review / parity audit) returned PARITY-SAFE / CLEAN with zero blocking findings. No raw `bg-[rgba]` remains anywhere in the app.

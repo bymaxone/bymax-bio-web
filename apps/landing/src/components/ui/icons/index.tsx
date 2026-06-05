@@ -248,3 +248,67 @@ export function IcoYes({ className, ...props }: IconProps) {
 export function IcoNo({ className, ...props }: IconProps) {
   return <CloseIcon strokeWidth={2.4} className={cn('text-subtle', className)} {...props} />
 }
+
+/**
+ * Left arrow — the legal pages' "← Voltar ao site" back link (stroke 2, 16px).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function ArrowLeftIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M19 12H5M12 19l-7-7 7-7" />
+    </IconBase>
+  )
+}
+
+/**
+ * Plain shield — the privacy-policy `LegalCard` glyph (stroke 1.7). Distinct from
+ * {@link ShieldCheckIcon}: no inner tick, matching the preview's legal `.shield`.
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function ShieldIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.7} {...props}>
+      <path d="M12 2l8 3v6c0 5-3.4 7.7-8 9-4.6-1.3-8-4-8-9V5z" />
+    </IconBase>
+  )
+}
+
+/**
+ * Dog-eared document — the terms-of-use `LegalCard` glyph (stroke 1.7). Distinct
+ * from {@link DocIcon} (a lined rectangle): this is the document path the preview
+ * renders in the terms page's lime card-head icon slot.
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function FileTextIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.7} {...props}>
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+      <path d="M14 2v6h6" />
+    </IconBase>
+  )
+}
+
+/**
+ * Alert info-circle — the medical-disclaimer `LegalCard` glyph (stroke 1.7): a
+ * ring with a vertical bar and a filled dot below it. The bar uses a round cap
+ * and the dot is a filled sub-circle, so both override the shell's defaults.
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function InfoCircleIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.7} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.5v6" strokeLinecap="round" />
+      <circle cx="12" cy="16.6" r="0.4" fill="currentColor" stroke="none" />
+    </IconBase>
+  )
+}

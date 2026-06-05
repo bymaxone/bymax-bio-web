@@ -22,9 +22,10 @@ type GlassHudProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
  * `value`; a `<small>` inside `value` renders lime (e.g. a unit). Server
  * Component — no JS, pure compositing.
  *
- * The `rgba(19,16,21,0.62)` surface has no design token (it's a one-off frosted
- * value), so it is reproduced verbatim; the border uses the `--color-lime-a18`
- * token. The explicit `-webkit-backdrop-filter` keeps the blur in older Safari.
+ * The frosted surface is `bg-surface-1/62` — the surface-1 token at 62% alpha,
+ * equal to the preview's `rgba(19,16,21,0.62)`; the border uses the
+ * `--color-lime-a18` token. The explicit `-webkit-backdrop-filter` keeps the
+ * blur in older Safari.
  *
  * @param props.label - the mono caption.
  * @param props.value - the serif value (optionally with a `<small>` unit).
@@ -35,7 +36,7 @@ export function GlassHud({ label, value, valueClassName, className, ...rest }: G
   return (
     <div
       className={cn(
-        'flex flex-col gap-[3px] rounded-lg border border-lime-a18 bg-[rgba(19,16,21,0.62)] px-[15px] py-[11px] shadow-[0_12px_36px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-[13px] [-webkit-backdrop-filter:blur(13px)]',
+        'flex flex-col gap-[3px] rounded-lg border border-lime-a18 bg-surface-1/62 px-[15px] py-[11px] shadow-[0_12px_36px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-[13px] [-webkit-backdrop-filter:blur(13px)]',
         className
       )}
       {...rest}
