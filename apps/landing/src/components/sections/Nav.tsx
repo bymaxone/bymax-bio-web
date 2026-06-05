@@ -22,9 +22,9 @@ const NAV_LINKS: ReadonlyArray<{ label: string; href: string }> = [
  *
  * Below 900px the link row and the language badge collapse (the preview has no
  * hamburger — the brand and CTA stay, and sections are reached via the mobile
- * sticky CTA + footer). The `rgba(8,7,13,0.78)` frosted tint is reproduced
- * verbatim (it is a one-off glass value the preview hardcodes), with the
- * `-webkit-` prefix so the blur holds in older Safari.
+ * sticky CTA + footer). The frosted tint is `bg-canvas/78` — the canvas token
+ * at 78% alpha, equal to the preview's one-off `rgba(8,7,13,0.78)` — and the
+ * `-webkit-` prefix keeps the blur in older Safari.
  *
  * @returns the sticky navigation bar.
  */
@@ -32,7 +32,7 @@ export function Nav() {
   return (
     <nav
       aria-label="Principal"
-      className="sticky top-0 z-100 border-b border-hairline bg-[rgba(8,7,13,0.78)] backdrop-blur-[14px] [-webkit-backdrop-filter:blur(14px)]"
+      className="sticky top-0 z-100 border-b border-hairline bg-canvas/78 backdrop-blur-[14px] [-webkit-backdrop-filter:blur(14px)]"
     >
       <Container className="flex h-[66px] items-center justify-between">
         <a

@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react'
 
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { Container } from '@/components/ui/Container'
 
@@ -8,9 +9,10 @@ import { Container } from '@/components/ui/Container'
 type FooterLink = { label: string; href: string }
 
 /**
- * The four footer link columns. The Legal links are inert (`#`) placeholders:
- * they are repointed at the real legal routes (`/privacidade`, `/termos`,
- * `/aviso-medico`) once those pages exist.
+ * The four footer link columns. The Legal column points at the real legal
+ * routes (`/privacidade`, `/termos`, `/aviso-medico`); the remaining columns
+ * are in-page hash anchors (`#…`) or inert `#` placeholders for routes that do
+ * not exist yet (trackers, tools). Root-relative hrefs render as Next `<Link>`.
  */
 const LINK_COLUMNS: ReadonlyArray<{ heading: string; links: readonly FooterLink[] }> = [
   {
@@ -44,9 +46,9 @@ const LINK_COLUMNS: ReadonlyArray<{ heading: string; links: readonly FooterLink[
   {
     heading: 'Legal',
     links: [
-      { label: 'Privacidade', href: '#' },
-      { label: 'Termos', href: '#' },
-      { label: 'Aviso Médico', href: '#' }
+      { label: 'Privacidade', href: '/privacidade' },
+      { label: 'Termos de Uso', href: '/termos' },
+      { label: 'Aviso Médico', href: '/aviso-medico' }
     ]
   }
 ]
@@ -170,16 +172,25 @@ export function Footer() {
                 {column.heading}
               </h4>
               <ul className="flex flex-col gap-2">
-                {column.links.map(link => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-body transition-colors duration-150 hover:text-ink"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
+                {column.links.map(link => {
+                  const className =
+                    'text-sm text-body transition-colors duration-150 hover:text-ink'
+                  // Root-relative hrefs are real routes (the legal pages) — use
+                  // Next `<Link>` for client-side nav; hash anchors stay `<a>`.
+                  return (
+                    <li key={link.label}>
+                      {link.href.startsWith('/') ? (
+                        <Link href={link.href} className={className}>
+                          {link.label}
+                        </Link>
+                      ) : (
+                        <a href={link.href} className={className}>
+                          {link.label}
+                        </a>
+                      )}
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           ))}
