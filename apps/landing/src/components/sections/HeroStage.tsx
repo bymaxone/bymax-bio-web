@@ -31,7 +31,6 @@ export function HeroStage() {
           alt=""
           width={680}
           height={1079}
-          priority
           sizes="540px"
           className="h-auto w-full object-contain filter-[drop-shadow(0_0_34px_var(--color-lime-a42))] motion-safe:animate-[gentle-float_9s_ease-in-out_infinite]"
         />
