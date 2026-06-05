@@ -12,9 +12,11 @@ export type IconProps = Omit<SVGProps<SVGSVGElement>, 'children'> & { title?: st
 
 /**
  * Internal `<svg>` shell shared by every icon: 24×24 viewBox, no fill, stroke
- * inherits `currentColor`, round caps/joins, 16px default size, decorative by
- * default. Every attribute is overridable via `...rest` (e.g. per-icon
- * `strokeWidth`, or a caller's `className`).
+ * inherits `currentColor`, the SVG-default sharp caps/joins (butt/miter) to
+ * match the preview's icon glyphs — the preview only rounds the chart line and
+ * the hero helix, which set `stroke-linecap` themselves — 16px default size,
+ * decorative by default. Every attribute is overridable via `...rest` (e.g.
+ * per-icon `strokeWidth`, or a caller's `className`).
  */
 function IconBase({ title, className, children, ...rest }: IconProps & { children: ReactNode }) {
   return (
@@ -23,8 +25,6 @@ function IconBase({ title, className, children, ...rest }: IconProps & { childre
       fill="none"
       stroke="currentColor"
       strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden={title ? undefined : true}
       role={title ? 'img' : undefined}
       aria-label={title}

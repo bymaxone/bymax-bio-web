@@ -1,10 +1,16 @@
 import { AdherenceHeatmap } from '@/components/sections/AdherenceHeatmap'
+import { Carousel } from '@/components/sections/Carousel'
+import { Comparison } from '@/components/sections/Comparison'
+import { CtaBanner } from '@/components/sections/CtaBanner'
+import { Faq } from '@/components/sections/Faq'
 import { Footer } from '@/components/sections/Footer'
 import { Hero } from '@/components/sections/Hero'
 import { Marquee } from '@/components/sections/Marquee'
 import { Nav } from '@/components/sections/Nav'
 import { PdfForDoctor } from '@/components/sections/PdfForDoctor'
 import { PharmacokineticPin } from '@/components/sections/PharmacokineticPin'
+import { Pricing } from '@/components/sections/Pricing'
+import { Privacy } from '@/components/sections/Privacy'
 import { Problem } from '@/components/sections/Problem'
 import { RegisterSection } from '@/components/sections/RegisterSection'
 import { StickyCta } from '@/components/sections/StickyCta'
@@ -20,10 +26,12 @@ import { Reveal } from '@/components/ui/Reveal'
  * by the lime dividers that border them in the preview.
  *
  * Every section here is a Server Component; only the small scroll/IO islands
- * inside them (`PinScrollSync`, the heatmap fill, the count-up metrics) are
- * `'use client'`. The conversion sections (privacy, pricing, FAQ) are not built
- * yet, so empty anchor sections stand in for `#privacidade`, `#precos`, and
- * `#faq` to keep every nav link and CTA hash resolvable; the 66px scroll offset
+ * inside them (`PinScrollSync`, the heatmap fill, the count-up metrics, the
+ * carousel tablist) are `'use client'`. The conversion half follows the PDF
+ * mock in preview order — the app-tour carousel, the privacy section
+ * (`#privacidade`) and its trailing lime divider, the comparison table, the
+ * pricing cards (`#precos`), the FAQ (`#faq`), and the closing CTA banner — so
+ * every nav link and CTA hash resolves to a real section; the 66px scroll offset
  * comes from the global `scroll-padding-top`.
  *
  * @returns the composed landing page.
@@ -55,12 +63,19 @@ export default function HomePage() {
 
         <PdfForDoctor />
 
-        {/* Placeholder anchors for sections not built yet — they keep the nav
-            links and the hero/sticky CTAs resolvable while the real privacy,
-            pricing, and FAQ sections are pending. */}
-        <section id="privacidade" aria-hidden="true" />
-        <section id="precos" aria-hidden="true" />
-        <section id="faq" aria-hidden="true" />
+        <Carousel />
+        <Privacy />
+
+        <Container>
+          <Reveal>
+            <LimeDivider />
+          </Reveal>
+        </Container>
+
+        <Comparison />
+        <Pricing />
+        <Faq />
+        <CtaBanner />
       </main>
       <Footer />
       <StickyCta />
