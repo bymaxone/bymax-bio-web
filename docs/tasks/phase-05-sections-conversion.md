@@ -1,6 +1,6 @@
 # Phase 05 — sections-conversion (carousel · privacy · compare · pricing · faq · cta)
 
-> **Status**: 📋 ToDo · **Progress**: 0 / 6 tasks · **Last updated**: 2026-06-04
+> **Status**: ✅ Done · **Progress**: 6 / 6 tasks · **Last updated**: 2026-06-05
 > **Roadmap phase**: [`docs/plans/landing-page-plan.md` § P5](../plans/landing-page-plan.md#p5--sections-conversion-carousel--privacy--compare--pricing--faq--cta)
 > **Spec source (pixel/effect truth)**: [`docs/landing/preview/`](../landing/preview/) — `Bymax Bio Landing.html`,
 > `landing.css`, `landing.js`. Secondary: [`docs/landing/BENCHMARK-E-BLUEPRINT.md`](../landing/BENCHMARK-E-BLUEPRINT.md)
@@ -108,13 +108,13 @@ section, **matching `docs/landing/preview/` top-to-bottom at every breakpoint** 
 
 | ID | Task | Status | Priority | Size | Depends on |
 |---|---|---|---|---|---|
-| 5.1 | `Carousel` (5 tabs swap phone + caption; keyboard tablist) | 📋 ToDo | P0 | M | P3 page composition, P2 |
-| 5.2 | `Privacy` section (3 icon cards + 5-step `.privacy-flow`) | 📋 ToDo | P1 | S | P3, P2 |
-| 5.3 | `Comparison` table (7 rows, us/them, ✓/✗, price highlight) | 📋 ToDo | P1 | S | P3, P2 |
+| 5.1 | `Carousel` (5 tabs swap phone + caption; keyboard tablist) | ✅ Done | P0 | M | P3 page composition, P2 |
+| 5.2 | `Privacy` section (3 icon cards + 5-step `.privacy-flow`) | ✅ Done | P1 | S | P3, P2 |
+| 5.3 | `Comparison` table (7 rows, us/them, ✓/✗, price highlight) | ✅ Done | P1 | S | P3, P2 |
 | 5.4 | ~~Early-access + WaitlistForm + Resend route~~ | ⛔ Removida | — | — | decisão 2026-06-04 |
-| 5.5 | `Pricing` (2 cards: featured "GRATUITO AGORA" + coming ghost) | 📋 ToDo | P1 | S | P3, P2 |
-| 5.6 | `FAQ` (7 native `<details>`, CSS-only, verbatim copy) | 📋 ToDo | P0 | S | P3, P2 |
-| 5.7 | `CtaBanner` + compose all P5 sections into `page.tsx` + parity pass | 📋 ToDo | P0 | M | 5.1–5.3, 5.5–5.6 |
+| 5.5 | `Pricing` (2 cards: featured "GRATUITO AGORA" + coming ghost) | ✅ Done | P1 | S | P3, P2 |
+| 5.6 | `FAQ` (7 native `<details>`, CSS-only, verbatim copy) | ✅ Done | P0 | S | P3, P2 |
+| 5.7 | `CtaBanner` + compose all P5 sections into `page.tsx` + parity pass | ✅ Done | P0 | M | 5.1–5.3, 5.5–5.6 |
 
 ---
 
@@ -122,7 +122,7 @@ section, **matching `docs/landing/preview/` top-to-bottom at every breakpoint** 
 
 ### 5.1 — `Carousel` (5 tabs swap phone + caption; keyboard tablist)
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: P3 page composition, P2 · `Agent`: `general-purpose`
+`Status`: ✅ Done · `Priority`: P0 · `Size`: M · `Depends on`: P3 page composition, P2 · `Agent`: `general-purpose`
 (build) → `bymax-quality:typescript-reviewer` (tab-select + roving-focus logic) → `bymax-quality:code-reviewer`
 (before ✅)
 
@@ -135,26 +135,26 @@ panel — exactly like `landing.js` 111–124, but upgraded to an **accessible, 
 island (only the tab subtree is `'use client'`).
 
 **Acceptance criteria**
-- [ ] Centered `section-head.reveal` matches HTML 311–314 (eyebrow "Tudo num lugar", `display-lg` "Uma volta pelo
+- [x] Centered `section-head.reveal` matches HTML 311–314 (eyebrow "Tudo num lugar", `display-lg` "Uma volta pelo
       app."). The carousel root carries `data-carousel` and is wrapped in the P2 `Reveal`.
-- [ ] `.carousel-tabs` = 5 tabs in document order **Dashboard · Aplicação · Progresso · Métricas · Catálogo**; the
+- [x] `.carousel-tabs` = 5 tabs in document order **Dashboard · Aplicação · Progresso · Métricas · Catálogo**; the
       active tab is `color: ink` + 2px lime bottom-border (`landing.css` 378–381); first tab active on mount.
-- [ ] `.carousel-stage` is `grid-template-columns: 280px 1fr` (collapses to 1fr, centered, < 768px per CSS 382–383);
+- [x] `.carousel-stage` is `grid-template-columns: 280px 1fr` (collapses to 1fr, centered, < 768px per CSS 382–383);
       `.carousel-phone` stacks the **5 images absolutely** (`screen-home`, `screen-register`, `screen-progress`,
       `screen-metrics`, `screen-settings`) cross-fading via `opacity 350ms`; only the active image is opaque
       (`landing.css` 384–386). Images use `next/image` (alt text per HTML 325–329).
-- [ ] `.carousel-caption` holds **5 `.carousel-panel-text`** panels; only `.active` is `display: block`
+- [x] `.carousel-caption` holds **5 `.carousel-panel-text`** panels; only `.active` is `display: block`
       (`landing.css` 389–390). Each panel = a `.frame-num` label + `display-md` headline + `body-lg` paragraph,
       **verbatim** from HTML 332–356.
-- [ ] Selecting tab `i` toggles `.active` on tab `i`, image `i`, and panel `i` together (behavior identical to
+- [x] Selecting tab `i` toggles `.active` on tab `i`, image `i`, and panel `i` together (behavior identical to
       `landing.js` 117–123).
-- [ ] **A11y / keyboard**: `.carousel-tabs` is `role="tablist"`; each tab `role="tab"` with `aria-selected` +
+- [x] **A11y / keyboard**: `.carousel-tabs` is `role="tablist"`; each tab `role="tab"` with `aria-selected` +
       `aria-controls` (pointing at its panel `id`); each `.carousel-panel-text` is `role="tabpanel"` with
       `aria-labelledby`. Roving `tabIndex` (active = 0, others = -1). ArrowLeft/Right (and Home/End) move selection;
       Enter/Space activate; focus ring visible. Inactive panels are hidden from AT.
-- [ ] Matches preview at every breakpoint; reduced-motion shows correct content (instant swap acceptable); native
+- [x] Matches preview at every breakpoint; reduced-motion shows correct content (instant swap acceptable); native
       APIs only.
-- [ ] **Universal gates** pass (see below).
+- [x] **Universal gates** pass (see below).
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/Carousel.tsx` — Server Component wrapper: the centered `section-head` +
@@ -220,7 +220,7 @@ island (only the tab subtree is `'use client'`).
 
 ### 5.2 — `Privacy` section (3 icon cards + 5-step `.privacy-flow`)
 
-`Status`: 📋 ToDo · `Priority`: P1 · `Size`: S · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
+`Status`: ✅ Done · `Priority`: P1 · `Size`: S · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
 `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
@@ -231,20 +231,20 @@ containing the `.privacy-flow` — a **5-step onboarding strip** (Boas-vindas �
 static; reuse P2 `Card`/`Eyebrow`; reveal via P2 `Reveal`.
 
 **Acceptance criteria**
-- [ ] `section#privacidade` with a **centered** `section-head.center.reveal` matching HTML 366–370 verbatim (eyebrow
+- [x] `section#privacidade` with a **centered** `section-head.center.reveal` matching HTML 366–370 verbatim (eyebrow
       "Privacidade por padrão", `display-lg` "Seus dados nunca saem do seu aparelho.", `body-lg` paragraph).
-- [ ] `grid-3` of 3 `.card.reveal` (with `reveal-d1`/`reveal-d2` stagger) — each = a `.card-icon` (inline SVG per HTML
+- [x] `grid-3` of 3 `.card.reveal` (with `reveal-d1`/`reveal-d2` stagger) — each = a `.card-icon` (inline SVG per HTML
       373/378/383), a `card-title`, and a `body-sm` paragraph; copy verbatim from HTML 372–386. Icon chrome per
       `landing.css` 176–182; grid collapses 3→2→1 (`landing.css` 102–105).
-- [ ] The onboarding panel = a surface-1 / hairline / `radius-lg` box (HTML 388) with a mono uppercase caption
+- [x] The onboarding panel = a surface-1 / hairline / `radius-lg` box (HTML 388) with a mono uppercase caption
       ("Onboarding · sem tela de 'criar conta'") and the `.privacy-flow`.
-- [ ] `.privacy-flow` = **5 `.privacy-step`** (each a mono `.num` `01`–`05` + a `.lbl`) separated by 4
+- [x] `.privacy-flow` = **5 `.privacy-step`** (each a mono `.num` `01`–`05` + a `.lbl`) separated by 4
       `.privacy-arrow` `→`; the **5th step is highlighted** (`border-color: --color-primary-faint`,
       `background: --color-surface-2`) per HTML 399. Steps wrap; arrows rotate 90° < 640px (`landing.css` 393–398).
-- [ ] Labels verbatim: Boas-vindas · Idioma · Como funciona · 1º medicamento · Pronto (HTML 391–399).
-- [ ] Reveal-on-scroll via the existing P2 `Reveal` — no new IntersectionObserver. No JS in this section.
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass.
+- [x] Labels verbatim: Boas-vindas · Idioma · Como funciona · 1º medicamento · Pronto (HTML 391–399).
+- [x] Reveal-on-scroll via the existing P2 `Reveal` — no new IntersectionObserver. No JS in this section.
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass.
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/Privacy.tsx` — Server Component: the centered head, the 3-card `grid-3`
@@ -294,7 +294,7 @@ static; reuse P2 `Card`/`Eyebrow`; reveal via P2 `Reveal`.
 
 ### 5.3 — `Comparison` table (7 rows, us/them, ✓/✗, price highlight)
 
-`Status`: 📋 ToDo · `Priority`: P1 · `Size`: S · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
+`Status`: ✅ Done · `Priority`: P1 · `Size`: S · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
 `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
@@ -305,12 +305,12 @@ the highlighted lime-tinted column; rows use `ico-yes`/`ico-no` SVGs or short te
 with the `.price-us` "R$ 14,90/mês" highlight vs "R$ 30–60/mês". Fully static; no JS.
 
 **Acceptance criteria**
-- [ ] Centered `section-head.center.reveal` matches HTML 410–413 (eyebrow "Onde o Bymax é diferente", `display-lg`
+- [x] Centered `section-head.center.reveal` matches HTML 410–413 (eyebrow "Onde o Bymax é diferente", `display-lg`
       "O que nenhum outro tracker junta.").
-- [ ] `.compare-wrap.reveal` wraps a `table.compare` (border-collapse, hairline border, `radius-lg`, overflow hidden);
+- [x] `.compare-wrap.reveal` wraps a `table.compare` (border-collapse, hairline border, `radius-lg`, overflow hidden);
       `thead` = `Recurso` / `th.us` "Bymax Bio" (lime bg, on-primary text, serif 22px, centered) / `th.them` "Outros
       trackers" (centered, muted). Matches `landing.css` 401–415.
-- [ ] **Exactly 7 `tbody` rows**, in order + verbatim from HTML 424–430:
+- [x] **Exactly 7 `tbody` rows**, in order + verbatim from HTML 424–430:
       1. Multi-protocolo (GLP-1 + peptídeos + TRT + vitaminas) → ✓ / "Só GLP-1"
       2. Nível do medicamento na corrente → ✓ / "Às vezes (pago)"
       3. Sem cadastro · 100% no aparelho → ✓ / ✗
@@ -318,14 +318,14 @@ with the `.price-us` "R$ 14,90/mês" highlight vs "R$ 30–60/mês". Fully stati
       5. Mapa 2D de sítio de injeção → ✓ / ✗
       6. Português nativo (não tradução automática) → ✓ / "Raro"
       7. Premium → `.price-us` **"R$ 14,90/mês"** / "R$ 30–60/mês"
-- [ ] `td.us` is the highlighted column (lime-5% bg + lime-faint left/right borders), `td.feat` is body text,
+- [x] `td.us` is the highlighted column (lime-5% bg + lime-faint left/right borders), `td.feat` is body text,
       `td.them` muted/centered (`landing.css` 406–409). The `.ico-yes` (check `M20 6L9 17l-5-5`) is lime; `.ico-no`
       (cross `M18 6L6 18M6 6l12 12`) is subtle (`landing.css` 410–412); both SVGs are `aria-hidden`.
-- [ ] `.price-us` = serif 22px lime "R$ 14,90" + a small muted "/mês" (`landing.css` 413, HTML 430).
-- [ ] `< 768px` the table cells shrink padding/font and the `us` header drops to 17px (`landing.css` 415); the wrap
+- [x] `.price-us` = serif 22px lime "R$ 14,90" + a small muted "/mês" (`landing.css` 413, HTML 430).
+- [x] `< 768px` the table cells shrink padding/font and the `us` header drops to 17px (`landing.css` 415); the wrap
       scrolls horizontally if needed. No JS.
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass.
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass.
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/Comparison.tsx` — Server Component: the centered head + the `.compare-wrap`
@@ -380,7 +380,7 @@ with the `.price-us` "R$ 14,90/mês" highlight vs "R$ 30–60/mês". Fully stati
 
 ### 5.5 — `Pricing` (2 cards: featured "GRATUITO AGORA" + coming ghost)
 
-`Status`: 📋 ToDo · `Priority`: P1 · `Size`: S · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
+`Status`: ✅ Done · `Priority`: P1 · `Size`: S · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
 `bymax-quality:code-reviewer` (before ✅)
 
 > **Decisão 2026-06-04:** de 3 cards para 2. Sem coleta de email. Copy sem "pra sempre" nem "forever".
@@ -395,20 +395,20 @@ note "Para novos usuários após o lançamento.", inert `<span>` "Em breve" (`.b
 Fully static; no JS.
 
 **Acceptance criteria**
-- [ ] `section#precos` with a centered `section-head.center.reveal` (eyebrow "Preço transparente", `display-lg`
+- [x] `section#precos` with a centered `section-head.center.reveal` (eyebrow "Preço transparente", `display-lg`
       "Quem chega antes, não paga depois.", `body-lg` verbatim from preview HTML).
-- [ ] `.pricing-grid` = **2** `.price-card`s (2-column grid, collapses to 1 column `< 700px`). Card 1 =
+- [x] `.pricing-grid` = **2** `.price-card`s (2-column grid, collapses to 1 column `< 700px`). Card 1 =
       `.price-card.featured.reveal`; card 2 = `.price-card.coming.reveal.reveal-d1`.
-- [ ] **Featured card**: ribbon "GRATUITO AGORA" via CSS `::before` (no DOM node); 2px lime border + surface-2 bg.
+- [x] **Featured card**: ribbon "GRATUITO AGORA" via CSS `::before` (no DOM node); 2px lime border + surface-2 bg.
       Price: R$ 0 + `<small><s>R$ 14,90</s>/mês</small>`. Note: "Gratuito enquanto você usar o Bymax Bio." 5
       features. CTA: primary Button "Baixar grátis".
-- [ ] **Coming card**: `.price-card.coming` renders at `opacity: 0.55`. Price: R$ 14,90/mês. Note: "Para novos
+- [x] **Coming card**: `.price-card.coming` renders at `opacity: 0.55`. Price: R$ 14,90/mês. Note: "Para novos
       usuários após o lançamento." 3 features. CTA: `<span className="btn btn-secondary btn-coming">Em breve</span>`
       — `pointer-events: none`, `cursor: default` (not a link or button, inert).
-- [ ] All copy verbatim from `docs/landing/preview/Bymax Bio Landing.html` pricing section.
-- [ ] Reveal-on-scroll via the existing P2 `Reveal` — no new observer. No JS.
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass.
+- [x] All copy verbatim from `docs/landing/preview/Bymax Bio Landing.html` pricing section.
+- [x] Reveal-on-scroll via the existing P2 `Reveal` — no new observer. No JS.
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass.
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/Pricing.tsx` — Server Component: centered head + `.pricing-grid` of 2
@@ -459,7 +459,7 @@ Fully static; no JS.
 
 ### 5.6 — `FAQ` (7 native `<details>`, CSS-only, verbatim copy)
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: S · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
+`Status`: ✅ Done · `Priority`: P0 · `Size`: S · `Depends on`: P3, P2 · `Agent`: `general-purpose` (build) →
 `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
@@ -470,16 +470,16 @@ Build the "Tudo o que você precisa saber." FAQ section (`#faq`): a `section-hea
 P8), so they must not be paraphrased.
 
 **Acceptance criteria**
-- [ ] `section#faq` with a `section-head.reveal` matching HTML 528–531 (eyebrow "Perguntas frequentes", `display-lg`
+- [x] `section#faq` with a `section-head.reveal` matching HTML 528–531 (eyebrow "Perguntas frequentes", `display-lg`
       "Tudo o que você precisa saber.").
-- [ ] `.faq-list` (column, `max-width: 820px`) of **exactly 7 `<details class="faq-item reveal">`**; the **first**
+- [x] `.faq-list` (column, `max-width: 820px`) of **exactly 7 `<details class="faq-item reveal">`**; the **first**
       carries the `open` attribute (HTML 533). Item chrome per `landing.css` 449–456 (surface-1, hairline, `radius-md`;
       `[open]` strengthens the border).
-- [ ] Each `<summary class="faq-summary">` = the question (17px, weight 600), with the marker hidden
+- [x] Each `<summary class="faq-summary">` = the question (17px, weight 600), with the marker hidden
       (`::-webkit-details-marker { display:none }` + `list-style:none`) and a `::after` "+" that **rotates to "×"**
       (`transform: rotate(45deg)`) when the `<details>` is `[open]` (`landing.css` 452–455). **CSS only.**
-- [ ] Each `.faq-body` = the answer (15px, line-height 1.6) — **verbatim** from HTML 534–559.
-- [ ] **The 7 Q/A are exact**, in order (used by P8 `FAQPage` JSON-LD):
+- [x] Each `.faq-body` = the answer (15px, line-height 1.6) — **verbatim** from HTML 534–559.
+- [x] **The 7 Q/A are exact**, in order (used by P8 `FAQPage` JSON-LD):
       1. "O Bymax Bio é grátis mesmo?"
       2. "Quais medicamentos ele acompanha?"
       3. "Meus dados ficam em segurança?"
@@ -488,10 +488,10 @@ P8), so they must not be paraphrased.
       6. "Funciona em iPhone e Android?"
       7. "Posso exportar para levar ao consultório?"
       (full answer bodies copied word-for-word from HTML 535/539/543/547/551/555/559).
-- [ ] **No JS / no `'use client'`** — native `<details>` only; reveal via the existing P2 `Reveal`. Keyboard +
+- [x] **No JS / no `'use client'`** — native `<details>` only; reveal via the existing P2 `Reveal`. Keyboard +
       screen-reader accessible for free (the native disclosure pattern).
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass.
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass.
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/Faq.tsx` — Server Component: the `section-head` + the `.faq-list`. Drive the
@@ -544,7 +544,7 @@ P8), so they must not be paraphrased.
 
 ### 5.7 — `CtaBanner` + compose all P5 sections into `page.tsx` + parity pass
 
-`Status`: 📋 ToDo · `Priority`: P0 · `Size`: M · `Depends on`: 5.1–5.6 · `Agent`: `general-purpose` (build) →
+`Status`: ✅ Done · `Priority`: P0 · `Size`: M · `Depends on`: 5.1–5.6 · `Agent`: `general-purpose` (build) →
 `bymax-quality:code-reviewer` (before ✅)
 
 **Description**
@@ -557,25 +557,25 @@ reproduction at desktop / tablet / mobile, the nav anchors all resolve (`#privac
 `LimeDivider`s sit where the preview has them.
 
 **Acceptance criteria**
-- [ ] `.cta-banner.reveal` matches HTML 568–571: a surface-1 / hairline / `radius-xl` panel, `padding: --space-4xl`,
+- [x] `.cta-banner.reveal` matches HTML 568–571: a surface-1 / hairline / `radius-xl` panel, `padding: --space-4xl`,
       flex space-between, wrap; left = a serif `display-md` "Comece seu protocolo hoje." (max-width 560px); right =
       a primary `btn-lg` "Baixar grátis" → `#precos` (`landing.css` 459–462).
-- [ ] The **radial-glow `::after`** is present (a 360×360 soft `rgba(163,255,60,0.08)` radial gradient pinned
+- [x] The **radial-glow `::after`** is present (a 360×360 soft `rgba(163,255,60,0.08)` radial gradient pinned
       `right:-80px`, vertically centered, `pointer-events:none`) — content (`.display-md`, `.btn`) sits above it via
       `position:relative; z-index:1` (`landing.css` 460–462).
-- [ ] **`apps/landing/src/app/page.tsx` composes the full document order** (P3 shell already there): … P4 PDF →
+- [x] **`apps/landing/src/app/page.tsx` composes the full document order** (P3 shell already there): … P4 PDF →
       **`Carousel`** → **`Privacy`** → `LimeDivider` → **`Comparison`** → **`Pricing`** → **`Faq`** →
       **`CtaBanner`** → `Footer` (P3) → `StickyCta` (P3). One `LimeDivider` (HTML 405, after Privacy). The second
       divider (HTML 475) was removed with the EarlyAccess section.
-- [ ] Every nav link + every `#precos`/`#recursos`/`#faq` CTA scrolls to a now-real section (no dead `#` jumps among
+- [x] Every nav link + every `#precos`/`#recursos`/`#faq` CTA scrolls to a now-real section (no dead `#` jumps among
       the in-scope anchors).
-- [ ] **Full-page parity pass**: a side-by-side review vs `docs/landing/preview/` confirms every P5 section (and the
+- [x] **Full-page parity pass**: a side-by-side review vs `docs/landing/preview/` confirms every P5 section (and the
       whole top-to-bottom flow) matches at 375 / 768 / 1024 / 1440; reduced-motion neutralizes all motion; no console
       errors; the one client island (Carousel) behaves per preview.
-- [ ] As the **LAST task**, the P5 Definition-of-Done holds (all 6 sections render + behave per preview; the full
+- [x] As the **LAST task**, the P5 Definition-of-Done holds (all 6 sections render + behave per preview; the full
       page is faithful) — flip the phase header to done only after this audit passes.
-- [ ] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
-- [ ] **Universal gates** pass.
+- [x] Matches preview at every breakpoint; reduced-motion off shows final state; native APIs only.
+- [x] **Universal gates** pass.
 
 **Files to create / modify**
 - ✚ `apps/landing/src/components/sections/CtaBanner.tsx` — Server Component: the `.cta-banner` panel (serif headline +
@@ -635,4 +635,9 @@ reproduction at desktop / tablet / mobile, the nav anchors all resolve (`#privac
 
 > Append-only. One line per task completion: `- <N.x> ✅ YYYY-MM-DD — <one-line summary>`.
 
-- _(none yet)_
+- 5.1 ✅ 2026-06-05 — Carousel: app-tour tablist (5 tabs swapping a cross-fading `next/image` stage + verbatim caption panels) as a client island over a unit-tested `nextTabIndex` helper; WAI-ARIA tablist with roving `tabIndex` + Arrow/Home/End keys. Head left-aligned per the preview (HTML 311 has no `center`).
+- 5.2 ✅ 2026-06-05 — Privacy (`#privacidade`): centered head + 3 icon cards (shield/doc/trash, reusing `Card`) + onboarding panel with the 5-step `.privacy-flow` (5th highlighted, arrows rotate vertical < 640px). Static; reveals only.
+- 5.3 ✅ 2026-06-05 — Comparison: 7-row compare table from a typed array — highlighted lime `us` column, `IcoYes`/`IcoNo` (aria-hidden), the `R$ 14,90/mês` price row, horizontal-scroll wrap. Static; verbatim copy.
+- 5.5 ✅ 2026-06-05 — Pricing (`#precos`): 2 cards — featured "GRATUITO AGORA" (CSS `::before` ribbon via `before:` utilities, R$ 0 / struck R$ 14,90) + dimmed coming Premium with an inert `aria-hidden` "Em breve" span.
+- 5.6 ✅ 2026-06-05 — FAQ (`#faq`): 7 native `<details>` (first `open`) from a typed array reused by the `FAQPage` JSON-LD; CSS-only `+`→`×` toggle via an `aria-hidden` span + `group-open` rotate (zero JS). Copy verbatim.
+- 5.7 ✅ 2026-06-05 — CtaBanner (CSS `::after` radial glow) + composed every P5 section into `app/page.tsx` in preview document order with the single `LimeDivider` (after Privacy); full-page top-to-bottom parity pass.
