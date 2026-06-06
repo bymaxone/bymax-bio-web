@@ -1,4 +1,4 @@
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { AdherenceHeatmap } from '@/components/sections/AdherenceHeatmap'
 import { Carousel } from '@/components/sections/Carousel'
@@ -19,6 +19,9 @@ import { StickyCta } from '@/components/sections/StickyCta'
 import { Container } from '@/components/ui/Container'
 import { LimeDivider } from '@/components/ui/LimeDivider'
 import { Reveal } from '@/components/ui/Reveal'
+import { faqPageLd, organizationLd, softwareApplicationLd, parseFaqItems } from '@/lib/jsonLd'
+import { LOCALE_META } from '@/lib/seo'
+import type { Locale } from '@/lib/seo'
 
 /**
  * Landing home route. Composes the page in scroll order: the shell (sticky nav,
@@ -36,6 +39,13 @@ import { Reveal } from '@/components/ui/Reveal'
  * every nav link and CTA hash resolves to a real section; the 66px scroll offset
  * comes from the global `scroll-padding-top`.
  *
+ * Three JSON-LD structured-data blocks are injected into the `<head>` via
+ * `<script type="application/ld+json">` for Google Rich Results and AI crawlers:
+ * `SoftwareApplication`, `Organization`, and `FAQPage` (built from the locale's
+ * `faq` catalog so each locale's structured data is in the correct language).
+ * This is the only sanctioned use of `dangerouslySetInnerHTML` in the codebase —
+ * the content is our own server-built JSON, never user input.
+ *
  * `setRequestLocale` keeps the route statically rendered (SSG) once the section
  * components read their copy through next-intl in the active locale.
  *
@@ -46,8 +56,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   setRequestLocale(locale)
 
+  // Read the FAQ items in the current locale for the FAQPage JSON-LD block.
+  const t = await getTranslations({ locale, namespace: 'faq' })
+  const faqItems = parseFaqItems(t.raw('items'))
+  // layout.tsx's notFound() guard runs before this page — locale is always valid here.
+  const { description } = LOCALE_META[locale as Locale]
+
   return (
     <>
+      {/* SoftwareApplication structured data — describes Bymax Bio for Google Rich Results. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationLd(description)) }}
+      />
+      {/* Organization structured data — describes the Bymax publisher. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd()) }}
+      />
+      {/* FAQPage structured data — built from the locale catalog so the language matches the page. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd(faqItems)) }}
+      />
       <Nav />
       <main>
         <Hero />

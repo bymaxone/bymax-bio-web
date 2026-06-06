@@ -1,0 +1,93 @@
+# Bymax Bio — Full reference
+
+> Seu protocolo, em tempo real. A local-first tracker for peptides, hormones and injectables.
+
+## What it is
+
+Bymax Bio is a privacy-first mobile app (iOS + Android) that logs injections and applications,
+sends reminders, estimates the active drug level in the bloodstream based on half-life, shows
+a 90-day adherence heatmap, and exports a doctor-ready PDF and CSV. Everything stays on-device —
+no account, no login, no server. Works fully offline.
+
+## Who it's for
+
+People on GLP-1 protocols (Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda and
+compounds), peptides (BPC-157, TB-500, CJC-1295, Ipamorelin), TRT and hormones (testosterone,
+HGH) and injectable vitamins (B12, D3). 21 curated medications are included, plus the ability
+to add custom ones.
+
+## Key features
+
+- On-device, offline, no login (radical privacy — data never leaves the device)
+- Application log with reminders
+- Estimated bloodstream level curve (half-life based, not a blood test)
+- 90-day adherence heatmap and adherence metrics
+- Doctor-ready PDF and CSV export (30, 90, or 180 days), shareable via WhatsApp, email or AirDrop
+- Multi-protocol support
+- Native interface in Portuguese (pt-BR), English and Spanish — curated copy, not machine translation
+
+## Medications tracked (21 curated)
+
+**GLP-1 agonists:** Ozempic (semaglutide), Wegovy (semaglutide), Mounjaro (tirzepatide),
+Zepbound (tirzepatide), Rybelsus (semaglutide oral), Saxenda (liraglutide), and GLP-1 compounds.
+
+**Peptides:** BPC-157, TB-500, CJC-1295, Ipamorelin.
+
+**Hormones / TRT:** Testosterone (various esters), HGH.
+
+**Injectable vitamins:** B12, D3.
+
+Plus custom medications added by the user.
+
+## FAQ
+
+**Q: Is Bymax Bio really free?**
+A: Yes. The app is free right now — shot logging, reminders, bloodstream level, adherence heatmap,
+multi-protocol and full export. When paid plans are activated, anyone who already installed keeps
+free access for as long as they use the app. New users will pay R$ 14.90/month.
+
+**Q: Which medications does it track?**
+A: GLP-1 (Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda and compounds), peptides
+(BPC-157, TB-500, CJC-1295, Ipamorelin), hormones (testosterone/TRT, HGH) and injectable vitamins
+(B12, D3). That's 21 curated medications, and you can add your own.
+
+**Q: Is my data safe?**
+A: Your data never leaves your device. There's no sign-up, login or server — everything is stored
+locally. The app works offline and you can erase everything at any time.
+
+**Q: Does Bymax give medical advice?**
+A: No. Bymax Bio logs, it doesn't prescribe. It organizes your data and presents it clearly —
+including a PDF for your doctor — but any decision about dose or treatment is between you and a
+healthcare professional.
+
+**Q: How does the medication level in the bloodstream work?**
+A: From your shots and each medication's estimated half-life, the app draws the concentration
+curve: the solid line is what was measured, the band is the estimate margin and the dashed
+projection shows the decay until your next dose. It's an estimate to understand your pattern —
+not a blood test.
+
+**Q: Does it work on iPhone and Android?**
+A: Yes, on both. The interface is native in Portuguese, English and Spanish — with copy curated
+per language, not machine translation.
+
+**Q: Can I export to bring to my appointment?**
+A: Yes. Export a formatted PDF report and CSV files, filtered by 30, 90 or 180 days, and share
+via WhatsApp, email or AirDrop in seconds.
+
+## Important note
+
+Bymax Bio records, it does not prescribe. It is not medical advice. Any decision about dose or
+treatment is between the user and a qualified healthcare professional.
+
+## Publisher
+
+Bymax — https://bymax.one
+
+## Links
+
+- Home (pt-BR): https://bymax.bio/
+- Home (en): https://bymax.bio/en
+- Home (es): https://bymax.bio/es
+- Privacy policy: https://bymax.bio/privacidade
+- Terms of use: https://bymax.bio/termos
+- Medical disclaimer: https://bymax.bio/aviso-medico
