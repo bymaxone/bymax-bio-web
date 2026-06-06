@@ -117,6 +117,7 @@ export function Footer() {
                 alt={t('logoAlt')}
                 width={34}
                 height={34}
+                loading="lazy"
                 className="rounded-md object-cover"
               />
               <span className="font-display text-[22px] text-primary">{t('brand')}</span>
@@ -142,9 +143,9 @@ export function Footer() {
 
           {columns.map((column, columnIndex) => (
             <div key={column.heading}>
-              <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
+              <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
                 {column.heading}
-              </h4>
+              </h3>
               <ul className="flex flex-col gap-2">
                 {column.links.map((link, linkIndex) => {
                   const href = LINK_HREFS[columnIndex]?.[linkIndex] ?? '#'
