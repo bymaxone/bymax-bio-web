@@ -49,13 +49,13 @@ export function Nav() {
         </a>
 
         <div className="flex gap-6 max-[900px]:hidden">
-          {links.map((link, index) => (
+          {NAV_HREFS.map((href, index) => (
             <a
-              key={NAV_HREFS[index]}
-              href={NAV_HREFS[index]}
+              key={href}
+              href={href}
               className="text-sm text-body transition-colors duration-150 hover:text-ink"
             >
-              {link.label}
+              {links[index]?.label}
             </a>
           ))}
         </div>

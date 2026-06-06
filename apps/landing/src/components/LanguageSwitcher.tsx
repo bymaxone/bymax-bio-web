@@ -44,7 +44,7 @@ const shortCode = (locale: string) => locale.slice(0, 2).toUpperCase()
  */
 export function LanguageSwitcher() {
   const t = useTranslations('nav')
-  const localeNames = t.raw('localeNames') as Record<string, string>
+  const localeNames = t.raw('localeNames') as Record<SwitcherLocale, string>
   const locale = useLocale()
   const pathname = usePathname()
   const router = useRouter()

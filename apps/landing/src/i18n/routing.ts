@@ -8,10 +8,12 @@ import { defineRouting } from 'next-intl/routing'
 
 /**
  * Single source of truth for the landing's locales and URL strategy: nothing
- * else may hard-code the array `['pt-BR', 'en', 'es']`. Every consumer that
- * needs the locale set — the request config, the proxy middleware,
- * `generateStaticParams`, the language switcher, and the catalog parity check —
- * derives it from `routing.locales` / `routing.defaultLocale` instead.
+ * else may hard-code the array `['pt-BR', 'en', 'es']`. Every in-app consumer
+ * that needs the locale set — the request config, the proxy middleware,
+ * `generateStaticParams`, and the language switcher — derives it from
+ * `routing.locales` / `routing.defaultLocale`. (The standalone parity script,
+ * which can't import this TS module, derives the same set from the message
+ * catalog files on disk instead.)
  *
  * `localePrefix: 'as-needed'` serves the default `pt-BR` at `/` (no prefix) and
  * prefixes the others (`/en`, `/es`), matching the bymax.one convention.

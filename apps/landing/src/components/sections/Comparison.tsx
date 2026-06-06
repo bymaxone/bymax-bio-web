@@ -80,28 +80,31 @@ export function Comparison() {
               </tr>
             </thead>
             <tbody>
-              {COMPARE_ROWS.map((row, index) => (
-                <tr key={rows[index]?.label}>
-                  <td className={`${CELL} text-left text-body`}>{rows[index]?.label}</td>
-                  <td className={`${CELL} border-x border-primary-faint bg-lime-a05 text-center`}>
-                    {row.us.kind === 'yes' ? (
-                      <IcoYes className="inline-block size-[18px] align-middle" />
-                    ) : (
-                      <span className="font-display text-[22px] text-primary">
-                        {rows[index]?.amount}
-                        <small className="text-[13px] text-mute">{rows[index]?.per}</small>
-                      </span>
-                    )}
-                  </td>
-                  <td className={`${CELL} text-center text-mute`}>
-                    {row.them.kind === 'no' ? (
-                      <IcoNo className="inline-block size-[18px] align-middle" />
-                    ) : (
-                      rows[index]?.them
-                    )}
-                  </td>
-                </tr>
-              ))}
+              {COMPARE_ROWS.map((row, index) => {
+                const copy = rows[index]
+                return (
+                  <tr key={copy?.label ?? index}>
+                    <td className={`${CELL} text-left text-body`}>{copy?.label}</td>
+                    <td className={`${CELL} border-x border-primary-faint bg-lime-a05 text-center`}>
+                      {row.us.kind === 'yes' ? (
+                        <IcoYes className="inline-block size-[18px] align-middle" />
+                      ) : (
+                        <span className="font-display text-[22px] text-primary">
+                          {copy?.amount}
+                          <small className="text-[13px] text-mute">{copy?.per}</small>
+                        </span>
+                      )}
+                    </td>
+                    <td className={`${CELL} text-center text-mute`}>
+                      {row.them.kind === 'no' ? (
+                        <IcoNo className="inline-block size-[18px] align-middle" />
+                      ) : (
+                        copy?.them
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </Reveal>

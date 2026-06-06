@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // @ts-check
-import { readFileSync, realpathSync } from 'node:fs'
+import { readdirSync, readFileSync, realpathSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /**
  * Key-parity gate for the trilingual message catalogs. `pt-BR` is the
- * authority: `en` and `es` must expose the EXACT same set of leaf key paths —
- * same namespaces, same nesting, and the same array lengths/positions. Run via
+ * authority: every other catalog in `messages/` must expose the EXACT same set
+ * of leaf key paths — same namespaces, same nesting, and the same array
+ * lengths/positions. The target locales are discovered from the catalog files
+ * on disk (this standalone Node script can't import the TS `routing` module),
+ * so a new locale is covered automatically with no list to keep in sync. Run via
  * `pnpm --filter @bymax/landing run check:i18n`; it exits non-zero (failing the
  * verification gate) with a per-locale diff when any catalog drifts. The pure
  * helpers (`leafPaths`, `diffPaths`) are exported for unit testing; `main` only
@@ -18,7 +21,6 @@ import { fileURLToPath } from 'node:url'
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const MESSAGES_DIR = join(SCRIPT_DIR, '..', 'messages')
 const REFERENCE = 'pt-BR'
-const TARGETS = ['en', 'es']
 
 /**
  * Loads and parses a locale catalog from the messages directory.
@@ -27,6 +29,19 @@ const TARGETS = ['en', 'es']
  * @returns {unknown} the parsed JSON catalog.
  */
 const load = locale => JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+/**
+ * Discovers the target locales: every `*.json` catalog in `messages/` except the
+ * reference, sorted for stable output.
+ *
+ * @returns {string[]} the non-reference locale basenames.
+ */
+const targetLocales = () =>
+  readdirSync(MESSAGES_DIR)
+    .filter(name => name.endsWith('.json'))
+    .map(name => name.slice(0, -'.json'.length))
+    .filter(locale => locale !== REFERENCE)
+    .sort()
 
 /**
  * Recursively collects the leaf key paths of a catalog node into `out`. Objects
@@ -86,9 +101,10 @@ export const diffPaths = (reference, target) => ({
  */
 const main = () => {
   const reference = leafPaths(load(REFERENCE))
+  const targets = targetLocales()
   let isParityOk = true
 
-  for (const locale of TARGETS) {
+  for (const locale of targets) {
     const { missing, extra } = diffPaths(reference, leafPaths(load(locale)))
 
     if (missing.length || extra.length) {
@@ -105,7 +121,7 @@ const main = () => {
     console.error('\ni18n parity FAILED')
     process.exit(1)
   }
-  console.log(`i18n parity OK — ${TARGETS.join(', ')} match ${REFERENCE} (${reference.size} keys)`)
+  console.log(`i18n parity OK — ${targets.join(', ')} match ${REFERENCE} (${reference.size} keys)`)
 }
 
 /**
