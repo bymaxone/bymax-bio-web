@@ -11,6 +11,7 @@
     "type-check": {
       "dependsOn": ["^build"]
     },
+    "check:i18n": {},
     "test": {},
     "dev": {
       "cache": false,

@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import { Container } from '@/components/ui/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { TrendUpIcon } from '@/components/ui/icons'
@@ -22,24 +24,26 @@ const LEGEND_SWATCHES = ['bg-surface-2', 'bg-lime-a20', 'bg-lime-a42', 'bg-lime-
  * @returns the adherence heatmap section.
  */
 export function AdherenceHeatmap() {
+  const t = useTranslations('heatmap')
+
   return (
     <Section>
       <Container className="grid grid-cols-2 items-center gap-24 max-[768px]:grid-cols-1">
         <Reveal className="rounded-xl border border-hairline bg-surface-1 p-8 shadow-[0_24px_64px_rgba(0,0,0,0.6)]">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h3 className="whitespace-nowrap font-display text-[26px] font-normal leading-tight text-ink">
-              Adesão diária
+              {t('cardTitle')}
             </h3>
             <span className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-[13px] text-primary">
               <TrendUpIcon className="size-2.5" />
-              12%
+              {t('cardTrend')}
             </span>
           </div>
 
           <HeatmapGrid />
 
           <div className="mt-3 flex items-center gap-1.5 font-mono text-[11px] text-mute">
-            Menos
+            {t('legendLess')}
             {LEGEND_SWATCHES.map(swatch => (
               <span
                 key={swatch}
@@ -47,31 +51,28 @@ export function AdherenceHeatmap() {
                 className={`size-[11px] rounded-[3px] ${swatch}`}
               />
             ))}
-            Mais
+            {t('legendMore')}
           </div>
         </Reveal>
 
         <Reveal delay="d1">
-          <Eyebrow className="mb-4 block">Consistência vira evidência</Eyebrow>
+          <Eyebrow className="mb-4 block">{t('eyebrow')}</Eyebrow>
           <h2 className="mb-4 text-balance font-display text-[clamp(34px,4.6vw,56px)] font-normal leading-[1.12] tracking-tight text-ink">
-            90 dias de protocolo, em um relance.
+            {t('headline')}
           </h2>
-          <p className="mb-8 font-body text-[18px] leading-[1.55] text-body">
-            Cada célula acende quando você registra. O heatmap transforma sua disciplina em um
-            padrão visível — e em prova objetiva pra levar ao consultório.
-          </p>
+          <p className="mb-8 font-body text-[18px] leading-[1.55] text-body">{t('lead')}</p>
 
           <div className="flex flex-col gap-6">
             <div className="border-l-2 border-hairline pl-4">
               <MetricCounter value={86} suffix="%" />
               <span className="mt-1 block font-body text-[12px] font-medium leading-[1.4] text-mute">
-                Adesão média · últimos 90 dias
+                {t('metricAdherenceLabel')}
               </span>
             </div>
             <div className="border-l-2 border-hairline pl-4">
               <MetricCounter value={78} suffix=" dias" />
               <span className="mt-1 block font-body text-[12px] font-medium leading-[1.4] text-mute">
-                Registrados sem falhar
+                {t('metricStreakLabel')}
               </span>
             </div>
           </div>

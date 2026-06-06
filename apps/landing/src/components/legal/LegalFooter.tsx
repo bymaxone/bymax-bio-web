@@ -1,5 +1,6 @@
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 
+import { Link } from '@/i18n/routing'
 import { cn } from '@/lib/cn'
 
 /** Identifies which legal page is active, so its footer link is highlighted. */
@@ -10,24 +11,27 @@ type LegalFooterProps = {
   current: LegalPage
 }
 
-/** One legal-footer link: its page key, label, and route. Kept in a single
- *  typed array so the link set never drifts between the three pages. */
-const LEGAL_LINKS: ReadonlyArray<{ page: LegalPage; label: string; href: string }> = [
-  { page: 'privacy', label: 'Privacidade', href: '/privacidade' },
-  { page: 'terms', label: 'Termos de Uso', href: '/termos' },
-  { page: 'disclaimer', label: 'Aviso Médico', href: '/aviso-medico' }
+/** One legal-footer link: its page key, `legal.footer.links` key, and route.
+ *  Kept in a single typed array so the link set never drifts between pages. */
+const LEGAL_LINKS: ReadonlyArray<{ page: LegalPage; labelKey: LegalPage; href: string }> = [
+  { page: 'privacy', labelKey: 'privacy', href: '/privacidade' },
+  { page: 'terms', labelKey: 'terms', href: '/termos' },
+  { page: 'disclaimer', labelKey: 'disclaimer', href: '/aviso-medico' }
 ]
 
 /**
  * Shared footer for the legal pages — a Server Component reproducing the
  * preview's `.legal-footer`: a top-hairline band (760px inner) with the three
- * cross-links on the left and "© 2026 Bymax Bio" in mono on the right. The link
- * matching `current` is soft-lime and carries `aria-current="page"`. Static, no JS.
+ * cross-links on the left and the mono copyright on the right. The link matching
+ * `current` is soft-lime and carries `aria-current="page"`. Labels and the
+ * copyright are read from the `legal.footer` catalog. Static, no JS.
  *
  * @param props.current - the active legal page (`privacy` · `terms` · `disclaimer`).
  * @returns the legal-page footer.
  */
 export function LegalFooter({ current }: LegalFooterProps) {
+  const t = useTranslations('legal.footer')
+
   return (
     <footer className="mt-16 border-t border-hairline px-4 py-12">
       <div className="mx-auto flex max-w-[760px] flex-wrap items-center justify-between gap-4">
@@ -44,12 +48,12 @@ export function LegalFooter({ current }: LegalFooterProps) {
                   isCurrent ? 'text-primary-soft' : 'text-body hover:text-ink'
                 )}
               >
-                {link.label}
+                {t(`links.${link.labelKey}`)}
               </Link>
             )
           })}
         </div>
-        <span className="font-mono text-xs text-subtle">© 2026 Bymax Bio</span>
+        <span className="font-mono text-xs text-subtle">{t('copyright')}</span>
       </div>
     </footer>
   )

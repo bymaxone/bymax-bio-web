@@ -1,27 +1,31 @@
 import { type ReactNode } from 'react'
 
+import { useTranslations } from 'next-intl'
+
 import { Pill } from '@/components/ui/Pill'
 
 import { PkLine } from './PkLine'
 
 /**
  * Card header: the mono label, the 38px estimated-level gauge value, and the
- * "No pico" status pill.
+ * at-peak status pill.
  *
  * @returns the PK gauge header row.
  */
 function PkChartGauge() {
+  const t = useTranslations('nivel')
+
   return (
     <div className="mb-4 flex items-start justify-between">
       <div>
         <div className="mb-1 font-mono text-[10px] uppercase tracking-[1.6px] text-mute">
-          Nível estimado · Retatrutida
+          {t('gaugeLabel')}
         </div>
         <div className="font-display text-[38px] leading-none text-ink-strong [&_small]:text-[16px] [&_small]:text-primary">
-          11,7<small> mg</small>
+          {t.rich('gaugeValue', { small: chunks => <small>{chunks}</small> })}
         </div>
       </div>
-      <Pill variant="success">No pico</Pill>
+      <Pill variant="success">{t('gaugeStatus')}</Pill>
     </div>
   )
 }
@@ -47,17 +51,19 @@ function PkGrid() {
 /**
  * The labelled chart SVG: grid lines, confidence band, the measured line (the
  * {@link PkLine} client island), the dashed projection, the "now" marker, the
- * data dot, and the Hoje/Dose/Próxima axis labels. `role="img"` + the
+ * data dot, and the today/dose/next axis labels. `role="img"` + the
  * `aria-label` make the decorative inner shapes presentational. Coordinates and
  * `d` attributes are copied verbatim from the preview.
  *
  * @returns the PK chart SVG.
  */
 function PkChartSvg() {
+  const t = useTranslations('nivel')
+
   return (
     <svg
       role="img"
-      aria-label="Curva de concentração estimada do medicamento na corrente — sobe até o pico de hoje e decai até a próxima dose"
+      aria-label={t('chartAriaLabel')}
       viewBox="0 0 460 240"
       width="100%"
       preserveAspectRatio="xMidYMid meet"
@@ -91,13 +97,13 @@ function PkChartSvg() {
         r="5"
       />
       <text className="fill-mute font-mono" fontSize="9" x="248" y="216" textAnchor="middle">
-        Hoje
+        {t('axisToday')}
       </text>
       <text className="fill-mute font-mono" fontSize="9" x="20" y="216">
-        Dose
+        {t('axisDose')}
       </text>
       <text className="fill-mute font-mono" fontSize="9" x="440" y="216" textAnchor="end">
-        Próxima
+        {t('axisNext')}
       </text>
     </svg>
   )
@@ -120,16 +126,18 @@ function PkLegendItem({ marker, label }: { marker: ReactNode; label: string }) {
 }
 
 /**
- * The three-item chart legend: solid "Medido", dashed "Projeção", and the band
- * swatch "Margem".
+ * The three-item chart legend: a solid measured swatch, a dashed projection
+ * swatch, and the confidence-band margin swatch.
  *
  * @returns the legend row.
  */
 function PkChartLegend() {
+  const t = useTranslations('nivel')
+
   return (
     <div className="mt-4 flex flex-wrap gap-4">
       <PkLegendItem
-        label="Medido"
+        label={t('legendMeasured')}
         marker={
           <span
             aria-hidden="true"
@@ -138,7 +146,7 @@ function PkChartLegend() {
         }
       />
       <PkLegendItem
-        label="Projeção"
+        label={t('legendProjection')}
         marker={
           <span
             aria-hidden="true"
@@ -147,7 +155,7 @@ function PkChartLegend() {
         }
       />
       <PkLegendItem
-        label="Margem"
+        label={t('legendMargin')}
         marker={
           <span
             aria-hidden="true"

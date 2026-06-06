@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { useTranslations } from 'next-intl'
+
 import { cn } from '@/lib/cn'
 
 import { HEATMAP_PATTERN } from './heatmapPattern'
@@ -73,6 +75,7 @@ function HeatCell({ level, index, hasStarted, isReducedMotion }: HeatCellProps) 
  * @returns the heatmap grid.
  */
 export function HeatmapGrid() {
+  const t = useTranslations('heatmap')
   const gridRef = useRef<HTMLDivElement>(null)
   const [hasStarted, setHasStarted] = useState(false)
   const [isReducedMotion, setIsReducedMotion] = useState(false)
@@ -111,7 +114,7 @@ export function HeatmapGrid() {
     <div
       ref={gridRef}
       role="img"
-      aria-label="Heatmap de adesão dos últimos 90 dias"
+      aria-label={t('gridAriaLabel')}
       className="mt-2 grid grid-cols-15 gap-1"
     >
       {HEATMAP_PATTERN.map((level, index) => (

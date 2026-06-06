@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import { Container } from '@/components/ui/Container'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
@@ -17,11 +19,13 @@ import { CAROUSEL_SLIDES } from './carouselSlides'
  * @returns the app-tour carousel section.
  */
 export function Carousel() {
+  const t = useTranslations('carousel')
+
   return (
     <Section>
       <Container>
         <Reveal>
-          <SectionHead eyebrow="Tudo num lugar" title="Uma volta pelo app." />
+          <SectionHead eyebrow={t('eyebrow')} title={t('title')} />
         </Reveal>
         <Reveal>
           <CarouselClient slides={CAROUSEL_SLIDES} />

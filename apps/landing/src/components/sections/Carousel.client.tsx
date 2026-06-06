@@ -4,10 +4,26 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 
 import Image from 'next/image'
 
+import { useTranslations } from 'next-intl'
+
 import { cn } from '@/lib/cn'
 import { nextTabIndex } from '@/lib/tablist'
 
 import { type CarouselSlide } from './carouselSlides'
+
+/** The translated copy for one slide, paired to a {@link CarouselSlide} by index. */
+type CarouselSlideCopy = {
+  /** Tab label (the `.carousel-tab` text). */
+  tab: string
+  /** Mono caption label above the panel headline (the `.frame-num`). */
+  frameNum: string
+  /** Panel headline (`display-md`). */
+  title: string
+  /** Panel body paragraph (`body-lg`). */
+  body: string
+  /** Alt text for the screenshot. */
+  alt: string
+}
 
 type CarouselClientProps = {
   /** The five slides to render (tabs + screenshots + caption panels). */
@@ -31,6 +47,8 @@ type CarouselClientProps = {
  * @returns the carousel tablist + cross-fading stage.
  */
 export function CarouselClient({ slides }: CarouselClientProps) {
+  const t = useTranslations('carousel')
+  const copy = t.raw('slides') as CarouselSlideCopy[]
   const [active, setActive] = useState(0)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
@@ -52,7 +70,7 @@ export function CarouselClient({ slides }: CarouselClientProps) {
     <div data-carousel>
       <div
         role="tablist"
-        aria-label="Telas do app"
+        aria-label={t('tablistLabel')}
         aria-orientation="horizontal"
         onKeyDown={handleTablistKeyDown}
         className="mb-12 flex flex-wrap gap-1 border-b border-hairline"
@@ -77,7 +95,7 @@ export function CarouselClient({ slides }: CarouselClientProps) {
                 isActive ? 'border-primary text-ink' : 'text-mute'
               )}
             >
-              {slide.tab}
+              {copy[index]?.tab}
             </button>
           )
         })}
@@ -89,7 +107,7 @@ export function CarouselClient({ slides }: CarouselClientProps) {
             <Image
               key={slide.id}
               src={slide.image}
-              alt={slide.alt}
+              alt={copy[index]?.alt ?? ''}
               fill
               sizes="280px"
               aria-hidden={index !== active}
@@ -111,12 +129,12 @@ export function CarouselClient({ slides }: CarouselClientProps) {
               hidden={index !== active}
             >
               <span className="mb-3 block font-mono text-[13px] tracking-[2px] text-primary">
-                {slide.frameNum}
+                {copy[index]?.frameNum}
               </span>
               <h3 className="mb-3 font-display text-[clamp(27px,3.4vw,40px)] font-normal leading-[1.18] tracking-[-0.02em] text-balance text-ink">
-                {slide.title}
+                {copy[index]?.title}
               </h3>
-              <p className="font-body text-[18px] leading-[1.55] text-body">{slide.body}</p>
+              <p className="font-body text-[18px] leading-[1.55] text-body">{copy[index]?.body}</p>
             </div>
           ))}
         </div>

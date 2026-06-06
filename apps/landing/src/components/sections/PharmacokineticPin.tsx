@@ -1,26 +1,19 @@
+import { useTranslations } from 'next-intl'
+
 import { Eyebrow } from '@/components/ui/Eyebrow'
 
 import { PinScrollSync } from './PinScrollSync'
 import { PkChart } from './PkChart'
 
-/** The three scroll-switched narration frames (copy verbatim from the preview). */
-const PIN_FRAMES = [
-  {
-    num: '01 / 03',
-    title: 'Sobe, atinge o pico, decai.',
-    body: 'O Bymax estima a concentração do medicamento na sua corrente a partir das suas aplicações — e desenha a curva inteira, dose após dose.'
-  },
-  {
-    num: '02 / 03',
-    title: 'Saiba quando o efeito cai.',
-    body: 'A projeção tracejada mostra o decaimento até a próxima dose. Sem adivinhação — você vê exatamente onde está na curva.'
-  },
-  {
-    num: '03 / 03',
-    title: 'Antecipe o melhor momento.',
-    body: 'Entenda por que a fome volta antes da próxima aplicação — e converse com seu médico sobre timing com dados, não palpites.'
-  }
-] as const
+/** One scroll-switched narration frame read from the `nivel.frames` catalog list. */
+type PinFrame = {
+  /** Mono "NN / 03" step counter. */
+  num: string
+  /** Serif frame heading. */
+  title: string
+  /** Body paragraph. */
+  body: string
+}
 
 /**
  * Pharmacokinetic sticky-pin section (`#nivel`). A 300vh scroll stage whose
@@ -46,6 +39,9 @@ const PIN_FRAMES = [
  * @returns the sticky-pin section.
  */
 export function PharmacokineticPin() {
+  const t = useTranslations('nivel')
+  const frames = t.raw('frames') as PinFrame[]
+
   return (
     <section id="nivel" className="relative h-[300vh] max-[1024px]:h-auto">
       <div className="sticky top-(--nav-offset) mx-auto grid h-[calc(100vh-var(--nav-offset))] max-w-(--container) grid-cols-2 items-center gap-16 px-12 max-[1024px]:static max-[1024px]:top-0 max-[1024px]:h-auto max-[1024px]:max-w-none max-[1024px]:grid-cols-1 max-[1024px]:gap-8 max-[1024px]:px-4">
@@ -54,10 +50,10 @@ export function PharmacokineticPin() {
         </div>
 
         <div className="relative">
-          <Eyebrow className="block">Inteligência farmacocinética</Eyebrow>
+          <Eyebrow className="block">{t('eyebrow')}</Eyebrow>
 
           <div data-pin-frames className="relative h-[300px] max-[1024px]:h-auto">
-            {PIN_FRAMES.map((frame, i) => (
+            {frames.map((frame, i) => (
               <div
                 key={frame.num}
                 data-active={i === 0}
@@ -75,7 +71,7 @@ export function PharmacokineticPin() {
           </div>
 
           <div data-pin-dots className="mt-6 flex gap-1 max-[1024px]:hidden">
-            {PIN_FRAMES.map((frame, i) => (
+            {frames.map((frame, i) => (
               <span
                 key={frame.num}
                 data-active={i === 0}
@@ -86,7 +82,7 @@ export function PharmacokineticPin() {
         </div>
       </div>
 
-      <PinScrollSync frameCount={PIN_FRAMES.length} />
+      <PinScrollSync frameCount={frames.length} />
     </section>
   )
 }

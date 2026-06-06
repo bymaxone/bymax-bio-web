@@ -1,5 +1,7 @@
 import Image from 'next/image'
 
+import { useTranslations } from 'next-intl'
+
 import { GlassHud } from '@/components/ui/GlassHud'
 import { PhoneFrame } from '@/components/ui/PhoneFrame'
 import { Reveal } from '@/components/ui/Reveal'
@@ -7,7 +9,8 @@ import { Reveal } from '@/components/ui/Reveal'
 /**
  * Hero stage — the right side of the hero grid, a Server Component reproducing
  * the preview's `.hero-stage`. It layers, back to front: the floating DNA-helix
- * logo backdrop (`gentle-float`, lime drop-shadow, decorative, hidden ≤640px),
+ * logo backdrop (`gentle-float`, lime drop-shadow, decorative, hidden ≤640px,
+ * and `priority`-loaded since it is the largest above-the-fold image / LCP),
  * a fan of three `PhoneFrame`s (left −9° behind, right +9°, centre front with
  * the lime glow), and three frosted `GlassHud` cards each wrapped in `Reveal`
  * with a staggered delay so they fade up into place on scroll.
@@ -20,6 +23,8 @@ import { Reveal } from '@/components/ui/Reveal'
  * @returns the hero phone-and-HUD stage.
  */
 export function HeroStage() {
+  const t = useTranslations('hero')
+
   return (
     <div className="relative z-1 flex h-[600px] items-center justify-center max-[1024px]:h-[560px] max-[560px]:h-[470px]">
       <div
@@ -31,6 +36,7 @@ export function HeroStage() {
           alt=""
           width={680}
           height={1079}
+          priority
           sizes="540px"
           className="h-auto w-full object-contain filter-[drop-shadow(0_0_34px_var(--color-lime-a42))] motion-safe:animate-[gentle-float_9s_ease-in-out_infinite]"
         />
@@ -38,7 +44,7 @@ export function HeroStage() {
 
       <PhoneFrame
         src="/assets/screen-progress.png"
-        alt="Tela de progresso do Bymax Bio"
+        alt={t('phoneProgressAlt')}
         width={460}
         height={940}
         sizes="(max-width: 560px) 160px, 210px"
@@ -46,7 +52,7 @@ export function HeroStage() {
       />
       <PhoneFrame
         src="/assets/screen-register.png"
-        alt="Tela de registro de aplicação do Bymax Bio"
+        alt={t('phoneRegisterAlt')}
         width={460}
         height={940}
         sizes="(max-width: 560px) 160px, 210px"
@@ -54,7 +60,7 @@ export function HeroStage() {
       />
       <PhoneFrame
         src="/assets/screen-home.png"
-        alt="Dashboard do Bymax Bio"
+        alt={t('phoneHomeAlt')}
         width={460}
         height={940}
         priority
@@ -65,32 +71,20 @@ export function HeroStage() {
 
       <Reveal delay="d1" className="absolute left-[-2%] top-[6%] z-5 max-[560px]:left-[-4%]">
         <GlassHud
-          label="Próxima dose"
-          value={
-            <>
-              11h <small>54min</small>
-            </>
-          }
+          label={t('hudDoseLabel')}
+          value={t.rich('hudDoseValue', { small: chunks => <small>{chunks}</small> })}
         />
       </Reveal>
       <Reveal delay="d2" className="absolute right-[-5%] top-[40%] z-5 max-[560px]:right-[-2%]">
         <GlassHud
-          label="Nível estimado"
-          value={
-            <>
-              11,7<small>mg</small>
-            </>
-          }
+          label={t('hudLevelLabel')}
+          value={t.rich('hudLevelValue', { small: chunks => <small>{chunks}</small> })}
         />
       </Reveal>
       <Reveal delay="d3" className="absolute bottom-[9%] left-[1%] z-5">
         <GlassHud
-          label="Adesão · 90d"
-          value={
-            <>
-              86<small>%</small>
-            </>
-          }
+          label={t('hudAdherenceLabel')}
+          value={t.rich('hudAdherenceValue', { small: chunks => <small>{chunks}</small> })}
         />
       </Reveal>
     </div>

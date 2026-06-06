@@ -1,3 +1,5 @@
+import { setRequestLocale } from 'next-intl/server'
+
 import { AdherenceHeatmap } from '@/components/sections/AdherenceHeatmap'
 import { Carousel } from '@/components/sections/Carousel'
 import { Comparison } from '@/components/sections/Comparison'
@@ -34,9 +36,16 @@ import { Reveal } from '@/components/ui/Reveal'
  * every nav link and CTA hash resolves to a real section; the 66px scroll offset
  * comes from the global `scroll-padding-top`.
  *
+ * `setRequestLocale` keeps the route statically rendered (SSG) once the section
+ * components read their copy through next-intl in the active locale.
+ *
+ * @param props.params - resolved route params carrying the `[locale]` segment.
  * @returns the composed landing page.
  */
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
   return (
     <>
       <Nav />

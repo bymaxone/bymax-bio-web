@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { nextTabIndex } from './tablist'
 
-/** A five-tab carousel (Dashboard · Aplicação · Progresso · Métricas · Catálogo). */
+/** A five-tab carousel (dashboard · dose-log · progress · metrics · catalog). */
 const COUNT = 5
 
 describe('nextTabIndex()', () => {

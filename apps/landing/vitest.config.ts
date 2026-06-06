@@ -4,11 +4,12 @@ import { defineConfig } from 'vitest/config'
 
 /**
  * Vitest config for the landing app. Covers the logic-bearing units (helpers,
- * scroll/count math); the default Node environment is enough since no DOM is
- * exercised yet. Coverage is collected from `src/lib/` (the App Router route
- * files are verified visually, not by unit tests) and held at 100% so a new
- * untested helper fails the gate. The `@/*` alias mirrors `tsconfig.json` so
- * tests can import via `@/` the same way source does.
+ * scroll/count math) plus the i18n parity gate's pure logic under `scripts/`;
+ * the default Node environment is enough since no DOM is exercised yet. Coverage
+ * is collected from `src/lib/` (the App Router route files are verified visually,
+ * not by unit tests) and held at 100% so a new untested helper fails the gate.
+ * The `@/*` alias mirrors `tsconfig.json` so tests can import via `@/` the same
+ * way source does.
  */
 export default defineConfig({
   resolve: {
@@ -18,7 +19,7 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
     coverage: {
       provider: 'v8',
       include: ['src/lib/**/*.{ts,tsx}'],

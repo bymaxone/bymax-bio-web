@@ -165,6 +165,22 @@ export default [
     }
   },
 
+  // Node ESM build/tooling scripts (e.g. the i18n parity check). These run under
+  // Node, not the browser, so they get the Node globals (`process`, `console`)
+  // and module source type — keeping `eslint .` green without suppressions.
+  {
+    files: ['**/scripts/**/*.mjs', '**/scripts/*.mjs'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: {
+        ...globals.node
+      }
+    },
+    rules: {
+      'no-undef': 'off'
+    }
+  },
+
   // Tailwind v4 linting — scoped to app/package component sources only.
   {
     files: ['apps/**/*.{js,jsx,ts,tsx}', 'packages/**/*.{js,jsx,ts,tsx}'],

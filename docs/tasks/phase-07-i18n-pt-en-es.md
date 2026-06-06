@@ -1,6 +1,6 @@
 # Phase 07 — i18n (pt-BR · en · es)
 
-> **Status**: 📋 ToDo · **Progress**: 0/6 tasks · **Last updated**: 2026-06-03
+> **Status**: ✅ Done · **Progress**: 6/6 tasks · **Last updated**: 2026-06-05
 > **Roadmap phase**: [`docs/plans/landing-page-plan.md` § P7 — i18n-pt-en-es](../plans/landing-page-plan.md#p7--i18n-pt-en-es)
 > **Spec source**: [`docs/landing/preview/`](../landing/preview/) (copy to extract) · [`DESIGN.md`](../landing/DESIGN.md)
 > **Format**: see [`docs/tasks/README.md`](./README.md) — follow it to the letter.
@@ -110,12 +110,12 @@ machine-translated**.
 
 | ID | Task | Status | Priority | Size | Depends on |
 |---|---|---|---|---|---|
-| 7.1 | Install next-intl + routing + request config + `proxy.ts` + plugin wiring | 📋 | P0 | M | P5 |
-| 7.2 | Restructure routes under `app/[locale]/` (SSG + provider + `<html lang>`) | 📋 | P0 | M | 7.1 |
-| 7.3 | Extract ALL pt-BR UI copy → `messages/pt-BR.json` + refactor sections to `useTranslations` | 📋 | P0 | L | 7.2 |
-| 7.4 | `messages/en.json` + `messages/es.json` (curated) + parity script + `package.json` script | 📋 | P0 | L | 7.3 |
-| 7.5 | `LanguageSwitcher` (replace static "PT" badge; preserve path; typed helpers) | 📋 | P1 | M | 7.2, 7.3 |
-| 7.6 | Verification — all locales render translated + SSG; switcher; parity; no hard-coded strings | 📋 | P0 | M | 7.3, 7.4, 7.5 |
+| 7.1 | Install next-intl + routing + request config + `proxy.ts` + plugin wiring | ✅ | P0 | M | P5 |
+| 7.2 | Restructure routes under `app/[locale]/` (SSG + provider + `<html lang>`) | ✅ | P0 | M | 7.1 |
+| 7.3 | Extract ALL pt-BR UI copy → `messages/pt-BR.json` + refactor sections to `useTranslations` | ✅ | P0 | L | 7.2 |
+| 7.4 | `messages/en.json` + `messages/es.json` (curated) + parity script + `package.json` script | ✅ | P0 | L | 7.3 |
+| 7.5 | `LanguageSwitcher` (replace static "PT" badge; preserve path; typed helpers) | ✅ | P1 | M | 7.2, 7.3 |
+| 7.6 | Verification — all locales render translated + SSG; switcher; parity; no hard-coded strings | ✅ | P0 | M | 7.3, 7.4, 7.5 |
 
 ---
 
@@ -123,7 +123,7 @@ machine-translated**.
 
 ### 7.1 — Install next-intl + routing + request config + middleware + plugin wiring
 
-`Status: 📋 ToDo · Priority: P0 · Size: M · Depends on: P5 · Agent: bymax-quality:architect`
+`Status: ✅ Done · Priority: P0 · Size: M · Depends on: P5 · Agent: bymax-quality:architect`
 
 **Description.** Add the `next-intl@4` foundation to `apps/landing`: install the package, create the single
 source-of-truth routing definition, the request config the plugin loads, the `proxy.ts` middleware, and wire the
@@ -131,13 +131,13 @@ next-intl plugin into the Next config. **No route restructure and no copy extrac
 up the plumbing so 7.2 can move the tree under `[locale]`.
 
 **Acceptance criteria.**
-- [ ] `next-intl@4` (latest `4.x` ≥7 days old) is a dependency of `apps/landing` (`pnpm --filter @bymax/landing add next-intl`); `pnpm-lock.yaml` updated; `pnpm audit` clean for the add.
-- [ ] `apps/landing/src/i18n/routing.ts` exports `routing = defineRouting({ locales: ['pt-BR','en','es'], defaultLocale: 'pt-BR', localePrefix: 'as-needed' })` **and** `export const { Link, redirect, usePathname, useRouter } = createNavigation(routing)`.
-- [ ] `apps/landing/src/i18n/request.ts` default-exports `getRequestConfig(...)` that resolves `requestLocale`, falls back to `routing.defaultLocale` when missing/invalid, and returns `{ locale, messages: (await import(\`../../messages/${locale}.json\`)).default }`.
-- [ ] `apps/landing/src/proxy.ts` default-exports `createMiddleware(routing)` with `config.matcher` excluding `api`, `_next`, `_vercel`, and dotted files (mirror bymax.one): `['/((?!api|_next|_vercel|.*\\..*).*)', '/(pt-BR|en|es)/:path*']`.
-- [ ] `apps/landing/next.config.*` wraps the exported config with `createNextIntlPlugin('./src/i18n/request.ts')` (the path matches the file that exists); nothing else in the config changes.
-- [ ] A throwaway `messages/pt-BR.json` containing `{}` (or a single placeholder namespace) exists so `import` resolves and the app boots — it will be filled in 7.3. (`en.json`/`es.json` likewise stubbed empty so the import map is happy if touched.)
-- [ ] **Universal gates** pass: `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings on touched files), `pnpm --filter @bymax/landing build` succeeds, `pnpm --filter @bymax/landing dev` boots; reviewed by `bymax-quality:code-reviewer`.
+- [x] `next-intl@4` (latest `4.x` ≥7 days old) is a dependency of `apps/landing` (`pnpm --filter @bymax/landing add next-intl`); `pnpm-lock.yaml` updated; `pnpm audit` clean for the add.
+- [x] `apps/landing/src/i18n/routing.ts` exports `routing = defineRouting({ locales: ['pt-BR','en','es'], defaultLocale: 'pt-BR', localePrefix: 'as-needed' })` **and** `export const { Link, redirect, usePathname, useRouter } = createNavigation(routing)`.
+- [x] `apps/landing/src/i18n/request.ts` default-exports `getRequestConfig(...)` that resolves `requestLocale`, falls back to `routing.defaultLocale` when missing/invalid, and returns `{ locale, messages: (await import(\`../../messages/${locale}.json\`)).default }`.
+- [x] `apps/landing/src/proxy.ts` default-exports `createMiddleware(routing)` with `config.matcher` excluding `api`, `_next`, `_vercel`, and dotted files (mirror bymax.one): `['/((?!api|_next|_vercel|.*\\..*).*)', '/(pt-BR|en|es)/:path*']`.
+- [x] `apps/landing/next.config.*` wraps the exported config with `createNextIntlPlugin('./src/i18n/request.ts')` (the path matches the file that exists); nothing else in the config changes.
+- [x] A throwaway `messages/pt-BR.json` containing `{}` (or a single placeholder namespace) exists so `import` resolves and the app boots — it will be filled in 7.3. (`en.json`/`es.json` likewise stubbed empty so the import map is happy if touched.)
+- [x] **Universal gates** pass: `turbo run type-check` (0 errors), `turbo run lint` (0 errors / 0 new warnings on touched files), `pnpm --filter @bymax/landing build` succeeds, `pnpm --filter @bymax/landing dev` boots; reviewed by `bymax-quality:code-reviewer`.
 
 **Files to create / modify.**
 - ✚ `apps/landing/src/i18n/routing.ts`
@@ -235,7 +235,7 @@ COMPLETION PROTOCOL (docs/tasks/README.md → Self-update protocol):
 
 ### 7.2 — Restructure routes under `app/[locale]/` (SSG + provider + `<html lang>`)
 
-`Status: 📋 ToDo · Priority: P0 · Size: M · Depends on: 7.1 · Agent: bymax-quality:architect`
+`Status: ✅ Done · Priority: P0 · Size: M · Depends on: 7.1 · Agent: bymax-quality:architect`
 
 **Description.** Move the app tree under a `[locale]` dynamic segment following the bymax.one shape: a thin
 **root** `app/layout.tsx` (keeps `<html lang>` + fonts + favicons + global wrappers) and a `app/[locale]/layout.tsx`
@@ -245,14 +245,14 @@ Each locale must be **statically generated**. **Do not extract copy here** — s
 this task is purely the routing/provider move.
 
 **Acceptance criteria.**
-- [ ] `apps/landing/src/app/[locale]/layout.tsx` exists with `export function generateStaticParams()` returning `routing.locales.map(locale => ({ locale }))`; validates `routing.locales.includes(locale)` → `notFound()`; calls `setRequestLocale(locale)`; fetches messages (`getMessages()`); wraps children in `<NextIntlClientProvider>`.
-- [ ] `apps/landing/src/app/[locale]/page.tsx` is the landing page (moved from `app/page.tsx`); the old `app/page.tsx` is deleted.
-- [ ] The **P6 `(legal)` route group moves under `[locale]`** (e.g. `app/[locale]/(legal)/{privacidade,termos,aviso-medico}/page.tsx` + its `(legal)/layout.tsx`); `/privacidade` etc. resolve under `pt-BR` (no prefix) and `/en/privacidade`, `/es/privacidade` resolve too. Copy stays Portuguese-literal here (7.3/7.4 translate the `legal` namespace).
-- [ ] `<html lang={locale}>` is set per the bymax.one pattern (locale-aware), preserving `data-scroll-behavior`, the font `variable` classes, `overflow-x-hidden`, `suppressHydrationWarning`; **exactly one** `<html>`/`<body>` pair remains in the rendered tree.
-- [ ] `/`, `/en`, `/es` all resolve and render the (still Portuguese-literal) page; `/` serves `pt-BR` with **no** prefix (`localePrefix: 'as-needed'`).
-- [ ] The build output shows the three locale routes as **static** (`generateStaticParams`); no route is forced dynamic.
-- [ ] No tokens/layout/components/images changed; pixel parity vs preview preserved.
-- [ ] **Universal gates** pass (type-check, lint, build); reviewed by `bymax-quality:code-reviewer`.
+- [x] `apps/landing/src/app/[locale]/layout.tsx` exists with `export function generateStaticParams()` returning `routing.locales.map(locale => ({ locale }))`; validates `routing.locales.includes(locale)` → `notFound()`; calls `setRequestLocale(locale)`; fetches messages (`getMessages()`); wraps children in `<NextIntlClientProvider>`.
+- [x] `apps/landing/src/app/[locale]/page.tsx` is the landing page (moved from `app/page.tsx`); the old `app/page.tsx` is deleted.
+- [x] The **P6 `(legal)` route group moves under `[locale]`** (e.g. `app/[locale]/(legal)/{privacidade,termos,aviso-medico}/page.tsx` + its `(legal)/layout.tsx`); `/privacidade` etc. resolve under `pt-BR` (no prefix) and `/en/privacidade`, `/es/privacidade` resolve too. Copy stays Portuguese-literal here (7.3/7.4 translate the `legal` namespace).
+- [x] `<html lang={locale}>` is set per the bymax.one pattern (locale-aware), preserving `data-scroll-behavior`, the font `variable` classes, `overflow-x-hidden`, `suppressHydrationWarning`; **exactly one** `<html>`/`<body>` pair remains in the rendered tree.
+- [x] `/`, `/en`, `/es` all resolve and render the (still Portuguese-literal) page; `/` serves `pt-BR` with **no** prefix (`localePrefix: 'as-needed'`).
+- [x] The build output shows the three locale routes as **static** (`generateStaticParams`); no route is forced dynamic.
+- [x] No tokens/layout/components/images changed; pixel parity vs preview preserved.
+- [x] **Universal gates** pass (type-check, lint, build); reviewed by `bymax-quality:code-reviewer`.
 
 **Files to create / modify.**
 - ✚ `apps/landing/src/app/[locale]/layout.tsx`
@@ -334,7 +334,7 @@ updated, update P7 row + Overall % in the roadmap, append Completion-log line). 
 
 ### 7.3 — Extract ALL pt-BR UI copy → `messages/pt-BR.json` + refactor sections to `useTranslations`
 
-`Status: 📋 ToDo · Priority: P0 · Size: L · Depends on: 7.2 · Agent: general-purpose`
+`Status: ✅ Done · Priority: P0 · Size: L · Depends on: 7.2 · Agent: general-purpose`
 
 **Description.** Catalog **every** visible UI string in the landing into `messages/pt-BR.json`, namespaced **one
 top-level key per section** in page order, then refactor **every** section component (and the nav/footer) to read
@@ -344,14 +344,14 @@ in any landing component. Visual output for `/` must be **identical** to before 
 catalog).
 
 **Acceptance criteria.**
-- [ ] `apps/landing/messages/pt-BR.json` contains the full landing copy, namespaced with these top-level keys in page order: `nav`, `hero`, `marquee`, `problem`, `nivel`, `register`, `heatmap`, `pdf`, `carousel`, `privacy`, `compare`, `pricing`, `faq`, `cta`, `footer`, `legal`.
-- [ ] Repeated/list content (FAQ Q&A, comparison rows, pricing tiers/feature lists, problem cards, marquee items) is modeled as arrays/objects consumed via `t.raw('…')` or numbered keys — a structure that en/es can mirror exactly.
-- [ ] Every section component under `apps/landing/src/components/sections/*` (plus nav and footer) uses `useTranslations('<namespace>')`; **zero** Portuguese (or any) UI string literals remain in JSX/`aria-label`/`alt`/`title` of these components. (Visually-hidden a11y strings are translated too.)
-- [ ] The **three legal pages** (`(legal)/{privacidade,termos,aviso-medico}`, now under `[locale]`) and their shared chrome have their pt-BR copy cataloged under the `legal` namespace (sub-namespaced per page, e.g. `legal.privacy.*` / `legal.terms.*` / `legal.disclaimer.*`) and read via `useTranslations('legal')`; no Portuguese legal-page literal remains in those components. (The pt-BR legal wording stays byte-identical — it is relocated, not reworded.)
-- [ ] Server components use the server `getTranslations`/`useTranslations` correctly; client islands receive translations within the provider — no "missing message"/context errors at runtime.
-- [ ] `/` renders **byte-identical visible copy** to the pre-refactor page (same Portuguese wording); a grep for the section headlines finds them in `messages/pt-BR.json`, not in `.tsx`.
-- [ ] No tokens/layout/effects changed; pixel parity vs preview preserved.
-- [ ] **Universal gates** pass (type-check, lint, build); any logic-bearing helper touched has tests; reviewed by `bymax-quality:code-reviewer`.
+- [x] `apps/landing/messages/pt-BR.json` contains the full landing copy, namespaced with these top-level keys in page order: `nav`, `hero`, `marquee`, `problem`, `nivel`, `register`, `heatmap`, `pdf`, `carousel`, `privacy`, `compare`, `pricing`, `faq`, `cta`, `footer`, `legal`.
+- [x] Repeated/list content (FAQ Q&A, comparison rows, pricing tiers/feature lists, problem cards, marquee items) is modeled as arrays/objects consumed via `t.raw('…')` or numbered keys — a structure that en/es can mirror exactly.
+- [x] Every section component under `apps/landing/src/components/sections/*` (plus nav and footer) uses `useTranslations('<namespace>')`; **zero** Portuguese (or any) UI string literals remain in JSX/`aria-label`/`alt`/`title` of these components. (Visually-hidden a11y strings are translated too.)
+- [x] The **three legal pages** (`(legal)/{privacidade,termos,aviso-medico}`, now under `[locale]`) and their shared chrome have their pt-BR copy cataloged under the `legal` namespace (sub-namespaced per page, e.g. `legal.privacy.*` / `legal.terms.*` / `legal.disclaimer.*`) and read via `useTranslations('legal')`; no Portuguese legal-page literal remains in those components. (The pt-BR legal wording stays byte-identical — it is relocated, not reworded.)
+- [x] Server components use the server `getTranslations`/`useTranslations` correctly; client islands receive translations within the provider — no "missing message"/context errors at runtime.
+- [x] `/` renders **byte-identical visible copy** to the pre-refactor page (same Portuguese wording); a grep for the section headlines finds them in `messages/pt-BR.json`, not in `.tsx`.
+- [x] No tokens/layout/effects changed; pixel parity vs preview preserved.
+- [x] **Universal gates** pass (type-check, lint, build); any logic-bearing helper touched has tests; reviewed by `bymax-quality:code-reviewer`.
 
 **Files to create / modify.**
 - ✚/✎ `apps/landing/messages/pt-BR.json` (full pt-BR catalog — replaces the 7.1 stub)
@@ -434,7 +434,7 @@ row + Overall %, Completion-log line). Commit only if asked:
 
 ### 7.4 — `messages/en.json` + `messages/es.json` (curated) + parity script
 
-`Status: 📋 ToDo · Priority: P0 · Size: L · Depends on: 7.3 · Agent: general-purpose`
+`Status: ✅ Done · Priority: P0 · Size: L · Depends on: 7.3 · Agent: general-purpose`
 
 **Description.** Produce the `en` and `es` catalogs by **mirroring the exact key shape** of `messages/pt-BR.json`
 and filling each value with **curated** wording — reusing the already-human-translated en/es strings from the
@@ -443,14 +443,14 @@ strings. Then add `scripts/check-i18n-parity` (a Node/TS script) plus a `package
 the three catalogs' key sets differ, and wire it into the verification gates.
 
 **Acceptance criteria.**
-- [ ] `apps/landing/messages/en.json` and `apps/landing/messages/es.json` exist with the **exact same nested key set and structure** as `messages/pt-BR.json` (same namespaces, same array lengths, same object keys) — only the string values differ.
-- [ ] en/es values are **curated**: where a landing string has an equivalent in `bymax-bio-mobile/src/shared/i18n/bundles/{en,es}.json` (disclaimers, taglines, privacy notes, onboarding/feature copy), that wording is reused; landing-only marketing strings are professionally translated (native quality), **not** machine-translated word-for-word.
-- [ ] The **`legal` namespace is translated to en/es too** (privacy/terms/disclaimer pages), reusing the already-curated legal wording from `bymax-bio-mobile/docs/legal/*` / the app i18n bundles where it matches; legal namespaces pass the same key-parity check as every other namespace.
-- [ ] `apps/landing/scripts/check-i18n-parity.(ts|mjs)` loads all three catalogs, computes the **deep** key set of each, and exits non-zero with a clear diff (missing/extra keys per locale, and list-length mismatches) when they are not identical; exits 0 when parity holds.
-- [ ] `apps/landing/package.json` has a script (e.g. `"check:i18n": "tsx scripts/check-i18n-parity.ts"` or a node equivalent) and it is invoked by `turbo run` / the phase verification.
-- [ ] Running the parity script against the three catalogs **passes** (exit 0).
-- [ ] `/en` and `/es` render the page **fully translated** (no Portuguese leakage) with no "missing message" errors.
-- [ ] **Universal gates** pass **plus** the parity script; reviewed by `bymax-quality:code-reviewer`.
+- [x] `apps/landing/messages/en.json` and `apps/landing/messages/es.json` exist with the **exact same nested key set and structure** as `messages/pt-BR.json` (same namespaces, same array lengths, same object keys) — only the string values differ.
+- [x] en/es values are **curated**: where a landing string has an equivalent in `bymax-bio-mobile/src/shared/i18n/bundles/{en,es}.json` (disclaimers, taglines, privacy notes, onboarding/feature copy), that wording is reused; landing-only marketing strings are professionally translated (native quality), **not** machine-translated word-for-word.
+- [x] The **`legal` namespace is translated to en/es too** (privacy/terms/disclaimer pages), reusing the already-curated legal wording from `bymax-bio-mobile/docs/legal/*` / the app i18n bundles where it matches; legal namespaces pass the same key-parity check as every other namespace.
+- [x] `apps/landing/scripts/check-i18n-parity.(ts|mjs)` loads all three catalogs, computes the **deep** key set of each, and exits non-zero with a clear diff (missing/extra keys per locale, and list-length mismatches) when they are not identical; exits 0 when parity holds.
+- [x] `apps/landing/package.json` has a script (e.g. `"check:i18n": "tsx scripts/check-i18n-parity.ts"` or a node equivalent) and it is invoked by `turbo run` / the phase verification.
+- [x] Running the parity script against the three catalogs **passes** (exit 0).
+- [x] `/en` and `/es` render the page **fully translated** (no Portuguese leakage) with no "missing message" errors.
+- [x] **Universal gates** pass **plus** the parity script; reviewed by `bymax-quality:code-reviewer`.
 
 **Files to create / modify.**
 - ✚ `apps/landing/messages/en.json` (full en catalog — replaces the 7.1 stub)
@@ -532,7 +532,7 @@ row + Overall %, Completion-log line). Commit only if asked:
 
 ### 7.5 — `LanguageSwitcher` (replace the static "PT" badge; preserve path)
 
-`Status: 📋 ToDo · Priority: P1 · Size: M · Depends on: 7.2, 7.3 · Agent: general-purpose`
+`Status: ✅ Done · Priority: P1 · Size: M · Depends on: 7.2, 7.3 · Agent: general-purpose`
 
 **Description.** Replace the decorative static **"PT"** nav badge (from P3) with a functional `LanguageSwitcher`
 that lets the user switch between pt-BR / en / es using the **typed `@/i18n/routing` helpers**
@@ -541,13 +541,13 @@ switch. Labels come from the `nav` namespace; the control is accessible (keyboar
 trigger, current locale indicated).
 
 **Acceptance criteria.**
-- [ ] `apps/landing/src/components/LanguageSwitcher.tsx` is a `'use client'` component that lists the three locales from `routing.locales` (single-sourced — not a local literal array) and switches via `router.replace(pathname, { locale })` using `usePathname`/`useRouter` from `@/i18n/routing`.
-- [ ] Switching from any route preserves the path: `/precos` → switch to en → `/en/precos` (or the localized equivalent), `/en/faq` → switch to pt-BR → `/faq`. The current location's content is preserved (only the locale changes).
-- [ ] The static "PT" badge in the nav is **removed** and the `LanguageSwitcher` is mounted in its place (desktop + mobile nav as applicable), styled with existing tokens (no new hex, matches the preview's badge slot).
-- [ ] Accessible: keyboard-operable, the trigger has an `aria-label` (from the `nav` namespace), the active locale is visually + programmatically indicated (e.g. `aria-current`); `prefers-reduced-motion` respected for any open/close animation.
-- [ ] Locale display labels (e.g. "Português", "English", "Español" or "PT/EN/ES") live in `messages/*.json` under `nav`, present in all three catalogs (parity preserved).
-- [ ] No tokens/layout regressions; switcher visually matches the preview's nav badge area.
-- [ ] **Universal gates** pass **plus** the parity script still passes; reviewed by `bymax-quality:code-reviewer`.
+- [x] `apps/landing/src/components/LanguageSwitcher.tsx` is a `'use client'` component that lists the three locales from `routing.locales` (single-sourced — not a local literal array) and switches via `router.replace(pathname, { locale })` using `usePathname`/`useRouter` from `@/i18n/routing`.
+- [x] Switching from any route preserves the path: `/precos` → switch to en → `/en/precos` (or the localized equivalent), `/en/faq` → switch to pt-BR → `/faq`. The current location's content is preserved (only the locale changes).
+- [x] The static "PT" badge in the nav is **removed** and the `LanguageSwitcher` is mounted in its place (desktop + mobile nav as applicable), styled with existing tokens (no new hex, matches the preview's badge slot).
+- [x] Accessible: keyboard-operable, the trigger has an `aria-label` (from the `nav` namespace), the active locale is visually + programmatically indicated (e.g. `aria-current`); `prefers-reduced-motion` respected for any open/close animation.
+- [x] Locale display labels (e.g. "Português", "English", "Español" or "PT/EN/ES") live in `messages/*.json` under `nav`, present in all three catalogs (parity preserved).
+- [x] No tokens/layout regressions; switcher visually matches the preview's nav badge area.
+- [x] **Universal gates** pass **plus** the parity script still passes; reviewed by `bymax-quality:code-reviewer`.
 
 **Files to create / modify.**
 - ✚ `apps/landing/src/components/LanguageSwitcher.tsx`
@@ -621,7 +621,7 @@ row + Overall %, Completion-log line). Commit only if asked:
 
 ### 7.6 — Verification (all locales translated + SSG; switcher; parity; no hard-coded strings)
 
-`Status: 📋 ToDo · Priority: P0 · Size: M · Depends on: 7.3, 7.4, 7.5 · Agent: general-purpose`
+`Status: ✅ Done · Priority: P0 · Size: M · Depends on: 7.3, 7.4, 7.5 · Agent: general-purpose`
 
 **Description.** End-to-end gate for the phase. Prove the three locales render **fully translated** and are
 **statically generated**, the `LanguageSwitcher` preserves the path in both directions, the parity script passes,
@@ -629,14 +629,14 @@ and **no hard-coded UI string remains** anywhere in the landing components. Capt
 final reviewer pass.
 
 **Acceptance criteria.**
-- [ ] `/` renders fully in **pt-BR** (no prefix), `/en` fully in **English**, `/es` fully in **Spanish** — top to bottom, every section translated, **no language leakage** in either direction.
-- [ ] The **legal pages are localized**: `/en/privacidade`, `/en/termos`, `/en/aviso-medico` (and `/es/...`) render translated under `[locale]`, and the `legal` namespaces pass the key-parity check (same nested keys across pt-BR/en/es).
-- [ ] The build output confirms all three locale routes are **statically generated** (SSG) — no locale falls back to dynamic rendering.
-- [ ] `LanguageSwitcher` preserves the current path+query on every switch and in both directions (adds the prefix for en/es, drops it for pt-BR); active locale indicated; keyboard-operable.
-- [ ] `pnpm --filter @bymax/landing run check:i18n` → "i18n parity OK", exit 0 (en/es key sets identical to pt-BR).
-- [ ] **No hard-coded UI strings** remain: a repo grep over `apps/landing/src/components/**` for known section headlines / CTA labels returns **only** matches in `messages/*.json`, none in `.tsx` (aria-label/alt/title included).
-- [ ] Pixel/effect parity with `docs/landing/preview/` preserved across all three locales (a locale switch changes only words, not layout/effects); `prefers-reduced-motion` still honored.
-- [ ] **Universal gates** pass (`turbo run type-check lint`, `pnpm --filter @bymax/landing build`) **plus** the parity script; final `bymax-quality:code-reviewer` pass is clean (zero suppressions, no file >500 lines, English comments).
+- [x] `/` renders fully in **pt-BR** (no prefix), `/en` fully in **English**, `/es` fully in **Spanish** — top to bottom, every section translated, **no language leakage** in either direction.
+- [x] The **legal pages are localized**: `/en/privacidade`, `/en/termos`, `/en/aviso-medico` (and `/es/...`) render translated under `[locale]`, and the `legal` namespaces pass the key-parity check (same nested keys across pt-BR/en/es).
+- [x] The build output confirms all three locale routes are **statically generated** (SSG) — no locale falls back to dynamic rendering.
+- [x] `LanguageSwitcher` preserves the current path+query on every switch and in both directions (adds the prefix for en/es, drops it for pt-BR); active locale indicated; keyboard-operable.
+- [x] `pnpm --filter @bymax/landing run check:i18n` → "i18n parity OK", exit 0 (en/es key sets identical to pt-BR).
+- [x] **No hard-coded UI strings** remain: a repo grep over `apps/landing/src/components/**` for known section headlines / CTA labels returns **only** matches in `messages/*.json`, none in `.tsx` (aria-label/alt/title included).
+- [x] Pixel/effect parity with `docs/landing/preview/` preserved across all three locales (a locale switch changes only words, not layout/effects); `prefers-reduced-motion` still honored.
+- [x] **Universal gates** pass (`turbo run type-check lint`, `pnpm --filter @bymax/landing build`) **plus** the parity script; final `bymax-quality:code-reviewer` pass is clean (zero suppressions, no file >500 lines, English comments).
 
 **Files to create / modify.**
 - ✎ (verification only — no new app files) Update statuses/logs per the Self-update protocol; optionally add a
@@ -691,8 +691,25 @@ COMPLETION PROTOCOL (this CLOSES the phase): per docs/tasks/README.md —
 
 ---
 
+## Verification evidence
+
+- **Build / SSG**: `next build` → all routes `● (SSG)` for `pt-BR` / `en` / `es` (home, the three legal pages, the dev pages); zero `ƒ (Dynamic)`, zero `MISSING_MESSAGE`; `ƒ Proxy (Middleware)` registered.
+- **Parity**: `pnpm --filter @bymax/landing run check:i18n` → `i18n parity OK — en, es match pt-BR (433 keys)`, exit 0 (and exits 1 with a clear missing/extra diff when a key is removed — verified).
+- **Trilingual render**: `/` is pt-BR, `/en` is English, `/es` is Spanish end-to-end; per-locale `<html lang>` served (`pt-BR` / `en` / `es`); per-locale `<title>` (Política de Privacidade / Privacy Policy / Política de Privacidad); no language leakage (PT-exclusive orthography absent from `/en` and `/es`).
+- **No hard-coded strings**: a broad JSX text-node scan over `components/sections` + `components/legal` returns nothing; known headlines/CTAs resolve only in `messages/*.json`, never in `.tsx` (incl. `aria-label`/`alt`/`title`). No Portuguese remains in source outside `messages/` (accent grep empty; comments scrubbed to English, dev-demo strings Englished).
+- **Fidelity**: pt-BR rendered text is byte-identical to the pre-i18n build for the home page and all three legal pages — the sole delta is the pricing "GRATUITO AGORA" ribbon, intentionally moved from a CSS `::before` pseudo to a real positioned `<span>` (same placement classes, pixel-faithful) so its text can be translated.
+- **Switcher (real browser)**: `/en` → Português → `/` (`lang=pt-BR`); `/` → English → `/en` (`lang=en`) — path preserved, prefix toggled both directions. Enter opens the menu and moves focus to the active option; Escape closes; the active locale carries `aria-current`; the trigger's own `aria-label` localizes.
+- **Gates**: `turbo run type-check` 0, `turbo run lint` 0/0, Prettier clean; `/security-review` 0 crit/high/med; `bymax-quality:code-reviewer` findings applied across 7.1–7.5.
+
+---
+
 ## Completion log
 
 > Append-only. One line per task completion: `- <N.x> ✅ YYYY-MM-DD — <one-line summary>`.
 
-- _(none yet)_
+- 7.1 ✅ 2026-06-05 — next-intl@4.13.0 wired: routing.ts (single-source locales) + request.ts (getRequestConfig/hasLocale) + proxy.ts middleware + createNextIntlPlugin in next.config.ts + message stubs.
+- 7.2 ✅ 2026-06-05 — routes moved under app/[locale] (SSG via generateStaticParams + setRequestLocale + NextIntlClientProvider, per-locale `<html lang>`); legal `(legal)` group + dev routes relocated; all three locales static.
+- 7.3 ✅ 2026-06-05 — extracted ALL pt-BR UI copy to messages/pt-BR.json (16 namespaces) + refactored every section/nav/footer/legal to useTranslations/t.raw/t.rich; legal `generateMetadata` per-locale; zero hard-coded UI strings; pt-BR render byte-identical (only the pricing ribbon moved CSS-pseudo → real `<span>`).
+- 7.4 ✅ 2026-06-05 — curated en.json + es.json at 100% key parity (433 keys); scripts/check-i18n-parity.mjs (+ package.json `check:i18n` + turbo task) gates shape; /en fully English, /es fully Spanish, no leakage.
+- 7.5 ✅ 2026-06-05 — LanguageSwitcher island (typed @/i18n/routing helpers) replaces the static "PT" badge, preserves path in both directions; accessible disclosure (focus-on-open, Escape restores focus, aria-current); labels in `nav` namespace.
+- 7.6 ✅ 2026-06-05 — verified trilingual SSG + switcher (real-browser walkthrough) + parity + zero hard-coded strings + pt-BR byte-identity; security review clean (0 crit/high/med), code reviews applied.

@@ -1,16 +1,19 @@
+import { useTranslations } from 'next-intl'
+
 import { Container } from '@/components/ui/Container'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHead } from '@/components/ui/SectionHead'
 
-import { FAQ_ITEMS } from './faqItems'
+/** One frequently-asked question and its answer, read from the `faq` catalog. */
+type FaqItem = { q: string; a: string }
 
 /**
- * "Tudo o que você precisa saber." — the FAQ section (`#faq`, Server Component).
- * Seven native `<details>` disclosures driven by {@link FAQ_ITEMS}; the first
- * ships `open`. There is **no JavaScript and no `'use client'`** here: the
- * `+`→`×` toggle is pure CSS — a decorative, `aria-hidden` `+` glyph inside each
- * `<summary>` rotates 45° when the parent `<details>` is `[open]` (the
+ * The FAQ section (`#faq`, Server Component).
+ * Seven native `<details>` disclosures driven by the `faq` catalog's `items`
+ * array; the first ships `open`. There is **no JavaScript and no `'use client'`**
+ * here: the `+`→`×` toggle is pure CSS — a decorative, `aria-hidden` `+` glyph
+ * inside each `<summary>` rotates 45° when the parent `<details>` is `[open]` (the
  * `group-open` variant), so the marker never leaks into the question's
  * accessible name. The native disclosure widget is keyboard- and
  * screen-reader-accessible for free. Each item fades up on scroll through the
@@ -19,15 +22,18 @@ import { FAQ_ITEMS } from './faqItems'
  * @returns the FAQ section.
  */
 export function Faq() {
+  const t = useTranslations('faq')
+  const items = t.raw('items') as FaqItem[]
+
   return (
     <Section id="faq">
       <Container>
         <Reveal>
-          <SectionHead eyebrow="Perguntas frequentes" title="Tudo o que você precisa saber." />
+          <SectionHead eyebrow={t('eyebrow')} title={t('title')} />
         </Reveal>
 
         <div className="flex max-w-[820px] flex-col gap-3">
-          {FAQ_ITEMS.map((item, index) => (
+          {items.map((item, index) => (
             <Reveal key={item.q}>
               <details
                 open={index === 0}
