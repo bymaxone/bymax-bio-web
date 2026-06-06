@@ -16,7 +16,7 @@ const DRAW_THRESHOLD = 0.4
  * Length is **measured once on mount** via `getTotalLength()` (mirroring the
  * preview's `landing.js`). The chart lives well below the fold, so the measure
  * runs long before it scrolls into view — there is no fully-drawn flash on load,
- * and measuring avoids hardcoding a fragile hand-derived Bézier arc length.
+ * and measuring avoids hardcoding a fragile hand-derived Bezier arc length.
  *
  * Under `prefers-reduced-motion` (or with no `IntersectionObserver`) it returns
  * `true` immediately and never observes; the global reduced-motion override

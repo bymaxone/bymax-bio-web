@@ -1,56 +1,30 @@
 import { type ReactNode } from 'react'
 
 import Image from 'next/image'
-import Link from 'next/link'
+
+import { useTranslations } from 'next-intl'
 
 import { Container } from '@/components/ui/Container'
+import { Link } from '@/i18n/routing'
 
-/** One footer link with its label and href. */
-type FooterLink = { label: string; href: string }
+/** Human-readable text for one footer link, read from the catalog. */
+type FooterLinkText = { label: string }
+
+/** One footer column's text content (heading + ordered link labels). */
+type FooterColumnText = { heading: string; links: FooterLinkText[] }
 
 /**
- * The four footer link columns. The Legal column points at the real legal
- * routes (`/privacidade`, `/termos`, `/aviso-medico`); the remaining columns
- * are in-page hash anchors (`#…`) or inert `#` placeholders for routes that do
- * not exist yet (trackers, tools). Root-relative hrefs render as Next `<Link>`.
+ * Href targets for each footer link, paired by column/index to the catalog
+ * `footer.columns` array. The Legal column points at the real legal routes
+ * (`/privacidade`, `/termos`, `/aviso-medico`); the remaining columns are
+ * in-page hash anchors (`#…`) or inert `#` placeholders for routes that do not
+ * exist yet (trackers, tools). Root-relative hrefs render as Next `<Link>`.
  */
-const LINK_COLUMNS: ReadonlyArray<{ heading: string; links: readonly FooterLink[] }> = [
-  {
-    heading: 'Trackers',
-    links: [
-      { label: 'Tracker de Ozempic', href: '#' },
-      { label: 'Tracker de Wegovy', href: '#' },
-      { label: 'Tracker de Mounjaro', href: '#' },
-      { label: 'Tracker de Zepbound', href: '#' },
-      { label: 'Tracker de Peptídeos', href: '#' },
-      { label: 'Tracker de TRT', href: '#' }
-    ]
-  },
-  {
-    heading: 'Produto',
-    links: [
-      { label: 'Recursos', href: '#recursos' },
-      { label: 'Nível na corrente', href: '#nivel' },
-      { label: 'Privacidade', href: '#privacidade' },
-      { label: 'Preços', href: '#precos' },
-      { label: 'FAQ', href: '#faq' }
-    ]
-  },
-  {
-    heading: 'Ferramentas',
-    links: [
-      { label: 'Calculadora de reconstituição', href: '#' },
-      { label: 'Plotter de nível', href: '#' }
-    ]
-  },
-  {
-    heading: 'Legal',
-    links: [
-      { label: 'Privacidade', href: '/privacidade' },
-      { label: 'Termos de Uso', href: '/termos' },
-      { label: 'Aviso Médico', href: '/aviso-medico' }
-    ]
-  }
+const LINK_HREFS: ReadonlyArray<readonly string[]> = [
+  ['#', '#', '#', '#', '#', '#'],
+  ['#recursos', '#nivel', '#privacidade', '#precos', '#faq'],
+  ['#', '#'],
+  ['/privacidade', '/termos', '/aviso-medico']
 ]
 
 /**
@@ -129,6 +103,9 @@ const PlayGlyph = (
  * @returns the site footer.
  */
 export function Footer() {
+  const t = useTranslations('footer')
+  const columns = t.raw('columns') as FooterColumnText[]
+
   return (
     <footer className="border-t border-hairline pt-16 pb-8">
       <Container>
@@ -137,54 +114,52 @@ export function Footer() {
             <div className="mb-3 flex items-center gap-2">
               <Image
                 src="/assets/logo-helix-cut.png"
-                alt="Bymax Bio"
+                alt={t('logoAlt')}
                 width={34}
                 height={34}
                 className="rounded-md object-cover"
               />
-              <span className="font-display text-[22px] text-primary">Bymax Bio</span>
+              <span className="font-display text-[22px] text-primary">{t('brand')}</span>
             </div>
-            <p className="max-w-[280px] font-body text-sm leading-normal text-body">
-              Seu protocolo, em tempo real. Tracker privacy-first para GLP-1, peptídeos, TRT e
-              vitaminas injetáveis.
-            </p>
+            <p className="max-w-[280px] font-body text-sm leading-normal text-body">{t('blurb')}</p>
             <div className="mt-4 flex flex-col gap-2">
               <StoreBadge
                 href="#"
-                label="Download on the App Store"
+                label={t('storeApple.label')}
                 icon={AppleGlyph}
-                caption="Download on the"
-                name="App Store"
+                caption={t('storeApple.caption')}
+                name={t('storeApple.name')}
               />
               <StoreBadge
                 href="#"
-                label="Get it on Google Play"
+                label={t('storeGoogle.label')}
                 icon={PlayGlyph}
-                caption="Get it on"
-                name="Google Play"
+                caption={t('storeGoogle.caption')}
+                name={t('storeGoogle.name')}
               />
             </div>
           </div>
 
-          {LINK_COLUMNS.map(column => (
+          {columns.map((column, columnIndex) => (
             <div key={column.heading}>
               <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
                 {column.heading}
               </h4>
               <ul className="flex flex-col gap-2">
-                {column.links.map(link => {
+                {column.links.map((link, linkIndex) => {
+                  const href = LINK_HREFS[columnIndex]?.[linkIndex] ?? '#'
                   const className =
                     'text-sm text-body transition-colors duration-150 hover:text-ink'
                   // Root-relative hrefs are real routes (the legal pages) — use
                   // Next `<Link>` for client-side nav; hash anchors stay `<a>`.
                   return (
                     <li key={link.label}>
-                      {link.href.startsWith('/') ? (
-                        <Link href={link.href} className={className}>
+                      {href.startsWith('/') ? (
+                        <Link href={href} className={className}>
                           {link.label}
                         </Link>
                       ) : (
-                        <a href={link.href} className={className}>
+                        <a href={href} className={className}>
                           {link.label}
                         </a>
                       )}
@@ -197,15 +172,12 @@ export function Footer() {
         </div>
 
         <p className="mt-12 max-w-[760px] border-t border-hairline pt-4 text-[13px] text-mute">
-          Bymax Bio registra, não prescreve. O app é uma ferramenta de organização pessoal e não
-          substitui aconselhamento, diagnóstico ou tratamento médico. Marcas como Ozempic®, Wegovy®,
-          Mounjaro® e Zepbound® pertencem aos seus respectivos detentores e são citadas apenas para
-          fins de compatibilidade.
+          {t('disclaimer')}
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-subtle">
-          <span>© 2026 Bymax Bio</span>
-          <span>Feito com privacidade no Brasil · pt · en · es</span>
+          <span>{t('copyright')}</span>
+          <span>{t('madeWith')}</span>
         </div>
       </Container>
     </footer>

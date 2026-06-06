@@ -67,7 +67,7 @@ export function CloseIcon(props: IconProps) {
 }
 
 /**
- * Padlock — the "Sem login" trust item (stroke 2).
+ * Padlock — the no-login trust item (stroke 2).
  *
  * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
  * @returns the `<svg>` glyph.
@@ -82,7 +82,7 @@ export function LockIcon(props: IconProps) {
 }
 
 /**
- * Down arrow — the "Ver o app" CTA glyph (stroke 2).
+ * Down arrow — the view-the-app CTA glyph (stroke 2).
  *
  * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
  * @returns the `<svg>` glyph.
@@ -96,7 +96,7 @@ export function DownArrowIcon(props: IconProps) {
 }
 
 /**
- * Globe — the language ("PT") badge (stroke 1.6).
+ * Globe — the language badge (stroke 1.6).
  *
  * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
  * @returns the `<svg>` glyph.
@@ -126,7 +126,7 @@ export function ShieldCheckIcon(props: IconProps) {
 }
 
 /**
- * Document — the "100% local" privacy glyph (stroke 1.8).
+ * Document — the local-only privacy glyph (stroke 1.8).
  *
  * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
  * @returns the `<svg>` glyph.
@@ -141,7 +141,7 @@ export function DocIcon(props: IconProps) {
 }
 
 /**
- * Trash can — the "Apague tudo" privacy glyph (stroke 1.8).
+ * Trash can — the wipe-everything privacy glyph (stroke 1.8).
  *
  * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
  * @returns the `<svg>` glyph.
@@ -156,7 +156,7 @@ export function TrashIcon(props: IconProps) {
 }
 
 /**
- * Five-point star — the "Premium grátis" early-access glyph (stroke 1.8).
+ * Five-point star — the free-premium early-access glyph (stroke 1.8).
  *
  * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
  * @returns the `<svg>` glyph.
@@ -170,7 +170,7 @@ export function StarIcon(props: IconProps) {
 }
 
 /**
- * Speech bubble — the "Voz no roadmap" early-access glyph (stroke 1.8).
+ * Speech bubble — the voice-on-the-roadmap early-access glyph (stroke 1.8).
  *
  * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
  * @returns the `<svg>` glyph.
@@ -184,7 +184,7 @@ export function ChatIcon(props: IconProps) {
 }
 
 /**
- * Message card — the "Suporte" early-access glyph (stroke 1.8).
+ * Message card — the support early-access glyph (stroke 1.8).
  *
  * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
  * @returns the `<svg>` glyph.
@@ -250,7 +250,7 @@ export function IcoNo({ className, ...props }: IconProps) {
 }
 
 /**
- * Left arrow — the legal pages' "← Voltar ao site" back link (stroke 2, 16px).
+ * Left arrow — the legal pages' back-to-site link glyph (stroke 2, 16px).
  *
  * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
  * @returns the `<svg>` glyph.

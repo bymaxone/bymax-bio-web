@@ -75,7 +75,12 @@ export const PHONE_FAN = [
 
 /** The three floating HUD cards — `main` is the serif value, `unit` renders lime. */
 export const HUD_DATA = [
-  { label: 'Próxima dose', main: '11h', unit: '54min', className: 'absolute left-[2%] top-[6%]' },
-  { label: 'Nível estimado', main: '1.2', unit: 'mg', className: 'absolute right-[-2%] top-[40%]' },
-  { label: 'Aderência', main: '86', unit: '%', className: 'absolute bottom-[9%] left-[4%]' }
+  { label: 'Next dose', main: '11h', unit: '54min', className: 'absolute left-[2%] top-[6%]' },
+  {
+    label: 'Estimated level',
+    main: '1.2',
+    unit: 'mg',
+    className: 'absolute right-[-2%] top-[40%]'
+  },
+  { label: 'Adherence', main: '86', unit: '%', className: 'absolute bottom-[9%] left-[4%]' }
 ] as const

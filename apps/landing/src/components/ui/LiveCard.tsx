@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn'
 /**
  * Small "live" status pill reproducing `.live-card`: a surface-2, hairline,
  * pill-radius chip with a leading 7px lime dot that pulses via the global
- * `live-pulse` keyframe (e.g. "Em pré-lançamento"). Server Component — the pulse
+ * `live-pulse` keyframe (e.g. a pre-launch status label). Server Component — the pulse
  * is pure CSS and is neutralized under reduced motion (`motion-reduce`).
  *
  * @param props.className - extra classes merged last via {@link cn}.

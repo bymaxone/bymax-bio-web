@@ -62,17 +62,17 @@ export default function KitchenSinkPage() {
             </Button>
           ))}
           <Button variant="primary" href="#ks-icons">
-            Ver o app <DownArrowIcon />
+            View the app <DownArrowIcon />
           </Button>
           <Button disabled>Disabled</Button>
         </div>
       </Block>
       <Block title="Pills · Eyebrow · LimeDivider">
         <div className="flex flex-wrap items-center gap-4">
-          <Pill variant="eyebrow">GLP-1 · Peptídeos · TRT · Vitaminas</Pill>
-          <Pill variant="success">No pico</Pill>
-          <Pill variant="tag">Bymax Bio registra, não prescreve.</Pill>
-          <Eyebrow>Inteligência farmacocinética</Eyebrow>
+          <Pill variant="eyebrow">GLP-1 · Peptides · TRT · Vitamins</Pill>
+          <Pill variant="success">At peak</Pill>
+          <Pill variant="tag">Bymax Bio logs, doesn&apos;t prescribe.</Pill>
+          <Eyebrow>Pharmacokinetic intelligence</Eyebrow>
         </div>
         <Container className="mt-8 px-0">
           <Reveal>
@@ -84,15 +84,15 @@ export default function KitchenSinkPage() {
         <Section className="py-0">
           <Container className="px-0">
             <SectionHead
-              eyebrow="Por que um tracker de verdade"
-              title="Gerenciar um protocolo é mais difícil do que parece."
-              body="Caneta, peptídeo, hormônio ou vitamina — a parte difícil nunca é a aplicação. É tudo o que acontece em volta dela."
+              eyebrow="Why a real tracker"
+              title="Managing a protocol is harder than it looks."
+              body="Pen, peptide, hormone, or vitamin — the hard part is never the injection. It is everything that happens around it."
             />
             <SectionHead
               center
-              eyebrow="Privacidade"
-              title="Seus dados, só seus."
-              body="Tudo local, nada na nuvem."
+              eyebrow="Privacy"
+              title="Your data, yours alone."
+              body="All local, nothing in the cloud."
             />
           </Container>
         </Section>
@@ -102,15 +102,15 @@ export default function KitchenSinkPage() {
           <Reveal delay="d1" className="h-full">
             <Card className="h-full">
               <CardNum>01</CardNum>
-              <CardTitle>Registro em 4 toques</CardTitle>
-              <p className="text-body text-sm">Escolha a região, confirme a dose, pronto.</p>
+              <CardTitle>Log in 4 taps</CardTitle>
+              <p className="text-body text-sm">Pick the site, confirm the dose, done.</p>
             </Card>
           </Reveal>
           <Reveal delay="d2" className="h-full">
             <Card className="h-full">
               <CardNum>02</CardNum>
-              <CardTitle>Lembretes que entendem o ciclo</CardTitle>
-              <p className="text-body text-sm">Semanal, diário ou a cada X dias.</p>
+              <CardTitle>Reminders that understand the cycle</CardTitle>
+              <p className="text-body text-sm">Weekly, daily, or every X days.</p>
             </Card>
           </Reveal>
           <Reveal delay="d3" className="h-full">
@@ -119,7 +119,7 @@ export default function KitchenSinkPage() {
               className="flex h-full items-center justify-center text-center"
             >
               <p className="text-ink font-display text-[22px] italic">
-                Um lugar para o protocolo inteiro.
+                One place for the whole protocol.
               </p>
             </Card>
           </Reveal>
@@ -133,7 +133,7 @@ export default function KitchenSinkPage() {
               delay={d}
               className="border-hairline bg-surface-1 rounded-lg border p-6 text-center"
             >
-              Bloco {d}
+              Block {d}
             </Reveal>
           ))}
         </div>
@@ -142,13 +142,13 @@ export default function KitchenSinkPage() {
         <div className="flex flex-wrap items-end gap-12">
           <div>
             <MetricCounter value={86} suffix="%" />
-            <p className="text-mute mt-1 font-mono text-xs">aderência média</p>
+            <p className="text-mute mt-1 font-mono text-xs">avg adherence</p>
           </div>
           <div>
-            <MetricCounter value={78} suffix=" dias" />
-            <p className="text-mute mt-1 font-mono text-xs">de histórico</p>
+            <MetricCounter value={78} suffix=" days" />
+            <p className="text-mute mt-1 font-mono text-xs">of history</p>
           </div>
-          <LiveCard>Em pré-lançamento</LiveCard>
+          <LiveCard>Pre-launch</LiveCard>
         </div>
       </Block>
       <Block title="Compositing — PhoneFrame fan · GlassHud">

@@ -1,4 +1,12 @@
 import type { NextConfig } from 'next'
+import createNextIntlPlugin from 'next-intl/plugin'
+
+/**
+ * Wraps the Next config so next-intl can load the per-request locale + messages.
+ * The argument points at the request-config module that default-exports
+ * `getRequestConfig` (see `src/i18n/request.ts`).
+ */
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 /**
  * Baseline security headers applied to every route. This is the safe,
@@ -30,4 +38,4 @@ const nextConfig: NextConfig = {
   }
 }
 
-export default nextConfig
+export default withNextIntl(nextConfig)
