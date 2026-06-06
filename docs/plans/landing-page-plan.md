@@ -8,7 +8,7 @@
 > 3. [`docs/landing/BENCHMARK-E-BLUEPRINT.md`](../landing/BENCHMARK-E-BLUEPRINT.md) — competitive strategy + section rationale.
 > 4. [`docs/landing/STACK.md`](../landing/STACK.md) — proposed stack (see **Decisions** — we deviate on animation libs).
 >
-> **Last updated**: 2026-06-03 · **Status**: 📋 Draft, awaiting approval
+> **Last updated**: 2026-06-06 · **Status**: 🔄 In Progress (P9 next)
 > **Reference projects studied**: `bymax.one` (Next 16 landing — SEO/i18n/lint), `bymax-fitness-ai` (a prior
 > pnpm-workspaces example — different layout, **no Turborepo**, droplet deploy; consulted, not a structural/CI precedent).
 
@@ -31,8 +31,8 @@
 
 > Update every time a phase moves status. Recompute % from the table below.
 
-**Overall progress**: 🔄 8 / 11 phases done (73%)
-**Active phase**: P8 — seo-and-ai-discoverability (unblocked: P7 done — the locale set + FAQ now exist for hreflang/canonical + FAQPage JSON-LD)
+**Overall progress**: 🔄 9 / 11 phases done (82%)
+**Active phase**: P9 — performance-a11y-qa (unblocked: P8 done)
 **Blocked**: —
 
 ---
@@ -49,7 +49,7 @@
 | P5 | sections-conversion (carousel · privacy · compare · pricing · faq · cta) | ✅ Done | 6/6 | L | 2026-06-05 |
 | P6 | legal-pages | ✅ Done | 5/5 | M | 2026-06-05 |
 | P7 | i18n-pt-en-es | ✅ Done | 6/6 | L | 2026-06-05 |
-| P8 | seo-and-ai-discoverability | 📋 ToDo | 0/6 | L | — |
+| P8 | seo-and-ai-discoverability | ✅ Done | 6/6 | L | 2026-06-06 |
 | P9 | performance-a11y-qa | 📋 ToDo | 0/5 | M | — |
 | P10 | ci-and-deploy | 📋 ToDo | 0/4 | M | — |
 
