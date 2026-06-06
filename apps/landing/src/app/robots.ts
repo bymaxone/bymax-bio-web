@@ -28,9 +28,10 @@ const AI_BOTS = [
 
 /**
  * Next.js robots route handler. Returns the `robots.txt` crawl policy.
- * Internal Next.js paths (`/api/`, `/_next/`) are disallowed for all agents;
- * every AI crawler listed above receives an explicit `Allow: /` rule so they
- * are not blocked by a future restrictive `*` override.
+ * Internal Next.js paths (`/api/`, `/_next/`) are disallowed for all agents,
+ * including the named AI-crawler group. Named rules take precedence over the
+ * wildcard `*` rule for matching bots, so the disallows must be repeated here;
+ * omitting them would expose internal paths to AI crawlers.
  *
  * @returns the {@link MetadataRoute.Robots} crawl-policy object.
  */
@@ -39,8 +40,13 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       // Public default: allow everything except internal Next.js paths.
       { userAgent: '*', allow: '/', disallow: ['/api/', '/_next/'] },
-      // Named allow rules for AI crawlers — explicit opt-in for each bot.
-      ...AI_BOTS.map(userAgent => ({ userAgent, allow: '/' as const }))
+      // AI crawlers: explicit allow + same internal-path disallows (named rules
+      // override the wildcard, so the disallows must be re-stated here).
+      {
+        userAgent: [...AI_BOTS],
+        allow: '/',
+        disallow: ['/api/', '/_next/']
+      }
     ],
     sitemap: `${SITE_URL}/sitemap.xml`
   }

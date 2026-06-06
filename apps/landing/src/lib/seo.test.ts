@@ -15,18 +15,27 @@ import { localeUrl, SITE_URL } from './seo'
 
 describe('localeUrl', () => {
   it('returns bare SITE_URL for the default locale (pt-BR → no prefix)', () => {
-    // pt-BR is defaultLocale with localePrefix: 'as-needed', so no /pt-BR prefix.
+    /*
+     * Scenario: pt-BR is defaultLocale with localePrefix: 'as-needed'.
+     * Rule: the default locale maps to the bare origin — no /pt-BR prefix.
+     */
     expect(localeUrl('pt-BR')).toBe(SITE_URL)
   })
 
   it('appends the locale segment for non-default locales', () => {
-    // /en and /es are prefixed because they are not the default locale.
+    /*
+     * Scenario: /en and /es are non-default locales.
+     * Rule: non-default locales are prefixed because localePrefix is 'as-needed'.
+     */
     expect(localeUrl('en')).toBe(`${SITE_URL}/en`)
     expect(localeUrl('es')).toBe(`${SITE_URL}/es`)
   })
 
   it('uses the same base as SITE_URL — no www, no trailing slash', () => {
-    // Ensures no domain-shape regression (no www, no trailing slash).
+    /*
+     * Scenario: verify the shape of the returned URL.
+     * Rule: SITE_URL has no www prefix and no trailing slash — a regression guard.
+     */
     expect(localeUrl('pt-BR')).not.toContain('www.')
     expect(localeUrl('pt-BR')).not.toMatch(/\/$/)
   })

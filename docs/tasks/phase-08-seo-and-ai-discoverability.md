@@ -824,4 +824,4 @@ COMPLETION PROTOCOL (this CLOSES the phase): per docs/tasks/README.md —
 - 8.3 ✅ 2026-06-06 — `public/llms.txt` + `public/llms-full.txt` (with all 7 FAQ Q/A)
 - 8.4 ✅ 2026-06-06 — `lib/jsonLd.ts` typed builders + 3 JSON-LD blocks in `[locale]/page.tsx` (FAQPage per-locale from catalog)
 - 8.5 ✅ 2026-06-06 — 16 assets copied to `public/`; PWA/theme meta wired in `[locale]/layout.tsx`
-- 8.6 ✅ 2026-06-06 — type-check 0 errors, lint 0 warnings, build succeeds, 35/35 tests pass, security review PASS, code review PASS
+- 8.6 ✅ 2026-06-06 — type-check 0 errors, lint 0 warnings, build succeeds, 47/47 tests pass, security review PASS, code review PASS

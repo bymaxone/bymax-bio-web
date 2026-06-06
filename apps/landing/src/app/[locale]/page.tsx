@@ -39,8 +39,9 @@ import type { Locale } from '@/lib/seo'
  * every nav link and CTA hash resolves to a real section; the 66px scroll offset
  * comes from the global `scroll-padding-top`.
  *
- * Three JSON-LD structured-data blocks are injected into the `<head>` via
- * `<script type="application/ld+json">` for Google Rich Results and AI crawlers:
+ * Three JSON-LD structured-data blocks are injected into the page body as
+ * `<script type="application/ld+json">` tags — rendered before `<Nav />` so
+ * they appear near the top of the HTML stream — for Google Rich Results and AI crawlers:
  * `SoftwareApplication`, `Organization`, and `FAQPage` (built from the locale's
  * `faq` catalog so each locale's structured data is in the correct language).
  * This is the only sanctioned use of `dangerouslySetInnerHTML` in the codebase —

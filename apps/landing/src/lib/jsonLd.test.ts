@@ -21,36 +21,55 @@ const SAMPLE_FAQS: FaqItem[] = [
 
 describe('parseFaqItems', () => {
   it('returns the validated array when shape is correct', () => {
-    // Happy path: well-formed { q, a }[] passes through unchanged.
+    /*
+     * Scenario: well-formed Array<{ q: string; a: string }> is passed.
+     * Rule: parseFaqItems must return the same items unchanged on a valid catalog.
+     */
     expect(parseFaqItems(SAMPLE_FAQS)).toEqual(SAMPLE_FAQS)
   })
 
   it('throws when the value is not an array', () => {
-    // Guards against a catalog misconfiguration that returns an object or string.
+    /*
+     * Scenario: a catalog misconfiguration returns a plain object instead of an array.
+     * Rule: non-array input must throw with the catalog-shape-mismatch message.
+     */
     expect(() => parseFaqItems({ q: 'x', a: 'y' })).toThrow('faq.items catalog shape mismatch')
   })
 
   it('throws when an item is missing the `q` field', () => {
-    // Catches partial objects that would silently emit { name: undefined } in JSON-LD.
+    /*
+     * Scenario: partial object with only `a` — missing question text.
+     * Rule: both q and a are required; a partial item must throw.
+     */
     expect(() => parseFaqItems([{ a: 'answer only' }])).toThrow('faq.items catalog shape mismatch')
   })
 
   it('throws when an item is missing the `a` field', () => {
-    // Mirrors the above — both fields are required for a valid FAQPage entry.
+    /*
+     * Scenario: partial object with only `q` — missing answer text.
+     * Rule: both q and a are required; a partial item must throw.
+     */
     expect(() => parseFaqItems([{ q: 'question only' }])).toThrow(
       'faq.items catalog shape mismatch'
     )
   })
 
   it('throws when items have non-string fields', () => {
-    // A wrong catalog shape (e.g. numeric id) must not slip through.
+    /*
+     * Scenario: catalog has a numeric id instead of a string q field.
+     * Rule: non-string fields must not slip through — would produce { name: 1 } in JSON-LD.
+     */
     expect(() => parseFaqItems([{ q: 1, a: 'answer' }])).toThrow('faq.items catalog shape mismatch')
   })
 })
 
 describe('softwareApplicationLd', () => {
   it('sets the required schema.org SoftwareApplication fields', () => {
-    // Ensures Rich Results test will see the mandatory fields.
+    /*
+     * Scenario: build the SoftwareApplication block for a given description.
+     * Rule: @type, applicationCategory, operatingSystem, and description must all be set
+     *       correctly for Google Rich Results validation.
+     */
     const ld = softwareApplicationLd('A tracker app.')
     expect(ld['@type']).toBe('SoftwareApplication')
     expect(ld['applicationCategory']).toBe('HealthApplication')
@@ -59,14 +78,21 @@ describe('softwareApplicationLd', () => {
   })
 
   it('omits aggregateRating to avoid fabricated data', () => {
-    // No fake rating values must appear in the structured data.
+    /*
+     * Scenario: build the block without any rating data.
+     * Rule: aggregateRating must not appear — we have no real rating to surface.
+     */
     expect(softwareApplicationLd('desc')).not.toHaveProperty('aggregateRating')
   })
 })
 
 describe('organizationLd', () => {
   it('identifies the publisher as Bymax at bymax.one', () => {
-    // The Organization block must point to the parent company, not the product domain.
+    /*
+     * Scenario: build the Organization block for the publisher.
+     * Rule: name must be 'Bymax' and url must point to the parent company domain, not
+     *       the product domain (bymax.bio), so Google associates the app with the org.
+     */
     const ld = organizationLd()
     expect(ld['name']).toBe('Bymax')
     expect(ld['url']).toBe('https://bymax.one')
@@ -75,7 +101,12 @@ describe('organizationLd', () => {
 
 describe('faqPageLd', () => {
   it('maps each FaqItem to a Question/Answer pair in mainEntity', () => {
-    // Validates the exact schema.org FAQPage shape expected by Google Rich Results.
+    /*
+     * Scenario: build the FAQPage block from a two-item array.
+     * Rule: each item must produce a schema.org Question with the correct name and an
+     *       acceptedAnswer with @type Answer and the answer text — the exact shape
+     *       required for Google Rich Results.
+     */
     const ld = faqPageLd(SAMPLE_FAQS)
     const entities = ld['mainEntity'] as unknown[]
     expect(entities).toHaveLength(2)

@@ -17,7 +17,10 @@ export type Locale = (typeof routing.locales)[number]
  * edge case where the var is explicitly set to an empty string in a Vercel
  * environment config, which `??` would silently pass through.
  */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://bymax.bio'
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://bymax.bio').replace(
+  /\/$/,
+  ''
+)
 
 /** Brand name used in `<title>`, OpenGraph `siteName`, and JSON-LD. */
 export const SITE_NAME = 'Bymax Bio'

@@ -44,7 +44,7 @@ Plus custom medications added by the user.
 **Q: Is Bymax Bio really free?**
 A: Yes. The app is free right now — shot logging, reminders, bloodstream level, adherence heatmap,
 multi-protocol and full export. When paid plans are activated, anyone who already installed keeps
-free access for as long as they use the app. New users will pay R$ 14.90/month.
+free access for as long as they use the app. New users will pay R$ 14,90/month.
 
 **Q: Which medications does it track?**
 A: GLP-1 (Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda and compounds), peptides
