@@ -48,12 +48,10 @@ pnpm turbo run type-check lint build test check:i18n
 ## CI (PR gate)
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It mirrors
-the local gates exactly:
-
-1. **Dependency review** (PRs only) — blocks merges that introduce high-severity CVEs or
-   unapproved licenses.
-2. **`pnpm turbo run type-check lint build test check:i18n`** — the same commands you run
-   locally, with pnpm-store and Turbo task caching so reruns on unchanged code are fast.
+the local gates exactly: **`pnpm turbo run type-check lint build test check:i18n`** — the
+same commands you run locally, with pnpm-store and Turbo task caching so reruns on
+unchanged code are fast. Supply-chain safety is covered by Socket Security, which runs
+as a separate status check on every PR.
 
 The CI job is a **required status check** on `main` (Settings → Branches → branch protection
 rules, or repo Rulesets). A PR cannot be merged while the check is red.

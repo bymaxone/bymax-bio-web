@@ -26,7 +26,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      pull-requests: read # dependency-review needs to read the PR diff
     steps:
       - uses: actions/checkout@v6
 
@@ -43,14 +42,6 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-
-      # Supply-chain gate: block high+ CVEs and unapproved licenses on PRs.
-      # Guarded to PR-only because the push/dispatch events carry no PR diff context.
-      - name: Dependency review
-        if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@v4
-        with:
-          fail-on-severity: high
 
       # Turbo task cache: unchanged tasks are replayed from cache rather than re-run,
       # cutting re-run time significantly on unrelated changes.
