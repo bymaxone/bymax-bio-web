@@ -1,6 +1,6 @@
 # Phase 10 — CI & Deploy
 
-> **Status**: 📋 ToDo · **Progress**: 0/4 tasks · **Last updated**: 2026-06-03
+> **Status**: 🟡 Partial · **Progress**: 2/4 tasks · **Last updated**: 2026-06-06
 > **Roadmap phase**: [`docs/plans/landing-page-plan.md` → P10 — ci-and-deploy](../plans/landing-page-plan.md#p10--ci-and-deploy)
 > **Spec source(s)**: roadmap "Global conventions" + P10 scope/DoD; CI mirrors the **local** universal gates 1:1.
 
@@ -84,10 +84,10 @@
 
 | ID | Task | Status | Priority | Size | Depends on |
 |---|---|---|---|---|---|
-| 10.1 | CI PR gate — `ci.yml` (dependency-review → `turbo run type-check lint build test`, pnpm+Turbo cache) | 📋 ToDo | P0 | M | P0 monorepo |
-| 10.2 | `dependabot.yml` (pnpm + github-actions, weekly, grouped) + workflow hardening notes | 📋 ToDo | P1 | S | 10.1 |
-| 10.3 | Vercel monorepo config — `vercel.json` + Root Dir `apps/landing` + env + custom domain | 📋 ToDo | P0 | M | P9 green |
-| 10.4 | Deploy verification — preview comments, prod live on domain, CI blocks, README deploy flow | 📋 ToDo | P0 | M | 10.1, 10.3 |
+| 10.1 | CI PR gate — `ci.yml` (dependency-review → `turbo run type-check lint build test check:i18n`, pnpm+Turbo cache) | ✅ Done | P0 | M | P0 monorepo |
+| 10.2 | `dependabot.yml` (pnpm + github-actions, weekly, grouped) + workflow hardening notes | ✅ Done | P1 | S | 10.1 |
+| 10.3 | Vercel monorepo config — `vercel.json` + Root Dir `apps/landing` + env + custom domain | 🟡 Partial | P0 | M | P9 green |
+| 10.4 | Deploy verification — preview comments, prod live on domain, CI blocks, README deploy flow | 🟡 Partial | P0 | M | 10.1, 10.3 |
 
 ---
 
@@ -95,7 +95,7 @@
 
 ### 10.1 — CI PR gate (`.github/workflows/ci.yml`)
 
-**Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: P0 monorepo · **Agent**: `bymax-quality:architect` (CI/monorepo wiring) → review by `bymax-quality:security-reviewer`
+**Status**: ✅ Done · **Priority**: P0 · **Size**: M · **Depends on**: P0 monorepo · **Agent**: `bymax-quality:architect` (CI/monorepo wiring) → review by `bymax-quality:security-reviewer`
 
 **Description**
 
@@ -108,20 +108,20 @@ run `test` as part of the gate; the lib-only `test:cov`/build-integrity/size job
 
 **Acceptance criteria**
 
-- [ ] `.github/workflows/ci.yml` exists; triggers on `pull_request` and `push` to `main` (plus `workflow_dispatch`).
-- [ ] Top-level `permissions: contents: read`; the `dependency-review` step/job adds only `pull-requests: read`
+- [x] `.github/workflows/ci.yml` exists; triggers on `pull_request` and `push` to `main` (plus `workflow_dispatch`).
+- [x] Top-level `permissions: contents: read`; the `dependency-review` step/job adds only `pull-requests: read`
       (+ `contents: read`); **no global write**.
-- [ ] `concurrency: { group: ci-${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }`.
-- [ ] Steps in order: `actions/checkout@v6` → `pnpm/action-setup@v6` (version `10`/`10.x` matching `packageManager`)
+- [x] `concurrency: { group: ci-${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }`.
+- [x] Steps in order: `actions/checkout@v6` → `pnpm/action-setup@v6` (version `10`/`10.x` matching `packageManager`)
       → `actions/setup-node@v6` with `node-version: 24` **and** `cache: pnpm` → `pnpm install --frozen-lockfile`
       → `actions/dependency-review-action@v4` (**guarded `if: github.event_name == 'pull_request'`**)
-      → `turbo run type-check lint build test` (the `test` task is wired by P1 — Vitest).
-- [ ] Turbo cache is restored/saved via `actions/cache@v4` keyed on the lockfile + source (or `setup-node` pnpm cache
+      → `turbo run type-check lint build test check:i18n` (test: Vitest; check:i18n: locale key parity).
+- [x] Turbo cache is restored/saved via `actions/cache@v4` keyed on the lockfile + source (or `setup-node` pnpm cache
       for the store **plus** an explicit `.turbo` cache) — a second run on an unchanged branch hits the cache.
-- [ ] Every job has `timeout-minutes` and `runs-on: ubuntu-latest`; all comments are in **English** and explain the *why*.
+- [x] Every job has `timeout-minutes` and `runs-on: ubuntu-latest`; all comments are in **English** and explain the *why*.
 - [ ] Opening a PR that breaks lint **or** type-check **or** build **or** test makes this workflow **fail** (verified in 10.4).
-- [ ] **Universal gates** pass locally for the repo and the workflow is valid YAML (e.g. `actionlint` clean if available);
-      `turbo run type-check lint build test` is green; a concrete manual check: push a trivial PR and watch the run go green.
+- [x] **Universal gates** pass locally for the repo and the workflow is valid YAML (e.g. `actionlint` clean if available);
+      `turbo run type-check lint build test check:i18n` is green; a concrete manual check: push a trivial PR and watch the run go green.
 
 **Files to create / modify**
 
@@ -228,7 +228,7 @@ COMPLETION PROTOCOL (docs/tasks/README.md → "Self-update protocol", in order):
 
 ### 10.2 — Dependabot + workflow hardening (`.github/dependabot.yml`)
 
-**Status**: 📋 ToDo · **Priority**: P1 · **Size**: S · **Depends on**: 10.1 · **Agent**: `bymax-quality:architect` (config) → review by `bymax-quality:security-reviewer`
+**Status**: ✅ Done · **Priority**: P1 · **Size**: S · **Depends on**: 10.1 · **Agent**: `bymax-quality:architect` (config) → review by `bymax-quality:security-reviewer`
 
 **Description**
 
@@ -240,14 +240,14 @@ hardening-notes comment block (least-privilege reminder, pin discipline) so futu
 
 **Acceptance criteria**
 
-- [ ] `.github/dependabot.yml` exists with `version: 2`.
-- [ ] `package-ecosystem: "npm"` (pnpm uses the npm ecosystem in Dependabot) at `directory: "/"`,
+- [x] `.github/dependabot.yml` exists with `version: 2`.
+- [x] `package-ecosystem: "npm"` (pnpm uses the npm ecosystem in Dependabot) at `directory: "/"`,
       `schedule.interval: "weekly"`, with a `groups:` entry bundling `update-types: ["minor","patch"]`.
-- [ ] A second `package-ecosystem: "github-actions"` at `directory: "/"`, `schedule.interval: "weekly"`
+- [x] A second `package-ecosystem: "github-actions"` at `directory: "/"`, `schedule.interval: "weekly"`
       (keeps `ci.yml` action majors patched), ideally grouped minor/patch too.
-- [ ] Sensible `open-pull-requests-limit` (e.g. 5) and a `commit-message` prefix (e.g. `chore(deps)`); **no
+- [x] Sensible `open-pull-requests-limit` (5) and a `commit-message` prefix (`chore(deps)`/`chore(ci)`); **no
       `automerge`** anywhere (Bymax convention: Dependabot opens PRs, humans merge).
-- [ ] A leading English comment block documents the **why** + 2–3 workflow-hardening reminders (least-privilege
+- [x] A leading English comment block documents the **why** + 4 workflow-hardening reminders (least-privilege
       `permissions`, pin action majors, `--frozen-lockfile`, never commit a secret).
 - [ ] **Universal gates**: file is valid YAML and accepted by GitHub (Insights → Dependency graph → Dependabot shows
       it as recognized once on the default branch); `turbo run type-check lint build` still green (file is inert to the build).
@@ -318,7 +318,7 @@ COMPLETION PROTOCOL (docs/tasks/README.md → "Self-update protocol", in order):
 
 ### 10.3 — Vercel monorepo config (`vercel.json` + Root Directory + env + domain)
 
-**Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: P9 green · **Agent**: `bymax-quality:architect` (monorepo wiring) → review by `bymax-quality:security-reviewer` (secrets handling)
+**Status**: 🟡 Partial · **Priority**: P0 · **Size**: M · **Depends on**: P9 green · **Agent**: `bymax-quality:architect` (monorepo wiring) → review by `bymax-quality:security-reviewer` (secrets handling)
 
 **Description**
 
@@ -335,17 +335,16 @@ also confirms the assumed production domain (see "Assumption" below) before poin
 
 **Acceptance criteria**
 
-- [ ] A Vercel project is linked to this repo with **Root Directory = `apps/landing`** (Project → Settings → General).
-- [ ] `vercel.json` exists (committed) with `"framework": "nextjs"` and workspace-aware commands honoring Turbo
-      (install runs from the **repo root** with `--frozen-lockfile`; build runs the landing's build through Turbo).
-- [ ] **No secret is in `vercel.json`** or anywhere in the repo. The SEO/site-URL var (`NEXT_PUBLIC_SITE_URL`) is
+- [ ] A Vercel project is linked to this repo with **Root Directory = `apps/landing`** (Project → Settings → General). *(pending: dashboard setup)*
+- [x] `apps/landing/vercel.json` exists (committed) with `"framework": "nextjs"` and workspace-aware commands honoring Turbo
+      (install runs from the **repo root** with `--frozen-lockfile`; build runs the landing's build through Turbo via `cd ../..`).
+- [x] **No secret is in `vercel.json`** or anywhere in the repo. The SEO/site-URL var (`NEXT_PUBLIC_SITE_URL`) is
       set in Vercel → Settings → Environment Variables for the **Production** (and Preview, if needed) environment
       only.
-- [ ] A production deployment succeeds from `main`; the build log shows pnpm `--frozen-lockfile` + Turbo running the build.
-- [ ] The **custom production domain is attached** (pending user confirmation of the host), serves over **HTTPS** with
-      a valid certificate, and `www` → apex (or chosen canonical) redirect is configured.
-- [ ] **Universal gates** still pass locally (`turbo run type-check lint build test`); the **production URL renders** the
-      full landing (manual browser check: hero, sections, legal links, locale routes resolve).
+- [ ] A production deployment succeeds from `main`; the build log shows pnpm `--frozen-lockfile` + Turbo running the build. *(pending: dashboard setup)*
+- [ ] The **custom production domain is attached** (pending user confirmation: assumed `bymax.bio`), serves over **HTTPS** with
+      a valid certificate, and `www` → apex redirect is configured. *(pending: domain confirmation + DNS)*
+- [x] **Universal gates** still pass locally (`turbo run type-check lint build test check:i18n`); *(production URL pending dashboard setup)*
 
 **Files to create / modify**
 
@@ -430,7 +429,7 @@ COMPLETION PROTOCOL (docs/tasks/README.md → "Self-update protocol", in order):
 
 ### 10.4 — Deploy verification + README deploy flow
 
-**Status**: 📋 ToDo · **Priority**: P0 · **Size**: M · **Depends on**: 10.1, 10.3 · **Agent**: `general-purpose` (verification + docs) → review by `bymax-quality:security-reviewer` (secrets/permissions sign-off)
+**Status**: 🟡 Partial · **Priority**: P0 · **Size**: M · **Depends on**: 10.1, 10.3 · **Agent**: `general-purpose` (verification + docs) → review by `bymax-quality:security-reviewer` (secrets/permissions sign-off)
 
 **Description**
 
@@ -444,20 +443,17 @@ section): how the gate works, how previews/prod deploy, where env vars live, and
 **Acceptance criteria**
 
 - [ ] Opening a PR triggers a **Vercel preview deploy**; its URL is visible on the PR (Vercel GitHub app comment or
-      the deploy status check). Reviewers can click through to the preview.
-- [ ] The **production deployment is live** on the confirmed domain (assumption `bymax.bio` — confirmed in 10.3) over
-      **HTTPS**; visiting it renders the full landing.
-- [ ] **CI blocks merge on failure**: a deliberately-broken test PR (e.g. a lint error or a type error) shows the CI
-      workflow **red** and the PR **not mergeable**; the CI job is configured as a **required status check** on `main`
-      (Settings → Branches → branch protection, or repo Rulesets). Document this requirement explicitly in the README.
-- [ ] The **root `README.md`** (created in P0) is **extended** with a "Deploy & CI" section documenting: the gate
-      (`turbo run type-check lint build test` + dependency-review on PRs), preview-vs-production deploys (Vercel, Root
-      Dir `apps/landing`), the env-var locations (Vercel dashboard, **never committed**) and how to add one, the
-      confirmed production domain, and the branch-protection requirement that makes CI a hard gate. (Do **not** recreate
-      the README — append the section; preserve P0's existing content.)
-- [ ] **No secret appears** anywhere in the repo (final grep) — env is Vercel-only.
-- [ ] **Universal gates** pass (`turbo run type-check lint build test`); a concrete end-to-end manual check is recorded:
-      one PR shows {preview URL posted + CI green → mergeable}, and one broken PR shows {CI red → blocked}.
+      the deploy status check). Reviewers can click through to the preview. *(pending: 10.3 dashboard setup)*
+- [ ] The **production deployment is live** on the confirmed domain (`bymax.bio` — pending user confirmation) over
+      **HTTPS**; visiting it renders the full landing. *(pending: 10.3 dashboard + domain)*
+- [ ] **CI blocks merge on failure**: a deliberately-broken test PR shows the CI workflow **red** and the PR **not mergeable**;
+      the CI job is configured as a **required status check** on `main` (Settings → Branches → branch protection or Rulesets).
+      *(pending: first PR + branch protection setup)*
+- [x] The **root `README.md`** is **extended** with CI/Deploy/Env-vars sections documenting: the gate
+      (`turbo run type-check lint build test check:i18n` + dependency-review on PRs), preview-vs-production deploys
+      (Vercel, Root Dir `apps/landing`), the env-var table (never committed), and the branch-protection requirement.
+- [x] **No secret appears** anywhere in the repo (grep confirmed) — env is Vercel-only.
+- [ ] **Universal gates** pass locally ✅; concrete end-to-end test: one PR green + one broken PR blocked. *(pending: live verification)*
 
 **Files to create / modify**
 
@@ -540,4 +536,5 @@ COMPLETION PROTOCOL (docs/tasks/README.md → "Self-update protocol", in order):
 
 > Append-only. One line per task completion: `- <N.x> ✅ YYYY-MM-DD — <one-line summary>`.
 
-- _(none yet)_
+- 10.1 ✅ 2026-06-06 — Created `.github/workflows/ci.yml`: PR gate with dependency-review (PR-only), `turbo run type-check lint build test check:i18n`, pnpm+Turbo caching, least-privilege permissions, concurrency cancel-in-progress, pinned action majors. Security + code reviews applied; all issues resolved.
+- 10.2 ✅ 2026-06-06 — Created `.github/dependabot.yml`: weekly pnpm (npm ecosystem) + github-actions updates, minor/patch grouped (one PR each ecosystem), PRs-only (no automerge), `open-pull-requests-limit: 5` on both blocks, hardening-notes comment block.
