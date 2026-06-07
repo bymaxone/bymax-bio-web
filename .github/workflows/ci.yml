@@ -30,10 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      # Match packageManager: pnpm@10.22.0 declared in the root package.json.
+      # Version is read from packageManager in package.json (pnpm@10.22.0).
+      # action-setup@v6 enforces single-source-of-truth and errors if both
+      # the `version` input and packageManager specify a version.
       - uses: pnpm/action-setup@v6
-        with:
-          version: 10
 
       # Node 24 LTS — version declared in .nvmrc and engines.node in package.json.
       # `cache: pnpm` restores/saves the pnpm content-addressable store.
