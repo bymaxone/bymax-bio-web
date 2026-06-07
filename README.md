@@ -63,7 +63,7 @@ auto-merge — a human reviews every update.
 ## Deploy (Vercel)
 
 - Hosted on **Vercel**; project **Root Directory = `apps/landing`**, framework `nextjs`
-  (`vercel.json`).
+  (`apps/landing/vercel.json`).
 - Install runs from the workspace root with `pnpm install --frozen-lockfile`; build runs
   through Turbo (`pnpm turbo run build --filter=@bymax/landing`) so the Turbo cache applies.
 - **Every PR → a preview deploy** — the Vercel GitHub app posts the preview URL as a status
