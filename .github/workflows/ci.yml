@@ -48,7 +48,7 @@ jobs:
       # When a Turbo remote cache is needed (e.g. Vercel Remote Cache with TURBO_TOKEN +
       # TURBO_TEAM secrets), replace this step with the remote-cache env vars and --remote-only;
       # the local .turbo cache here is sufficient for the PR gate.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: .turbo
           key: turbo-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'turbo.json') }}
