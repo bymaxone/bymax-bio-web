@@ -93,7 +93,7 @@ export function LanguageSwitcher() {
         aria-label={t('languageLabel')}
         aria-expanded={isOpen}
         aria-controls={LIST_ID}
-        className="flex items-center gap-1.5 rounded-sm border border-hairline px-2.5 py-1.5 font-mono text-xs text-mute transition-colors duration-150 hover:border-primary-soft hover:text-ink"
+        className="flex items-center gap-1.5 rounded-sm border border-hairline px-2.5 py-1.5 font-mono text-xs text-mute transition-colors duration-150 hover:border-primary-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <GlobeIcon className="size-[14px]" />
         {shortCode(locale)}
@@ -114,7 +114,7 @@ export function LanguageSwitcher() {
                   onClick={() => switchTo(code)}
                   aria-current={isCurrent ? 'true' : undefined}
                   className={cn(
-                    'flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-body text-sm transition-colors duration-150',
+                    'flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-body text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
                     isCurrent ? 'text-primary-soft' : 'text-body hover:bg-surface-3 hover:text-ink'
                   )}
                 >

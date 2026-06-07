@@ -26,12 +26,17 @@ const SECURITY_HEADERS = [
  * Tailwind v4 is wired through PostCSS (`postcss.config.mjs`) and fonts through
  * `next/font`. `images.formats` opts the optimizer into AVIF (then WebP) so the
  * multi-megabyte source logo PNGs are served as kilobyte-scale responsive
- * images sized to their render box via `next/image`. `headers()` applies the
- * baseline security headers above to all responses.
+ * images sized to their render box via `next/image`. `optimizeCss` enables
+ * additional CSS dead-code elimination and minification beyond the default
+ * PostCSS pipeline. `headers()` applies the baseline security headers above
+ * to all responses.
  */
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp']
+  },
+  experimental: {
+    optimizeCss: true /* enables additional CSS dead-code elimination + minification passes */
   },
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }]

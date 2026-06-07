@@ -37,7 +37,7 @@
   --color-ink-strong: #ffffff;
   --color-body: #bdbdbd;
   --color-mute: #8b949e;
-  --color-subtle: #62666d;
+  --color-subtle: #828282;
 
   /* Surfaces */
   --color-canvas: #08070d;
@@ -122,10 +122,13 @@
     text-decoration: none;
   }
 
-  /* Keyboard focus ring for bare anchors (nav, footer, brand, store badges).
-     Buttons set their own `focus-visible` outline via utilities, which layer
-     above base and override this with the same lime ring — so no double ring. */
-  a:focus-visible {
+  /* Keyboard focus ring for bare anchors, buttons, and native disclosure
+     widgets. Buttons that set `focus-visible` utilities get the same lime
+     ring from utility classes; this rule catches any button or summary that
+     does not carry utilities so nothing is left without a visible indicator. */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
@@ -376,11 +379,19 @@
     scroll-behavior: auto !important;
   }
 
-  /* Component-specific neutralisation — forward-declared so motion is fully off
-     from day one; the matching components ship later. Mirrors the preview. */
+  /* Component-specific neutralisation — explicit selectors mirror the preview;
+     the primary suppression for each element uses `motion-reduce:` Tailwind
+     utilities / JS guards (see Button, LiveCard, Marquee, HeroStage). These
+     CSS rules are the CSS-layer backstop in addition to the `*` catch-all. */
   .btn-primary,
   .live-card::before,
   .marquee-track {
+    animation: none !important;
+  }
+  /* Forward-declared CSS-layer backstop for the helix backdrop float; the React
+     component suppresses it via the `motion-safe:animate-[…]` Tailwind variant.
+     If `.helix-logo` class is later added to the element, this rule fires too. */
+  .helix-logo {
     animation: none !important;
   }
   .reveal {

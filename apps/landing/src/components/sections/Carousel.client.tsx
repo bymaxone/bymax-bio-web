@@ -110,6 +110,7 @@ export function CarouselClient({ slides }: CarouselClientProps) {
               alt={copy[index]?.alt ?? ''}
               fill
               sizes="280px"
+              loading="lazy"
               aria-hidden={index !== active}
               className={cn(
                 'object-cover transition-opacity duration-350 ease-[ease]',
