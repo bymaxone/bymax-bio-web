@@ -1,0 +1,59 @@
+# CI PR gate — mirrors the LOCAL universal gates 1:1 (type-check · lint · build · test via Turbo).
+# No deploy here (Vercel owns deploys, triggered by Git integration).
+# Lib-only workflows (codeql / scorecard / release) are out of scope: this is an app,
+# not a published @bymax-one/* package.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: start read-only; each job widens only the scope it needs.
+permissions:
+  contents: read
+
+# Cancel superseded runs on the same ref so parallel pushes don't pile up.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+
+      # Version is read from packageManager in package.json (pnpm@10.22.0).
+      # action-setup@v6 enforces single-source-of-truth and errors if both
+      # the `version` input and packageManager specify a version.
+      - uses: pnpm/action-setup@v6
+
+      # Node 24 LTS — version declared in .nvmrc and engines.node in package.json.
+      # `cache: pnpm` restores/saves the pnpm content-addressable store.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Turbo task cache: unchanged tasks are replayed from cache rather than re-run,
+      # cutting re-run time significantly on unrelated changes.
+      # When a Turbo remote cache is needed (e.g. Vercel Remote Cache with TURBO_TOKEN +
+      # TURBO_TEAM secrets), replace this step with the remote-cache env vars and --remote-only;
+      # the local .turbo cache here is sufficient for the PR gate.
+      - uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'turbo.json') }}
+          restore-keys: turbo-${{ runner.os }}-
+
+      # THE GATE — identical to the local universal gates.
+      # `test` runs Vitest; `check:i18n` verifies locale key parity across pt-BR/en/es.
+      - run: pnpm turbo run type-check lint build test check:i18n

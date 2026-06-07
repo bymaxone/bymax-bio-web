@@ -1,0 +1,43 @@
+# Dependabot — keeps the pnpm dependency tree and pinned GitHub Actions current.
+#
+# PRs ONLY — never auto-merge (Bymax convention): a human reviews each update;
+# the CI gate (ci.yml) runs automatically on every Dependabot PR.
+#
+# Workflow-hardening reminders for future authors:
+#   * permissions: contents: read at the workflow top; widen per-job only where needed.
+#   * Pin action MAJOR versions (e.g. actions/checkout@v6) — Dependabot bumps minor/patch here.
+#   * Always use `pnpm install --frozen-lockfile` in CI; never let the lockfile drift.
+#   * Never commit secrets — env vars live in Vercel / GitHub Actions secrets only.
+
+version: 2
+updates:
+  # pnpm uses the "npm" ecosystem in Dependabot.
+  # directory "/" points to the root pnpm-lock.yaml which covers the entire workspace.
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'chore(deps)'
+    groups:
+      # Bundle minor + patch bumps into one PR to reduce noise.
+      # Major bumps are intentionally left ungrouped so each gets its own reviewable PR.
+      minor-and-patch:
+        update-types:
+          - 'minor'
+          - 'patch'
+
+  # Keep the action major-version pins in ci.yml patched weekly.
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'chore(ci)'
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - 'minor'
+          - 'patch'

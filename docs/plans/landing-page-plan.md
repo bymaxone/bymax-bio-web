@@ -31,8 +31,8 @@
 
 > Update every time a phase moves status. Recompute % from the table below.
 
-**Overall progress**: 🔄 10 / 11 phases done (91%)
-**Active phase**: P10 — ci-and-deploy (unblocked: P9 done)
+**Overall progress**: 🔄 10 / 11 phases done (91%) · P10 in progress (2/4 tasks done, 2/4 pending live deploy)
+**Active phase**: P10 — ci-and-deploy (CI files done; Vercel dashboard + domain pending user)
 **Blocked**: —
 
 ---
@@ -51,7 +51,7 @@
 | P7 | i18n-pt-en-es | ✅ Done | 6/6 | L | 2026-06-05 |
 | P8 | seo-and-ai-discoverability | ✅ Done | 6/6 | L | 2026-06-06 |
 | P9 | performance-a11y-qa | ✅ Done | 5/5 | M | 2026-06-06 |
-| P10 | ci-and-deploy | 📋 ToDo | 0/4 | M | — |
+| P10 | ci-and-deploy | 🟡 Partial | 2/4 | M | 2026-06-06 |
 
 ---
 
