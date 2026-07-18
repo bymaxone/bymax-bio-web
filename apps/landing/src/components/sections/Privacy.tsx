@@ -62,9 +62,10 @@ function OnboardingGallery() {
   const steps = t.raw('steps') as OnboardingStepCopy[]
 
   return (
-    <div className="mt-6 grid grid-cols-4 gap-6 max-[1024px]:grid-cols-2">
+    // flex-wrap instead of grid so the incomplete last row centers itself
+    <div className="mt-6 flex flex-wrap justify-center gap-6">
       {ONBOARDING_STEPS.map((step, index) => (
-        <figure key={step.num}>
+        <figure key={step.num} className="w-[calc(25%-18px)] max-[1024px]:w-[calc(50%-12px)]">
           <Image
             src={`/assets/onboarding/${locale}/${step.file}`}
             alt={steps[index]?.alt ?? ''}
