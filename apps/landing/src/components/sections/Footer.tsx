@@ -178,7 +178,6 @@ export function Footer() {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-subtle">
           <span>{t('copyright')}</span>
-          <span>{t('madeWith')}</span>
         </div>
       </Container>
     </footer>

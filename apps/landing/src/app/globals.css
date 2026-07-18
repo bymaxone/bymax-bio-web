@@ -122,6 +122,15 @@
     text-decoration: none;
   }
 
+  /* Tailwind v4 dropped the pointer cursor on buttons; restore it for every
+     enabled interactive control so links and buttons signal clickability
+     consistently (language switcher, carousel tabs, FAQ toggles, …). */
+  button:not(:disabled),
+  summary,
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
   /* Keyboard focus ring for bare anchors, buttons, and native disclosure
      widgets. Buttons that set `focus-visible` utilities get the same lime
      ring from utility classes; this rule catches any button or summary that

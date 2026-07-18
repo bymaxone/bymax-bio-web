@@ -1,6 +1,8 @@
-import { type ComponentType, Fragment } from 'react'
+import { type ComponentType } from 'react'
 
-import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+
+import { useLocale, useTranslations } from 'next-intl'
 
 import { Card, CardTitle } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
@@ -8,7 +10,6 @@ import { DocIcon, type IconProps, ShieldCheckIcon, TrashIcon } from '@/component
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHead } from '@/components/ui/SectionHead'
-import { cn } from '@/lib/cn'
 
 /** Reveal stagger key, or `undefined` for the first card (no delay). */
 type RevealDelay = 'd1' | 'd2' | undefined
@@ -17,7 +18,7 @@ type RevealDelay = 'd1' | 'd2' | undefined
 type PrivacyCardCopy = { title: string; body: string }
 
 /** Translated copy for one onboarding step, paired to {@link ONBOARDING_STEPS} by index. */
-type OnboardingStepCopy = { label: string }
+type OnboardingStepCopy = { label: string; alt: string }
 
 /** The three privacy cards — icon glyph and Reveal stagger; copy lives in the catalog. */
 const PRIVACY_CARDS: ReadonlyArray<{
@@ -30,51 +31,55 @@ const PRIVACY_CARDS: ReadonlyArray<{
   { id: 'wipe', Icon: TrashIcon, delay: 'd2' }
 ]
 
-/** The five onboarding steps' numbers; the last (the done step) is highlighted. Labels live in the catalog. */
-const ONBOARDING_STEPS: ReadonlyArray<{ num: string }> = [
-  { num: '01' },
-  { num: '02' },
-  { num: '03' },
-  { num: '04' },
-  { num: '05' }
+/**
+ * The seven onboarding screens — step number and screenshot filename, shared by
+ * every locale (each locale ships the same set under
+ * `/assets/onboarding/<locale>/`). Labels and alt text live in the catalog.
+ */
+const ONBOARDING_STEPS: ReadonlyArray<{ num: string; file: string }> = [
+  { num: '01', file: '01-welcome.jpg' },
+  { num: '02', file: '02-language.jpg' },
+  { num: '03', file: '03-how-it-works.jpg' },
+  { num: '04', file: '04-privacy.jpg' },
+  { num: '05', file: '05-disclaimer.jpg' },
+  { num: '06', file: '06-first-medication.jpg' },
+  { num: '07', file: '07-done.jpg' }
 ]
 
 /**
- * The `.privacy-flow` onboarding strip: five numbered steps separated by arrows,
- * with the final done step highlighted (lime-faint border + surface-2 fill).
- * Steps wrap, and the arrows rotate to vertical below 640px so the flow reads
- * top-to-bottom on narrow screens — matching the preview. Arrows are decorative
- * (`aria-hidden`).
+ * The onboarding gallery: the seven real app screenshots of the first-run flow,
+ * one figure per step with a mono `NN Label` caption. The screenshots are
+ * locale-specific — the active locale picks the folder under
+ * `/assets/onboarding/`, so switching language swaps every screen. Four per row
+ * on desktop with the incomplete final row centered, two per row below 1024px.
  *
- * @returns the five-step onboarding flow strip.
+ * @returns the seven-step onboarding screenshot grid.
  */
-function PrivacyFlow() {
+function OnboardingGallery() {
   const t = useTranslations('privacy')
+  const locale = useLocale()
   const steps = t.raw('steps') as OnboardingStepCopy[]
 
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-3">
-      {ONBOARDING_STEPS.map((step, index) => {
-        const isLast = index === ONBOARDING_STEPS.length - 1
-        return (
-          <Fragment key={step.num}>
-            <div
-              className={cn(
-                'min-w-[130px] flex-1 rounded-md border p-4',
-                isLast ? 'border-primary-faint bg-surface-2' : 'border-hairline bg-surface-1'
-              )}
-            >
-              <span className="font-mono text-[11px] tracking-[1px] text-primary">{step.num}</span>
-              <div className="mt-1.5 text-sm font-semibold text-ink">{steps[index]?.label}</div>
-            </div>
-            {!isLast && (
-              <span aria-hidden="true" className="text-subtle max-[640px]:rotate-90">
-                →
-              </span>
-            )}
-          </Fragment>
-        )
-      })}
+    // flex-wrap instead of grid so the incomplete last row centers itself
+    <div className="mt-6 flex flex-wrap justify-center gap-6">
+      {ONBOARDING_STEPS.map((step, index) => (
+        <figure key={step.num} className="w-[calc(25%-18px)] max-[1024px]:w-[calc(50%-12px)]">
+          <Image
+            src={`/assets/onboarding/${locale}/${step.file}`}
+            alt={steps[index]?.alt || steps[index]?.label || `Onboarding screen ${step.num}`}
+            width={718}
+            height={1564}
+            loading="lazy"
+            sizes="(max-width: 1024px) 45vw, 22vw"
+            className="w-full rounded-[18px] border border-hairline"
+          />
+          <figcaption className="mt-3 text-center font-mono text-xs tracking-[1px]">
+            <span className="text-primary">{step.num}</span>{' '}
+            <span className="text-mute">{steps[index]?.label}</span>
+          </figcaption>
+        </figure>
+      ))}
     </div>
   )
 }
@@ -82,9 +87,10 @@ function PrivacyFlow() {
 /**
  * The privacy section (`#privacidade`, Server Component). A centered head
  * introduces three icon cards (no account /
- * local-only / wipe) and an onboarding panel holding the five-step privacy flow.
- * Fully static; each block fades up on scroll via the shared `Reveal` (no new
- * observer), and is shown statically under reduced motion.
+ * local-only / wipe) and an onboarding panel holding the seven-screen
+ * onboarding gallery. Fully static; each block fades up on scroll via the
+ * shared `Reveal` (no new observer), and is shown statically under reduced
+ * motion.
  *
  * @returns the privacy section.
  */
@@ -118,7 +124,7 @@ export function Privacy() {
             <span className="font-mono text-xs font-medium uppercase leading-[1.4] tracking-[1.5px] text-mute">
               {t('onboardingLabel')}
             </span>
-            <PrivacyFlow />
+            <OnboardingGallery />
           </div>
         </Reveal>
       </Container>

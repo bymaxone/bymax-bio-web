@@ -6,7 +6,7 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHead } from '@/components/ui/SectionHead'
 
-/** The Bymax (`us`) cell discriminator: a lime check, or the price highlight on the last row. */
+/** The Bymax Bio (`us`) cell discriminator: a lime check, or the price highlight on the last row. */
 type UsCell = { kind: 'yes' } | { kind: 'price' }
 
 /** The competitors (`them`) cell discriminator: a subtle cross, or short muted text. */
