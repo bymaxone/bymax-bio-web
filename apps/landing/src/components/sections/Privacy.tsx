@@ -50,11 +50,10 @@ const ONBOARDING_STEPS: ReadonlyArray<{ num: string; file: string }> = [
  * The onboarding gallery: the seven real app screenshots of the first-run flow,
  * one figure per step with a mono `NN Label` caption. The screenshots are
  * locale-specific — the active locale picks the folder under
- * `/assets/onboarding/`, so switching language swaps every screen. Four columns
- * on desktop (two rows of four, matching the design reference), two below
- * 1024px.
+ * `/assets/onboarding/`, so switching language swaps every screen. Four per row
+ * on desktop with the incomplete final row centered, two per row below 1024px.
  *
- * @returns the eight-step onboarding screenshot grid.
+ * @returns the seven-step onboarding screenshot grid.
  */
 function OnboardingGallery() {
   const t = useTranslations('privacy')
@@ -68,7 +67,7 @@ function OnboardingGallery() {
         <figure key={step.num} className="w-[calc(25%-18px)] max-[1024px]:w-[calc(50%-12px)]">
           <Image
             src={`/assets/onboarding/${locale}/${step.file}`}
-            alt={steps[index]?.alt ?? ''}
+            alt={steps[index]?.alt || steps[index]?.label || `Onboarding screen ${step.num}`}
             width={718}
             height={1564}
             loading="lazy"
@@ -88,7 +87,7 @@ function OnboardingGallery() {
 /**
  * The privacy section (`#privacidade`, Server Component). A centered head
  * introduces three icon cards (no account /
- * local-only / wipe) and an onboarding panel holding the eight-screen
+ * local-only / wipe) and an onboarding panel holding the seven-screen
  * onboarding gallery. Fully static; each block fades up on scroll via the
  * shared `Reveal` (no new observer), and is shown statically under reduced
  * motion.
