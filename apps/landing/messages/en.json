@@ -94,7 +94,7 @@
         "body": "Spreadsheets, screenshots, apps that sell your health information. Your protocol deserves one place — and a private one."
       }
     ],
-    "bridge": "Bymax solves every one — on your device."
+    "bridge": "Bymax Bio solves every one — on your device."
   },
   "nivel": {
     "eyebrow": "Pharmacokinetic intelligence",
@@ -102,7 +102,7 @@
       {
         "num": "01 / 03",
         "title": "Rises, peaks, decays.",
-        "body": "Bymax estimates your medication's concentration in the bloodstream from your shots — and draws the entire curve, dose after dose."
+        "body": "Bymax Bio estimates your medication's concentration in the bloodstream from your shots — and draws the entire curve, dose after dose."
       },
       {
         "num": "02 / 03",
@@ -112,7 +112,7 @@
       {
         "num": "03 / 03",
         "title": "Anticipate the best moment.",
-        "body": "Understand why hunger returns before your next shot — and talk timing with your doctor using data, not hunches."
+        "body": "See how your appetite pattern tracks the curve — and talk timing with your doctor using data, not hunches."
       }
     ],
     "gaugeLabel": "Estimated level · Retatrutide",
@@ -122,7 +122,7 @@
     "axisToday": "Today",
     "axisDose": "Dose",
     "axisNext": "Next",
-    "legendMeasured": "Measured",
+    "legendMeasured": "Estimated",
     "legendProjection": "Projection",
     "legendMargin": "Margin"
   },
@@ -146,7 +146,7 @@
     "legendMore": "More",
     "eyebrow": "Consistency becomes evidence",
     "headline": "90 days of protocol, at a glance.",
-    "lead": "Every cell lights up when you log. The heatmap turns your discipline into a visible pattern — and into objective proof to bring to your appointment.",
+    "lead": "Every cell lights up when you log. The heatmap turns your discipline into a visible pattern — and into an objective record to bring to your appointment.",
     "metricAdherenceLabel": "Average adherence · last 90 days",
     "metricStreakLabel": "Logged without a miss",
     "gridAriaLabel": "Adherence heatmap for the last 90 days"
@@ -230,7 +230,7 @@
   "privacy": {
     "eyebrow": "Private by default",
     "title": "Your data never leaves your device.",
-    "body": "Other apps talk about privacy. Bymax is the most extreme in the category: there's no account to create.",
+    "body": "Other apps talk about privacy. Bymax Bio is the most extreme in the category: there's no account to create.",
     "onboardingLabel": "Onboarding · no “create account” screen",
     "cards": [
       {
@@ -239,7 +239,7 @@
       },
       {
         "title": "100% local",
-        "body": "Everything stored on your device, in a local database. Works offline and nothing is sent."
+        "body": "Everything stored on your device, in a local database. Works offline — your health data never leaves it."
       },
       {
         "title": "Erase it all whenever you want",
@@ -248,24 +248,37 @@
     ],
     "steps": [
       {
-        "label": "Welcome"
+        "label": "Welcome",
+        "alt": "Welcome screen: Your protocol, live."
       },
       {
-        "label": "Language"
+        "label": "Language",
+        "alt": "Language choice: Português, English or Español."
       },
       {
-        "label": "How it works"
+        "label": "How it works",
+        "alt": "How it works: log your shots, track your progress, export for your doctor."
       },
       {
-        "label": "1st medication"
+        "label": "Privacy",
+        "alt": "Privacy: your data belongs to you, no sign-up, no login."
       },
       {
-        "label": "Done"
+        "label": "Medical notice",
+        "alt": "Medical notice: Bymax Bio doesn't replace medical advice."
+      },
+      {
+        "label": "1st medication",
+        "alt": "Add your first medication, from the catalog or custom."
+      },
+      {
+        "label": "Done",
+        "alt": "All set: you're on your protocol."
       }
     ]
   },
   "compare": {
-    "eyebrow": "Where Bymax is different",
+    "eyebrow": "Where Bymax Bio is different",
     "title": "What no other tracker brings together.",
     "colFeature": "Feature",
     "colUs": "Bymax Bio",
@@ -303,21 +316,21 @@
   },
   "pricing": {
     "eyebrow": "Transparent pricing",
-    "title": "Arrive early, pay nothing later.",
+    "title": "Install now, stay free forever.",
     "body": "Most apps hide the price — we show it. Bymax Bio is free right now. New users will pay R$ 14,90/month when we turn the plans on.",
     "ribbon": "FREE NOW",
     "freeName": "Free",
     "freePrice": "R$ 0",
     "freePriceStruck": "R$ 14,90",
     "pricePeriod": "/month",
-    "freeNote": "Free for as long as you use Bymax Bio.",
+    "freeNote": "Install before paid plans launch and keep everything free, forever.",
     "freeCta": "Download free",
     "freeFeatures": [
       "Shot logging and reminders",
       "Medication level in the bloodstream",
       "Adherence and weight heatmap",
       "Unlimited multi-protocol",
-      "Full PDF/CSV + themes"
+      "Full PDF/CSV"
     ],
     "premiumName": "Premium",
     "premiumPrice": "R$ 14,90",
@@ -344,15 +357,15 @@
       },
       {
         "q": "Is my data safe?",
-        "a": "Your data never leaves your device. There's no sign-up, login or server — everything is stored locally. The app works offline and you can erase everything at any time."
+        "a": "Your data never leaves your device. There's no sign-up, login or server — everything is stored locally. The app works offline and you can erase everything at any time. The only thing the app may share — and only if you allow it — is anonymous usage statistics, with no health data whatsoever."
       },
       {
-        "q": "Does Bymax give medical advice?",
+        "q": "Does Bymax Bio give medical advice?",
         "a": "No. Bymax Bio logs, it doesn't prescribe. It organizes your data and presents it clearly — including a PDF for your doctor — but any decision about dose or treatment is between you and a healthcare professional."
       },
       {
         "q": "How does the medication level in the bloodstream work?",
-        "a": "From your shots and each medication's estimated half-life, the app draws the concentration curve: the solid line is what was measured, the band is the estimate margin and the dashed projection shows the decay until your next dose. It's an estimate to understand your pattern — not a blood test."
+        "a": "From your shots and each medication's estimated half-life, the app draws the concentration curve: the solid line is the estimate calculated from your logged shots, the band is the uncertainty margin and the dashed projection shows the decay until your next dose. It's an estimate to understand your pattern — not a blood test."
       },
       {
         "q": "Does it work on iPhone and Android?",
@@ -365,7 +378,7 @@
     ]
   },
   "cta": {
-    "title": "Start your protocol today.",
+    "title": "Your protocol has already started. Start seeing it.",
     "cta": "Download free"
   },
   "footer": {
@@ -444,7 +457,6 @@
     ],
     "disclaimer": "Bymax Bio logs, it doesn't prescribe. The app is a personal organization tool and is not a substitute for medical advice, diagnosis or treatment. Brands such as Ozempic®, Wegovy®, Mounjaro® and Zepbound® belong to their respective owners and are cited only for compatibility purposes.",
     "copyright": "© 2026 Bymax Bio",
-    "madeWith": "Made with privacy in Brazil · pt · en · es",
     "storeApple": {
       "label": "Download on the App Store",
       "caption": "Download on the",
@@ -640,7 +652,7 @@
         {
           "title": "Intellectual property",
           "paragraphs": [
-            "<p>The app, including its code, design, content, visual identity and the \"Bymax\" mark, belongs to Bymax and its licensors and is protected by applicable intellectual property laws.</p>",
+            "<p>The app, including its code, design, content, visual identity and the \"Bymax\" and \"Bymax Bio\" marks, belongs to Bymax and its licensors and is protected by applicable intellectual property laws.</p>",
             "<p>Brands such as Ozempic®, Wegovy®, Rybelsus®, Mounjaro®, Zepbound®, Saxenda®, Victoza®, Depo-Testosterone®, Durateston®, Deca-Durabolin®, Saizen®, Genotropin® and Humatrope® are registered trademarks of their respective owners and are cited solely for informational purposes, without any affiliation, endorsement or sponsorship. Generic names of peptides and supplements (BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon) are scientific designations in the public domain.</p>"
           ]
         },

@@ -94,7 +94,7 @@
         "body": "Planilhas, prints, apps que vendem sua informação de saúde. Seu protocolo merece um lugar só — e privado."
       }
     ],
-    "bridge": "O Bymax resolve cada um — no seu aparelho."
+    "bridge": "O Bymax Bio resolve cada um — no seu aparelho."
   },
   "nivel": {
     "eyebrow": "Inteligência farmacocinética",
@@ -102,7 +102,7 @@
       {
         "num": "01 / 03",
         "title": "Sobe, atinge o pico, decai.",
-        "body": "O Bymax estima a concentração do medicamento na sua corrente a partir das suas aplicações — e desenha a curva inteira, dose após dose."
+        "body": "O Bymax Bio estima a concentração do medicamento na sua corrente a partir das suas aplicações — e desenha a curva inteira, dose após dose."
       },
       {
         "num": "02 / 03",
@@ -112,7 +112,7 @@
       {
         "num": "03 / 03",
         "title": "Antecipe o melhor momento.",
-        "body": "Entenda por que a fome volta antes da próxima aplicação — e converse com seu médico sobre timing com dados, não palpites."
+        "body": "Veja como o padrão do apetite acompanha a curva — e converse com seu médico sobre timing com dados, não palpites."
       }
     ],
     "gaugeLabel": "Nível estimado · Retatrutida",
@@ -122,7 +122,7 @@
     "axisToday": "Hoje",
     "axisDose": "Dose",
     "axisNext": "Próxima",
-    "legendMeasured": "Medido",
+    "legendMeasured": "Estimado",
     "legendProjection": "Projeção",
     "legendMargin": "Margem"
   },
@@ -146,7 +146,7 @@
     "legendMore": "Mais",
     "eyebrow": "Consistência vira evidência",
     "headline": "90 dias de protocolo, em um relance.",
-    "lead": "Cada célula acende quando você registra. O heatmap transforma sua disciplina em um padrão visível — e em prova objetiva pra levar ao consultório.",
+    "lead": "Cada célula acende quando você registra. O heatmap transforma sua disciplina em um padrão visível — e em registro objetivo pra levar ao consultório.",
     "metricAdherenceLabel": "Adesão média · últimos 90 dias",
     "metricStreakLabel": "Registrados sem falhar",
     "gridAriaLabel": "Heatmap de adesão dos últimos 90 dias"
@@ -230,7 +230,7 @@
   "privacy": {
     "eyebrow": "Privacidade por padrão",
     "title": "Seus dados nunca saem do seu aparelho.",
-    "body": "Outros apps falam de privacidade. O Bymax é o mais extremo da categoria: não existe conta pra criar.",
+    "body": "Outros apps falam de privacidade. O Bymax Bio é o mais extremo da categoria: não existe conta pra criar.",
     "onboardingLabel": "Onboarding · sem tela de “criar conta”",
     "cards": [
       {
@@ -239,7 +239,7 @@
       },
       {
         "title": "100% local",
-        "body": "Tudo guardado no aparelho, em banco local. Funciona offline e nada é enviado."
+        "body": "Tudo guardado no aparelho, em banco local. Funciona offline — seus dados de saúde nunca saem dele."
       },
       {
         "title": "Apague tudo quando quiser",
@@ -248,24 +248,37 @@
     ],
     "steps": [
       {
-        "label": "Boas-vindas"
+        "label": "Boas-vindas",
+        "alt": "Tela de boas-vindas: Seu protocolo, em tempo real."
       },
       {
-        "label": "Idioma"
+        "label": "Idioma",
+        "alt": "Escolha de idioma: Português, English ou Español."
       },
       {
-        "label": "Como funciona"
+        "label": "Como funciona",
+        "alt": "Como funciona: registre aplicações, acompanhe a evolução, exporte para o médico."
       },
       {
-        "label": "1º medicamento"
+        "label": "Privacidade",
+        "alt": "Privacidade: seus dados são seus, sem cadastro e sem login."
       },
       {
-        "label": "Pronto"
+        "label": "Aviso médico",
+        "alt": "Aviso médico: o Bymax Bio não substitui orientação médica."
+      },
+      {
+        "label": "1º medicamento",
+        "alt": "Adicione seu primeiro medicamento, do catálogo ou personalizado."
+      },
+      {
+        "label": "Pronto",
+        "alt": "Tudo certo: você está no seu protocolo."
       }
     ]
   },
   "compare": {
-    "eyebrow": "Onde o Bymax é diferente",
+    "eyebrow": "Onde o Bymax Bio é diferente",
     "title": "O que nenhum outro tracker junta.",
     "colFeature": "Recurso",
     "colUs": "Bymax Bio",
@@ -303,21 +316,21 @@
   },
   "pricing": {
     "eyebrow": "Preço transparente",
-    "title": "Quem chega antes, não paga depois.",
+    "title": "Instale agora, fique grátis para sempre.",
     "body": "A maioria esconde o preço — a gente mostra. Bymax Bio é gratuito agora. Novos usuários pagarão R$ 14,90/mês quando ativarmos os planos.",
     "ribbon": "GRATUITO AGORA",
     "freeName": "Gratuito",
     "freePrice": "R$ 0",
     "freePriceStruck": "R$ 14,90",
     "pricePeriod": "/mês",
-    "freeNote": "Gratuito enquanto você usar o Bymax Bio.",
+    "freeNote": "Quem instala antes do lançamento dos planos mantém tudo grátis, pra sempre.",
     "freeCta": "Baixar grátis",
     "freeFeatures": [
       "Registro de aplicações e lembretes",
       "Nível do medicamento na corrente",
       "Heatmap de adesão e peso",
       "Multi-protocolo ilimitado",
-      "PDF/CSV completo + temas"
+      "PDF/CSV completo"
     ],
     "premiumName": "Premium",
     "premiumPrice": "R$ 14,90",
@@ -344,15 +357,15 @@
       },
       {
         "q": "Meus dados ficam em segurança?",
-        "a": "Seus dados nunca saem do aparelho. Não há cadastro, login nem servidor — tudo é guardado localmente. O app funciona offline e você pode apagar tudo a qualquer momento."
+        "a": "Seus dados nunca saem do aparelho. Não há cadastro, login nem servidor — tudo é guardado localmente. O app funciona offline e você pode apagar tudo a qualquer momento. A única coisa que o app pode compartilhar — e só se você permitir — são estatísticas anônimas de uso, sem nenhum dado de saúde."
       },
       {
-        "q": "O Bymax dá conselho médico?",
+        "q": "O Bymax Bio dá conselho médico?",
         "a": "Não. Bymax Bio registra, não prescreve. Ele organiza seus dados e os apresenta de forma clara — inclusive em PDF pro seu médico — mas qualquer decisão sobre dose ou tratamento é entre você e um profissional de saúde."
       },
       {
         "q": "Como funciona o nível do medicamento na corrente?",
-        "a": "A partir das suas aplicações e da meia-vida estimada de cada medicamento, o app desenha a curva de concentração: a linha sólida é o que foi medido, a faixa é a margem de estimativa e a projeção tracejada mostra o decaimento até a próxima dose. É uma estimativa para entender seu padrão — não um exame de sangue."
+        "a": "A partir das suas aplicações e da meia-vida estimada de cada medicamento, o app desenha a curva de concentração: a linha sólida é a estimativa calculada a partir das suas aplicações, a faixa é a margem de incerteza e a projeção tracejada mostra o decaimento até a próxima dose. É uma estimativa para entender seu padrão — não um exame de sangue."
       },
       {
         "q": "Funciona em iPhone e Android?",
@@ -365,7 +378,7 @@
     ]
   },
   "cta": {
-    "title": "Comece seu protocolo hoje.",
+    "title": "Seu protocolo já começou. Comece a enxergá-lo.",
     "cta": "Baixar grátis"
   },
   "footer": {
@@ -444,7 +457,6 @@
     ],
     "disclaimer": "Bymax Bio registra, não prescreve. O app é uma ferramenta de organização pessoal e não substitui aconselhamento, diagnóstico ou tratamento médico. Marcas como Ozempic®, Wegovy®, Mounjaro® e Zepbound® pertencem aos seus respectivos detentores e são citadas apenas para fins de compatibilidade.",
     "copyright": "© 2026 Bymax Bio",
-    "madeWith": "Feito com privacidade no Brasil · pt · en · es",
     "storeApple": {
       "label": "Download on the App Store",
       "caption": "Download on the",
@@ -640,7 +652,7 @@
         {
           "title": "Propriedade intelectual",
           "paragraphs": [
-            "<p>O aplicativo, incluindo código, design, conteúdo, identidade visual e a marca \"Bymax\", pertence à Bymax e a seus licenciadores e é protegido pelas leis de propriedade intelectual aplicáveis.</p>",
+            "<p>O aplicativo, incluindo código, design, conteúdo, identidade visual e as marcas \"Bymax\" e \"Bymax Bio\", pertence à Bymax e a seus licenciadores e é protegido pelas leis de propriedade intelectual aplicáveis.</p>",
             "<p>Marcas como Ozempic®, Wegovy®, Rybelsus®, Mounjaro®, Zepbound®, Saxenda®, Victoza®, Depo-Testosterona®, Durateston®, Deca-Durabolin®, Saizen®, Genotropin® e Humatrope® são marcas registradas de seus respectivos titulares e são citadas apenas para fins informativos, sem qualquer afiliação, endosso ou patrocínio. Nomes genéricos de peptídeos e suplementos (BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon) são designações científicas de domínio público.</p>"
           ]
         },
