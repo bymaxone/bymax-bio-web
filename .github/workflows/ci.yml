@@ -36,7 +36,7 @@ jobs:
 
       # Node 24 LTS — version declared in .nvmrc and engines.node in package.json.
       # `cache: pnpm` restores/saves the pnpm content-addressable store.
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
