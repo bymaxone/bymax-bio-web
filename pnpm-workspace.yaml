@@ -8,4 +8,9 @@ packages:
 # Security override — force a patched postcss over next's transitive 8.4.31 pin
 # (GHSA-qx2v-qp2m-jg93: XSS in CSS stringify). Build-time only; keeps audit clean.
 overrides:
+  # GHSA-5p4m-2wfm-xmqj (CVSS 7.5) — quadratic CPU while resolving !!omap.
+  # Transitive and build-time only; patched rather than ignored, because a
+  # scanner told to skip dev dependencies stays blind after this one is gone.
+  'js-yaml@3': '^3.15.1'
+  'js-yaml@4': '^4.3.1'
   postcss: 8.5.15
