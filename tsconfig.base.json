@@ -23,11 +23,6 @@
 
     "jsx": "react-jsx",
     "useDefineForClassFields": true,
-    "noEmit": true,
-
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["src/*"]
-    }
+    "noEmit": true
   }
 }
