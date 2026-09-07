@@ -60,26 +60,72 @@ rules, or repo Rulesets). A PR cannot be merged while the check is red.
 GitHub Actions versions current. Each Dependabot PR goes through the same CI gate; no
 auto-merge — a human reviews every update.
 
-## Deploy (Vercel)
+## Deploy (Cloudflare Workers)
 
-- Hosted on **Vercel**; project **Root Directory = `apps/landing`**, framework `nextjs`
-  (`apps/landing/vercel.json`).
-- Install runs from the workspace root with `pnpm install --frozen-lockfile`; build runs
-  through Turbo (`pnpm turbo run build --filter=@bymax/landing`) so the Turbo cache applies.
-- **Every PR → a preview deploy** — the Vercel GitHub app posts the preview URL as a status
-  check and/or comment on the PR. Reviewers can click through before merging.
-- **Merge to `main` → production deploy** at **https://bymax.bio** (HTTPS, auto-cert via
-  Vercel). `www.bymax.bio` redirects to the apex.
+The site runs on **Cloudflare Workers** through the OpenNext adapter
+(`@opennextjs/cloudflare`), on the **Free plan**. Every prerendered page and every file under
+`public/` is served as a static asset; the Worker itself only runs the locale middleware, the
+legal-slug redirects and the localized 404. Adapter config lives in `apps/landing/`:
+`wrangler.jsonc` (Worker name, bindings, compatibility flags) and `open-next.config.ts`
+(read-only static-assets cache — no R2, KV or Durable Objects).
+
+### Local preview on the real runtime
+
+```sh
+cd apps/landing
+pnpm preview      # opennextjs-cloudflare build → populate cache → wrangler dev (workerd)
+```
+
+`wrangler dev` alone skips the cache population step and every page then logs a
+`StaticAssetsIncrementalCache` error; use `pnpm preview`, or run
+`opennextjs-cloudflare populateCache local` after a build.
+
+### Workers Builds (Git integration)
+
+Deploys mirror the former Vercel flow: connect the GitHub repo in **Workers & Pages → Create →
+Import a repository**, then set:
+
+| Setting                         | Value                                    |
+| ------------------------------- | ---------------------------------------- |
+| Root directory                  | `apps/landing`                           |
+| Build command                   | `pnpm exec opennextjs-cloudflare build`  |
+| Deploy command (production)     | `pnpm exec opennextjs-cloudflare deploy` |
+| Deploy command (other branches) | `pnpm exec opennextjs-cloudflare upload` |
+| Build variable `NODE_VERSION`   | `24` (matches `.nvmrc`)                  |
+
+`deploy` and `upload` both populate the static-assets cache before handing off to Wrangler;
+a bare `wrangler deploy` / `wrangler versions upload` would ship the Worker without it. The
+Worker's name in the dashboard must equal `name` in `wrangler.jsonc` (`bymax-bio-web`) or
+builds fail. Pull-request branches produce preview versions; `main` promotes to production.
+
+### Custom domain
+
+`bymax.bio` must be a zone on the Cloudflare account before it can be attached — a Custom
+Domain cannot be created on a zone the account does not own. Once the zone is active, add it
+under **Settings → Domains & Routes** or as a `routes` entry with `custom_domain: true` in
+`wrangler.jsonc`.
+
+### Images
+
+`next/image` is backed by the `IMAGES` binding (Cloudflare Images transformations). The Free
+plan includes 5,000 unique transformations per month and does not bill past that — new
+variants fail instead. A landing with a fixed set of images stays well under the ceiling. The
+local preview does **not** transform: `wrangler dev` serves the original file, so sizes and
+formats are only verifiable on a deployed version.
+
+### Limits that matter (Free plan)
+
+100,000 requests/day · 10 ms CPU per request · 64 MiB Worker (uncompressed) · 20,000 static
+files of 25 MiB each. The current bundle uploads at ~6.3 MiB (1.4 MiB gzip) with ~85 assets.
 
 ## Environment variables
 
-All environment variables are set in **Vercel → Settings → Environment Variables** — they are
-**never committed** to the repo and never baked into build arguments.
+Runtime and build variables are set in **Workers & Pages → the Worker → Settings** (build
+variables under _Builds_, runtime ones under _Variables and Secrets_) — never committed,
+never written into `wrangler.jsonc`. `apps/landing/.dev.vars` holds only `NEXTJS_ENV`, which
+tells the local preview which `.env` file to load; it carries no secret.
 
-| Variable               | Scope                  | Notes                                                                    |
-| ---------------------- | ---------------------- | ------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL` | Production (+ Preview) | Canonical URL used by SEO metadata; public by design — no sensitive data |
-
-To add a new variable: set it in the Vercel dashboard for the correct environment scope
-(Production / Preview / Development), then trigger a redeploy. Do not add any variable to
-`vercel.json` or any workflow file.
+| Variable               | Scope               | Notes                                                                    |
+| ---------------------- | ------------------- | ------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL` | Build (prod + prev) | Canonical URL used by SEO metadata; public by design — no sensitive data |
+| `NODE_VERSION`         | Build               | `24`, so Workers Builds matches `.nvmrc`                                 |

@@ -49,6 +49,10 @@ export default [
   {
     ignores: [
       '.next/**',
+      // OpenNext output: a traced copy of node_modules plus the worker bundle —
+      // over a thousand generated files that lint would crawl for minutes.
+      '.open-next/**',
+      '.wrangler/**',
       'node_modules/**',
       'out/**',
       'build/**',
