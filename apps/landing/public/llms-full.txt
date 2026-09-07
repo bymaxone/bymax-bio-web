@@ -13,20 +13,23 @@ no account, no login, no server. Works fully offline.
 
 People on GLP-1 protocols (Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda and
 compounds), peptides (BPC-157, TB-500, CJC-1295, Ipamorelin), TRT and hormones (testosterone,
-HGH) and injectable vitamins (B12, D3). 21 curated medications are included, plus the ability
+HGH) and injectable vitamins (B12, D3). 25 curated medications across 6 classes are included,
+plus the ability
 to add custom ones.
 
 ## Key features
 
 - On-device, offline, no login (radical privacy — data never leaves the device)
 - Application log with reminders
-- Estimated bloodstream level curve (half-life based, not a blood test)
+- Estimated activity curve in the bloodstream (half-life based, relative scale, not a blood test;
+  needs at least 3 logged shots and is enabled in Settings)
 - 90-day adherence heatmap and adherence metrics
-- Doctor-ready PDF and CSV export (30, 90, or 180 days), shareable via WhatsApp, email or AirDrop
+- Doctor-ready PDF report plus one CSV per section (up to 6), over 30, 90 or 180 days, everything
+  or a custom range, shareable via WhatsApp, email or AirDrop
 - Multi-protocol support
 - Native interface in Portuguese (pt-BR), English and Spanish — curated copy, not machine translation
 
-## Medications tracked (21 curated)
+## Medications tracked (25 curated, 6 classes)
 
 **GLP-1 agonists:** Ozempic (semaglutide), Wegovy (semaglutide), Mounjaro (tirzepatide),
 Zepbound (tirzepatide), Rybelsus (semaglutide oral), Saxenda (liraglutide), and GLP-1 compounds.
@@ -44,12 +47,12 @@ Plus custom medications added by the user.
 **Q: Is Bymax Bio really free?**
 A: Yes. The app is free right now — shot logging, reminders, bloodstream level, adherence heatmap,
 multi-protocol and full export. When paid plans are activated, anyone who already installed keeps
-free access for as long as they use the app. New users will pay R$ 14,90/month.
+free access for as long as they use the app. New users will pay $3.99/month (R$ 14,90 in Brazil).
 
 **Q: Which medications does it track?**
 A: GLP-1 (Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda and compounds), peptides
 (BPC-157, TB-500, CJC-1295, Ipamorelin), hormones (testosterone/TRT, HGH) and injectable vitamins
-(B12, D3). That's 21 curated medications, and you can add your own.
+(B12, D3). That's 25 curated medications across 6 classes, and you can add your own.
 
 **Q: Is my data safe?**
 A: Your data never leaves your device. There's no sign-up, login or server — everything is stored
@@ -61,18 +64,19 @@ including a PDF for your doctor — but any decision about dose or treatment is 
 healthcare professional.
 
 **Q: How does the medication level in the bloodstream work?**
-A: From your shots and each medication's estimated half-life, the app draws the concentration
-curve: the solid line is what was measured, the band is the estimate margin and the dashed
-projection shows the decay until your next dose. It's an estimate to understand your pattern —
-not a blood test.
+A: From your logged shots and each medication's estimated half-life, the app works out your
+estimated activity and draws the curve: the solid line comes from the shots you logged and the
+dashed projection shows the decay until your next dose. It's a relative scale — how much you still
+have on board, not a lab value. The feature needs at least 3 logged shots and is turned on in
+Settings > Tools.
 
 **Q: Does it work on iPhone and Android?**
 A: Yes, on both. The interface is native in Portuguese, English and Spanish — with copy curated
 per language, not machine translation.
 
 **Q: Can I export to bring to my appointment?**
-A: Yes. Export a formatted PDF report and CSV files, filtered by 30, 90 or 180 days, and share
-via WhatsApp, email or AirDrop in seconds.
+A: Yes. Export a formatted PDF report and one CSV per section, filtered by 30, 90 or 180 days,
+everything or a custom range, and share via WhatsApp, email or AirDrop in seconds.
 
 ## Important note
 

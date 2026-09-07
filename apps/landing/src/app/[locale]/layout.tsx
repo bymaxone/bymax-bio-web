@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 
+import { SkipLink } from '@/components/SkipLink'
 import { routing } from '@/i18n/routing'
 import {
   LOCALE_META,
@@ -127,7 +128,10 @@ export default async function LocaleLayout({
         {/* Fixed fractal-noise film over the whole canvas (see `.noise-overlay`
             in globals.css) — decorative, sits above content but ignores input. */}
         <div className="noise-overlay" aria-hidden="true" />
-        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
+          <SkipLink />
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   )

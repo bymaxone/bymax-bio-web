@@ -81,7 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd(faqItems)) }}
       />
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <Marquee />
         <Problem />

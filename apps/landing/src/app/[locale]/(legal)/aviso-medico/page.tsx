@@ -6,6 +6,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { LegalCard, LegalFooter } from '@/components/legal'
 import { Eyebrow } from '@/components/ui/Eyebrow'
+import { buildLegalAlternates } from '@/lib/seo'
+import type { Locale } from '@/lib/seo'
 
 /**
  * Per-locale page metadata (title + description) read from the `legal.disclaimer`
@@ -23,7 +25,8 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'legal.disclaimer' })
   return {
     title: t('metaTitle'),
-    description: t('metaDescription')
+    description: t('metaDescription'),
+    alternates: buildLegalAlternates(locale as Locale, 'aviso-medico')
   }
 }
 
@@ -68,7 +71,7 @@ function AvisoMedicoContent() {
 
   return (
     <>
-      <main className="mx-auto w-full max-w-[800px] px-4 pt-24 pb-16">
+      <main id="main" className="mx-auto w-full max-w-[800px] px-4 pt-24 pb-16">
         <header className="mb-8 text-center">
           <Eyebrow className="mb-4 block">{t('disclaimer.eyebrow')}</Eyebrow>
           <h1 className="mb-3 text-balance font-display text-[clamp(40px,7vw,64px)] font-normal leading-[1.05] tracking-[-0.03em] text-ink-strong">

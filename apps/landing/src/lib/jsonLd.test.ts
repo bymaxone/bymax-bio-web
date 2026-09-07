@@ -97,6 +97,22 @@ describe('organizationLd', () => {
     expect(ld['name']).toBe('Bymax')
     expect(ld['url']).toBe('https://bymax.one')
   })
+
+  it('lists every social profile the app links to', () => {
+    /*
+     * Scenario: build the Organization block and read back `sameAs`.
+     * Rule: `sameAs` is how Google ties these profiles to the organization, and the
+     *       set must match the profiles the mobile app opens from Settings › About —
+     *       a profile present in one place and missing in the other is the drift this
+     *       guards, since both now derive from SOCIAL_LINKS.
+     */
+    const ld = organizationLd()
+    expect(ld['sameAs']).toEqual([
+      'https://www.instagram.com/bymax.bio/',
+      'https://www.tiktok.com/@bymax.bio',
+      'https://x.com/bymaxbio'
+    ])
+  })
 })
 
 describe('faqPageLd', () => {

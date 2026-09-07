@@ -5,7 +5,9 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
 import { Container } from '@/components/ui/Container'
+import { StoreBadge } from '@/components/ui/StoreBadge'
 import { Link } from '@/i18n/routing'
+import { SOCIAL_LINKS, type SocialNetwork } from '@/lib/seo'
 
 /** Human-readable text for one footer link, read from the catalog. */
 type FooterLinkText = { label: string }
@@ -14,91 +16,87 @@ type FooterLinkText = { label: string }
 type FooterColumnText = { heading: string; links: FooterLinkText[] }
 
 /**
- * Href targets for each footer link, paired by column/index to the catalog
- * `footer.columns` array. The Legal column points at the real legal routes
- * (`/privacidade`, `/termos`, `/aviso-medico`); the remaining columns are
- * in-page hash anchors (`#…`) or inert `#` placeholders for routes that do not
- * exist yet (trackers, tools). Root-relative hrefs render as Next `<Link>`.
+ * Href targets for each footer column, paired by index to the catalog's
+ * `footer.columns` array: first the in-page product anchors, then the real legal
+ * routes (root-relative, so they render as Next `<Link>`).
+ *
+ * The catalog used to carry two more columns — "Trackers" and "Tools" — whose
+ * every entry pointed at an inert `#`. They were dropped rather than left as
+ * dead links: a footer link that silently does nothing costs more trust than the
+ * SEO surface it was meant to hold, and the pages can come back with the columns
+ * when they exist.
  */
 const LINK_HREFS: ReadonlyArray<readonly string[]> = [
-  ['#', '#', '#', '#', '#', '#'],
   ['#recursos', '#nivel', '#privacidade', '#precos', '#faq'],
-  ['#', '#'],
   ['/privacidade', '/termos', '/aviso-medico']
 ]
 
+/** Brand glyph per social network, keyed to {@link SOCIAL_LINKS}. */
+const SOCIAL_GLYPHS: Record<SocialNetwork, ReactNode> = {
+  instagram: (
+    <>
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+    </>
+  ),
+  tiktok: <path d="M15.5 3v9.9a3.6 3.6 0 1 1-3-3.55M15.5 3c.4 2.2 1.9 3.7 4.2 3.9" />,
+  x: <path d="M4 3l7.2 9.3L4.3 21M20 3l-7 8.1M9.6 12.4L20 21h-3.6L4 3h3.6" />
+}
+
 /**
- * One app-store download badge — a hairline chip with a brand glyph and the
- * two-line "Download on the / App Store" caption. Hrefs are inert `#`
- * placeholders until the real App Store / Google Play listing URLs exist.
+ * The follow row — one icon link per social profile, using the same accounts the
+ * mobile app opens from Settings › About. Each anchor carries its own label, so
+ * the glyphs stay decorative.
  *
- * @param props.href - the store listing URL (`#` placeholder for now).
- * @param props.label - accessible label naming the store (icon is decorative).
- * @param props.icon - the brand glyph SVG.
- * @param props.caption - small top line (e.g. "Download on the").
- * @param props.name - bold store name (e.g. "App Store").
- * @returns the store badge anchor.
+ * @returns the social links list.
  */
-function StoreBadge({
-  href,
-  label,
-  icon,
-  caption,
-  name
-}: {
-  href: string
-  label: string
-  icon: ReactNode
-  caption: string
-  name: string
-}) {
+function SocialRow() {
+  const t = useTranslations('footer.social')
+
   return (
-    <a
-      href={href}
-      aria-label={label}
-      className="inline-flex min-w-[152px] items-center gap-3 rounded-md border border-hairline bg-surface-2 px-4 py-2.5 transition-[border-color,background] duration-200 hover:border-primary-soft hover:bg-surface-3"
-    >
-      {icon}
-      <span className="flex flex-col gap-px">
-        <span className="font-body text-[10px] leading-[1.2] text-mute">{caption}</span>
-        <span className="font-body text-sm font-semibold leading-[1.2] text-ink-strong">
-          {name}
-        </span>
-      </span>
-    </a>
+    <div className="mt-5">
+      <h3 className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
+        {t('heading')}
+      </h3>
+      <ul className="flex items-center gap-2">
+        {(Object.keys(SOCIAL_LINKS) as SocialNetwork[]).map(network => (
+          <li key={network}>
+            <a
+              href={SOCIAL_LINKS[network]}
+              aria-label={t(network)}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex size-9 items-center justify-center rounded-sm border border-hairline text-body transition-colors duration-150 hover:border-primary-soft hover:text-ink"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.6}
+                aria-hidden="true"
+                className="size-[18px]"
+              >
+                {SOCIAL_GLYPHS[network]}
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
-/** Apple logo glyph for the App Store badge (decorative; fill follows color). */
-const AppleGlyph = (
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-    className="size-5 shrink-0 text-ink-strong"
-  >
-    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-  </svg>
-)
-
-/** Google Play glyph for the Play Store badge (decorative; fill follows color). */
-const PlayGlyph = (
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-    className="size-5 shrink-0 text-ink-strong"
-  >
-    <path d="M3.18 23.76c.3.17.64.24.99.2l11.94-11.94L12 8l-8.82 8.82v6.14c0 .3.08.58.22.8zM20.06 9.6L17.5 8.1l-3.21 3.21 3.21 3.21 2.59-1.52a1.74 1.74 0 000-3.4zM3.18.24C3.04.46 2.96.74 2.96 1.04v6.14L12 10.5l4.11-4.11L4.17.04a1.74 1.74 0 00-.99.2z" />
-  </svg>
-)
-
 /**
  * Site footer — a Server Component reproducing the preview's `.footer`. A
- * five-column grid (brand + four link columns) collapses to two columns below
- * 900px; the brand column carries the logo, wordmark, blurb, and the two
- * app-store badges. Below the grid sit the medical disclaimer and the bottom
- * meta row. Column headings are mono uppercase; copy is verbatim pt-BR.
+ * three-column grid (brand + product + legal) collapses to two columns below
+ * 900px; the brand column carries the logo, wordmark, blurb, the two app-store
+ * badges, and the follow row. Below the grid sit the medical disclaimer and the
+ * bottom meta row. Column headings are mono uppercase.
+ *
+ * The store badges render without an `href` while the listings do not exist, so
+ * they show as labelled "coming soon" graphics rather than links that go nowhere
+ * (see {@link StoreBadge}).
  *
  * @returns the site footer.
  */
@@ -109,7 +107,7 @@ export function Footer() {
   return (
     <footer className="border-t border-hairline pt-16 pb-8">
       <Container>
-        <div className="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-8 max-[900px]:grid-cols-2 max-[900px]:gap-6">
+        <div className="grid grid-cols-[2fr_1fr_1fr] gap-8 max-[900px]:grid-cols-2 max-[900px]:gap-6">
           <div>
             <div className="mb-3 flex items-center gap-2">
               <Image
@@ -124,21 +122,10 @@ export function Footer() {
             </div>
             <p className="max-w-[280px] font-body text-sm leading-normal text-body">{t('blurb')}</p>
             <div className="mt-4 flex flex-col gap-2">
-              <StoreBadge
-                href="#"
-                label={t('storeApple.label')}
-                icon={AppleGlyph}
-                caption={t('storeApple.caption')}
-                name={t('storeApple.name')}
-              />
-              <StoreBadge
-                href="#"
-                label={t('storeGoogle.label')}
-                icon={PlayGlyph}
-                caption={t('storeGoogle.caption')}
-                name={t('storeGoogle.name')}
-              />
+              <StoreBadge store="apple" />
+              <StoreBadge store="google" />
             </div>
+            <SocialRow />
           </div>
 
           {columns.map((column, columnIndex) => (

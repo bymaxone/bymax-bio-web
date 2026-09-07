@@ -84,7 +84,7 @@ export function LanguageSwitcher() {
           triggerRef.current?.focus()
         }
       }}
-      className="relative max-[900px]:hidden"
+      className="relative"
     >
       <button
         ref={triggerRef}
@@ -96,7 +96,14 @@ export function LanguageSwitcher() {
         className="flex items-center gap-1.5 rounded-sm border border-hairline px-2.5 py-1.5 font-mono text-xs text-mute transition-colors duration-150 hover:border-primary-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <GlobeIcon className="size-[14px]" />
-        {shortCode(locale)}
+        {/*
+          The code drops below 900px, where the nav row also loses the section
+          links: the globe alone keeps the control reachable on a 375px screen
+          without crowding the brand and the CTA. It is hidden rather than
+          removed because the button's accessible name comes from `aria-label`,
+          not from this text.
+        */}
+        <span className="max-[900px]:hidden">{shortCode(locale)}</span>
       </button>
 
       {isOpen && (

@@ -11,7 +11,7 @@
  * counts and must not be fabricated.
  */
 
-import { SITE_NAME, SITE_URL } from '@/lib/seo'
+import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from '@/lib/seo'
 
 /** One FAQ question–answer pair, matching the shape of the `faq.items` catalog. */
 export type FaqItem = { q: string; a: string }
@@ -80,7 +80,7 @@ export const organizationLd = (): Record<string, unknown> => ({
   name: 'Bymax',
   url: 'https://bymax.one',
   logo: `${SITE_URL}/logo-mark-512.png`,
-  sameAs: ['https://x.com/bymaxbio']
+  sameAs: Object.values(SOCIAL_LINKS)
 })
 
 /**

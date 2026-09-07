@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl'
 
-import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { CheckIcon } from '@/components/ui/icons'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHead } from '@/components/ui/SectionHead'
+import { StoreBadge } from '@/components/ui/StoreBadge'
 
 /**
  * The plan feature list (`.price-features`): a lime check + label per line.
@@ -29,16 +29,21 @@ function PriceFeatures({ features }: { features: readonly string[] }) {
 
 /**
  * The pricing section (`#precos`, Server Component). Two cards: a featured free
- * plan (2px lime border, surface-2 fill, an early-access ribbon, R$ 0 with the
- * struck R$ 14,90, five features, primary CTA) and a dimmed coming-soon Premium
- * plan (opacity 0.55, R$ 14,90 monthly, three features, an inert coming-soon
- * affordance). Fully static; both cards fade up on scroll via `Reveal`.
+ * plan (2px lime border, surface-2 fill, an early-access ribbon, a zero price
+ * over the struck monthly one, five features, and the two store badges) and a
+ * dimmed coming-soon Premium plan (opacity 0.55, the monthly price, three
+ * features, an inert coming-soon affordance). Fully static; both cards fade up
+ * on scroll via `Reveal`.
+ *
+ * Every price is read from the catalog rather than written here, because the
+ * currency differs per locale — reais in pt-BR, dollars in en and es — matching
+ * what the app actually charges through the stores.
  *
  * The ribbon is a real absolutely-positioned `<span>` (so its text is
- * translatable) pinned to the card's top edge. The coming-soon affordance is a
- * non-interactive `<span>` styled as a secondary button (`pointer-events-none`)
- * and `aria-hidden` so assistive tech skips the disabled CTA — the price note
- * conveys that Premium is not yet available.
+ * translatable) pinned to the card's top edge. The Premium coming-soon
+ * affordance is a non-interactive `<span>` styled as a secondary button
+ * (`pointer-events-none`) and `aria-hidden` so assistive tech skips the
+ * disabled CTA — the price note conveys that Premium is not yet available.
  *
  * @returns the pricing section.
  */
@@ -71,9 +76,17 @@ export function Pricing() {
               </div>
               <p className="text-[13px] text-mute">{t('freeNote')}</p>
               <PriceFeatures features={freeFeatures} />
-              <Button href="#" variant="primary" className="mt-auto w-full justify-center">
-                {t('freeCta')}
-              </Button>
+              {/*
+                Every CTA on the page funnels here, so this is where the journey
+                has to end honestly: two "coming soon" store badges rather than a
+                primary button pointing at `#`, which scrolled the visitor back to
+                the top and taught them the download does not work. Passing a real
+                `href` to each badge is all that is needed at launch.
+              */}
+              <div className="mt-auto flex flex-col gap-2 pt-2">
+                <StoreBadge store="apple" className="w-full" />
+                <StoreBadge store="google" className="w-full" />
+              </div>
             </div>
           </Reveal>
 
