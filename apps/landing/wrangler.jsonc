@@ -42,6 +42,26 @@
   "images": {
     "binding": "IMAGES"
   },
+  // Production is served only from the apex. Leaving workers.dev on would publish a
+  // second, fully crawlable copy of the site at bymax-bio-web.<subdomain>.workers.dev,
+  // which contradicts the canonical and hreflang metadata that names the apex.
+  "workers_dev": false,
+  // `preview_urls` defaults to whatever `workers_dev` is, so the line above would
+  // silently switch off the per-version preview URLs that Workers Builds hands back
+  // for pull-request branches — the replacement for Vercel's preview deploys. Stated
+  // explicitly so the two settings stop travelling together. Preview URLs are only
+  // ever served on workers.dev, so the account still needs its subdomain created for
+  // them to resolve.
+  "preview_urls": true,
+  // Attaching the domain here rather than by hand means a fresh deploy wires it up
+  // on its own. `www` never reaches the Worker: a zone-level redirect rule answers it
+  // at the edge and sends it to the apex.
+  "routes": [
+    {
+      "pattern": "bymax.bio",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": true
   }

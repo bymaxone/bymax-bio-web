@@ -98,6 +98,13 @@ a bare `wrangler deploy` / `wrangler versions upload` would ship the Worker with
 Worker's name in the dashboard must equal `name` in `wrangler.jsonc` (`bymax-bio-web`) or
 builds fail. Pull-request branches produce preview versions; `main` promotes to production.
 
+Production is bound to `bymax.bio` by the `routes` entry in `wrangler.jsonc`, so a deploy
+attaches the domain on its own. `workers_dev` is off, which keeps a second crawlable copy
+of the site from appearing on a workers.dev hostname. Preview URLs default to whatever
+`workers_dev` is, so `preview_urls` is set back to `true` explicitly — and because preview
+URLs are only ever served on workers.dev, the account needs its **workers.dev subdomain
+created** (open Workers & Pages in the dashboard once) before a PR preview will resolve.
+
 ### Custom domain
 
 `bymax.bio` must be a zone on the Cloudflare account before it can be attached — a Custom
