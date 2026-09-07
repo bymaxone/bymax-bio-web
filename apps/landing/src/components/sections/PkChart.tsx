@@ -49,9 +49,11 @@ function PkGrid() {
 }
 
 /**
- * The labelled chart SVG: grid lines, confidence band, the measured line (the
- * {@link PkLine} client island), the dashed projection, the "now" marker, the
- * data dot, and the today/dose/next axis labels. `role="img"` + the
+ * The labelled chart SVG: grid lines, the measured line (the {@link PkLine}
+ * client island), the dashed projection, the "now" marker, the data dot, and the
+ * today/dose/next axis labels. There is deliberately no confidence band: the app
+ * publishes a single estimated-activity curve and computes no uncertainty
+ * interval, so drawing one here would illustrate a statistic that does not exist. `role="img"` + the
  * `aria-label` make the decorative inner shapes presentational. Coordinates and
  * `d` attributes are copied verbatim from the preview.
  *
@@ -69,11 +71,6 @@ function PkChartSvg() {
       preserveAspectRatio="xMidYMid meet"
     >
       <PkGrid />
-      {/* confidence band */}
-      <path
-        className="fill-lime-a13"
-        d="M20 175 L70 150 L120 95 L170 70 L220 58 Q235 56 250 62 L250 96 Q235 88 220 92 L170 104 L120 128 L70 172 L20 192 Z"
-      />
       {/* measured line — draws on scroll */}
       <PkLine />
       {/* projected decay (dashed) */}
@@ -110,7 +107,7 @@ function PkChartSvg() {
 }
 
 /**
- * One legend entry: a decorative line/dash/band marker followed by its label.
+ * One legend entry: a decorative line or dash marker followed by its label.
  *
  * @param props.marker - the decorative swatch element.
  * @param props.label - the entry text.
@@ -126,8 +123,8 @@ function PkLegendItem({ marker, label }: { marker: ReactNode; label: string }) {
 }
 
 /**
- * The three-item chart legend: a solid measured swatch, a dashed projection
- * swatch, and the confidence-band margin swatch.
+ * The two-item chart legend: a solid measured swatch and a dashed projection
+ * swatch.
  *
  * @returns the legend row.
  */
@@ -154,21 +151,12 @@ function PkChartLegend() {
           />
         }
       />
-      <PkLegendItem
-        label={t('legendMargin')}
-        marker={
-          <span
-            aria-hidden="true"
-            className="inline-block h-2 w-[14px] rounded-[2px] bg-lime-a18"
-          />
-        }
-      />
     </div>
   )
 }
 
 /**
- * Pharmacokinetic concentration chart card (`.pk-card`). A static Server
+ * Pharmacokinetic activity chart card (`.pk-card`). A static Server
  * Component composing the gauge header, the labelled SVG, and the legend; the
  * single interactive element — the measured curve that draws on scroll — is
  * delegated to the {@link PkLine} client island inside {@link PkChartSvg}.

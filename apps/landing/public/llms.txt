@@ -13,16 +13,19 @@ no account, no login, no server. Works fully offline.
 
 People on GLP-1 protocols (Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda and
 compounds), peptides (BPC-157, TB-500, CJC-1295, Ipamorelin), TRT and hormones (testosterone,
-HGH) and injectable vitamins (B12, D3). 21 curated medications are included, plus the ability
+HGH) and injectable vitamins (B12, D3). 25 curated medications across 6 classes are included,
+plus the ability
 to add custom ones.
 
 ## Key features
 
 - On-device, offline, no login (radical privacy — data never leaves the device)
 - Application log with reminders
-- Estimated bloodstream level curve (half-life based, not a blood test)
+- Estimated activity curve in the bloodstream (half-life based, relative scale, not a blood test;
+  needs at least 3 logged shots and is enabled in Settings)
 - 90-day adherence heatmap and adherence metrics
-- Doctor-ready PDF and CSV export (30, 90, or 180 days), shareable via WhatsApp, email or AirDrop
+- Doctor-ready PDF report plus one CSV per section (up to 6), over 30, 90 or 180 days, everything
+  or a custom range, shareable via WhatsApp, email or AirDrop
 - Multi-protocol support
 - Native interface in Portuguese (pt-BR), English and Spanish — curated copy, not machine translation
 

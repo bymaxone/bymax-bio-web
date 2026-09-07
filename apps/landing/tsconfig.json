@@ -5,7 +5,6 @@
     "jsx": "preserve",
     "allowJs": true,
     "plugins": [{ "name": "next" }],
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }

@@ -196,7 +196,12 @@ export default [
       'better-tailwindcss/enforce-consistent-class-order': 'warn',
       'better-tailwindcss/enforce-consistent-line-wrapping': 'warn',
       'better-tailwindcss/no-duplicate-classes': 'error',
-      'better-tailwindcss/no-unregistered-classes': 'error'
+      // Renamed upstream from `no-unregistered-classes`. The old name made this
+      // whole config unloadable — ESLint rejects an unknown rule key outright —
+      // so every lint-staged run on a commit died before checking anything. It
+      // went unnoticed because `pnpm lint` goes through Turbo, which runs each
+      // package's own config and never loads this one.
+      'better-tailwindcss/no-unknown-classes': 'error'
     }
   },
 

@@ -5,12 +5,34 @@ packages:
   - 'apps/*'
   - 'packages/*'
 
-# Security override — force a patched postcss over next's transitive 8.4.31 pin
-# (GHSA-qx2v-qp2m-jg93: XSS in CSS stringify). Build-time only; keeps audit clean.
+# Security overrides — every entry forces a patched version of a package this
+# workspace only reaches transitively, and every one closes a specific open
+# Dependabot advisory. They are patched rather than dismissed as "dev only",
+# because a scanner told to skip dev dependencies stays blind after the advisory
+# is gone.
+#
+# The four advisory pins below are EXACT on purpose. A caret would resolve to
+# whatever npm published most recently, which repeatedly lands a release younger
+# than the 7-day minimum age this project installs under; an exact pin is both
+# reproducible and auditable against that rule. Each pin is the first patched
+# release for its advisory, so raising one is a deliberate edit here, reviewed
+# like any other dependency change.
 overrides:
   # GHSA-5p4m-2wfm-xmqj (CVSS 7.5) — quadratic CPU while resolving !!omap.
-  # Transitive and build-time only; patched rather than ignored, because a
-  # scanner told to skip dev dependencies stays blind after this one is gone.
   'js-yaml@3': '^3.15.1'
   'js-yaml@4': '^4.3.1'
-  postcss: 8.5.15
+  # Path traversal in previous-source-map auto-loading (sourceMappingURL) reads
+  # arbitrary .map files when `from` is unset, plus the incomplete-fix follow-up
+  # of GHSA-6g55-p6wh-862q. Reached through next's own PostCSS pipeline.
+  postcss: 8.5.23
+  # Two DoS advisories on the 1.x line: unbounded expansion length, then the
+  # unbounded intermediate arrays that bypassed the first mitigation. Only the
+  # 1.x line is affected — the 5.x copy in the tree needs no override.
+  'brace-expansion@1': 1.1.18
+  # Host confusion and SSRF via percent-encoded scheme normalization, malformed
+  # IPv6 normalization, repeated hostname percent-decoding, and skipped IDN
+  # canonicalization. Reached through ajv, via commitlint's config validator.
+  fast-uri: 3.1.6
+  # Unbounded memory growth (no cache eviction) across distinct query results,
+  # leading to eventual OOM. Reached through the build's browser-target lookup.
+  browserslist: 4.28.7

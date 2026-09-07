@@ -7,8 +7,12 @@ import { cn } from '@/lib/cn'
 type LegalPage = 'privacy' | 'terms' | 'disclaimer'
 
 type LegalFooterProps = {
-  /** The current legal page — its link gets the active style + `aria-current`. */
-  current: LegalPage
+  /**
+   * The current legal page — its link gets the active style + `aria-current`.
+   * Omitted by the 404 page, which reuses this footer while being none of them;
+   * with no match, every link simply renders in its resting state.
+   */
+  current?: LegalPage
 }
 
 /** One legal-footer link: its page key, `legal.footer.links` key, and route.
@@ -26,7 +30,8 @@ const LEGAL_LINKS: ReadonlyArray<{ page: LegalPage; labelKey: LegalPage; href: s
  * `current` is soft-lime and carries `aria-current="page"`. Labels and the
  * copyright are read from the `legal.footer` catalog. Static, no JS.
  *
- * @param props.current - the active legal page (`privacy` · `terms` · `disclaimer`).
+ * @param props.current - the active legal page (`privacy` · `terms` · `disclaimer`),
+ *   or omitted when the host page is not one of them.
  * @returns the legal-page footer.
  */
 export function LegalFooter({ current }: LegalFooterProps) {

@@ -27,7 +27,8 @@
       "es": "Español"
     },
     "cta": "Descargar gratis",
-    "stickyTagline": "Tu protocolo, en tiempo real."
+    "stickyTagline": "Tu protocolo, en tiempo real.",
+    "skipToContent": "Saltar al contenido"
   },
   "hero": {
     "eyebrow": "GLP-1 · Péptidos · TRT · Vitaminas",
@@ -46,7 +47,7 @@
     "hudDoseLabel": "Próxima dosis",
     "hudDoseValue": "11h <small>54min</small>",
     "hudLevelLabel": "Nivel estimado",
-    "hudLevelValue": "11,7<small>mg</small>",
+    "hudLevelValue": "94<small>%</small>",
     "hudAdherenceLabel": "Adherencia · 90d",
     "hudAdherenceValue": "86<small>%</small>"
   },
@@ -102,7 +103,7 @@
       {
         "num": "01 / 03",
         "title": "Sube, alcanza el pico, decae.",
-        "body": "Bymax Bio estima la concentración del medicamento en tu sangre a partir de tus aplicaciones — y dibuja la curva entera, dosis tras dosis."
+        "body": "Bymax Bio estima el nivel relativo del medicamento en tu sangre a partir de tus aplicaciones — y dibuja la curva entera, dosis tras dosis."
       },
       {
         "num": "02 / 03",
@@ -116,15 +117,14 @@
       }
     ],
     "gaugeLabel": "Nivel estimado · Retatrutida",
-    "gaugeValue": "11,7<small> mg</small>",
+    "gaugeValue": "94<small> %</small>",
     "gaugeStatus": "En el pico",
-    "chartAriaLabel": "Curva de concentración estimada del medicamento en sangre — sube hasta el pico de hoy y decae hasta la próxima dosis",
+    "chartAriaLabel": "Curva de actividad estimada del medicamento en sangre — sube hasta el pico de hoy y decae hasta la próxima dosis",
     "axisToday": "Hoy",
     "axisDose": "Dosis",
     "axisNext": "Próxima",
     "legendMeasured": "Estimado",
-    "legendProjection": "Proyección",
-    "legendMargin": "Margen"
+    "legendProjection": "Proyección"
   },
   "register": {
     "eyebrow": "Registro sin fricción",
@@ -156,8 +156,8 @@
     "headline": "Un informe listo para tu médico.",
     "lead": "Exporta todo — aplicaciones, peso, medidas y efectos — en un PDF limpio o en CSV. Sin fricción, sin paywall que esconda tus propios datos.",
     "features": [
-      "PDF formateado + 5 archivos CSV",
-      "Filtro por período: 30 / 90 / 180 días",
+      "PDF formateado + un CSV por sección (hasta 6)",
+      "Filtro por período: 30, 90, 180 días, todo o personalizado",
       "Comparte por WhatsApp, correo o AirDrop"
     ],
     "disclaimer": "Bymax Bio registra, no prescribe.",
@@ -222,7 +222,7 @@
         "tab": "Catálogo",
         "frameNum": "Catálogo",
         "title": "No es solo GLP-1.",
-        "body": "21 medicamentos curados — péptidos, hormonas e inyectables — además de los tuyos personalizados.",
+        "body": "25 medicamentos curados en 6 clases — GLP-1, péptidos, hormonas e inyectables — además de los tuyos personalizados.",
         "alt": "Catálogo de medicamentos"
       }
     ]
@@ -308,23 +308,22 @@
       },
       {
         "label": "Premium",
-        "amount": "R$ 14,90",
+        "amount": "US$ 3,99",
         "per": "/mes",
-        "them": "R$ 30–60/mes"
+        "them": "US$ 8–35/mes"
       }
     ]
   },
   "pricing": {
     "eyebrow": "Precio transparente",
     "title": "Instala ahora, quédate gratis para siempre.",
-    "body": "La mayoría esconde el precio — nosotros lo mostramos. Bymax Bio es gratis ahora. Los nuevos usuarios pagarán R$ 14,90/mes cuando activemos los planes.",
+    "body": "La mayoría esconde el precio — nosotros lo mostramos. Bymax Bio es gratis ahora. Los nuevos usuarios pagarán US$ 3,99/mes cuando activemos los planes.",
     "ribbon": "GRATIS AHORA",
     "freeName": "Gratis",
-    "freePrice": "R$ 0",
-    "freePriceStruck": "R$ 14,90",
+    "freePrice": "US$ 0",
+    "freePriceStruck": "US$ 3,99",
     "pricePeriod": "/mes",
     "freeNote": "Quien instala antes del lanzamiento de los planes mantiene todo gratis, para siempre.",
-    "freeCta": "Descargar gratis",
     "freeFeatures": [
       "Registro de aplicaciones y recordatorios",
       "Nivel del medicamento en sangre",
@@ -333,13 +332,13 @@
       "PDF/CSV completo"
     ],
     "premiumName": "Premium",
-    "premiumPrice": "R$ 14,90",
+    "premiumPrice": "US$ 3,99",
     "premiumPeriod": "/mes",
-    "premiumNote": "Para nuevos usuarios tras el lanzamiento.",
+    "premiumNote": "Para quien instale tras el lanzamiento de los planes. US$ 24,99 en el plan anual.",
     "premiumFeatures": [
-      "Todo lo del Gratis",
-      "Correlaciones dosis × efecto × bienestar",
-      "Temas y personalización"
+      "Acceso completo — las mismas funciones",
+      "Mensual o anual, por App Store o Google Play",
+      "Cancela cuando quieras"
     ],
     "premiumCta": "Próximamente"
   },
@@ -349,11 +348,11 @@
     "items": [
       {
         "q": "¿Bymax Bio es gratis de verdad?",
-        "a": "Sí. La app es gratis ahora — registro de aplicaciones, recordatorios, nivel en sangre, heatmap de adherencia, multiprotocolo y exportación completa. Cuando activemos planes de pago, quien ya la instaló sigue con acceso gratis mientras use la app. Los nuevos usuarios pagarán R$ 14,90/mes."
+        "a": "Sí. La app es gratis ahora — registro de aplicaciones, recordatorios, nivel en sangre, heatmap de adherencia, multiprotocolo y exportación completa. Cuando activemos planes de pago, quien ya la instaló sigue con acceso gratis mientras use la app. Los nuevos usuarios pagarán US$ 3,99/mes."
       },
       {
         "q": "¿Qué medicamentos sigue?",
-        "a": "GLP-1 (Ozempic®, Wegovy®, Mounjaro®, Zepbound®, Rybelsus®, Saxenda® y compuestos), péptidos (BPC-157, TB-500, CJC-1295, Ipamorelin), hormonas (testosterona/TRT, HGH) y vitaminas inyectables (B12, D3). Son 21 medicamentos curados, y puedes añadir los tuyos."
+        "a": "GLP-1 (Ozempic®, Wegovy®, Mounjaro®, Zepbound®, Rybelsus®, Saxenda® y compuestos), péptidos (BPC-157, TB-500, CJC-1295, Ipamorelin), hormonas (testosterona/TRT, HGH) y vitaminas inyectables (B12, D3). Son 25 medicamentos curados en 6 clases, y puedes añadir los tuyos."
       },
       {
         "q": "¿Mis datos están seguros?",
@@ -365,7 +364,7 @@
       },
       {
         "q": "¿Cómo funciona el nivel del medicamento en sangre?",
-        "a": "A partir de tus aplicaciones y de la vida media estimada de cada medicamento, la app dibuja la curva de concentración: la línea sólida es la estimación calculada a partir de tus aplicaciones, la franja es el margen de incertidumbre y la proyección punteada muestra el decaimiento hasta la próxima dosis. Es una estimación para entender tu patrón — no un análisis de sangre."
+        "a": "A partir de tus aplicaciones y de la vida media estimada de cada medicamento, la app calcula la actividad estimada y dibuja la curva: la línea sólida viene de las aplicaciones que registraste y la proyección punteada muestra el decaimiento hasta la próxima dosis. Es una escala relativa — cuánto te queda a bordo, no un valor de laboratorio. La función necesita al menos 3 aplicaciones registradas y la activas en Ajustes › Herramientas."
       },
       {
         "q": "¿Funciona en iPhone y Android?",
@@ -373,7 +372,7 @@
       },
       {
         "q": "¿Puedo exportar para llevar al consultorio?",
-        "a": "Sí. Exporta un informe PDF formateado y archivos CSV, filtrados por 30, 90 o 180 días, y compártelo por WhatsApp, correo o AirDrop en segundos."
+        "a": "Sí. Exporta un informe PDF formateado y archivos CSV, filtrados por 30, 90 o 180 días, todo o un período personalizado, y compártelo por WhatsApp, correo o AirDrop en segundos."
       }
     ]
   },
@@ -386,29 +385,6 @@
     "logoAlt": "Bymax Bio",
     "blurb": "Tu protocolo, en tiempo real. Tracker privacy-first para GLP-1, péptidos, TRT y vitaminas inyectables.",
     "columns": [
-      {
-        "heading": "Trackers",
-        "links": [
-          {
-            "label": "Tracker de Ozempic"
-          },
-          {
-            "label": "Tracker de Wegovy"
-          },
-          {
-            "label": "Tracker de Mounjaro"
-          },
-          {
-            "label": "Tracker de Zepbound"
-          },
-          {
-            "label": "Tracker de Péptidos"
-          },
-          {
-            "label": "Tracker de TRT"
-          }
-        ]
-      },
       {
         "heading": "Producto",
         "links": [
@@ -430,17 +406,6 @@
         ]
       },
       {
-        "heading": "Herramientas",
-        "links": [
-          {
-            "label": "Calculadora de reconstitución"
-          },
-          {
-            "label": "Plotter de nivel"
-          }
-        ]
-      },
-      {
         "heading": "Legal",
         "links": [
           {
@@ -457,13 +422,24 @@
     ],
     "disclaimer": "Bymax Bio registra, no prescribe. La app es una herramienta de organización personal y no sustituye el asesoramiento, diagnóstico ni tratamiento médico. Marcas como Ozempic®, Wegovy®, Mounjaro® y Zepbound® pertenecen a sus respectivos titulares y se citan únicamente con fines de compatibilidad.",
     "copyright": "© 2026 Bymax Bio",
-    "storeApple": {
-      "label": "Download on the App Store",
+    "social": {
+      "heading": "Síguenos",
+      "instagram": "Bymax Bio en Instagram",
+      "tiktok": "Bymax Bio en TikTok",
+      "x": "Bymax Bio en X"
+    }
+  },
+  "store": {
+    "comingSoon": "Próximamente",
+    "apple": {
+      "label": "Descargar en la App Store",
+      "labelSoon": "App Store — próximamente",
       "caption": "Download on the",
       "name": "App Store"
     },
-    "storeGoogle": {
-      "label": "Get it on Google Play",
+    "google": {
+      "label": "Consíguelo en Google Play",
+      "labelSoon": "Google Play — próximamente",
       "caption": "Get it on",
       "name": "Google Play"
     }
@@ -519,7 +495,7 @@
           "title": "Base legal",
           "paragraphs": [
             "<p>Tratamos tus datos personales con base en el interés legítimo en la operación y mejora del producto (Art. 7.º, IX de la LGPD), en el cumplimiento de obligaciones legales y, cuando aplique, en tu consentimiento.</p>",
-            "<p>La telemetría de uso y los reportes de error se tratan con base en interés legítimo, están activos por defecto y pueden ser desactivados por ti en cualquier momento en Ajustes › Privacidad.</p>",
+            "<p>La telemetría de uso y los reportes de error dependen de tu consentimiento: la app pregunta una vez, durante el onboarding, y no se envía nada hasta que lo autorizas. Puedes revisar esa elección cuando quieras en Ajustes › Privacidad.</p>",
             "<p>Los datos de salud sensibles (incluidos los registros del ciclo menstrual) se almacenan exclusivamente en tu dispositivo, no se envían a la telemetría ni a terceros, y pueden ser borrados por ti en cualquier momento.</p>"
           ]
         },
@@ -536,7 +512,7 @@
         {
           "title": "Telemetría y reportes de error",
           "paragraphs": [
-            "<p>Por defecto, la telemetría de uso y los reportes de fallos están activos para ayudarnos a entender problemas y mejorar el producto. Puedes desactivarlos en cualquier momento en Ajustes › Privacidad — desde ese momento, no se enviará ningún nuevo evento o reporte.</p>",
+            "<p>La telemetría de uso y los reportes de fallos permanecen apagados hasta que los autorices. La app lo pregunta una sola vez, durante el onboarding, y respeta tu respuesta — puedes cambiarla cuando quieras en Ajustes › Privacidad, y al desactivarla no se envía ningún nuevo evento o reporte.</p>",
             "<p>Los eventos enviados se limitan a una lista predefinida y nunca incluyen dosis, nombre de medicamento, notas personales, datos del ciclo menstrual ni otra información sensible de salud.</p>"
           ]
         },
@@ -835,5 +811,12 @@
         }
       ]
     }
+  },
+  "notFound": {
+    "metaTitle": "Página no encontrada — Bymax Bio",
+    "eyebrow": "Error 404",
+    "title": "Esta página no existe.",
+    "body": "La dirección puede haber cambiado, o el enlace que te trajo aquí está desactualizado.",
+    "cta": "Volver al inicio"
   }
 }

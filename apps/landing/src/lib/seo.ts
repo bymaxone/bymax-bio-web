@@ -59,6 +59,58 @@ export const localeUrl = (locale: Locale): string =>
   locale === routing.defaultLocale ? SITE_URL : `${SITE_URL}/${locale}`
 
 /**
+ * The Bymax Bio social profiles, mirroring the ones the mobile app opens from
+ * Settings › About. Declared once here because three consumers need them: the
+ * footer's follow row, the `Organization` JSON-LD `sameAs` array, and any future
+ * share metadata. Adding a network means adding it here and to `footer.social`.
+ */
+export const SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/bymax.bio/',
+  tiktok: 'https://www.tiktok.com/@bymax.bio',
+  x: 'https://x.com/bymaxbio'
+} as const
+
+/** A social network key, derived from {@link SOCIAL_LINKS}. */
+export type SocialNetwork = keyof typeof SOCIAL_LINKS
+
+/**
+ * Route segments of the three legal pages, in footer order. The sitemap and the
+ * per-page `generateMetadata` both derive their URLs from this list, so a new
+ * legal page is indexed and gets hreflang by adding one entry.
+ */
+export const LEGAL_SLUGS = ['privacidade', 'termos', 'aviso-medico'] as const
+
+/** One legal page's route segment. */
+export type LegalSlug = (typeof LEGAL_SLUGS)[number]
+
+/**
+ * Builds the absolute URL of a legal page in a given locale, honoring the
+ * `as-needed` prefix (pt-BR unprefixed, the others under `/en` and `/es`).
+ *
+ * @param locale - the locale the page is rendered in.
+ * @param slug - the legal page's route segment.
+ * @returns the absolute URL for that page in that locale.
+ */
+export const legalUrl = (locale: Locale, slug: LegalSlug): string => `${localeUrl(locale)}/${slug}`
+
+/**
+ * Builds the `alternates` metadata block for a legal page: its own canonical
+ * URL plus the hreflang map covering every locale. Without this the legal pages
+ * ship with neither a canonical nor hreflang, which lets search engines treat
+ * the three translations as duplicates of one another.
+ *
+ * @param locale - the locale the page is rendered in.
+ * @param slug - the legal page's route segment.
+ * @returns the `alternates` sub-object for `generateMetadata`.
+ */
+export const buildLegalAlternates = (locale: Locale, slug: LegalSlug) => ({
+  canonical: legalUrl(locale, slug),
+  languages: Object.fromEntries(
+    routing.locales.map(loc => [loc, legalUrl(loc as Locale, slug)])
+  ) as Record<string, string>
+})
+
+/**
  * Builds the typed OpenGraph metadata block for a given locale.
  * Extracted here so `generateMetadata` stays under 50 lines.
  *
@@ -134,7 +186,7 @@ export const LOCALE_META: Record<
   'pt-BR': {
     title: 'Bymax Bio — Seu protocolo, em tempo real',
     description:
-      'Tracker de peptídeos, hormônios e injetáveis. Local-first, privacidade radical, pronto pra consulta médica. Disponível na App Store e Google Play.',
+      'Tracker de peptídeos, hormônios e injetáveis. Local-first, privacidade radical, pronto pra consulta médica. Em breve na App Store e no Google Play.',
     keywords: [
       // GLP-1 generic terms
       'semaglutida',
@@ -172,7 +224,7 @@ export const LOCALE_META: Record<
   en: {
     title: 'Bymax Bio — Your protocol, in real time',
     description:
-      'Tracker for peptides, hormones and injectables. Local-first, radical privacy, ready for your medical appointment. Available on the App Store and Google Play.',
+      'Tracker for peptides, hormones and injectables. Local-first, radical privacy, ready for your medical appointment. Coming soon to the App Store and Google Play.',
     keywords: [
       // GLP-1 generic terms
       'semaglutide',
@@ -210,7 +262,7 @@ export const LOCALE_META: Record<
   es: {
     title: 'Bymax Bio — Tu protocolo, en tiempo real',
     description:
-      'Tracker de péptidos, hormonas e inyectables. Local-first, privacidad radical, listo para tu consulta médica. Disponible en App Store y Google Play.',
+      'Tracker de péptidos, hormonas e inyectables. Local-first, privacidad radical, listo para tu consulta médica. Próximamente en App Store y Google Play.',
     keywords: [
       // GLP-1 generic terms
       'semaglutida',
