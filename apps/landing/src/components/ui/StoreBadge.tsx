@@ -39,6 +39,42 @@ const BADGE_BASE =
   'inline-flex min-w-[152px] items-center gap-3 rounded-md border border-hairline bg-surface-2 px-4 py-2.5'
 
 /**
+ * The badge's inner lockup: the brand glyph beside the store's two-line caption
+ * ("Download on the" / "App Store"). Identical in both badge states, so it lives
+ * here rather than being built twice or threaded through as a prop.
+ *
+ * The glyph is `aria-hidden` — whichever wrapper renders this lockup carries the
+ * accessible name for the whole badge.
+ *
+ * @param props.store - which store lockup to render.
+ * @returns the glyph and caption pair.
+ */
+function StoreLockup({ store }: { store: Store }) {
+  const t = useTranslations('store')
+
+  return (
+    <>
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        className="size-5 shrink-0 text-ink-strong"
+      >
+        {STORE_GLYPHS[store]}
+      </svg>
+      <span className="flex flex-col gap-px">
+        <span className="font-body text-[10px] leading-[1.2] text-mute">
+          {t(`${store}.caption`)}
+        </span>
+        <span className="font-body text-sm font-semibold leading-[1.2] text-ink-strong">
+          {t(`${store}.name`)}
+        </span>
+      </span>
+    </>
+  )
+}
+
+/**
  * App-store download badge, in two states.
  *
  * With an `href` it is a link that lifts its border on hover. Without one — the
@@ -58,24 +94,6 @@ const BADGE_BASE =
  */
 export function StoreBadge({ store, href, className }: StoreBadgeProps) {
   const t = useTranslations('store')
-  const glyph = (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className="size-5 shrink-0 text-ink-strong"
-    >
-      {STORE_GLYPHS[store]}
-    </svg>
-  )
-  const lockup = (
-    <span className="flex flex-col gap-px">
-      <span className="font-body text-[10px] leading-[1.2] text-mute">{t(`${store}.caption`)}</span>
-      <span className="font-body text-sm font-semibold leading-[1.2] text-ink-strong">
-        {t(`${store}.name`)}
-      </span>
-    </span>
-  )
 
   if (href === undefined) {
     return (
@@ -84,8 +102,7 @@ export function StoreBadge({ store, href, className }: StoreBadgeProps) {
         aria-label={t(`${store}.labelSoon`)}
         className={cn(BADGE_BASE, 'cursor-default opacity-60', className)}
       >
-        {glyph}
-        {lockup}
+        <StoreLockup store={store} />
         <span
           aria-hidden="true"
           className="ml-auto rounded-pill border border-hairline px-2 py-0.5 font-mono text-[9px] uppercase tracking-[1px] text-mute"
@@ -106,8 +123,7 @@ export function StoreBadge({ store, href, className }: StoreBadgeProps) {
         className
       )}
     >
-      {glyph}
-      {lockup}
+      <StoreLockup store={store} />
     </a>
   )
 }
