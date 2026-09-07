@@ -1,0 +1,48 @@
+// Cloudflare Workers configuration for the Bymax Bio landing, consumed by
+// Wrangler and by the OpenNext adapter (`opennextjs-cloudflare build`).
+//
+// The Worker is the OpenNext server bundle; every prerendered page and public
+// file is served as a static asset through the ASSETS binding, so the Worker
+// itself only runs for the routing layer (locale negotiation, redirects) and
+// the one dynamic route, the localized 404.
+//
+// The `name` here must match the Worker's name in the Cloudflare dashboard —
+// Workers Builds refuses to deploy when they differ.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bymax-bio-web",
+  "main": ".open-next/worker.js",
+  // Pinned rather than "today": Wrangler validates this against the workerd
+  // build it ships, and a date newer than that build is rejected. Advance it
+  // together with the wrangler dependency.
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": [
+    // Required by OpenNext — the Next.js server and the bundled proxy run on
+    // Node.js APIs that workerd only provides behind this flag.
+    "nodejs_compat",
+    // Blocks fetch() to private/internal addresses from the Worker; the site
+    // makes no server-side requests, so this only removes an attack surface.
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // OpenNext calls the Worker by name for its internal routing hops.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "bymax-bio-web"
+    }
+  ],
+  // Backs next/image: the adapter turns /_next/image requests into Cloudflare
+  // Images transformations. The Free plan allows 5,000 unique transformations
+  // per month and does not bill beyond that — new variants simply fail — and a
+  // landing with a fixed set of images stays far under the ceiling.
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

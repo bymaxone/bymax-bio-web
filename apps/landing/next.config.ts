@@ -28,19 +28,21 @@ const SECURITY_HEADERS = [
  * Tailwind v4 is wired through PostCSS (`postcss.config.mjs`) and fonts through
  * `next/font`. `images.formats` opts the optimizer into AVIF (then WebP) so the
  * multi-megabyte source logo PNGs are served as kilobyte-scale responsive
- * images sized to their render box via `next/image`. `optimizeCss` enables
- * additional CSS dead-code elimination and minification beyond the default
- * PostCSS pipeline. `headers()` applies the baseline security headers above
- * to all responses, and `redirects()` keeps the legal URLs the mobile app has
- * compiled into installed builds pointing at the pages this site serves (see
- * `src/lib/redirects.ts`).
+ * images sized to their render box via `next/image`. `headers()` applies the
+ * baseline security headers above to all responses, and `redirects()` keeps
+ * the legal URLs the mobile app has compiled into installed builds pointing at
+ * the pages this site serves (see `src/lib/redirects.ts`).
+ *
+ * `experimental.optimizeCss` is deliberately absent. Under Turbopack the option
+ * emits nothing — the single stylesheet lands in `.next/static/chunks` either
+ * way — but it makes the OpenNext adapter copy a `.next/static/css` directory
+ * that Turbopack never creates, which fails the Cloudflare build outright
+ * (opennextjs-cloudflare#1372). Nothing is lost: the stylesheet is 55 KB and
+ * Tailwind already tree-shakes it.
  */
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp']
-  },
-  experimental: {
-    optimizeCss: true /* enables additional CSS dead-code elimination + minification passes */
   },
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }]

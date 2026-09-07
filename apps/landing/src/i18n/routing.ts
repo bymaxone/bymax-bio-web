@@ -11,7 +11,7 @@ import { DEFAULT_LOCALE, LOCALES } from './locales'
 /**
  * Single source of truth for the landing's locales and URL strategy: nothing
  * else may hard-code the array `['pt-BR', 'en', 'es']`. Every in-app consumer
- * that needs the locale set — the request config, the proxy middleware,
+ * that needs the locale set — the request config, the locale middleware,
  * `generateStaticParams`, and the language switcher — derives it from
  * `routing.locales` / `routing.defaultLocale`. (The standalone parity script,
  * which can't import this TS module, derives the same set from the message

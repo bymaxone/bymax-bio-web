@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:worker": "opennextjs-cloudflare build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "lint": "eslint .",
     "type-check": "tsc --noEmit",
     "check:i18n": "node scripts/check-i18n-parity.mjs",
@@ -21,6 +24,7 @@
     "tailwind-merge": "3.6.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.5",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "26.4.1",
     "@types/react": "19.2.18",
@@ -28,6 +32,7 @@
     "@vitest/coverage-v8": "4.1.10",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
-    "vitest": "4.1.10"
+    "vitest": "4.1.10",
+    "wrangler": "4.127.1"
   }
 }

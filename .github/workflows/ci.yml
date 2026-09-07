@@ -1,5 +1,6 @@
 # CI PR gate — mirrors the LOCAL universal gates 1:1 (type-check · lint · build · test via Turbo).
-# No deploy here (Vercel owns deploys, triggered by Git integration).
+# No deploy here (Cloudflare Workers Builds owns deploys, triggered by Git integration —
+# see README § Deploy).
 # Lib-only workflows (codeql / scorecard / release) are out of scope: this is an app,
 # not a published @bymax-one/* package.
 
