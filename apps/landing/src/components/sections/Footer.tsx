@@ -88,15 +88,88 @@ function SocialRow() {
 }
 
 /**
- * Site footer — a Server Component reproducing the preview's `.footer`. A
- * three-column grid (brand + product + legal) collapses to two columns below
- * 900px; the brand column carries the logo, wordmark, blurb, the two app-store
- * badges, and the follow row. Below the grid sit the medical disclaimer and the
- * bottom meta row. Column headings are mono uppercase.
+ * The footer's wide first column: logo and wordmark, the blurb, the two
+ * app-store badges, and the follow row.
  *
- * The store badges render without an `href` while the listings do not exist, so
- * they show as labelled "coming soon" graphics rather than links that go nowhere
- * (see {@link StoreBadge}).
+ * The badges render without an `href` while the store listings do not exist, so
+ * they show as labelled "coming soon" graphics rather than links that go
+ * nowhere (see {@link StoreBadge}).
+ *
+ * @returns the brand column.
+ */
+function BrandColumn() {
+  const t = useTranslations('footer')
+
+  return (
+    <div>
+      <div className="mb-3 flex items-center gap-2">
+        <Image
+          src="/assets/logo-helix-cut.png"
+          alt={t('logoAlt')}
+          width={34}
+          height={34}
+          loading="lazy"
+          className="rounded-md object-cover"
+        />
+        <span className="font-display text-[22px] text-primary">{t('brand')}</span>
+      </div>
+      <p className="max-w-[280px] font-body text-sm leading-normal text-body">{t('blurb')}</p>
+      <div className="mt-4 flex flex-col gap-2">
+        <StoreBadge store="apple" />
+        <StoreBadge store="google" />
+      </div>
+      <SocialRow />
+    </div>
+  )
+}
+
+/**
+ * One heading-plus-links footer column. Hrefs come from {@link LINK_HREFS},
+ * paired to the catalog by column and link index.
+ *
+ * A root-relative href is a real route (the legal pages) and renders as a Next
+ * `<Link>` for client-side navigation; a hash anchor stays a plain `<a>`.
+ *
+ * @param props.column - the column's heading and ordered link labels.
+ * @param props.columnIndex - its position, which selects the matching href row.
+ * @returns the footer column.
+ */
+function LinkColumn({ column, columnIndex }: { column: FooterColumnText; columnIndex: number }) {
+  const linkClassName = 'text-sm text-body transition-colors duration-150 hover:text-ink'
+
+  return (
+    <div>
+      <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
+        {column.heading}
+      </h3>
+      <ul className="flex flex-col gap-2">
+        {column.links.map((link, linkIndex) => {
+          const href = LINK_HREFS[columnIndex]?.[linkIndex] ?? '#'
+
+          return (
+            <li key={link.label}>
+              {href.startsWith('/') ? (
+                <Link href={href} className={linkClassName}>
+                  {link.label}
+                </Link>
+              ) : (
+                <a href={href} className={linkClassName}>
+                  {link.label}
+                </a>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
+/**
+ * Site footer — a Server Component reproducing the preview's `.footer`. A
+ * three-column grid ({@link BrandColumn} + product + legal) collapses to two
+ * columns below 900px. Below the grid sit the medical disclaimer and the bottom
+ * meta row. Column headings are mono uppercase.
  *
  * @returns the site footer.
  */
@@ -108,54 +181,10 @@ export function Footer() {
     <footer className="border-t border-hairline pt-16 pb-8">
       <Container>
         <div className="grid grid-cols-[2fr_1fr_1fr] gap-8 max-[900px]:grid-cols-2 max-[900px]:gap-6">
-          <div>
-            <div className="mb-3 flex items-center gap-2">
-              <Image
-                src="/assets/logo-helix-cut.png"
-                alt={t('logoAlt')}
-                width={34}
-                height={34}
-                loading="lazy"
-                className="rounded-md object-cover"
-              />
-              <span className="font-display text-[22px] text-primary">{t('brand')}</span>
-            </div>
-            <p className="max-w-[280px] font-body text-sm leading-normal text-body">{t('blurb')}</p>
-            <div className="mt-4 flex flex-col gap-2">
-              <StoreBadge store="apple" />
-              <StoreBadge store="google" />
-            </div>
-            <SocialRow />
-          </div>
+          <BrandColumn />
 
           {columns.map((column, columnIndex) => (
-            <div key={column.heading}>
-              <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
-                {column.heading}
-              </h3>
-              <ul className="flex flex-col gap-2">
-                {column.links.map((link, linkIndex) => {
-                  const href = LINK_HREFS[columnIndex]?.[linkIndex] ?? '#'
-                  const className =
-                    'text-sm text-body transition-colors duration-150 hover:text-ink'
-                  // Root-relative hrefs are real routes (the legal pages) — use
-                  // Next `<Link>` for client-side nav; hash anchors stay `<a>`.
-                  return (
-                    <li key={link.label}>
-                      {href.startsWith('/') ? (
-                        <Link href={href} className={className}>
-                          {link.label}
-                        </Link>
-                      ) : (
-                        <a href={href} className={className}>
-                          {link.label}
-                        </a>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
+            <LinkColumn key={column.heading} column={column} columnIndex={columnIndex} />
           ))}
         </div>
 
