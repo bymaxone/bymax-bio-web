@@ -172,9 +172,9 @@ describe('organizationLd', () => {
     /*
      * Scenario: build the Organization node and read back `sameAs`.
      * Rule: `sameAs` is how Google ties these profiles to the organization, and the
-     *       set must match the profiles the mobile app opens from Settings › About —
-     *       a profile present in one place and missing in the other is the drift this
-     *       guards, since both now derive from SOCIAL_LINKS.
+     *       set must match the profiles the mobile app opens from Settings › About.
+     *       Both read `SOCIAL_LINKS`, so a profile present in one place and missing
+     *       in the other is the drift this guards.
      */
     const ld = organizationLd()
 
