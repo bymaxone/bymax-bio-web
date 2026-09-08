@@ -385,29 +385,30 @@
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
-/* The last line of defence: a token longer than its column breaks rather than
-   pushing the cell open. Reached only by a locale whose site label is one long
-   word in a narrow viewport. */
-.pdf-table th,
+/* The last line of defence, on data cells only: a token longer than its column
+   breaks rather than pushing the cell open. Reached only by a locale whose site
+   label is one long word in a narrow viewport. Headers are excluded — a column
+   heading broken mid-word ("Not / a") reads as damage, and the widths below are
+   set so every heading fits on its own. */
 .pdf-table td {
   overflow-wrap: anywhere;
 }
 /* Column proportions, per table. Fixed layout takes them from the first row, and
    scales them to fill the width when a column is hidden below 620px. */
 .pdf-table--applications th:nth-child(1) {
-  width: 30%;
+  width: 28%;
 }
 .pdf-table--applications th:nth-child(2) {
-  width: 26%;
+  width: 24%;
 }
 .pdf-table--applications th:nth-child(3) {
-  width: 14%;
+  width: 13%;
 }
 .pdf-table--applications th:nth-child(4) {
-  width: 22%;
+  width: 23%;
 }
 .pdf-table--applications th:nth-child(5) {
-  width: 8%;
+  width: 12%;
 }
 .pdf-table--weight th:nth-child(1) {
   width: 46%;
