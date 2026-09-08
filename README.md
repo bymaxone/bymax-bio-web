@@ -1,89 +1,261 @@
-# Bymax Bio — Web
+<p align="center">
+  <img src="https://img.shields.io/badge/Bymax-Bio%20Web-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Bymax Bio Web" />
+</p>
 
-Marketing landing page for **Bymax Bio**, a privacy-first tracker for injectable protocols
-(GLP-1, peptides, TRT, vitamins).
+<h1 align="center">bymax-bio-web</h1>
 
-## Stack
+<p align="center">
+  <strong>Marketing site for Bymax Bio</strong><br />
+  <sub>Next.js 16 · Three Locales · Cloudflare Workers · Zero Animation Libraries</sub>
+</p>
 
-Next.js 16 · React 19 · TypeScript 5.9 (strict) · Tailwind v4 · next-intl ·
-pnpm workspaces + Turborepo. Native CSS only — no animation libraries.
+<p align="center">
+  <a href="https://github.com/bymaxone/bymax-bio-web/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bymaxone/bymax-bio-web/ci.yml?branch=main&style=flat-square&colorA=000000&label=CI" alt="CI status" /></a>
+  <a href="https://bymax.bio"><img src="https://img.shields.io/badge/deploy-Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" /></a>
+  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript strict" /></a>
+  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind v4" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 24" /></a>
+  <a href="#-license"><img src="https://img.shields.io/badge/license-proprietary-000000?style=flat-square" alt="proprietary" /></a>
+</p>
 
-## Prerequisites
+<p align="center">
+  <a href="https://bymax.bio">Live site</a> ·
+  <a href="https://github.com/bymaxone/bymax-bio-web">GitHub</a> ·
+  <a href="https://github.com/bymaxone/bymax-bio-web/issues">Issues</a> ·
+  <a href="#-quick-start">Quick Start</a> ·
+  <a href="#-deploy-cloudflare-workers">Deploy</a>
+</p>
 
-- Node 24 LTS (`.nvmrc` → `24`)
-- pnpm 10.x (pinned via `packageManager`)
+---
 
-## Getting started
+## ✨ Overview
 
-```sh
+**Bymax Bio** is a local-first tracker for injectable protocols — GLP-1, peptides, TRT and
+vitamins. Every record lives on the user's own device: no account, no sign-up, no server copy.
+
+This repository is the **marketing site** for that app: a statically prerendered landing page
+in three languages, plus the legal pages the stores require, served from Cloudflare's edge.
+
+### Why it is built this way
+
+- **📸 The screenshots are the product.** Every phone on the page is a real capture from the
+  mobile app, per locale, so an `es` visitor never reads a Portuguese screen. The page makes no
+  claim the app does not honour — that fidelity contract is the reason most decisions here look
+  the way they do.
+- **🌍 Three catalogs, one truth.** Every user-facing string lives in
+  `messages/{pt-BR,en,es}.json`, and a parity gate fails the build when the three drift apart.
+  Nothing is hardcoded in a component, units included.
+- **⚡ Static by default, Worker only where it must be.** Every page is prerendered and every
+  asset is static. The Worker runs the locale middleware, the legal-slug redirects and the
+  localized 404 — nothing else — which is what keeps the site inside the Cloudflare Free plan.
+- **🎨 Native CSS only.** No animation library, no component library. Reveals are
+  `IntersectionObserver`, the marquee and the float are keyframes, and reduced motion neutralises
+  both through one global rule.
+- **🚫 No honest-looking dead ends.** Store badges render as labelled "coming soon" graphics
+  rather than links to `#`, and every download call to action lands on the one block that holds
+  them.
+
+---
+
+## 🔥 What's in the box
+
+### 🧬 The page
+
+- ✅ **Hero with a live device stage** — three CSS-drawn iPhone frames, the front one showing the
+  greeting that matches the visitor's clock
+- ✅ **Protocol marquee** — the medications the app's catalog actually ships, scrolling on a pure
+  CSS keyframe that pauses on hover
+- ✅ **Pharmacokinetic explainer** — a scroll-pinned illustration of estimated activity over time
+- ✅ **Adherence heatmap** — a 90-cell grid whose fill count, counter and percentage are one
+  ratio drawn three ways
+- ✅ **Doctor-ready report mock** — an excerpt of the PDF the app really exports, in the app's own
+  print palette
+- ✅ **App tour carousel** — an accessible `tablist` of cross-fading screenshots, arrow-key
+  navigable
+- ✅ **Privacy and onboarding gallery** — the seven real first-run screens, per locale
+- ✅ **Comparison, pricing, FAQ** and a sticky mobile CTA
+
+### 🌐 Internationalisation
+
+- ✅ **Three locales** — `pt-BR` (default, unprefixed), `en`, `es`, routed as `/[locale]`
+- ✅ **Cookie-free negotiation** in the Edge middleware
+- ✅ **Localized legal slugs** with redirects from the old paths
+- ✅ **Parity gate** — `check:i18n` fails when a key exists in one catalog and not the others
+- ✅ **Per-locale SEO** — title, description, keywords and hreflang alternates per language
+
+### ♿ Accessibility and SEO
+
+- ✅ **Skip link, landmark roles, `aria-current`** on the active legal page
+- ✅ **Keyboard-complete carousel** — arrows, `Home`/`End`, native button semantics
+- ✅ **`prefers-reduced-motion`** honoured globally, not per component
+- ✅ **Structured data** — `SoftwareApplication` and `FAQPage` JSON-LD
+- ✅ **`sitemap.xml` and `robots.txt`** generated from the locale list, so adding a language
+  needs no edit here
+
+### 🧩 Developer experience
+
+- ✅ **Strict TypeScript, zero suppressions** — no `any`, no `@ts-ignore`, no `eslint-disable`
+- ✅ **One command runs every gate**, and CI runs exactly that command
+- ✅ **Design-token pages** at `/dev/tokens` and `/dev/kitchen-sink` for visual review
+- ✅ **Conventional Commits** enforced by commitlint on every commit
+
+---
+
+## 🧱 Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack) with React 19
+- **Language:** TypeScript 6, `strict` everywhere, no suppressions
+- **Styling:** Tailwind CSS v4 with a token-first `@theme`; native CSS for motion
+- **i18n:** next-intl 4, three catalogs plus an Edge middleware for negotiation
+- **Testing:** Vitest, with coverage held at 100% over `apps/landing/src/lib`
+- **Monorepo:** pnpm workspaces + Turborepo
+- **Runtime:** Node 24 (`.nvmrc`), pnpm 10 (pinned via `packageManager`)
+- **Hosting:** Cloudflare Workers via `@opennextjs/cloudflare`, Free plan
+
+---
+
+## 🚀 Quick Start
+
+### 1. Prerequisites
+
+- **Node 24** — `.nvmrc` pins it; `fnm use` or `nvm use` picks it up
+- **pnpm 10** — pinned by `packageManager`; `corepack enable` is enough
+
+### 2. Install and run
+
+```bash
+git clone https://github.com/bymaxone/bymax-bio-web.git
+cd bymax-bio-web
+
 pnpm install
-pnpm dev          # turbo run dev across apps
-pnpm build        # turbo run build
-pnpm lint         # turbo run lint
-pnpm type-check   # turbo run type-check
-pnpm format       # prettier --write across the repo
-pnpm format:check # prettier --check across the repo
-pnpm clean        # turbo run clean + remove node_modules/.turbo
+pnpm dev          # turbo run dev — http://localhost:3000
 ```
 
-## Workspace layout
+### 3. Root scripts
 
-- `apps/*` — applications (the landing app lives in `apps/landing`)
-- `packages/*` — shared packages (none yet — components are landing-scoped as they serve only this app)
-- `docs/` — plans (`docs/plans/`), task specs (`docs/tasks/`), design inputs (`docs/landing/`)
+| Script              | What it does                                           |
+| ------------------- | ------------------------------------------------------ |
+| `pnpm dev`          | `turbo run dev` across apps                            |
+| `pnpm build`        | `turbo run build`                                      |
+| `pnpm lint`         | `turbo run lint`                                       |
+| `pnpm lint:fix`     | the same, with `--fix`                                 |
+| `pnpm type-check`   | `turbo run type-check`                                 |
+| `pnpm format`       | Prettier across the repo                               |
+| `pnpm format:check` | Prettier in check mode                                 |
+| `pnpm clean`        | `turbo run clean` + remove `node_modules` and `.turbo` |
 
-## Tooling
+### 4. App scripts (`apps/landing`)
 
-Quality gates are wired at the repo root and inherited by every package: strict TypeScript
-(`tsconfig.base.json`), a strict ESLint flat config (`eslint.config.mjs`, zero suppressions),
-Prettier (`.prettierrc`), and Git hooks (Husky + commitlint + lint-staged) that enforce
-Conventional Commits and lint/format staged files on every commit.
+| Script               | What it does                                                 |
+| -------------------- | ------------------------------------------------------------ |
+| `pnpm test`          | Vitest, single run                                           |
+| `pnpm test:coverage` | Vitest with the 100% threshold over `src/lib`                |
+| `pnpm check:i18n`    | fails when the three catalogs disagree on keys               |
+| `pnpm preview`       | OpenNext build → cache populate → `wrangler dev` (`workerd`) |
+| `pnpm build:worker`  | OpenNext build only                                          |
+| `pnpm deploy`        | OpenNext build + deploy                                      |
 
-Run the full gate suite before pushing:
+---
 
-```sh
+## 🗂️ Workspace Layout
+
+```
+bymax-bio-web/
+├── apps/
+│   └── landing/                  the site
+│       ├── messages/             pt-BR · en · es catalogs (the only source of copy)
+│       ├── public/assets/
+│       │   ├── screens/<locale>/     app screenshots, one set per language
+│       │   └── onboarding/<locale>/  the seven first-run screens
+│       ├── scripts/              the i18n parity gate
+│       └── src/
+│           ├── app/[locale]/     routes — landing, legal pages, dev token pages
+│           ├── components/
+│           │   ├── sections/     one file per page section
+│           │   └── ui/           primitives (device frame, buttons, cards)
+│           ├── i18n/             locale list, routing, negotiation
+│           └── lib/              pure helpers + their tests (coverage gate: 100%)
+├── packages/                     shared packages — none yet, by design
+├── docs/                         plans, task specs, and design inputs (docs/landing/, in Portuguese)
+└── .github/workflows/            CI
+```
+
+> [!NOTE]
+> `packages/` is empty on purpose. Components stay landing-scoped while they serve only this
+> app; a package appears when a second consumer does, not before.
+
+---
+
+## 🧪 Testing & Quality
+
+The gates are strict because the failure mode here is a page that claims something the app does
+not do — and no type checker catches that. What the gates _can_ catch, they catch completely.
+
+- ✅ **Type check** — `tsc --noEmit`, strict, zero suppressions tolerated
+- ✅ **Lint** — ESLint flat config with `import`, `jsx-a11y`, `react-hooks` and
+  `better-tailwindcss`
+- ✅ **Tests** — Vitest over the pure helpers, coverage held at **100%** on `src/lib`
+- ✅ **i18n parity** — the three catalogs must agree, key for key
+- ✅ **Build** — a real production build, including every prerendered page
+
+Run all of it exactly the way CI does:
+
+```bash
 pnpm turbo run type-check lint build test check:i18n
 ```
 
-## CI (PR gate)
+Coverage, which CI does not gate on but the standard expects:
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. It mirrors
-the local gates exactly: **`pnpm turbo run type-check lint build test check:i18n`** — the
-same commands you run locally, with pnpm-store and Turbo task caching so reruns on
-unchanged code are fast. Supply-chain safety is covered by Socket Security, which runs
-as a separate status check on every PR.
+```bash
+pnpm --filter @bymax/landing test:coverage
+```
 
-The CI job is a **required status check** on `main` (Settings → Branches → branch protection
-rules, or repo Rulesets). A PR cannot be merged while the check is red.
+> [!IMPORTANT]
+> Gates are necessary, not sufficient. Before any push, run `/bymax-quality:code-review` and
+> resolve every finding — the gates do not check JSDoc on exports, comment language, reinvented
+> wheels, or whether a comment narrates history instead of stating a constraint.
 
-`.github/dependabot.yml` opens weekly PRs to keep the pnpm dependency tree and the pinned
-GitHub Actions versions current. Each Dependabot PR goes through the same CI gate; no
-auto-merge — a human reviews every update.
+---
 
-## Deploy (Cloudflare Workers)
+## 🔄 CI
+
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`, and it mirrors
+the local gate exactly — **`pnpm turbo run type-check lint build test check:i18n`** — with
+pnpm-store and Turbo caching so unchanged code reruns fast. **Socket Security** runs as a
+separate status check for supply-chain review.
+
+The CI job is a **required status check** on `main`, so a red PR cannot merge.
+`.github/dependabot.yml` opens weekly PRs for the pnpm tree and the pinned GitHub Actions; each
+goes through the same gate, and no update auto-merges — a human reviews every one.
+
+---
+
+## 🚢 Deploy (Cloudflare Workers)
 
 The site runs on **Cloudflare Workers** through the OpenNext adapter
 (`@opennextjs/cloudflare`), on the **Free plan**. Every prerendered page and every file under
 `public/` is served as a static asset; the Worker itself only runs the locale middleware, the
-legal-slug redirects and the localized 404. Adapter config lives in `apps/landing/`:
-`wrangler.jsonc` (Worker name, bindings, compatibility flags) and `open-next.config.ts`
-(read-only static-assets cache — no R2, KV or Durable Objects).
+legal-slug redirects and the localized 404. Config lives in `apps/landing/`: `wrangler.jsonc`
+(Worker name, bindings, compatibility flags) and `open-next.config.ts` (read-only static-assets
+cache — no R2, KV or Durable Objects).
 
 ### Local preview on the real runtime
 
-```sh
+```bash
 cd apps/landing
 pnpm preview      # opennextjs-cloudflare build → populate cache → wrangler dev (workerd)
 ```
 
-`wrangler dev` alone skips the cache population step and every page then logs a
-`StaticAssetsIncrementalCache` error; use `pnpm preview`, or run
-`opennextjs-cloudflare populateCache local` after a build.
+> [!WARNING]
+> A bare `wrangler dev` skips the cache-population step, and every page then logs a
+> `StaticAssetsIncrementalCache` error. Use `pnpm preview`, or run
+> `opennextjs-cloudflare populateCache local` after a build.
 
 ### Workers Builds (Git integration)
 
-Deploys mirror the former Vercel flow: connect the GitHub repo in **Workers & Pages → Create →
-Import a repository**, then set:
+Connect the repository in **Workers & Pages → Create → Import a repository**, then set:
 
 | Setting                         | Value                                    |
 | ------------------------------- | ---------------------------------------- |
@@ -93,46 +265,81 @@ Import a repository**, then set:
 | Deploy command (other branches) | `pnpm exec opennextjs-cloudflare upload` |
 | Build variable `NODE_VERSION`   | `24` (matches `.nvmrc`)                  |
 
-`deploy` and `upload` both populate the static-assets cache before handing off to Wrangler;
-a bare `wrangler deploy` / `wrangler versions upload` would ship the Worker without it. The
-Worker's name in the dashboard must equal `name` in `wrangler.jsonc` (`bymax-bio-web`) or
-builds fail. Pull-request branches produce preview versions; `main` promotes to production.
+`deploy` and `upload` both populate the static-assets cache before handing off to Wrangler; a
+bare `wrangler deploy` would ship the Worker without it. The Worker's name in the dashboard must
+equal `name` in `wrangler.jsonc` (`bymax-bio-web`) or builds fail. Pull-request branches produce
+preview versions; `main` promotes to production.
 
-Production is bound to `bymax.bio` by the `routes` entry in `wrangler.jsonc`, so a deploy
-attaches the domain on its own. `workers_dev` is off, which keeps a second crawlable copy
-of the site from appearing on a workers.dev hostname. Preview URLs default to whatever
-`workers_dev` is, so `preview_urls` is set back to `true` explicitly — and because preview
-URLs are only ever served on workers.dev, the account needs its **workers.dev subdomain
-created** (open Workers & Pages in the dashboard once) before a PR preview will resolve.
+Production is bound to **`bymax.bio`** by the `routes` entry in `wrangler.jsonc`, so a deploy
+attaches the domain on its own. `workers_dev` is off, which keeps a second crawlable copy of the
+site off a workers.dev hostname. Preview URLs default to whatever `workers_dev` is, so
+`preview_urls` is set back to `true` explicitly — and because preview URLs are only ever served
+on workers.dev, the account needs its **workers.dev subdomain created** (open Workers & Pages
+once) before a PR preview resolves.
 
 ### Custom domain
 
-`bymax.bio` must be a zone on the Cloudflare account before it can be attached — a Custom
-Domain cannot be created on a zone the account does not own. Once the zone is active, add it
-under **Settings → Domains & Routes** or as a `routes` entry with `custom_domain: true` in
-`wrangler.jsonc`.
+`bymax.bio` must be an active zone on the Cloudflare account before it can be attached — a
+Custom Domain cannot be created on a zone the account does not own. Once it is, add it under
+**Settings → Domains & Routes**, or as a `routes` entry with `custom_domain: true`.
 
 ### Images
 
 `next/image` is backed by the `IMAGES` binding (Cloudflare Images transformations). The Free
-plan includes 5,000 unique transformations per month and does not bill past that — new
-variants fail instead. A landing with a fixed set of images stays well under the ceiling. The
-local preview does **not** transform: `wrangler dev` serves the original file, so sizes and
-formats are only verifiable on a deployed version.
+plan includes 5,000 unique transformations per month and does not bill past that — new variants
+fail instead. A landing with a fixed set of images stays well under the ceiling. The local
+preview does **not** transform: `wrangler dev` serves the original file, so sizes and formats
+are only verifiable on a deployed version.
 
 ### Limits that matter (Free plan)
 
 100,000 requests/day · 10 ms CPU per request · 64 MiB Worker (uncompressed) · 20,000 static
-files of 25 MiB each. The current bundle uploads at ~6.3 MiB (1.4 MiB gzip) with ~85 assets.
+files of 25 MiB each. The current build uploads at **6,464 KiB (1,380 KiB gzip)** across **91
+static files** — measured with `wrangler deploy --dry-run`, so re-measure rather than trust
+this line after a change that adds assets.
 
-## Environment variables
+---
+
+## 🔑 Environment Variables
 
 Runtime and build variables are set in **Workers & Pages → the Worker → Settings** (build
-variables under _Builds_, runtime ones under _Variables and Secrets_) — never committed,
-never written into `wrangler.jsonc`. `apps/landing/.dev.vars` holds only `NEXTJS_ENV`, which
-tells the local preview which `.env` file to load; it carries no secret.
+variables under _Builds_, runtime ones under _Variables and Secrets_) — never committed, never
+written into `wrangler.jsonc`. `apps/landing/.dev.vars` holds only `NEXTJS_ENV`, which tells the
+local preview which `.env` file to load; it carries no secret.
 
 | Variable               | Scope               | Notes                                                                    |
 | ---------------------- | ------------------- | ------------------------------------------------------------------------ |
 | `NEXT_PUBLIC_SITE_URL` | Build (prod + prev) | Canonical URL used by SEO metadata; public by design — no sensitive data |
 | `NODE_VERSION`         | Build               | `24`, so Workers Builds matches `.nvmrc`                                 |
+
+---
+
+## 🤝 Contributing
+
+- **Read the spec first** — `apps/landing/CLAUDE.md` for the short rules, `AGENTS.md` for the
+  full convention set. Both are enforced in review, not just documented.
+- **Pass the gate** — `pnpm turbo run type-check lint build test check:i18n`, then
+  `/bymax-quality:code-review` with every finding resolved, before any push.
+- **Conventional Commits**, in English, with a real body. Commitlint rejects the rest.
+  Everything published to the repository is English; the design inputs under `docs/landing/`
+  are the one deliberate exception.
+
+---
+
+## 🔒 Security Policy
+
+If you find a security issue, please **do not** open a public issue. Email
+**support@bymax.one** with the details and we will respond promptly.
+
+---
+
+## 📄 License
+
+**Proprietary.** © Bymax One. All rights reserved. This repository is private and is not
+licensed for redistribution or reuse.
+
+---
+
+<p align="center">
+  <sub>Built with ❤️ by <a href="https://github.com/bymaxone">Bymax One</a></sub>
+</p>
