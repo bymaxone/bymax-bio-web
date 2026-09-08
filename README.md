@@ -45,8 +45,9 @@ in three languages, plus the legal pages the stores require, served from Cloudfl
   claim the app does not honour — that fidelity contract is the reason most decisions here look
   the way they do.
 - **🌍 Three catalogs, one truth.** Every user-facing string lives in
-  `messages/{pt-BR,en,es}.json`, and a parity gate fails the build when the three drift apart.
-  Nothing is hardcoded in a component, units included.
+  `messages/{pt-BR,en,es}.json`, and `check:i18n` fails CI when the three drift apart. It is
+  its own task, not part of `build` — a bare `pnpm build` will not catch a missing key, so run
+  the full gate. Nothing is hardcoded in a component, units included.
 - **⚡ Static by default, Worker only where it must be.** Every page is prerendered and every
   asset is static. The Worker runs the locale middleware, the legal-slug redirects and the
   localized 404 — nothing else — which is what keeps the site inside the Cloudflare Free plan.
@@ -176,7 +177,7 @@ bymax-bio-web/
 │           │   ├── sections/     one file per page section
 │           │   └── ui/           primitives (device frame, buttons, cards)
 │           ├── i18n/             locale list, routing, negotiation
-│           └── lib/              pure helpers + their tests (coverage gate: 100%)
+│           └── lib/              pure helpers + their tests (100% under test:coverage)
 ├── packages/                     shared packages — none yet, by design
 ├── docs/                         plans, task specs, and design inputs (docs/landing/, in Portuguese)
 └── .github/workflows/            CI
