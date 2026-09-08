@@ -19,8 +19,11 @@ packages:
 # like any other dependency change.
 overrides:
   # GHSA-5p4m-2wfm-xmqj (CVSS 7.5) — quadratic CPU while resolving !!omap.
+  # CVE-2026-84375 (4.x only) — `maxTotalMergeKeys` counts merged keys, so empty
+  # merge sources pass the cap while still costing CPU. Only the 4.x line is
+  # affected; the 3.x pin above stays where the first advisory put it.
   'js-yaml@3': '^3.15.1'
-  'js-yaml@4': '^4.3.1'
+  'js-yaml@4': '^4.3.2'
   # Path traversal in previous-source-map auto-loading (sourceMappingURL) reads
   # arbitrary .map files when `from` is unset, plus the incomplete-fix follow-up
   # of GHSA-6g55-p6wh-862q. Reached through next's own PostCSS pipeline.
@@ -36,3 +39,8 @@ overrides:
   # Unbounded memory growth (no cache eviction) across distinct query results,
   # leading to eventual OOM. Reached through the build's browser-target lookup.
   browserslist: 4.28.7
+  # GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545 in the bundled libheif: a heap
+  # buffer overflow and an out-of-bounds read when decoding crafted HEIF input.
+  # Reached through miniflare, which wrangler pulls for the local Workers
+  # runtime; next's own copy already resolves to the patched release.
+  sharp: 0.35.4
