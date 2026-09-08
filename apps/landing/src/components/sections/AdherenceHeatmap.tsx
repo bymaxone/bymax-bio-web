@@ -24,10 +24,11 @@ const LEGEND_SWATCHES = ['bg-surface-2', 'bg-lime-a20', 'bg-lime-a42', 'bg-lime-
  * @returns the adherence heatmap section.
  */
 export function AdherenceHeatmap() {
-  // Both figures come from the same seeded protocol the carousel's Progress
-  // screenshot shows, read at the 90-day window: 79% average adherence, and 72
-  // of those 91 days logged (79% of 91). The hero's HUD chip quotes the 180-day
-  // figure from the same data. Recapture the screens and these move with them.
+  // One ratio drawn three ways, over the 90-day window the labels name: 72 of
+  // the grid's 90 cells are filled, the counter reads those 72 days, and 80% is
+  // that same fraction. It is also the app's own Daily adherence figure in the
+  // Progress screenshot this section illustrates. The hero's HUD chip quotes the
+  // app's 180-day reading. Recapture the screens and all of these move together.
   const t = useTranslations('heatmap')
 
   return (
@@ -68,7 +69,7 @@ export function AdherenceHeatmap() {
 
           <div className="flex flex-col gap-6">
             <div className="border-l-2 border-hairline pl-4">
-              <MetricCounter value={79} suffix="%" />
+              <MetricCounter value={80} suffix="%" />
               <span className="mt-1 block font-body text-[12px] font-medium leading-[1.4] text-mute">
                 {t('metricAdherenceLabel')}
               </span>
