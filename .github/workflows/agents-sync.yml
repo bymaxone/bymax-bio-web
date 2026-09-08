@@ -1,0 +1,40 @@
+# Keeps the shared half of apps/landing/AGENTS.md in step with the canonical copy
+# in bymaxone/.github. The rules that must not vary between Bymax repositories are
+# edited there; everything this repository writes for itself lives outside the
+# markers and is never touched.
+#
+# Codex reads AGENTS.md from the file tree of the repository under review, so a
+# shared rule has to exist as a real file here rather than be referenced. That is
+# why this is a sync and not a `uses:` — the reusable CI propagates by reference,
+# this one has to propagate by commit.
+name: agents-sync
+
+on:
+  schedule:
+    # Weekly, off the hour and on a different day from the OSV scan so the two
+    # scheduled runs do not cluster.
+    - cron: '17 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    # Referenced by the moving alias rather than pinned, which is the convention
+    # for first-party reusables and the rule the shared block itself states.
+    uses: bymaxone/.github/.github/workflows/agents-sync.yml@v1
+    permissions:
+      contents: write
+      pull-requests: write
+    with:
+      # The spec lives with the app, not at the monorepo root: it is the one
+      # directory Codex is asked about, and the Next.js dev server maintains its
+      # own block at the top of that same file.
+      agents-path: apps/landing/AGENTS.md
+    secrets:
+      # Organisation secrets with `visibility: all`; a GitHub App rather than a
+      # long-lived token, so a pull request opened by the sync can start CI and
+      # satisfy the required checks. Named rather than `inherit` on purpose.
+      app-id: ${{ secrets.AGENTS_SYNC_APP_ID }}
+      app-private-key: ${{ secrets.AGENTS_SYNC_PRIVATE_KEY }}

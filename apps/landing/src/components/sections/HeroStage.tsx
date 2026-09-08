@@ -3,8 +3,11 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
 import { GlassHud } from '@/components/ui/GlassHud'
+import { HomePhoneFrame } from '@/components/ui/HomePhoneFrame'
 import { PhoneFrame } from '@/components/ui/PhoneFrame'
 import { Reveal } from '@/components/ui/Reveal'
+import { useAppLocale } from '@/i18n/useAppLocale'
+import { APP_SCREEN_SIZE, screenAsset } from '@/lib/screens'
 
 /**
  * Hero stage — the right side of the hero grid, a Server Component reproducing
@@ -24,6 +27,7 @@ import { Reveal } from '@/components/ui/Reveal'
  */
 export function HeroStage() {
   const t = useTranslations('hero')
+  const locale = useAppLocale()
 
   return (
     <div className="relative z-1 flex h-[600px] items-center justify-center max-[1024px]:h-[560px] max-[560px]:h-[470px]">
@@ -43,27 +47,28 @@ export function HeroStage() {
       </div>
 
       <PhoneFrame
-        src="/assets/screen-progress.png"
+        src={screenAsset(locale, 'progress')}
         alt={t('phoneProgressAlt')}
-        width={460}
-        height={940}
+        width={APP_SCREEN_SIZE.width}
+        height={APP_SCREEN_SIZE.height}
         sizes="(max-width: 560px) 160px, 210px"
         className="absolute left-[8%] z-1 w-[210px] translate-x-[-14%] rotate-[-9deg] opacity-[0.92] max-[560px]:left-[2%] max-[560px]:w-[160px]"
       />
       <PhoneFrame
-        src="/assets/screen-register.png"
+        src={screenAsset(locale, 'register')}
         alt={t('phoneRegisterAlt')}
-        width={460}
-        height={940}
+        width={APP_SCREEN_SIZE.width}
+        height={APP_SCREEN_SIZE.height}
         sizes="(max-width: 560px) 160px, 210px"
         className="absolute right-[8%] z-2 w-[210px] translate-x-[14%] rotate-[9deg] opacity-[0.96] max-[560px]:right-[2%] max-[560px]:w-[160px]"
       />
-      <PhoneFrame
-        src="/assets/screen-home.png"
+      {/* No `priority`: the preload would name the morning variant, and every
+          visitor after noon local time discards it and fetches a second image
+          for the largest element on the stage. The helix behind it keeps the
+          eager load. */}
+      <HomePhoneFrame
+        locale={locale}
         alt={t('phoneHomeAlt')}
-        width={460}
-        height={940}
-        priority
         glow
         sizes="(max-width: 560px) 200px, 252px"
         className="absolute z-3 w-[252px] max-[560px]:w-[200px]"

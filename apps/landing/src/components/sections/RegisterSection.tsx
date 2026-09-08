@@ -9,6 +9,8 @@ import { CheckIcon } from '@/components/ui/icons'
 import { PhoneFrame } from '@/components/ui/PhoneFrame'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
+import { useAppLocale } from '@/i18n/useAppLocale'
+import { APP_SCREEN_SIZE, screenAsset } from '@/lib/screens'
 
 /**
  * The four-tap dose-logging section — a Server Component reproducing the
@@ -22,6 +24,7 @@ import { Section } from '@/components/ui/Section'
  */
 export function RegisterSection() {
   const t = useTranslations('register')
+  const locale = useAppLocale()
 
   // The three friction-free registration bullets, in order; the first carries
   // inline `<span>` emphasis via `t.rich`. Built in the body (not module scope)
@@ -60,10 +63,10 @@ export function RegisterSection() {
 
         <Reveal delay="d1" className="relative flex h-[600px] items-center justify-center">
           <PhoneFrame
-            src="/assets/screen-register.png"
+            src={screenAsset(locale, 'register')}
             alt={t('phoneAlt')}
-            width={460}
-            height={940}
+            width={APP_SCREEN_SIZE.width}
+            height={APP_SCREEN_SIZE.height}
             glow
             sizes="262px"
             className="relative w-[262px]"

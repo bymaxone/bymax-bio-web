@@ -286,88 +286,125 @@
    PDF-for-doctor mock — an INTENTIONAL NON-BRAND print palette. The mock is a
    light "printed paper" card on the dark canvas, so its paper / ink / grey / bar
    colors are document colors, deliberately outside the brand `@theme` tokens.
-   They are named here and scoped to `.pdf-mock` so they never leak into the rest
-   of the page (the single sanctioned hex exception for this section). Layout and
+   They are the app PDF's own print palette (`pdfTemplate.ts` in the mobile app),
+   named here and scoped to `.pdf-mock` so they never leak into the rest of the
+   page (the single sanctioned hex exception for this section). Layout and
    typography reference the brand spacing / font tokens; only the colors are local.
    ─────────────────────────────────────────────────────────────────── */
 .pdf-mock {
-  --pdf-paper: #fbfbf8;
-  --pdf-ink: #15140f;
-  --pdf-meta: #6a6a60;
-  --pdf-rule: #e3e2d8;
-  --pdf-label: #8a8a7e;
-  --pdf-bar: #cdd9bf;
-  --pdf-bar-hi: #6abf20;
+  --pdf-paper: #ffffff;
+  --pdf-ink: #141a0a;
+  --pdf-meta: #98a080;
+  --pdf-rule: #e4eadc;
+  --pdf-green-deep: #3f5c0d;
+  --pdf-green: #65a30d;
+  --pdf-lime: #a3ff3c;
+  --pdf-tint: #f7fceb;
+  --pdf-body: #434a2a;
 
   border-radius: var(--radius-md);
-  padding: 26px;
+  padding: 22px 24px 20px;
   font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.45;
   background: var(--pdf-paper);
   color: var(--pdf-ink);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
   transform: rotate(-1.5deg);
 }
-.pdf-head {
+.pdf-brand {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--pdf-ink);
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--pdf-green-deep);
+}
+.pdf-brand-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 22.5%;
+  object-fit: cover;
 }
 .pdf-title {
   font-family: var(--font-display);
-  font-size: 21px;
-  line-height: 1.1;
-  white-space: nowrap;
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--pdf-green-deep);
+  margin-bottom: 4px;
 }
 .pdf-meta {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  line-height: 1.5;
-  text-align: right;
+  font-size: 10px;
+  line-height: 1.6;
   color: var(--pdf-meta);
-}
-.pdf-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 7px 0;
-  font-size: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--pdf-rule);
 }
-.pdf-row .k {
-  white-space: nowrap;
-  color: var(--pdf-meta);
+.pdf-summary {
+  padding: 8px 12px;
+  border-left: 3px solid var(--pdf-lime);
+  border-radius: 4px;
+  background: var(--pdf-tint);
 }
-.pdf-row .v {
-  white-space: nowrap;
+.pdf-summary-title {
   font-weight: 600;
-  font-family: var(--font-mono);
+  color: var(--pdf-green-deep);
+  margin-bottom: 2px;
 }
-.pdf-section-label {
-  margin: 16px 0 8px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--pdf-label);
+.pdf-summary ul {
+  margin: 0;
+  padding-left: 14px;
+  list-style: disc;
 }
-.pdf-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 5px;
-  height: 60px;
-  margin-top: 6px;
+.pdf-h2 {
+  margin: 14px 0 4px;
+  padding-bottom: 3px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--pdf-green);
+  border-bottom: 1px solid var(--pdf-lime);
 }
-.pdf-bars span {
-  flex: 1;
-  border-radius: 2px 2px 0 0;
-  background: var(--pdf-bar);
+.pdf-avg {
+  margin: 4px 0;
+  font-weight: 500;
+  color: var(--pdf-body);
 }
-.pdf-bars span.hi {
-  background: var(--pdf-bar-hi);
+.pdf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.pdf-table th {
+  padding: 4px 6px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--pdf-green-deep);
+  background: var(--pdf-tint);
+  border-bottom: 1px solid var(--pdf-lime);
+}
+.pdf-table td {
+  padding: 4px 6px;
+  vertical-align: top;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--pdf-rule);
+}
+/* Narrow phones: the excerpt keeps its columns readable by dropping the
+   always-empty Note column and letting only the site cell wrap. */
+@media (max-width: 480px) {
+  .pdf-table {
+    font-size: 9px;
+  }
+  .pdf-table td:nth-child(4) {
+    white-space: normal;
+  }
+  .pdf-table th:last-child,
+  .pdf-table td:last-child {
+    display: none;
+  }
 }
 
 /* ───────────────────────────────────────────────────────────────────

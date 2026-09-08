@@ -6,7 +6,11 @@ import Image from 'next/image'
 
 import { useTranslations } from 'next-intl'
 
+import { PhoneChrome } from '@/components/ui/PhoneChrome'
+import { useDaypart } from '@/hooks/useDaypart'
+import { type Locale } from '@/i18n/locales'
 import { cn } from '@/lib/cn'
+import { APP_SCREEN_SIZE, screenAsset } from '@/lib/screens'
 import { nextTabIndex } from '@/lib/tablist'
 
 import { type CarouselSlide } from './carouselSlides'
@@ -28,12 +32,14 @@ type CarouselSlideCopy = {
 type CarouselClientProps = {
   /** The five slides to render (tabs + screenshots + caption panels). */
   slides: readonly CarouselSlide[]
+  /** The page's locale, which picks the language of every screenshot. */
+  locale: Locale
 }
 
 /**
  * Interactive island for the app-tour carousel. Owns the active-slide index and
  * renders the accessible tablist: a `role="tablist"` of `role="tab"` buttons, a
- * `.carousel-phone` of cross-fading `next/image` screenshots, and a
+ * `PhoneChrome` holding cross-fading `next/image` screenshots, and a
  * `.carousel-caption` of `role="tabpanel"` text panels. Selecting a tab (click,
  * `Enter`/`Space` via the native button, or arrow/Home/End keys) toggles the
  * active tab, image, and panel together — mirroring the preview's `select(i)`,
@@ -46,7 +52,8 @@ type CarouselClientProps = {
  * @param props.slides - the ordered slides to drive the tablist from.
  * @returns the carousel tablist + cross-fading stage.
  */
-export function CarouselClient({ slides }: CarouselClientProps) {
+export function CarouselClient({ slides, locale }: CarouselClientProps) {
+  const daypart = useDaypart()
   const t = useTranslations('carousel')
   const copy = t.raw('slides') as CarouselSlideCopy[]
   const [active, setActive] = useState(0)
@@ -102,23 +109,24 @@ export function CarouselClient({ slides }: CarouselClientProps) {
       </div>
 
       <div className="grid grid-cols-[280px_1fr] items-center gap-16 max-[768px]:grid-cols-1 max-[768px]:justify-items-center max-[768px]:gap-8">
-        <div className="relative aspect-460/940 w-[280px] overflow-hidden rounded-[32px] shadow-[0_30px_70px_rgba(0,0,0,0.7)]">
+        <PhoneChrome className="w-[280px]">
           {slides.map((slide, index) => (
             <Image
               key={slide.id}
-              src={slide.image}
+              src={screenAsset(locale, slide.screen, daypart)}
               alt={copy[index]?.alt ?? ''}
-              fill
-              sizes="280px"
+              width={APP_SCREEN_SIZE.width}
+              height={APP_SCREEN_SIZE.height}
+              sizes="264px"
               loading="lazy"
               aria-hidden={index !== active}
               className={cn(
-                'object-cover transition-opacity duration-350 ease-[ease]',
+                'absolute inset-0 size-full object-cover transition-opacity duration-350 ease-[ease]',
                 index === active ? 'opacity-100' : 'opacity-0'
               )}
             />
           ))}
-        </div>
+        </PhoneChrome>
 
         <div className="max-w-[460px]">
           {slides.map((slide, index) => (

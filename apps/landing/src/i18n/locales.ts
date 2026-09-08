@@ -25,3 +25,6 @@ export const LOCALES = ['pt-BR', 'en', 'es'] as const
  * Everything else is prefixed (`/en`, `/es`).
  */
 export const DEFAULT_LOCALE = 'pt-BR' satisfies (typeof LOCALES)[number]
+
+/** One of the supported locales. */
+export type Locale = (typeof LOCALES)[number]

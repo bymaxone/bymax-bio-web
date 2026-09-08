@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl'
 
+import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { CheckIcon } from '@/components/ui/icons'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHead } from '@/components/ui/SectionHead'
-import { StoreBadge } from '@/components/ui/StoreBadge'
 
 /**
  * The plan feature list (`.price-features`): a lime check + label per line.
@@ -29,13 +29,16 @@ function PriceFeatures({ features }: { features: readonly string[] }) {
 
 /**
  * The featured free plan: lime-bordered card, early-access ribbon, a zero price
- * over the struck monthly one, the feature list, and the two store badges.
+ * over the struck monthly one, the feature list, and a download CTA.
  *
- * Every call to action on the page funnels into this card, so it is where the
- * journey has to end honestly. The badges replaced a primary button pointing at
- * `#`, which scrolled the visitor back to the top and taught them the download
- * does not work; passing each badge a real `href` is all that is needed at
- * launch.
+ * The CTA is a text button rather than a pair of store badges: badges repeated
+ * here made the card read as a download prompt rather than as a price, and the
+ * two of them doubled the card's height. It points at the footer block that
+ * holds the real badges, which is where every download link on the page goes.
+ *
+ * What it must never be is a button pointing at `#`: an earlier version ended
+ * in one, which scrolled the visitor back to the top and taught them the
+ * download does not work. The CTA goes where the badges actually are.
  *
  * @returns the free plan card.
  */
@@ -58,10 +61,14 @@ function FreePlanCard() {
       </div>
       <p className="text-[13px] text-mute">{t('freeNote')}</p>
       <PriceFeatures features={t.raw('freeFeatures') as string[]} />
-      <div className="mt-auto flex flex-col gap-2 pt-2">
-        <StoreBadge store="apple" className="w-full" />
-        <StoreBadge store="google" className="w-full" />
-      </div>
+
+      {/* `mt-auto` pins the CTA to the bottom edge so the two plan cards line
+          their buttons up regardless of how many features each lists. The href
+          is the footer's store-badge block — every download call to action on
+          the page lands in the same place. */}
+      <Button href="#download" variant="primary" className="mt-auto w-full justify-center">
+        {t('freeCta')}
+      </Button>
     </div>
   )
 }

@@ -2,7 +2,7 @@ import { type HTMLAttributes } from 'react'
 
 import Image, { type StaticImageData } from 'next/image'
 
-import { cn } from '@/lib/cn'
+import { PhoneChrome } from '@/components/ui/PhoneChrome'
 
 type PhoneFrameProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   /** Screenshot source — an imported asset (`StaticImageData`) or a URL string. */
@@ -26,11 +26,11 @@ type PhoneFrameProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
 }
 
 /**
- * A 460:940 rounded device frame holding a full-bleed `next/image` screenshot
- * (`.phone`). Deliberately **position-agnostic** — the caller supplies position,
- * rotation, and width via `className` (the hero fans three: left −9°, right +9°,
- * center front; the carousel uses a single fixed-width centered frame). `glow`
- * adds the front phone's lime halo. The base deep drop shadow is always on.
+ * A single screenshot inside the {@link PhoneChrome} device frame.
+ *
+ * The common case, and the one the hero and the register section use. A caller
+ * that needs something other than one static image on the screen — the app-tour
+ * carousel cross-fades five — reaches for `PhoneChrome` directly.
  *
  * @param props - {@link PhoneFrameProps} (image + optional `glow`/`priority`).
  * @returns the device frame wrapping the screenshot.
@@ -43,18 +43,10 @@ export function PhoneFrame({
   glow = false,
   priority = false,
   sizes,
-  className,
   ...rest
 }: PhoneFrameProps) {
   return (
-    <div
-      className={cn(
-        'aspect-460/940 overflow-hidden rounded-[32px] shadow-[0_30px_70px_rgba(0,0,0,0.7)]',
-        glow && 'shadow-[0_40px_90px_rgba(0,0,0,0.75),0_0_70px_var(--color-lime-a08)]',
-        className
-      )}
-      {...rest}
-    >
+    <PhoneChrome glow={glow} {...rest}>
       <Image
         src={src}
         alt={alt}
@@ -64,6 +56,6 @@ export function PhoneFrame({
         sizes={sizes}
         className="size-full object-cover"
       />
-    </div>
+    </PhoneChrome>
   )
 }
