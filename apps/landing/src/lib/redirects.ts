@@ -55,7 +55,14 @@ export type SiteRedirect = {
   source: string
   /** Path to send the visitor to, same locale prefix. */
   destination: string
-  /** Always `true` — the destination is the canonical address. */
+  /**
+   * `true` (308) only when this source has exactly one destination forever.
+   * A 308 is cached by the browser indefinitely and is not keyed by request
+   * headers, so an entry whose destination depends on `Accept-Language` must be
+   * `false` (307): otherwise the first language a visitor arrives with is the
+   * one that browser keeps, and changing the phone's language never reaches the
+   * other translation.
+   */
   permanent: boolean
   /** Optional request conditions; the entry applies only when all match. */
   has?: HeaderCondition[]
@@ -81,8 +88,15 @@ const prefixFor = (locale: string): string => (locale === DEFAULT_LOCALE ? '' : 
  * which keeps the default locale for everyone else. Prefixed aliases keep
  * their language as-is.
  *
- * @returns one permanent redirect per locale × alias, plus the
- *   language-aware entries for the unprefixed aliases, in evaluation order.
+ * Every entry on an unprefixed alias is temporary, the fallback included: they
+ * share one source whose destination varies by header, and a 308 there would
+ * freeze the first visitor's language into that browser's cache (see
+ * {@link SiteRedirect.permanent}). The prefixed aliases name their locale in
+ * the URL, so they are permanent. Nothing is lost by that: these paths are not
+ * in the sitemap, and each destination carries its own canonical.
+ *
+ * @returns the redirects for one locale × alias matrix, language-aware entries
+ *   first so they are evaluated before the fallback.
  */
 export function buildLegalRedirects(): SiteRedirect[] {
   return Object.entries(LEGAL_SLUG_ALIASES).flatMap(([alias, slug]) => {
@@ -90,7 +104,7 @@ export function buildLegalRedirects(): SiteRedirect[] {
       locale => ({
         source: `/${alias}`,
         destination: `${prefixFor(locale)}/${slug}`,
-        permanent: true,
+        permanent: false,
         // A language tag's primary subtag opens the header: `en-US,en;q=0.9`.
         has: [{ type: 'header', key: 'accept-language', value: `${locale.slice(0, 2)}.*` }]
       })
@@ -99,7 +113,8 @@ export function buildLegalRedirects(): SiteRedirect[] {
     const byPrefix: SiteRedirect[] = LOCALES.map(locale => ({
       source: `${prefixFor(locale)}/${alias}`,
       destination: `${prefixFor(locale)}/${slug}`,
-      permanent: true
+      // The unprefixed source is the one the language conditions above share.
+      permanent: locale !== DEFAULT_LOCALE
     }))
 
     return [...byLanguage, ...byPrefix]

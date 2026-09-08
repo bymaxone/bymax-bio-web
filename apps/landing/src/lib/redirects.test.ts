@@ -50,7 +50,7 @@ describe('buildLegalRedirects', () => {
       has: [{ type: 'header', key: 'accept-language', value: 'en.*' }]
     })
     expect(spanish).toMatchObject({ destination: '/es/privacidade' })
-    expect(fallback).toEqual({ source: '/privacy', destination: '/privacidade', permanent: true })
+    expect(fallback).toEqual({ source: '/privacy', destination: '/privacidade', permanent: false })
     expect(new RegExp(`^${english?.has?.[0]?.value}$`).test('en-US,en;q=0.9')).toBe(true)
     expect(new RegExp(`^${english?.has?.[0]?.value}$`).test('pt-BR,pt;q=0.9')).toBe(false)
   })
@@ -103,19 +103,53 @@ describe('buildLegalRedirects', () => {
   })
 
   /**
-   * Permanence and uniqueness.
+   * Uniqueness of source and conditions together.
    *
    * Two entries with the same source AND the same conditions would make one of
-   * them dead config (a source may repeat only with a different Accept-Language
-   * condition), and a temporary redirect would keep search engines indexing the
-   * legacy slug as a separate URL.
+   * them dead config; a source may repeat only with a different Accept-Language
+   * condition, which is how the unprefixed aliases fan out.
    */
-  it('emits unique source/condition pairs and marks every redirect permanent', () => {
+  it('emits unique source/condition pairs', () => {
     const redirects = buildLegalRedirects()
     const keys = redirects.map(entry => `${entry.source}|${JSON.stringify(entry.has ?? null)}`)
 
     expect(new Set(keys).size).toBe(keys.length)
-    expect(redirects.every(entry => entry.permanent)).toBe(true)
+  })
+
+  /**
+   * A redirect whose destination depends on a request header must not be 308.
+   *
+   * A browser caches a permanent redirect indefinitely and keys it by URL
+   * alone, so a 308 on `/privacy` would freeze whichever language the visitor
+   * happened to arrive with: changing the phone's language would never again
+   * reach the other translation. Every entry sharing that source is therefore
+   * temporary, the header-free fallback included, while the prefixed aliases
+   * name their locale in the URL and stay permanent.
+   */
+  it('keeps every language-negotiated alias temporary and the prefixed ones permanent', () => {
+    const redirects = buildLegalRedirects()
+
+    const unprefixed = redirects.filter(entry => entry.source === '/privacy')
+    expect(unprefixed).not.toHaveLength(0)
+    expect(unprefixed.every(entry => entry.permanent)).toBe(false)
+    expect(unprefixed.some(entry => entry.permanent)).toBe(false)
+
+    const prefixed = redirects.filter(entry => entry.source.startsWith('/en/'))
+    expect(prefixed).not.toHaveLength(0)
+    expect(prefixed.every(entry => entry.permanent)).toBe(true)
+    expect(prefixed.every(entry => entry.has === undefined)).toBe(true)
+  })
+
+  /**
+   * Nothing may carry a header condition and a permanent status at once.
+   *
+   * The rule above stated for the whole table rather than one alias, so a slug
+   * added to the alias map cannot reintroduce the cache trap unnoticed.
+   */
+  it('never marks a header-conditioned redirect permanent', () => {
+    const trapped = buildLegalRedirects().filter(entry => entry.has && entry.permanent)
+
+    expect(trapped).toEqual([])
   })
 })
 
