@@ -100,7 +100,7 @@ in three languages, plus the legal pages the stores require, served from Cloudfl
 - ✅ **Strict TypeScript, zero suppressions** — no `any`, no `@ts-ignore`, no `eslint-disable`
 - ✅ **One command runs every gate**, and CI runs exactly that command
 - ✅ **Design-token pages** at `/dev/tokens` and `/dev/kitchen-sink` for visual review
-- ✅ **Conventional Commits** enforced by commitlint on every commit
+- ✅ **Conventional Commits** — commitlint checks the shape on every commit
 
 ---
 
@@ -321,9 +321,11 @@ local preview which `.env` file to load; it carries no secret.
   full convention set. Both are enforced in review, not just documented.
 - **Pass the gate** — `pnpm turbo run type-check lint build test check:i18n`, then
   `/bymax-quality:code-review` with every finding resolved, before any push.
-- **Conventional Commits**, in English, with a real body. Commitlint rejects the rest.
-  Everything published to the repository is English; the design inputs under `docs/landing/`
-  are the one deliberate exception.
+- **Conventional Commits**, in English, with a real body. Commitlint enforces the shape on
+  the `commit-msg` hook — type, subject and header length — and nothing more: a header-only
+  commit and a non-English one both pass it. The English and the body are policy, held in
+  review. Everything published to the repository is English; the design inputs under
+  `docs/landing/` are the one deliberate exception.
 
 ---
 
