@@ -146,7 +146,7 @@
   },
   "heatmap": {
     "cardTitle": "Adherencia diaria",
-    "cardTrend": "12%",
+    "cardTrend": "1%",
     "legendLess": "Menos",
     "legendMore": "Más",
     "eyebrow": "La constancia se vuelve evidencia",
@@ -230,7 +230,7 @@
         "tab": "Métricas",
         "frameNum": "Métricas",
         "title": "Monitorea efectos y bienestar.",
-        "body": "Peso, medidas, efectos (1–5) y bienestar en un menú radial, para registrar en segundos. La nutrición tiene su propia pestaña y el ciclo está en Salud femenina.",
+        "body": "Peso, medidas, efectos (1–5) y bienestar en un menú radial, para registrar en segundos. La nutrición tiene su propia pestaña y el ciclo gana la suya cuando activas Salud femenina en Ajustes.",
         "alt": "Métricas"
       },
       {

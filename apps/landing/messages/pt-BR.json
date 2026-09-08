@@ -146,7 +146,7 @@
   },
   "heatmap": {
     "cardTitle": "Adesão diária",
-    "cardTrend": "12%",
+    "cardTrend": "1%",
     "legendLess": "Menos",
     "legendMore": "Mais",
     "eyebrow": "Consistência vira evidência",
@@ -230,7 +230,7 @@
         "tab": "Métricas",
         "frameNum": "Métricas",
         "title": "Monitore efeitos e bem-estar.",
-        "body": "Peso, medidas, efeitos (1–5) e bem-estar em um menu radial, pra registrar em segundos. Nutrição tem aba própria, e o ciclo fica em Saúde feminina.",
+        "body": "Peso, medidas, efeitos (1–5) e bem-estar em um menu radial, pra registrar em segundos. Nutrição tem aba própria, e o ciclo ganha a sua quando você liga Saúde feminina nos Ajustes.",
         "alt": "Métricas"
       },
       {

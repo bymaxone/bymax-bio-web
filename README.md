@@ -70,8 +70,9 @@ in three languages, plus the legal pages the stores require, served from Cloudfl
 - ✅ **Protocol marquee** — the medications the app's catalog actually ships, scrolling on a pure
   CSS keyframe that pauses on hover
 - ✅ **Pharmacokinetic explainer** — a scroll-pinned illustration of estimated activity over time
-- ✅ **Adherence heatmap** — a 90-cell grid whose fill count, counter and percentage are one
-  ratio drawn three ways
+- ✅ **Adherence heatmap** — a 90-cell grid whose filled cells are exactly the days-logged
+  counter beside it; the adherence percentage is a second measure, weighed against the doses
+  each day expected, and is read off the app rather than derived from the grid
 - ✅ **Doctor-ready report mock** — an excerpt of the PDF the app really exports, in the app's own
   print palette
 - ✅ **App tour carousel** — an accessible `tablist` of cross-fading screenshots, arrow-key

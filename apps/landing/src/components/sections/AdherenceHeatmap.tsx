@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 
 import { Container } from '@/components/ui/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
-import { TrendUpIcon } from '@/components/ui/icons'
+import { TrendDownIcon } from '@/components/ui/icons'
 import { MetricCounter } from '@/components/ui/MetricCounter'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
@@ -24,11 +24,14 @@ const LEGEND_SWATCHES = ['bg-surface-2', 'bg-lime-a20', 'bg-lime-a42', 'bg-lime-
  * @returns the adherence heatmap section.
  */
 export function AdherenceHeatmap() {
-  // One ratio drawn three ways, over the 90-day window the labels name: 72 of
-  // the grid's 90 cells are filled, the counter reads those 72 days, and 80% is
-  // that same fraction. It is also the app's own Daily adherence figure in the
-  // Progress screenshot this section illustrates. The hero's HUD chip quotes the
-  // app's 180-day reading. Recapture the screens and all of these move together.
+  // Both counters are read off the app over the 90-day window the labels name,
+  // and they measure different things. 79% is the app's own Daily adherence for
+  // that window — it weighs each day against the doses expected that day, so it
+  // is NOT the grid's fill ratio. 80 is how many of those 90 days carry at least
+  // one logged application, which IS the grid's 80 filled cells. The hero's HUD
+  // chip quotes the app's separate 180-day reading (80%), and the card's delta
+  // chip quotes the same 1% drop the app shows. Recapture the screens and every
+  // one of these moves together.
   const t = useTranslations('heatmap')
 
   return (
@@ -39,8 +42,8 @@ export function AdherenceHeatmap() {
             <h3 className="whitespace-nowrap font-display text-[26px] font-normal leading-tight text-ink">
               {t('cardTitle')}
             </h3>
-            <span className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-[13px] text-primary">
-              <TrendUpIcon className="size-2.5" />
+            <span className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-[13px] text-body">
+              <TrendDownIcon className="size-2.5" />
               {t('cardTrend')}
             </span>
           </div>
@@ -69,13 +72,13 @@ export function AdherenceHeatmap() {
 
           <div className="flex flex-col gap-6">
             <div className="border-l-2 border-hairline pl-4">
-              <MetricCounter value={80} suffix={t('metricAdherenceUnit')} />
+              <MetricCounter value={79} suffix={t('metricAdherenceUnit')} />
               <span className="mt-1 block font-body text-[12px] font-medium leading-[1.4] text-mute">
                 {t('metricAdherenceLabel')}
               </span>
             </div>
             <div className="border-l-2 border-hairline pl-4">
-              <MetricCounter value={72} suffix={` ${t('metricStreakUnit')}`} />
+              <MetricCounter value={80} suffix={` ${t('metricStreakUnit')}`} />
               <span className="mt-1 block font-body text-[12px] font-medium leading-[1.4] text-mute">
                 {t('metricStreakLabel')}
               </span>
