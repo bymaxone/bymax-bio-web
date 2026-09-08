@@ -1,9 +1,15 @@
 /**
  * @file robots.txt route handler. Serves the public crawl policy:
  * - A wildcard `*` rule allows the root and disallows internal paths.
- * - Named allow rules for every AI crawler in the product brief so that
- *   ChatGPT, Claude, Perplexity, Google AI, and CCBot can index the landing.
+ * - A named group for the AI crawlers the site wants in answer engines.
  * - The sitemap URL is derived from the env-driven {@link SITE_URL}.
+ *
+ * The named group carries the same rules as `*`, so by robots.txt semantics
+ * (a bot without its own group falls back to `*`) it changes nothing on its
+ * own. It exists to state the policy in the one file every crawler reads, and
+ * so a future decision to treat one bot differently has a place to land. What
+ * actually admits or blocks these crawlers is the Cloudflare zone's AI bot
+ * policy, which must stay open for the search and user-fetch bots below.
  */
 
 import type { MetadataRoute } from 'next'
@@ -11,17 +17,28 @@ import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/seo'
 
 /**
- * AI crawler user-agents that must be explicitly allowed. Adding a new bot
- * here is the only change needed to extend the allow-list.
+ * AI crawler user-agents named in the policy, grouped by what they feed.
+ * Token names are the ones each vendor's crawler documentation lists; a
+ * vendor renaming a bot means updating this list.
  */
 const AI_BOTS = [
-  'GPTBot',
+  // Search indexes behind ChatGPT search, Claude, Perplexity — these decide
+  // whether the site can be cited in an answer.
   'OAI-SearchBot',
-  'ChatGPT-User',
-  'ClaudeBot',
-  'anthropic-ai',
-  'Claude-Web',
+  'Claude-SearchBot',
   'PerplexityBot',
+  'MistralAI-Index',
+  'meta-webindexer',
+  'Applebot',
+  // User-triggered fetchers: someone pasted the URL or asked a live question.
+  'ChatGPT-User',
+  'Claude-User',
+  'Perplexity-User',
+  'MistralAI-User',
+  'DuckAssistBot',
+  // Training crawlers — allowed as a policy choice; no visibility upside.
+  'GPTBot',
+  'ClaudeBot',
   'Google-Extended',
   'CCBot'
 ] as const

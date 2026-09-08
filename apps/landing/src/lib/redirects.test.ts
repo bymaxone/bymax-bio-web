@@ -10,7 +10,10 @@
 import { describe, expect, it } from 'vitest'
 
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales'
-import { buildLegalRedirects } from '@/lib/redirects'
+import { buildLegalRedirects, buildRedirects, buildRetiredFileRedirects } from '@/lib/redirects'
+
+/** The three legal aliases external links point at. */
+const ALIAS_COUNT = 3
 
 describe('buildLegalRedirects', () => {
   /**
@@ -20,10 +23,36 @@ describe('buildLegalRedirects', () => {
    * the users of exactly that language, silently, because nothing else in the
    * build references these paths.
    */
-  it('emits one redirect per locale for each aliased slug', () => {
+  it('emits one redirect per locale for each aliased slug, plus one per other language', () => {
     const redirects = buildLegalRedirects()
 
-    expect(redirects).toHaveLength(LOCALES.length * 3)
+    // Per alias: one plain entry per locale, and one Accept-Language entry for
+    // every locale but the default.
+    expect(redirects).toHaveLength(ALIAS_COUNT * (LOCALES.length + LOCALES.length - 1))
+  })
+
+  /**
+   * The app's unprefixed links follow the phone's language.
+   *
+   * Site-wide detection is off, so without these entries every app user would
+   * land on the Portuguese policy. The header-conditioned entries must come
+   * before the plain fallback for the same source, or Next.js never reaches
+   * them; and the regex must match a real header, which starts with the
+   * language tag and goes on (`en-US,en;q=0.9`).
+   */
+  it('routes the unprefixed alias by Accept-Language before the plain fallback', () => {
+    const redirects = buildLegalRedirects()
+    const forPrivacy = redirects.filter(entry => entry.source === '/privacy')
+    const [english, spanish, fallback] = forPrivacy
+
+    expect(english).toMatchObject({
+      destination: '/en/privacidade',
+      has: [{ type: 'header', key: 'accept-language', value: 'en.*' }]
+    })
+    expect(spanish).toMatchObject({ destination: '/es/privacidade' })
+    expect(fallback).toEqual({ source: '/privacy', destination: '/privacidade', permanent: true })
+    expect(new RegExp(`^${english?.has?.[0]?.value}$`).test('en-US,en;q=0.9')).toBe(true)
+    expect(new RegExp(`^${english?.has?.[0]?.value}$`).test('pt-BR,pt;q=0.9')).toBe(false)
   })
 
   /**
@@ -35,7 +64,8 @@ describe('buildLegalRedirects', () => {
    * 404 that no test but this one would notice.
    */
   it('maps every app-facing slug to the slug the site serves', () => {
-    const redirects = buildLegalRedirects()
+    // Plain entries only — the header-conditioned ones share the source.
+    const redirects = buildLegalRedirects().filter(entry => !entry.has)
     const bySource = new Map(redirects.map(entry => [entry.source, entry.destination]))
 
     expect(bySource.get('/privacy')).toBe('/privacidade')
@@ -75,15 +105,40 @@ describe('buildLegalRedirects', () => {
   /**
    * Permanence and uniqueness.
    *
-   * A duplicated source would make one of the two entries dead config, and a
-   * temporary redirect would keep search engines indexing the legacy slug as a
-   * separate URL.
+   * Two entries with the same source AND the same conditions would make one of
+   * them dead config (a source may repeat only with a different Accept-Language
+   * condition), and a temporary redirect would keep search engines indexing the
+   * legacy slug as a separate URL.
    */
-  it('emits unique sources and marks every redirect permanent', () => {
+  it('emits unique source/condition pairs and marks every redirect permanent', () => {
     const redirects = buildLegalRedirects()
-    const sources = redirects.map(entry => entry.source)
+    const keys = redirects.map(entry => `${entry.source}|${JSON.stringify(entry.has ?? null)}`)
 
-    expect(new Set(sources).size).toBe(sources.length)
+    expect(new Set(keys).size).toBe(keys.length)
     expect(redirects.every(entry => entry.permanent)).toBe(true)
+  })
+})
+
+describe('buildRetiredFileRedirects', () => {
+  /**
+   * A static file that was linked from outside keeps answering.
+   *
+   * `/llms-full.txt` is referenced by external links. Without a redirect the
+   * request reaches the locale route with the file name as the locale, and a
+   * crawler holding a cached 200 keeps retrying instead of retiring the URL.
+   */
+  it('sends the retired llms-full.txt to the generated llms.txt', () => {
+    expect(buildRetiredFileRedirects()).toEqual([
+      { source: '/llms-full.txt', destination: '/llms.txt', permanent: true }
+    ])
+  })
+})
+
+describe('buildRedirects', () => {
+  /**
+   * The table next.config.ts consumes is the two lists, legal first.
+   */
+  it('concatenates the legal and retired-file redirects', () => {
+    expect(buildRedirects()).toEqual([...buildLegalRedirects(), ...buildRetiredFileRedirects()])
   })
 })

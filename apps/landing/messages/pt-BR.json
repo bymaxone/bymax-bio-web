@@ -2,7 +2,6 @@
   "nav": {
     "ariaLabel": "Principal",
     "brand": "Bymax Bio",
-    "logoAlt": "Bymax Bio",
     "links": [
       {
         "label": "Recursos"
@@ -34,7 +33,7 @@
     "eyebrow": "GLP-1 · Peptídeos · TRT · Vitaminas",
     "headlineLine1": "Seu protocolo,",
     "headlineLine2": "em tempo real.",
-    "subhead": "Registre cada aplicação, veja a atividade estimada do medicamento e exporte um relatório pronto pro seu médico. 100% no seu aparelho — sem cadastro.",
+    "subhead": "Bymax Bio é o tracker de GLP-1, peptídeos, TRT e vitaminas injetáveis: registre cada aplicação, veja a atividade estimada do medicamento e exporte um relatório pronto pro seu médico. 100% no seu aparelho — sem cadastro.",
     "ctaPrimary": "Baixar grátis",
     "ctaSecondary": "Ver o app",
     "trustFree": "Grátis",
@@ -398,8 +397,7 @@
   },
   "footer": {
     "brand": "Bymax Bio",
-    "logoAlt": "Bymax Bio",
-    "blurb": "Seu protocolo de biohacking, em tempo real. Tracker com privacidade em primeiro lugar, para GLP-1, peptídeos, TRT e vitaminas injetáveis.",
+    "blurb": "Seu protocolo, em tempo real. Tracker com privacidade em primeiro lugar, para GLP-1, peptídeos, TRT e vitaminas injetáveis.",
     "columns": [
       {
         "heading": "Produto",
@@ -464,7 +462,6 @@
     "nav": {
       "backToSite": "Voltar ao site",
       "brand": "Bymax Bio",
-      "logoAlt": "Bymax Bio",
       "ariaLabel": "Navegação legal"
     },
     "footer": {

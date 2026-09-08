@@ -1,14 +1,14 @@
 /**
- * @file Legal-slug redirects — the URL contract between the Bymax Bio mobile
- * app and this site.
+ * @file Permanent redirects — the URL contracts this site keeps with things
+ * that link to it by a fixed address.
  *
- * The app links to `bymax.bio/privacy` and `bymax.bio/terms` from Settings, and
- * those links are compiled into builds already installed on users' devices. The
- * site serves the Portuguese slugs its routes are named after (`/privacidade`,
- * `/termos`, `/aviso-medico`), so without these redirects every installed build
- * sends the user to a 404. They are permanent because the Portuguese slug is the
- * canonical one, and they keep working for old builds long after the app itself
- * is updated.
+ * The mobile app links to `bymax.bio/privacy` and `bymax.bio/terms` from
+ * Settings, and those links are compiled into builds already installed on
+ * users' devices. The site serves the Portuguese slugs its routes are named
+ * after (`/privacidade`, `/termos`, `/aviso-medico`), so without these
+ * redirects every installed build sends the user to a 404. They are permanent
+ * because the Portuguese slug is the canonical one, and they keep working for
+ * old builds long after the app itself is updated.
  *
  * Imports here are relative rather than `@/`-aliased on purpose: this module is
  * evaluated by `next.config.ts`, which resolves neither tsconfig path aliases
@@ -30,33 +30,100 @@ const LEGAL_SLUG_ALIASES: Readonly<Record<string, string>> = {
   disclaimer: 'aviso-medico'
 }
 
+/**
+ * Paths that outside links reference but that this site does not serve as
+ * files, each mapped to the resource that answers for it. A dotted path
+ * with no entry here reaches the locale route with the file name as the
+ * locale, so every retired path needs a destination.
+ */
+const RETIRED_FILES: Readonly<Record<string, string>> = {
+  '/llms-full.txt': '/llms.txt'
+}
+
+/** A request-header condition, in the shape Next.js `redirects()` accepts. */
+export type HeaderCondition = {
+  type: 'header'
+  /** Header name, lower-case. */
+  key: string
+  /** Regular expression the whole header value must match. */
+  value: string
+}
+
 /** One entry of the Next.js `redirects()` table. */
-export type LegalRedirect = {
+export type SiteRedirect = {
   /** Incoming path, locale prefix included. */
   source: string
   /** Path to send the visitor to, same locale prefix. */
   destination: string
-  /** Always `true` — the destination slug is the canonical one. */
+  /** Always `true` — the destination is the canonical address. */
   permanent: boolean
+  /** Optional request conditions; the entry applies only when all match. */
+  has?: HeaderCondition[]
 }
+
+/**
+ * Builds the locale prefix for a locale under `localePrefix: 'as-needed'`:
+ * empty for the default locale, `/<locale>` for the others.
+ *
+ * @param locale - one of {@link LOCALES}.
+ * @returns the path prefix, possibly empty.
+ */
+const prefixFor = (locale: string): string => (locale === DEFAULT_LOCALE ? '' : `/${locale}`)
 
 /**
  * Expands {@link LEGAL_SLUG_ALIASES} across every locale the site serves.
  *
- * The default locale is unprefixed and the others carry `/<locale>`, mirroring
- * `localePrefix: 'as-needed'`, so a visitor who lands on `/en/privacy` keeps
- * their language instead of being dropped into Portuguese.
+ * The app's links carry no locale, so the unprefixed alias is the one every
+ * app user hits. Site-wide locale detection is off (see `i18n/routing.ts`),
+ * which would send every one of them to Portuguese; instead, and only for
+ * these aliases, the visitor's `Accept-Language` picks the translation. Those
+ * header-conditioned entries come first so they win over the plain fallback,
+ * which keeps the default locale for everyone else. Prefixed aliases keep
+ * their language as-is.
  *
- * @returns one permanent redirect per locale × alias, ready for `next.config.ts`.
+ * @returns one permanent redirect per locale × alias, plus the
+ *   language-aware entries for the unprefixed aliases, in evaluation order.
  */
-export function buildLegalRedirects(): LegalRedirect[] {
-  return LOCALES.flatMap(locale => {
-    const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`
+export function buildLegalRedirects(): SiteRedirect[] {
+  return Object.entries(LEGAL_SLUG_ALIASES).flatMap(([alias, slug]) => {
+    const byLanguage: SiteRedirect[] = LOCALES.filter(locale => locale !== DEFAULT_LOCALE).map(
+      locale => ({
+        source: `/${alias}`,
+        destination: `${prefixFor(locale)}/${slug}`,
+        permanent: true,
+        // A language tag's primary subtag opens the header: `en-US,en;q=0.9`.
+        has: [{ type: 'header', key: 'accept-language', value: `${locale.slice(0, 2)}.*` }]
+      })
+    )
 
-    return Object.entries(LEGAL_SLUG_ALIASES).map(([alias, slug]) => ({
-      source: `${prefix}/${alias}`,
-      destination: `${prefix}/${slug}`,
+    const byPrefix: SiteRedirect[] = LOCALES.map(locale => ({
+      source: `${prefixFor(locale)}/${alias}`,
+      destination: `${prefixFor(locale)}/${slug}`,
       permanent: true
     }))
+
+    return [...byLanguage, ...byPrefix]
   })
+}
+
+/**
+ * Expands {@link RETIRED_FILES} into permanent redirects.
+ *
+ * @returns one permanent redirect per retired file.
+ */
+export function buildRetiredFileRedirects(): SiteRedirect[] {
+  return Object.entries(RETIRED_FILES).map(([source, destination]) => ({
+    source,
+    destination,
+    permanent: true
+  }))
+}
+
+/**
+ * The complete `redirects()` table for `next.config.ts`.
+ *
+ * @returns legal-slug redirects followed by retired-file redirects.
+ */
+export function buildRedirects(): SiteRedirect[] {
+  return [...buildLegalRedirects(), ...buildRetiredFileRedirects()]
 }

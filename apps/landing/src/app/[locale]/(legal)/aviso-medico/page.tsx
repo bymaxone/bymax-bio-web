@@ -6,11 +6,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { LegalCard, LegalFooter } from '@/components/legal'
 import { Eyebrow } from '@/components/ui/Eyebrow'
-import { buildLegalAlternates } from '@/lib/seo'
+import { buildLegalMetadata, SUPPORT_EMAIL } from '@/lib/seo'
 import type { Locale } from '@/lib/seo'
 
 /**
- * Per-locale page metadata (title + description) read from the `legal.disclaimer`
+ * Per-locale page metadata (title, description, canonical, social cards) read from the `legal.disclaimer`
  * catalog, so the browser tab and SEO snippet are localized for each locale.
  *
  * @param props.params - resolved route params carrying the `[locale]` segment.
@@ -23,11 +23,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'legal.disclaimer' })
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    alternates: buildLegalAlternates(locale as Locale, 'aviso-medico')
-  }
+  return buildLegalMetadata(locale as Locale, 'aviso-medico', t('metaTitle'), t('metaDescription'))
 }
 
 /** One disclaimer card as stored in the `legal.disclaimer.cards` catalog array. */
@@ -94,7 +90,7 @@ function AvisoMedicoContent() {
                   {t.rich(`disclaimer.cards.${index}.paragraphs.${paragraphIndex}`, {
                     p: chunks => <p>{chunks}</p>,
                     strong: chunks => <strong>{chunks}</strong>,
-                    mail: chunks => <a href="mailto:support@bymax.one">{chunks}</a>
+                    mail: chunks => <a href={`mailto:${SUPPORT_EMAIL}`}>{chunks}</a>
                   })}
                 </Fragment>
               ))}

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { LegalFooter, LegalNav } from '@/components/legal'
@@ -20,6 +21,13 @@ import { routing } from '@/i18n/routing'
  *
  * @returns the branded not-found page.
  */
+/**
+ * The 404 must never be indexed. Next.js already injects `noindex` on every
+ * not-found render; declaring it here as well replaces the layout's
+ * `index, follow` block, so the document carries one robots directive.
+ */
+export const metadata: Metadata = { robots: { index: false, follow: false } }
+
 export default function NotFound() {
   const t = useTranslations('notFound')
   const locale = useLocale()

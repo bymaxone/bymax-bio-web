@@ -1,20 +1,41 @@
 /**
- * @file Typed JSON-LD builders for the three structured-data blocks injected
- * into the landing page. These are pure functions that return plain objects;
- * the caller serializes them with `JSON.stringify` into a
+ * @file Typed JSON-LD builders for the structured data injected into the
+ * landing page. These are pure functions that return plain objects; the page
+ * serializes them with {@link serializeJsonLd} into one
  * `<script type="application/ld+json">` tag. No external schema library is used.
  *
  * App and image URLs are derived from {@link SITE_URL} (env-driven). The
- * Organization `url` field is `https://bymax.one` — the parent company's domain —
- * which is intentionally different from the product's {@link SITE_URL}.
- * No `aggregateRating` is included — it would require real, verifiable review
- * counts and must not be fabricated.
+ * Organization `url` field is the parent company's domain, intentionally
+ * different from the product's {@link SITE_URL}; the two nodes reference each
+ * other by `@id` inside a single `@graph` so a crawler reads them as one entity
+ * pair rather than two unrelated blocks. No `aggregateRating` is included — it
+ * would require real, verifiable review counts and must not be fabricated.
  */
 
-import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from '@/lib/seo'
+import { screenAsset } from '@/lib/screens'
+import {
+  OFFER_CURRENCY,
+  PUBLISHER_NAME,
+  PUBLISHER_URL,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_LINKS,
+  SUPPORT_EMAIL
+} from '@/lib/seo'
+import type { Locale } from '@/lib/seo'
 
 /** One FAQ question–answer pair, matching the shape of the `faq.items` catalog. */
 export type FaqItem = { q: string; a: string }
+
+/** A plain JSON-LD node: string keys, JSON values. */
+export type JsonLdNode = Record<string, unknown>
+
+/** Stable node identifiers so the graph's nodes can reference one another. */
+const ORGANIZATION_ID = `${PUBLISHER_URL}/#organization`
+const APP_ID = `${SITE_URL}/#app`
+
+/** Free tier: the app is free during launch, so the offer price is zero. */
+const LAUNCH_PRICE = '0'
 
 /**
  * Runtime guard that validates an unknown value from `t.raw('items')` against
@@ -43,58 +64,85 @@ export function parseFaqItems(raw: unknown): FaqItem[] {
 }
 
 /**
- * Builds a `SoftwareApplication` JSON-LD object for Bymax Bio.
+ * Runtime guard for a catalog array of strings (the pricing feature list).
+ * Same contract as {@link parseFaqItems}: a wrong shape fails the build
+ * instead of shipping `featureList: [object Object]`.
+ *
+ * @param raw - the value returned by `t.raw(...)` for a string-array key.
+ * @param key - the catalog key, named in the error for a fast diagnosis.
+ * @returns the validated string array.
+ * @throws {Error} when the raw value is not an array of strings.
+ */
+export function parseStringList(raw: unknown, key: string): string[] {
+  if (Array.isArray(raw) && raw.every(item => typeof item === 'string')) {
+    return raw as string[]
+  }
+  throw new Error(`${key} catalog shape mismatch — expected string[]`)
+}
+
+/**
+ * Builds the `SoftwareApplication` node for Bymax Bio.
  * `@type` is `SoftwareApplication` (the broadest schema.org type that covers
  * cross-platform iOS + Android apps; `MobileApplication` is a subtype but has
  * narrower tooling support in Rich Results).
  *
- * @param description - a localized short description of the app.
- * @returns the schema.org `SoftwareApplication` object (ready for `JSON.stringify`).
+ * @param locale - the page's locale; selects the language, currency and screenshot.
+ * @param description - the localized one-sentence definition of the app.
+ * @param featureList - the localized feature bullets shown in the pricing card.
+ * @returns the schema.org `SoftwareApplication` node.
  */
-export const softwareApplicationLd = (description: string): Record<string, unknown> => ({
-  '@context': 'https://schema.org',
+export const softwareApplicationLd = (
+  locale: Locale,
+  description: string,
+  featureList: string[]
+): JsonLdNode => ({
   '@type': 'SoftwareApplication',
+  '@id': APP_ID,
   name: SITE_NAME,
   applicationCategory: 'HealthApplication',
   operatingSystem: 'iOS, Android',
+  inLanguage: locale,
   url: SITE_URL,
   image: `${SITE_URL}/og-image.png`,
   logo: `${SITE_URL}/logo-mark-512.png`,
+  screenshot: `${SITE_URL}${screenAsset(locale, 'home')}`,
   description,
+  featureList,
+  publisher: { '@id': ORGANIZATION_ID },
   offers: {
     '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD'
+    price: LAUNCH_PRICE,
+    priceCurrency: OFFER_CURRENCY[locale]
   }
   // aggregateRating is intentionally omitted — no fabricated values.
 })
 
 /**
- * Builds an `Organization` JSON-LD object for the Bymax publisher.
+ * Builds the `Organization` node for the Bymax publisher.
  *
- * @returns the schema.org `Organization` object (ready for `JSON.stringify`).
+ * @returns the schema.org `Organization` node.
  */
-export const organizationLd = (): Record<string, unknown> => ({
-  '@context': 'https://schema.org',
+export const organizationLd = (): JsonLdNode => ({
   '@type': 'Organization',
-  name: 'Bymax',
-  url: 'https://bymax.one',
+  '@id': ORGANIZATION_ID,
+  name: PUBLISHER_NAME,
+  url: PUBLISHER_URL,
+  email: SUPPORT_EMAIL,
   logo: `${SITE_URL}/logo-mark-512.png`,
   sameAs: Object.values(SOCIAL_LINKS)
 })
 
 /**
- * Builds a `FAQPage` JSON-LD object from the locale-specific FAQ catalog items.
+ * Builds the `FAQPage` node from the locale-specific FAQ catalog items.
  * Each item becomes a `Question` / `Answer` pair under `mainEntity`. The caller
  * must supply the catalog items for the **current locale** so that the structured
  * data language matches the rendered page language — never hard-code a single
  * locale here.
  *
- * @param faqs - the 7 FAQ items read from the `faq.items` message catalog.
- * @returns the schema.org `FAQPage` object (ready for `JSON.stringify`).
+ * @param faqs - the FAQ items read from the `faq.items` message catalog.
+ * @returns the schema.org `FAQPage` node.
  */
-export const faqPageLd = (faqs: FaqItem[]): Record<string, unknown> => ({
-  '@context': 'https://schema.org',
+export const faqPageLd = (faqs: FaqItem[]): JsonLdNode => ({
   '@type': 'FAQPage',
   mainEntity: faqs.map(({ q, a }) => ({
     '@type': 'Question',
@@ -105,3 +153,25 @@ export const faqPageLd = (faqs: FaqItem[]): Record<string, unknown> => ({
     }
   }))
 })
+
+/**
+ * Wraps the page's nodes in one `@graph` document sharing a single `@context`.
+ *
+ * @param nodes - the nodes to publish, in any order.
+ * @returns the complete JSON-LD document for one `<script>` tag.
+ */
+export const jsonLdGraph = (nodes: JsonLdNode[]): JsonLdNode => ({
+  '@context': 'https://schema.org',
+  '@graph': nodes
+})
+
+/**
+ * Serializes a JSON-LD document for `dangerouslySetInnerHTML`. Escapes `<` as
+ * `\u003c` (the Next.js recommendation) so a `</script>` inside any string —
+ * a FAQ answer, a feature name — cannot terminate the tag early.
+ *
+ * @param document - the JSON-LD document to serialize.
+ * @returns the JSON text, safe to place inside a `<script>` element.
+ */
+export const serializeJsonLd = (document: JsonLdNode): string =>
+  JSON.stringify(document).replace(/</g, '\\u003c')

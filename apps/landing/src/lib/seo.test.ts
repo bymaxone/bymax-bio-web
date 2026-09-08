@@ -13,14 +13,29 @@ vi.mock('@/i18n/routing', () => ({
 
 import {
   buildIconsMeta,
+  buildLanguages,
   buildLegalAlternates,
+  buildLegalMetadata,
   buildOpenGraph,
   buildRobotsMeta,
+  buildTwitter,
   legalUrl,
   LEGAL_SLUGS,
+  LOCALE_META,
   localeUrl,
-  SITE_URL
+  OFFER_CURRENCY,
+  SITE_URL,
+  TWITTER_HANDLE
 } from './seo'
+import type { Locale } from './seo'
+
+/** Google truncates the title around this width; longer titles lose the brand. */
+const TITLE_MAX_CHARS = 60
+
+/** Google's SERP snippet width on mobile, above which the description is cut. */
+const DESCRIPTION_MAX_CHARS = 160
+
+const LOCALES = Object.keys(LOCALE_META) as Locale[]
 
 describe('localeUrl', () => {
   it('returns bare SITE_URL for the default locale (pt-BR → no prefix)', () => {
@@ -74,6 +89,35 @@ describe('legalUrl', () => {
   })
 })
 
+describe('buildLanguages', () => {
+  it('maps every locale and adds x-default pointing at the default locale', () => {
+    /*
+     * Scenario: the hreflang map for the home page.
+     * Rule: Google wants an x-default on a home page with a language selector,
+     *       naming the URL to show when no listed language matches; it must be
+     *       the default locale's URL, which is what an unmatched visitor gets.
+     */
+    expect(buildLanguages(localeUrl)).toEqual({
+      'pt-BR': SITE_URL,
+      en: `${SITE_URL}/en`,
+      es: `${SITE_URL}/es`,
+      'x-default': SITE_URL
+    })
+  })
+
+  it('applies the same builder to every locale, so a legal page maps to itself', () => {
+    /*
+     * Scenario: the hreflang map for the terms page.
+     * Rule: the map is built from the caller's URL function, so each entry names
+     *       the same page in another locale — never the home page.
+     */
+    const languages = buildLanguages(loc => legalUrl(loc, 'termos'))
+
+    expect(languages.es).toBe(`${SITE_URL}/es/termos`)
+    expect(languages['x-default']).toBe(`${SITE_URL}/termos`)
+  })
+})
+
 describe('buildLegalAlternates', () => {
   it('points the canonical at the page itself and maps every locale', () => {
     /*
@@ -88,7 +132,8 @@ describe('buildLegalAlternates', () => {
     expect(alternates.languages).toEqual({
       'pt-BR': `${SITE_URL}/termos`,
       en: `${SITE_URL}/en/termos`,
-      es: `${SITE_URL}/es/termos`
+      es: `${SITE_URL}/es/termos`,
+      'x-default': `${SITE_URL}/termos`
     })
   })
 
@@ -101,6 +146,26 @@ describe('buildLegalAlternates', () => {
     const alternates = buildLegalAlternates('pt-BR', 'aviso-medico')
 
     expect(alternates.languages['pt-BR']).toBe(alternates.canonical)
+  })
+})
+
+describe('buildLegalMetadata', () => {
+  it('describes the page itself in the social cards, not the home page', () => {
+    /*
+     * Scenario: the English privacy page's metadata.
+     * Rule: og:url must equal the page's canonical and og:title the page's
+     *       title — the bug this builder exists to prevent is a legal page
+     *       shipping the home page's card through top-level metadata merging.
+     */
+    const meta = buildLegalMetadata('en', 'privacidade', 'Privacy Policy — Bymax Bio', 'Desc')
+    const openGraph = meta.openGraph as { url: string; title: string }
+    const twitter = meta.twitter as { title: string }
+
+    expect(meta.title).toBe('Privacy Policy — Bymax Bio')
+    expect(meta.alternates?.canonical).toBe(`${SITE_URL}/en/privacidade`)
+    expect(openGraph.url).toBe(meta.alternates?.canonical)
+    expect(openGraph.title).toBe('Privacy Policy — Bymax Bio')
+    expect(twitter.title).toBe('Privacy Policy — Bymax Bio')
   })
 })
 
@@ -118,25 +183,90 @@ describe('buildOpenGraph', () => {
     expect(og.alternateLocale).toEqual(['pt_BR', 'es_ES'])
   })
 
-  it('carries the canonical URL and a sized OG image', () => {
+  it('carries the canonical URL and a sized OG image with alt text in the page language', () => {
     /*
-     * Scenario: read back the sharing payload.
+     * Scenario: read back the sharing payload for the Spanish page.
      * Rule: the card needs an absolute URL and explicit image dimensions, or the
-     *       preview is cropped and the link resolves to the wrong locale.
+     *       preview is cropped and the link resolves to the wrong locale; the alt
+     *       text follows the page's language rather than the default locale's.
      */
     const canonical = `${SITE_URL}/es`
     const og = buildOpenGraph('es', canonical, 'Título', 'Descripción')
 
     expect(og.url).toBe(canonical)
     expect(og.images[0]).toMatchObject({ width: 1200, height: 630 })
-    expect(og.images[0]?.alt).not.toBe('')
+    expect(og.images[0]?.alt).toBe(LOCALE_META.es.ogImageAlt)
+  })
+})
+
+describe('buildTwitter', () => {
+  it('builds a large-image card credited to the brand handle, with localized alt', () => {
+    /*
+     * Scenario: the Twitter block for a legal page in English.
+     * Rule: every page that sets its own title must also set its own card — the
+     *       Metadata API merges by top-level key, so a page that only returns
+     *       `title` inherits the layout's whole twitter object, home title included.
+     */
+    const twitter = buildTwitter('en', 'Privacy Policy — Bymax Bio', 'Description')
+
+    expect(twitter.card).toBe('summary_large_image')
+    expect(twitter.site).toBe(TWITTER_HANDLE)
+    expect(twitter.creator).toBe(TWITTER_HANDLE)
+    expect(twitter.title).toBe('Privacy Policy — Bymax Bio')
+    expect(twitter.images).toEqual([{ url: '/twitter-card.png', alt: LOCALE_META.en.ogImageAlt }])
+  })
+})
+
+describe('LOCALE_META', () => {
+  it.each(LOCALES)('%s: title fits a SERP and description fits the snippet', locale => {
+    /*
+     * Scenario: the per-locale copy that becomes <title> and the meta description.
+     * Rule: past ~60 characters Google truncates the title and the brand is what
+     *       falls off; past ~160 the description is cut mid-sentence on mobile.
+     */
+    expect(LOCALE_META[locale].title.length).toBeLessThanOrEqual(TITLE_MAX_CHARS)
+    expect(LOCALE_META[locale].description.length).toBeLessThanOrEqual(DESCRIPTION_MAX_CHARS)
+  })
+
+  it.each(LOCALES)('%s: title names the product category, not only the tagline', locale => {
+    /*
+     * Scenario: the <title> in each locale.
+     * Rule: the title carries the term people search for ("tracker" + GLP-1); the
+     *       editorial tagline belongs to the H1. A title made only of the tagline
+     *       matches no query.
+     */
+    expect(LOCALE_META[locale].title.toLowerCase()).toContain('tracker')
+    expect(LOCALE_META[locale].title).toContain('GLP-1')
+  })
+
+  it.each(LOCALES)('%s: the definition opens with the brand and names the product', locale => {
+    /*
+     * Scenario: the one-sentence definition reused in JSON-LD and llms.txt.
+     * Rule: an entity definition starts with the entity's name so a machine
+     *       reader can attribute the sentence without context.
+     */
+    expect(LOCALE_META[locale].definition.startsWith('Bymax Bio ')).toBe(true)
+    expect(LOCALE_META[locale].definition).toContain('GLP-1')
+  })
+})
+
+describe('OFFER_CURRENCY', () => {
+  it('quotes BRL in Brazil and USD elsewhere, matching the pricing section', () => {
+    /*
+     * Scenario: the currency the JSON-LD Offer declares per locale.
+     * Rule: the structured data must agree with the visible price — the pt-BR
+     *       page shows R$, the others show US$.
+     */
+    expect(OFFER_CURRENCY['pt-BR']).toBe('BRL')
+    expect(OFFER_CURRENCY.en).toBe('USD')
+    expect(OFFER_CURRENCY.es).toBe('USD')
   })
 })
 
 describe('buildRobotsMeta', () => {
   it('allows indexing and lifts the snippet and preview limits', () => {
     /*
-     * Scenario: the robots block applied to every page.
+     * Scenario: the robots block applied to every indexable page.
      * Rule: the site wants full indexing — a stray `index: false` here would
      *       silently deindex the whole landing, which no other test would catch.
      */

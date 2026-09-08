@@ -21,11 +21,20 @@ import { DEFAULT_LOCALE, LOCALES } from './locales'
  *
  * `localePrefix: 'as-needed'` serves the default `pt-BR` at `/` (no prefix) and
  * prefixes the others (`/en`, `/es`), matching the bymax.one convention.
+ * `localeDetection` is off so every URL renders one locale for every visitor.
  */
 export const routing = defineRouting({
   locales: LOCALES,
   defaultLocale: DEFAULT_LOCALE,
-  localePrefix: 'as-needed'
+  localePrefix: 'as-needed',
+  // No Accept-Language or cookie redirects: every URL renders one locale for
+  // every visitor, and `/` is always pt-BR, which is what the hreflang
+  // `x-default` promises. Google asks multi-regional sites to avoid automatic
+  // language redirects; the switcher, present on every page, is how a visitor
+  // changes locale. With detection off nothing reads the locale cookie, so it
+  // is not written either — the site sets no cookies at all.
+  localeDetection: false,
+  localeCookie: false
 })
 
 /**

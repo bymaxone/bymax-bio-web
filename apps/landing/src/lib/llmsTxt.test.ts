@@ -1,0 +1,68 @@
+import { describe, it, expect, vi } from 'vitest'
+
+// Same reason as seo.test.ts: next-intl's navigation cannot load outside Next.
+vi.mock('@/i18n/routing', () => ({
+  routing: {
+    locales: ['pt-BR', 'en', 'es'],
+    defaultLocale: 'pt-BR',
+    localePrefix: 'as-needed'
+  }
+}))
+
+import { buildLlmsTxt } from './llmsTxt'
+import type { LlmsTxtInput } from './llmsTxt'
+import { SITE_URL } from './seo'
+
+const INPUT: LlmsTxtInput = {
+  definition: 'Bymax Bio is a tracker.',
+  features: ['Shot logging', 'Doctor PDF'],
+  faq: [{ q: 'Is it free?', a: 'Yes.' }],
+  localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
+  legalTitles: {
+    privacidade: 'Privacy Policy',
+    termos: 'Terms of Use',
+    'aviso-medico': 'Medical disclaimer'
+  }
+}
+
+describe('buildLlmsTxt', () => {
+  it('opens with the H1 and the definition as the blockquote summary', () => {
+    /*
+     * Scenario: the top of the generated file.
+     * Rule: llmstxt.org requires an H1 first and recommends a blockquote summary
+     *       right after it — the two lines an agent reads when it reads nothing else.
+     */
+    const lines = buildLlmsTxt(INPUT).split('\n')
+
+    expect(lines[0]).toBe('# Bymax Bio')
+    expect(lines[2]).toBe('> Bymax Bio is a tracker.')
+  })
+
+  it('renders every feature, FAQ pair and locale link from the input', () => {
+    /*
+     * Scenario: the body sections.
+     * Rule: the file is generated from the catalogs so it cannot drift from the
+     *       page; each input item must therefore appear verbatim in the output.
+     */
+    const text = buildLlmsTxt(INPUT)
+
+    expect(text).toContain('- Shot logging')
+    expect(text).toContain('**Q: Is it free?**\nA: Yes.')
+    expect(text).toContain(`- [Home (Português)](${SITE_URL})`)
+    expect(text).toContain(`- [Home (English)](${SITE_URL}/en)`)
+    expect(text).toContain(`- [Privacy Policy](${SITE_URL}/en/privacidade)`)
+    expect(text).toContain(`- [Medical disclaimer](${SITE_URL}/en/aviso-medico)`)
+  })
+
+  it('names the publisher and ends with a trailing newline', () => {
+    /*
+     * Scenario: the tail of the file.
+     * Rule: the publisher link ties the product to the company for an agent; a
+     *       trailing newline keeps the file POSIX-clean for tooling that diffs it.
+     */
+    const text = buildLlmsTxt(INPUT)
+
+    expect(text).toContain('- [Bymax](https://bymax.one)')
+    expect(text.endsWith('\n')).toBe(true)
+  })
+})

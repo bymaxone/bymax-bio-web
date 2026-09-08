@@ -40,7 +40,8 @@ export function Nav() {
         >
           <Image
             src="/assets/logo-helix-cut.png"
-            alt={t('logoAlt')}
+            alt=""
+            aria-hidden="true"
             width={30}
             height={30}
             className="rounded-[7px] object-cover"

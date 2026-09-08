@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 import { notFound } from 'next/navigation'
 
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 
@@ -10,11 +10,14 @@ import { SkipLink } from '@/components/SkipLink'
 import { routing } from '@/i18n/routing'
 import {
   LOCALE_META,
+  SITE_NAME,
   SITE_URL,
-  TWITTER_IMAGE,
+  THEME_COLOR,
+  buildIconsMeta,
+  buildLanguages,
   buildOpenGraph,
   buildRobotsMeta,
-  buildIconsMeta,
+  buildTwitter,
   localeUrl
 } from '@/lib/seo'
 import type { Locale } from '@/lib/seo'
@@ -24,8 +27,15 @@ import { fontBody, fontDisplay, fontMono } from '../fonts'
 import '../globals.css'
 
 /**
+ * Viewport-level metadata. `themeColor` lives here rather than in a JSX
+ * `<meta>` because Next 16 emits it from this export; width and initial scale
+ * keep the framework defaults.
+ */
+export const viewport: Viewport = { themeColor: THEME_COLOR }
+
+/**
  * Per-locale page metadata — titles, descriptions, canonical, hreflang, OpenGraph,
- * Twitter card, robots directives, and icons. The production host comes from
+ * Twitter card, PWA names, and icons. The production host comes from
  * {@link SITE_URL} (env-driven), so the literal `'https://bymax.bio'` never
  * appears here. Hreflang alternates are derived by iterating `routing.locales`
  * so adding a fourth locale later requires zero changes in this file.
@@ -43,31 +53,27 @@ export async function generateMetadata({
   if (!routing.locales.includes(locale as never)) notFound()
 
   const l = locale as Locale
-  const { title, description, keywords } = LOCALE_META[l]
+  const { title, description } = LOCALE_META[l]
   const canonical = localeUrl(l)
-
-  // Build hreflang map from routing.locales — zero edits needed if a locale is added.
-  const languages: Record<string, string> = Object.fromEntries(
-    routing.locales.map(loc => [loc, localeUrl(loc as Locale)])
-  )
 
   return {
     metadataBase: new URL(SITE_URL),
     title,
     description,
-    keywords,
-    alternates: { canonical, languages },
+    applicationName: SITE_NAME,
+    alternates: { canonical, languages: buildLanguages(localeUrl) },
     openGraph: buildOpenGraph(l, canonical, title, description),
-    twitter: {
-      card: 'summary_large_image',
-      site: '@bymaxbio',
-      creator: '@bymaxbio',
-      title,
-      description,
-      images: [TWITTER_IMAGE]
-    },
+    twitter: buildTwitter(l, title, description),
     robots: buildRobotsMeta(),
-    icons: buildIconsMeta()
+    icons: buildIconsMeta(),
+    appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: 'black-translucent' },
+    // `appleWebApp.capable` renders as the un-prefixed `mobile-web-app-capable`;
+    // iOS Safari before 17.4 only honours the `apple-` prefixed key.
+    other: {
+      'apple-mobile-web-app-capable': 'yes',
+      'msapplication-TileColor': THEME_COLOR,
+      'msapplication-config': '/browserconfig.xml'
+    }
   }
 }
 
@@ -112,18 +118,6 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}
     >
-      <head>
-        {/* manifest link is emitted by the Metadata API `icons.other` block above;
-            only the non-Metadata-API PWA/theme tags live here. */}
-        <meta name="theme-color" content="#08070D" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="Bymax Bio" />
-        <meta name="application-name" content="Bymax Bio" />
-        <meta name="msapplication-TileColor" content="#08070D" />
-        <meta name="msapplication-config" content="/browserconfig.xml" />
-      </head>
       <body>
         {/* Fixed fractal-noise film over the whole canvas (see `.noise-overlay`
             in globals.css) — decorative, sits above content but ignores input. */}

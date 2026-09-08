@@ -1,7 +1,7 @@
 {
   "name": "Bymax Bio",
   "short_name": "Bymax Bio",
-  "description": "Seu protocolo, em tempo real. Tracker de peptídeos, hormônios e injetáveis.",
+  "description": "Seu protocolo, em tempo real. Tracker de GLP-1, peptídeos, TRT e vitaminas injetáveis.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#08070D",

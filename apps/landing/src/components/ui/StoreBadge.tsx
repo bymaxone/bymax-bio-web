@@ -63,7 +63,7 @@ function StoreLockup({ store }: { store: Store }) {
         {STORE_GLYPHS[store]}
       </svg>
       <span className="flex flex-col gap-px">
-        <span className="font-body text-[10px] leading-[1.2] text-mute">
+        <span className="font-body text-[10px] leading-[1.2] text-body">
           {t(`${store}.caption`)}
         </span>
         <span className="font-body text-sm font-semibold leading-[1.2] text-ink-strong">

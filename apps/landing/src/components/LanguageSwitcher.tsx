@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 
 import { CheckIcon, GlobeIcon } from '@/components/ui/icons'
 import { routing, usePathname, useRouter } from '@/i18n/routing'
+import { parseLocaleNames } from '@/lib/catalogGuards'
 import { cn } from '@/lib/cn'
 
 /** One of the configured locales — single-sourced from `routing.locales`. */
@@ -44,7 +45,7 @@ const shortCode = (locale: string) => locale.slice(0, 2).toUpperCase()
  */
 export function LanguageSwitcher() {
   const t = useTranslations('nav')
-  const localeNames = t.raw('localeNames') as Record<SwitcherLocale, string>
+  const localeNames = parseLocaleNames(t.raw('localeNames'))
   const locale = useLocale()
   const pathname = usePathname()
   const router = useRouter()
