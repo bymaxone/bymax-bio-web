@@ -17,12 +17,23 @@ type MockTableRow = readonly string[]
  * row over a few excerpted rows). Purely presentational — the cells are catalog
  * text, so every locale carries its own dates, units and site labels.
  *
- * @param props - the column headers and the excerpted rows.
+ * @param props.columns - the column headers, in order.
+ * @param props.rows - the excerpted rows, cells in column order.
+ * @param props.variant - which column-width set to apply (the two tables carry
+ *   different column counts).
  * @returns the table.
  */
-function MockTable({ columns, rows }: { columns: MockTableRow; rows: readonly MockTableRow[] }) {
+function MockTable({
+  columns,
+  rows,
+  variant
+}: {
+  columns: MockTableRow
+  rows: readonly MockTableRow[]
+  variant: 'applications' | 'weight'
+}) {
   return (
-    <table className="pdf-table">
+    <table className={`pdf-table pdf-table--${variant}`}>
       <thead>
         <tr>
           {columns.map(column => (
@@ -52,7 +63,8 @@ function MockTable({ columns, rows }: { columns: MockTableRow; rows: readonly Mo
 
 /**
  * The doctor-ready report section — a Server Component. A two-column grid
- * (collapsing to one < 768px) pairs the export copy (headline, feature list, and
+ * (collapsing to one < 1024px, where a half column no longer fits the report
+ * excerpt's tables) pairs the export copy (headline, feature list, and
  * the mono logs-not-prescribes disclaimer pill) with a rotated light `.pdf-mock`
  * card: an excerpt of the report the app actually exports — brand row, title,
  * period / generated-at meta, the summary box, and the Applications and Weight
@@ -76,7 +88,7 @@ export function PdfForDoctor() {
 
   return (
     <Section>
-      <Container className="grid grid-cols-2 items-center gap-24 max-[768px]:grid-cols-1">
+      <Container className="grid grid-cols-2 items-center gap-24 max-[1200px]:gap-12 max-[1024px]:grid-cols-1">
         <Reveal>
           <Eyebrow className="mb-4 block">{t('eyebrow')}</Eyebrow>
           <h2 className="mb-4 text-balance font-display text-[clamp(34px,4.6vw,56px)] font-normal leading-[1.12] tracking-tight text-ink">
@@ -128,10 +140,10 @@ export function PdfForDoctor() {
               </ul>
             </div>
             <div className="pdf-h2">{t('mock.applicationsHeading')}</div>
-            <MockTable columns={applicationsColumns} rows={applications} />
+            <MockTable columns={applicationsColumns} rows={applications} variant="applications" />
             <div className="pdf-h2">{t('mock.weightHeading')}</div>
             <div className="pdf-avg">{t('mock.weightAverage')}</div>
-            <MockTable columns={weightColumns} rows={weights} />
+            <MockTable columns={weightColumns} rows={weights} variant="weight" />
           </div>
         </Reveal>
       </Container>
