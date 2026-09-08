@@ -69,7 +69,7 @@ export function AdherenceHeatmap() {
 
           <div className="flex flex-col gap-6">
             <div className="border-l-2 border-hairline pl-4">
-              <MetricCounter value={80} suffix="%" />
+              <MetricCounter value={80} suffix={t('metricAdherenceUnit')} />
               <span className="mt-1 block font-body text-[12px] font-medium leading-[1.4] text-mute">
                 {t('metricAdherenceLabel')}
               </span>

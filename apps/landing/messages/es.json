@@ -115,7 +115,7 @@
       {
         "num": "02 / 03",
         "title": "Sabe cuándo cae el efecto.",
-        "body": "La proyección punteada muestra el decaimiento hasta la próxima dosis. Sin adivinanzas — ves exactamente dónde estás en la curva."
+        "body": "La curva no se detiene en hoy: sigue hasta tu próxima dosis y muestra el descenso. Sin adivinar — ves exactamente dónde estás en ella."
       },
       {
         "num": "03 / 03",
@@ -123,22 +123,20 @@
         "body": "Mira cómo el patrón del apetito acompaña la curva — y habla con tu médico sobre el momento con datos, no corazonadas."
       }
     ],
-    "gaugeLabel": "Actividad estimada · Retatrutida",
+    "gaugeLabel": "Actividad estimada · Tirzepatida",
     "gaugeValue": "94<small> %</small>",
     "gaugeStatus": "En el pico",
-    "chartAriaLabel": "Curva de actividad estimada del medicamento — sube hasta el pico de hoy y decae hasta la próxima dosis",
+    "chartAriaLabel": "Curva de actividad estimada del medicamento — sube hasta el pico y desciende hacia la próxima dosis, con un punto que marca el momento actual",
     "axisToday": "Hoy",
     "axisDose": "Dosis",
-    "axisNext": "Próxima",
-    "legendMeasured": "Estimado",
-    "legendProjection": "Proyección"
+    "axisNext": "Próxima"
   },
   "register": {
     "eyebrow": "Registro sin fricción",
     "headlineLine1": "Registra una aplicación",
     "headlineLine2": "en 4 toques.",
     "subhead": "Medicamento, dosis, fecha y hora, y el lugar de aplicación en el cuerpo. Un muñeco 2D muestra dónde aplicaste la última vez y sugiere la rotación inteligente — frente o espalda, brazo o muslo.",
-    "featureShortcuts": "Atajos: <ink>Ahora · hace 3 h · Ayer</ink>",
+    "featureShortcuts": "Atajos de fecha: <ink>Ahora · Ayer · Otro…</ink>",
     "featureReuse": "Reutiliza la última dosis con un toque",
     "featureSiteMap": "Mapa 2D del lugar de aplicación con rotación sugerida",
     "phoneAlt": "Pantalla de registro de aplicación con el muñeco 2D del lugar de aplicación",
@@ -155,6 +153,7 @@
     "headline": "90 días de protocolo, de un vistazo.",
     "lead": "Cada celda se enciende cuando registras. El heatmap convierte tu disciplina en un patrón visible — y en registro objetivo para llevar al consultorio.",
     "metricAdherenceLabel": "Adherencia media · últimos 90 días",
+    "metricAdherenceUnit": "%",
     "metricStreakLabel": "Días registrados",
     "metricStreakUnit": "días",
     "gridAriaLabel": "Heatmap de adherencia de los últimos 90 días"
@@ -164,7 +163,7 @@
     "headline": "Un informe listo para tu médico.",
     "lead": "Exporta todo — aplicaciones, peso, medidas y efectos — en un PDF limpio o en CSV. Sin fricción, sin paywall que esconda tus propios datos.",
     "features": [
-      "PDF formateado + un CSV por sección (hasta 6)",
+      "Exporta como PDF formateado, o un CSV por sección (hasta 6)",
       "Filtro por período: 30, 90, 180 días, todo o personalizado",
       "Comparte por WhatsApp, correo o AirDrop"
     ],
@@ -173,7 +172,7 @@
       "brand": "Bymax Bio",
       "title": "Informe Bymax Bio",
       "period": "Período: 10/06/2026 — 08/09/2026 (90 días)",
-      "generated": "Generado el 08/09/2026 a las 10:08",
+      "generated": "Generado el 08/09/2026 a las 11:11",
       "summaryTitle": "Resumen",
       "summary": [
         "92 aplicación/es",
@@ -381,7 +380,7 @@
       },
       {
         "q": "¿Cómo funciona la actividad estimada del medicamento?",
-        "a": "A partir de tus aplicaciones y de la vida media estimada de cada medicamento, la app calcula la actividad estimada y dibuja la curva: la línea sólida viene de las aplicaciones que registraste y la proyección punteada muestra el decaimiento hasta la próxima dosis. Es una escala relativa — cuánto te queda a bordo, no un valor de laboratorio. La función necesita al menos 3 aplicaciones registradas y la activas en Ajustes › Herramientas."
+        "a": "A partir de tus aplicaciones y de la vida media estimada de cada medicamento, la app calcula la actividad estimada y dibuja una sola curva — del pico al descenso — con un punto que marca el momento actual. Es una escala relativa: cuánto te queda a bordo, no un valor de laboratorio. La función necesita al menos 3 aplicaciones registradas y la activas en Ajustes › Herramientas."
       },
       {
         "q": "¿Funciona en iPhone y Android?",
@@ -597,7 +596,7 @@
       "title": "Términos de Uso",
       "metaTitle": "Términos de Uso — Bymax Bio",
       "metaDescription": "Términos de uso de Bymax Bio — herramienta informativa de autorregistro de protocolos. No constituye orientación médica.",
-      "lastUpdated": "Última actualización: 29 de abril de 2026",
+      "lastUpdated": "Última actualización: 8 de septiembre de 2026",
       "intro": "Estos Términos describen las reglas de uso de la aplicación Bymax Bio. Al instalar, acceder o usar la aplicación, declaras haber leído, entendido y aceptado íntegramente estos Términos y la <link>Política de Privacidad</link>. Si no estás de acuerdo con alguna cláusula, no utilices la aplicación.",
       "cards": [
         {
@@ -704,7 +703,7 @@
           "title": "Ley aplicable y foro",
           "paragraphs": [
             "<p>Estos Términos se rigen por las leyes de la República Federativa de Brasil, en particular por el Código de Defensa del Consumidor (Ley 8.078/1990), el Marco Civil de Internet (Ley 12.965/2014) y la LGPD (Ley 13.709/2018).</p>",
-            "<p>Se elige el foro de la Comarca de São Paulo para dirimir controversias, sin perjuicio del derecho del consumidor a presentar acción en el foro de su domicilio.</p>"
+            "<p>Se elige el foro de la Comarca de São José, Santa Catarina, para dirimir controversias, sin perjuicio del derecho del consumidor a presentar acción en el foro de su domicilio.</p>"
           ]
         },
         {

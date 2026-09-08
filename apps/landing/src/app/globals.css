@@ -374,9 +374,50 @@
 }
 .pdf-table {
   width: 100%;
+  /* Fixed, not auto. Under `auto` the table is at least as wide as the widest
+     unbreakable token in each column added together, and when that sum exceeds
+     the card the table — not the card — is what grows: the excerpt paints over
+     the card's own edge onto the dark canvas. Fixed layout resolves every
+     column from the percentages below, so the table can never exceed 100% of
+     the card whatever the locale puts in a cell. */
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
+}
+/* The last line of defence, on data cells only: a token longer than its column
+   breaks rather than pushing the cell open. Reached only by a locale whose site
+   label is one long word in a narrow viewport. Headers are excluded — a column
+   heading broken mid-word ("Not / a") reads as damage, and the widths below are
+   set so every heading fits on its own. */
+.pdf-table td {
+  overflow-wrap: anywhere;
+}
+/* Column proportions, per table. Fixed layout takes them from the first row, and
+   scales them to fill the width when a column is hidden below 620px. */
+.pdf-table--applications th:nth-child(1) {
+  width: 28%;
+}
+.pdf-table--applications th:nth-child(2) {
+  width: 24%;
+}
+.pdf-table--applications th:nth-child(3) {
+  width: 13%;
+}
+.pdf-table--applications th:nth-child(4) {
+  width: 23%;
+}
+.pdf-table--applications th:nth-child(5) {
+  width: 12%;
+}
+.pdf-table--weight th:nth-child(1) {
+  width: 46%;
+}
+.pdf-table--weight th:nth-child(2) {
+  width: 30%;
+}
+.pdf-table--weight th:nth-child(3) {
+  width: 24%;
 }
 .pdf-table th {
   padding: 4px 6px;
@@ -389,18 +430,14 @@
 .pdf-table td {
   padding: 4px 6px;
   vertical-align: top;
-  white-space: nowrap;
   border-bottom: 1px solid var(--pdf-rule);
 }
-/* Narrow phones: the excerpt keeps its columns readable by dropping the
-   always-empty Note column and letting only the site cell wrap. */
-@media (max-width: 480px) {
+@media (max-width: 620px) {
   .pdf-table {
     font-size: 9px;
   }
-  .pdf-table td:nth-child(4) {
-    white-space: normal;
-  }
+  /* The Note column is a column of em dashes in this excerpt: the first thing
+     to give up when the columns get tight. */
   .pdf-table th:last-child,
   .pdf-table td:last-child {
     display: none;

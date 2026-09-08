@@ -5,7 +5,7 @@
 ## What it is
 
 Bymax Bio is a privacy-first mobile app (iOS + Android) that logs injections and applications,
-sends reminders, estimates the active drug level in the bloodstream based on half-life, shows
+sends reminders, estimates the medication's activity from its half-life, shows
 a 90-day adherence heatmap, and exports a doctor-ready PDF and CSV. Everything stays on-device —
 no account, no login, no server. Works fully offline.
 
@@ -21,10 +21,10 @@ to add custom ones.
 
 - On-device, offline, no login (radical privacy — data never leaves the device)
 - Application log with reminders
-- Estimated activity curve in the bloodstream (half-life based, relative scale, not a blood test;
+- Estimated activity curve (half-life based, relative scale, not a blood test;
   needs at least 3 logged shots and is enabled in Settings)
 - 90-day adherence heatmap and adherence metrics
-- Doctor-ready PDF report plus one CSV per section (up to 6), over 30, 90 or 180 days, everything
+- Doctor-ready report as a formatted PDF, or one CSV per section (up to 6), over 30, 90 or 180 days, everything
   or a custom range, shareable via WhatsApp, email or AirDrop
 - Multi-protocol support
 - Native interface in Portuguese (pt-BR), English and Spanish — curated copy, not machine translation

@@ -115,7 +115,7 @@
       {
         "num": "02 / 03",
         "title": "Know when the effect drops.",
-        "body": "The dashed projection shows the decay until your next dose. No guesswork — you see exactly where you are on the curve."
+        "body": "The curve doesn't stop at today: it runs on to your next dose, showing the decay. No guessing — you see exactly where you are on it."
       },
       {
         "num": "03 / 03",
@@ -123,22 +123,20 @@
         "body": "See how your appetite pattern tracks the curve — and talk timing with your doctor using data, not hunches."
       }
     ],
-    "gaugeLabel": "Estimated activity · Retatrutide",
+    "gaugeLabel": "Estimated activity · Tirzepatide",
     "gaugeValue": "94<small> %</small>",
     "gaugeStatus": "At peak",
-    "chartAriaLabel": "Estimated medication activity curve — rises to today's peak and decays until the next dose",
+    "chartAriaLabel": "Estimated medication activity curve — rises to the peak and decays towards the next dose, with a dot marking the current moment",
     "axisToday": "Today",
     "axisDose": "Dose",
-    "axisNext": "Next",
-    "legendMeasured": "Estimated",
-    "legendProjection": "Projection"
+    "axisNext": "Next"
   },
   "register": {
     "eyebrow": "Frictionless logging",
     "headlineLine1": "Log a shot",
     "headlineLine2": "in 4 taps.",
     "subhead": "Medication, dose, date and time, and the site on your body. A 2D figure shows where you injected last time and suggests smart rotation — front or back, arm or thigh.",
-    "featureShortcuts": "Shortcuts: <ink>Now · 3h ago · Yesterday</ink>",
+    "featureShortcuts": "Date shortcuts: <ink>Now · Yesterday · Other…</ink>",
     "featureReuse": "Reuse your last dose with one tap",
     "featureSiteMap": "2D site map with suggested rotation",
     "phoneAlt": "Application log screen with the 2D injection-site figure",
@@ -155,6 +153,7 @@
     "headline": "90 days of protocol, at a glance.",
     "lead": "Every cell lights up when you log. The heatmap turns your discipline into a visible pattern — and into an objective record to bring to your appointment.",
     "metricAdherenceLabel": "Average adherence · last 90 days",
+    "metricAdherenceUnit": "%",
     "metricStreakLabel": "Days logged",
     "metricStreakUnit": "days",
     "gridAriaLabel": "Adherence heatmap for the last 90 days"
@@ -164,7 +163,7 @@
     "headline": "A report ready for your doctor.",
     "lead": "Export everything — shots, weight, measurements and effects — as a clean PDF or CSV. No friction, no paywall hiding your own data.",
     "features": [
-      "Formatted PDF + one CSV per section (up to 6)",
+      "Export as a formatted PDF, or one CSV per section (up to 6)",
       "Filter by period: 30, 90, 180 days, all or custom",
       "Share via WhatsApp, email or AirDrop"
     ],
@@ -173,7 +172,7 @@
       "brand": "Bymax Bio",
       "title": "Bymax Bio Report",
       "period": "Period: 06/10/2026 — 09/08/2026 (90 days)",
-      "generated": "Generated on 09/08/2026 at 10:08 AM",
+      "generated": "Generated on 09/08/2026 at 11:11 AM",
       "summaryTitle": "Summary",
       "summary": [
         "92 application(s)",
@@ -381,7 +380,7 @@
       },
       {
         "q": "How does the estimated medication activity work?",
-        "a": "From your logged shots and each medication's estimated half-life, the app works out your estimated activity and draws the curve: the solid line comes from the shots you logged, and the dashed projection shows the decay until your next dose. It's a relative scale — how much you still have on board, not a lab value. The feature needs at least 3 logged shots and you turn it on in Settings › Tools."
+        "a": "From your logged shots and each medication's estimated half-life, the app works out your estimated activity and draws a single curve — peak to decay — with a dot marking the current moment. It's a relative scale: how much you still have on board, not a lab value. It needs at least 3 logged shots, and you turn it on in Settings › Tools."
       },
       {
         "q": "Does it work on iPhone and Android?",
@@ -597,7 +596,7 @@
       "title": "Terms of Use",
       "metaTitle": "Terms of Use — Bymax Bio",
       "metaDescription": "Terms of use for Bymax Bio — an informational self-tracking tool for protocols. It does not constitute medical guidance.",
-      "lastUpdated": "Last updated: April 29, 2026",
+      "lastUpdated": "Last updated: September 8, 2026",
       "intro": "These Terms describe the rules for using the Bymax Bio app. By installing, accessing or using the app, you confirm that you have read, understood and accepted these Terms and the <link>Privacy Policy</link> in full. If you disagree with any clause, do not use the app.",
       "cards": [
         {
@@ -704,7 +703,7 @@
           "title": "Governing law and venue",
           "paragraphs": [
             "<p>These Terms are governed by the laws of the Federative Republic of Brazil, in particular the Consumer Defense Code (Law 8,078/1990), the Internet Civil Framework (Law 12,965/2014) and the LGPD (Law 13,709/2018).</p>",
-            "<p>The District of São Paulo is elected as the venue to settle disputes, without prejudice to the consumer's prerogative to file suit in their own jurisdiction.</p>"
+            "<p>The District of São José, Santa Catarina, is elected as the venue to settle disputes, without prejudice to the consumer's prerogative to file suit in their own jurisdiction.</p>"
           ]
         },
         {

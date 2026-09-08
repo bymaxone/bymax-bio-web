@@ -2,6 +2,32 @@
   "name": "@bymax/landing",
   "version": "0.1.0",
   "private": true,
+  "description": "Bymax Bio landing page — Next.js App Router, three locales, deployed to Cloudflare Workers through OpenNext.",
+  "keywords": [
+    "bymax-bio",
+    "landing-page",
+    "nextjs",
+    "app-router",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "next-intl",
+    "i18n",
+    "cloudflare-workers",
+    "opennext",
+    "seo"
+  ],
+  "homepage": "https://bymax.bio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bymaxone/bymax-bio-web.git",
+    "directory": "apps/landing"
+  },
+  "bugs": {
+    "url": "https://github.com/bymaxone/bymax-bio-web/issues"
+  },
+  "author": "Bymax One <support@bymax.one>",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

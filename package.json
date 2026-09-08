@@ -2,7 +2,38 @@
   "name": "bymax-bio-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Bymax Bio — marketing landing page (monorepo root).",
+  "description": "Bymax Bio — marketing site for the local-first tracker for injectable protocols (GLP-1, peptides, TRT, vitamins). Monorepo root.",
+  "keywords": [
+    "bymax",
+    "bymax-bio",
+    "landing-page",
+    "marketing-site",
+    "nextjs",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "next-intl",
+    "i18n",
+    "cloudflare-workers",
+    "opennext",
+    "turborepo",
+    "pnpm-workspace",
+    "glp-1",
+    "peptides",
+    "trt",
+    "health-tracker",
+    "local-first"
+  ],
+  "homepage": "https://bymax.bio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bymaxone/bymax-bio-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bymaxone/bymax-bio-web/issues"
+  },
+  "author": "Bymax One <support@bymax.one>",
+  "license": "UNLICENSED",
   "packageManager": "pnpm@10.22.0",
   "engines": {
     "node": "24.x",
