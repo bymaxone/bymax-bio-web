@@ -96,6 +96,10 @@ in three languages, plus the legal pages the stores require, served from Cloudfl
 - ✅ **Structured data** — `SoftwareApplication` and `FAQPage` JSON-LD
 - ✅ **`sitemap.xml` and `robots.txt`** generated from the locale list, so adding a language
   needs no edit here
+- ✅ **`llms.txt`** generated from the message catalogs, so it cannot describe a product the
+  page does not
+- ✅ **IndexNow** submission script, for the engines that accept a push instead of waiting
+  for a crawl
 
 ### 🧩 Developer experience
 
@@ -151,14 +155,15 @@ pnpm dev          # turbo run dev — http://localhost:3000
 
 ### 4. App scripts (`apps/landing`)
 
-| Script               | What it does                                                 |
-| -------------------- | ------------------------------------------------------------ |
-| `pnpm test`          | Vitest, single run                                           |
-| `pnpm test:coverage` | Vitest with the 100% threshold over `src/lib`                |
-| `pnpm check:i18n`    | fails when the three catalogs disagree on keys               |
-| `pnpm preview`       | OpenNext build → cache populate → `wrangler dev` (`workerd`) |
-| `pnpm build:worker`  | OpenNext build only                                          |
-| `pnpm deploy`        | OpenNext build + deploy                                      |
+| Script                 | What it does                                                  |
+| ---------------------- | ------------------------------------------------------------- |
+| `pnpm test`            | Vitest, single run                                            |
+| `pnpm test:coverage`   | Vitest with the 100% threshold over `src/lib`                 |
+| `pnpm check:i18n`      | fails when the three catalogs disagree on keys                |
+| `pnpm preview`         | OpenNext build → cache populate → `wrangler dev` (`workerd`)  |
+| `pnpm build:worker`    | OpenNext build only                                           |
+| `pnpm deploy`          | OpenNext build + deploy                                       |
+| `pnpm submit:indexnow` | tells Bing, Yandex, Naver and Seznam the sitemap URLs changed |
 
 ---
 
@@ -289,6 +294,26 @@ once) before a PR preview resolves.
 `bymax.bio` must be an active zone on the Cloudflare account before it can be attached — a
 Custom Domain cannot be created on a zone the account does not own. Once it is, add it under
 **Settings → Domains & Routes**, or as a `routes` entry with `custom_domain: true`.
+
+### Telling the engines a deploy happened
+
+IndexNow pushes a URL set to Bing, Yandex, Naver and Seznam instead of waiting for them to
+re-crawl. Google does not participate; it reads the sitemap on its own schedule. Bing matters
+twice over here, because it is one of the search providers behind ChatGPT.
+
+```bash
+pnpm --filter @bymax/landing submit:indexnow          # https://bymax.bio
+pnpm --filter @bymax/landing submit:indexnow https://staging.example
+```
+
+The script reads `/sitemap.xml` from the deployed origin and submits exactly what it lists, so
+there is no second URL list to keep in step. It therefore runs **after** a deploy, never in the
+build.
+
+Authentication is a file, not a secret: `apps/landing/public/<key>.txt` contains its own name,
+the endpoint fetches it to prove the submission came from someone who controls the host, and
+both are in the repository on purpose. Rotating the key means replacing that one file — the
+script reads it from `public/` rather than holding a copy.
 
 ### Images
 
