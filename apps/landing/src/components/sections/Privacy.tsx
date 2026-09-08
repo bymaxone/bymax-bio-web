@@ -2,7 +2,7 @@ import { type ComponentType } from 'react'
 
 import Image from 'next/image'
 
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 
 import { Card, CardTitle } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
@@ -10,6 +10,13 @@ import { DocIcon, type IconProps, ShieldCheckIcon, TrashIcon } from '@/component
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHead } from '@/components/ui/SectionHead'
+import { useAppLocale } from '@/i18n/useAppLocale'
+import {
+  APP_SCREEN_SIZE,
+  ONBOARDING_SCREENS,
+  onboardingAsset,
+  type OnboardingScreen
+} from '@/lib/screens'
 
 /** Reveal stagger key, or `undefined` for the first card (no delay). */
 type RevealDelay = 'd1' | 'd2' | undefined
@@ -17,7 +24,7 @@ type RevealDelay = 'd1' | 'd2' | undefined
 /** Translated copy for one privacy card, paired to {@link PRIVACY_CARDS} by index. */
 type PrivacyCardCopy = { title: string; body: string }
 
-/** Translated copy for one onboarding step, paired to {@link ONBOARDING_STEPS} by index. */
+/** Translated copy for one onboarding step, paired to `ONBOARDING_SCREENS` by index. */
 type OnboardingStepCopy = { label: string; alt: string }
 
 /** The three privacy cards — icon glyph and Reveal stagger; copy lives in the catalog. */
@@ -32,50 +39,56 @@ const PRIVACY_CARDS: ReadonlyArray<{
 ]
 
 /**
- * The seven onboarding screens — step number and screenshot filename, shared by
- * every locale (each locale ships the same set under
- * `/assets/onboarding/<locale>/`). Labels and alt text live in the catalog.
+ * The caption number of an onboarding step, read off its own file name.
+ *
+ * The capture script names the files `01-welcome`, `02-language` and so on, so
+ * the ordinal is already in the name and a second hand-kept list of numbers
+ * would only be a way for the two to disagree.
+ *
+ * @param screen - One of `ONBOARDING_SCREENS`.
+ * @returns The two-digit step number, e.g. `'03'`.
  */
-const ONBOARDING_STEPS: ReadonlyArray<{ num: string; file: string }> = [
-  { num: '01', file: '01-welcome.jpg' },
-  { num: '02', file: '02-language.jpg' },
-  { num: '03', file: '03-how-it-works.jpg' },
-  { num: '04', file: '04-privacy.jpg' },
-  { num: '05', file: '05-disclaimer.jpg' },
-  { num: '06', file: '06-first-medication.jpg' },
-  { num: '07', file: '07-done.jpg' }
-]
+function stepNumber(screen: OnboardingScreen): string {
+  return screen.slice(0, 2)
+}
 
 /**
  * The onboarding gallery: the seven real app screenshots of the first-run flow,
  * one figure per step with a mono `NN Label` caption. The screenshots are
- * locale-specific — the active locale picks the folder under
- * `/assets/onboarding/`, so switching language swaps every screen. Four per row
+ * locale-specific — `onboardingAsset` resolves each path against the active
+ * locale, so switching language swaps every screen. Four per row
  * on desktop with the incomplete final row centered, two per row below 1024px.
  *
  * @returns the seven-step onboarding screenshot grid.
  */
 function OnboardingGallery() {
   const t = useTranslations('privacy')
-  const locale = useLocale()
+  const locale = useAppLocale()
   const steps = t.raw('steps') as OnboardingStepCopy[]
 
   return (
     // flex-wrap instead of grid so the incomplete last row centers itself
     <div className="mt-6 flex flex-wrap justify-center gap-6">
-      {ONBOARDING_STEPS.map((step, index) => (
-        <figure key={step.num} className="w-[calc(25%-18px)] max-[1024px]:w-[calc(50%-12px)]">
+      {ONBOARDING_SCREENS.map((screen, index) => (
+        <figure key={screen} className="w-[calc(25%-18px)] max-[1024px]:w-[calc(50%-12px)]">
           <Image
-            src={`/assets/onboarding/${locale}/${step.file}`}
-            alt={steps[index]?.alt || steps[index]?.label || `Onboarding screen ${step.num}`}
-            width={718}
-            height={1564}
+            src={onboardingAsset(locale, screen)}
+            alt={
+              steps[index]?.alt || steps[index]?.label || `Onboarding screen ${stepNumber(screen)}`
+            }
+            width={APP_SCREEN_SIZE.width}
+            height={APP_SCREEN_SIZE.height}
             loading="lazy"
             sizes="(max-width: 1024px) 45vw, 22vw"
-            className="w-full rounded-[18px] border border-hairline"
+            // Unframed on purpose: the device frame is reserved for the product "in
+            // hand" (hero, register, carousel). Seven framed phones in a row would
+            // read as a wall of hardware and bury the sequence, which is the point
+            // here. The corner radius is the frame's own screen radius, so a bare
+            // screen and a framed one still share one vocabulary.
+            className="w-full rounded-[11.5%/5.28%] border border-hairline"
           />
           <figcaption className="mt-3 text-center font-mono text-xs tracking-[1px]">
-            <span className="text-primary">{step.num}</span>{' '}
+            <span className="text-primary">{stepNumber(screen)}</span>{' '}
             <span className="text-mute">{steps[index]?.label}</span>
           </figcaption>
         </figure>

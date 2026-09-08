@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 import { useTranslations } from 'next-intl'
 
 import { Container } from '@/components/ui/Container'
@@ -7,35 +9,70 @@ import { Pill } from '@/components/ui/Pill'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 
-/** One printed protocol summary row (key / value), read from the `pdf.rows` catalog list. */
-type PdfRow = {
-  /** Row label. */
-  k: string
-  /** Row value. */
-  v: string
-}
+/** One printed table row: the cell texts in column order (read from the catalog). */
+type MockTableRow = readonly string[]
 
-/** The weight mini-chart bar heights (%); the last bar is highlighted (`.hi`). */
-const PDF_BARS: readonly number[] = [88, 80, 72, 66, 58, 52, 44]
+/**
+ * A faux printed data table, mirroring the app PDF's `.data-table` (a header
+ * row over a few excerpted rows). Purely presentational — the cells are catalog
+ * text, so every locale carries its own dates, units and site labels.
+ *
+ * @param props - the column headers and the excerpted rows.
+ * @returns the table.
+ */
+function MockTable({ columns, rows }: { columns: MockTableRow; rows: readonly MockTableRow[] }) {
+  return (
+    <table className="pdf-table">
+      <thead>
+        <tr>
+          {columns.map(column => (
+            <th key={column} scope="col">
+              {column}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {/* Keyed on the whole row, not its first cell: two applications logged
+            at the same timestamp are ordinary in the app, and the date alone
+            would then repeat. Serialized rather than joined on a separator,
+            which a localized cell may itself contain — `['a|b', 'c']` and
+            `['a', 'b|c']` join to one string but serialize to two. */}
+        {rows.map(row => (
+          <tr key={JSON.stringify(row)}>
+            {row.map((cell, i) => (
+              <td key={columns[i]}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
 
 /**
  * The doctor-ready report section — a Server Component. A two-column grid
  * (collapsing to one < 768px) pairs the export copy (headline, feature list, and
  * the mono logs-not-prescribes disclaimer pill) with a rotated light `.pdf-mock`
- * card: a faux printed report with a header, four
- * summary rows, and a weight mini bar-chart. Fully static; the columns reveal via
- * the shared `Reveal` wrapper.
+ * card: an excerpt of the report the app actually exports — brand row, title,
+ * period / generated-at meta, the summary box, and the Applications and Weight
+ * tables. Every string and figure in the card is catalog text copied from a
+ * report generated in the app over the seeded 90-day protocol (only the
+ * tirzepatide rows are excerpted), so the card stays faithful per locale.
  *
- * The PDF card uses the intentional non-brand print palette scoped to `.pdf-mock`
- * in `globals.css` (the sanctioned light-paper exception); its bars are
- * decorative (`aria-hidden`).
+ * The card uses the app PDF's own print palette scoped to `.pdf-mock` in
+ * `globals.css` (the sanctioned light-paper exception).
  *
  * @returns the PDF-for-doctor section.
  */
 export function PdfForDoctor() {
   const t = useTranslations('pdf')
   const features = t.raw('features') as string[]
-  const rows = t.raw('rows') as PdfRow[]
+  const summary = t.raw('mock.summary') as string[]
+  const applicationsColumns = t.raw('mock.applicationsColumns') as MockTableRow
+  const applications = t.raw('mock.applications') as MockTableRow[]
+  const weightColumns = t.raw('mock.weightColumns') as MockTableRow
+  const weights = t.raw('mock.weights') as MockTableRow[]
 
   return (
     <Section>
@@ -60,33 +97,41 @@ export function PdfForDoctor() {
         </Reveal>
 
         <Reveal delay="d1" className="p-4">
-          <div className="pdf-mock">
-            <div className="pdf-head">
-              <div className="pdf-title">{t('mockTitle')}</div>
-              <div className="pdf-meta">
-                {t('mockBrand')}
-                <br />
-                {t('mockPeriod')}
-                <br />
-                {t('mockGenerated')}
-              </div>
+          <div className="pdf-mock" role="img" aria-label={t('mock.ariaLabel')}>
+            <div className="pdf-brand">
+              {/* The app icon, not a coloured placeholder: the exported report
+                  is branded, and the rounded corners match the icon as iOS and
+                  Android render it. Decorative — the wordmark beside it names
+                  the brand. */}
+              <Image
+                src="/assets/logo-helix-cut.png"
+                alt=""
+                width={32}
+                height={32}
+                loading="lazy"
+                className="pdf-brand-mark"
+              />
+              <span>{t('mock.brand')}</span>
             </div>
-            {rows.map(row => (
-              <div key={row.k} className="pdf-row">
-                <span className="k">{row.k}</span>
-                <span className="v">{row.v}</span>
-              </div>
-            ))}
-            <div className="pdf-section-label">{t('mockWeightLabel')}</div>
-            <div className="pdf-bars" aria-hidden="true">
-              {PDF_BARS.map((height, i) => (
-                <span
-                  key={height}
-                  className={i === PDF_BARS.length - 1 ? 'hi' : undefined}
-                  style={{ height: `${height}%` }}
-                />
-              ))}
+            <div className="pdf-title">{t('mock.title')}</div>
+            <div className="pdf-meta">
+              {t('mock.period')}
+              <br />
+              {t('mock.generated')}
             </div>
+            <div className="pdf-summary">
+              <div className="pdf-summary-title">{t('mock.summaryTitle')}</div>
+              <ul>
+                {summary.map(item => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="pdf-h2">{t('mock.applicationsHeading')}</div>
+            <MockTable columns={applicationsColumns} rows={applications} />
+            <div className="pdf-h2">{t('mock.weightHeading')}</div>
+            <div className="pdf-avg">{t('mock.weightAverage')}</div>
+            <MockTable columns={weightColumns} rows={weights} />
           </div>
         </Reveal>
       </Container>

@@ -62,7 +62,7 @@ export function Nav() {
 
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
-          <Button variant="primary" href="#precos">
+          <Button variant="primary" href="#download">
             {t('cta')}
           </Button>
         </div>

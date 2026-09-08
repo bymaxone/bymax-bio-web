@@ -26,7 +26,7 @@ export function CtaBanner() {
             <h2 className="relative z-1 max-w-[560px] font-display text-[clamp(27px,3.4vw,40px)] font-normal leading-[1.18] tracking-[-0.02em] text-balance text-ink">
               {t('title')}
             </h2>
-            <Button href="#precos" variant="primary" size="lg" className="relative z-1">
+            <Button href="#download" variant="primary" size="lg" className="relative z-1">
               {t('cta')}
             </Button>
           </div>

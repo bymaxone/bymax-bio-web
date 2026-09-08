@@ -184,9 +184,9 @@ export const LOCALE_META: Record<
   { title: string; description: string; keywords: string[] }
 > = {
   'pt-BR': {
-    title: 'Bymax Bio — Seu protocolo, em tempo real',
+    title: 'Bymax Bio — Seu protocolo de biohacking, em tempo real',
     description:
-      'Tracker de peptídeos, hormônios e injetáveis. Local-first, privacidade radical, pronto pra consulta médica. Em breve na App Store e no Google Play.',
+      'Tracker de biohacking para peptídeos, hormônios e injetáveis. Local-first, privacidade radical, pronto pra consulta médica. Em breve na App Store e no Google Play.',
     keywords: [
       // GLP-1 generic terms
       'semaglutida',
@@ -213,6 +213,7 @@ export const LOCALE_META: Record<
       'peptídeos',
       'hormônios injetáveis',
       // Product terms
+      'biohacking',
       'tracker de aplicação',
       'adesão a tratamento',
       'injetáveis tracker',
@@ -222,9 +223,9 @@ export const LOCALE_META: Record<
     ]
   },
   en: {
-    title: 'Bymax Bio — Your protocol, in real time',
+    title: 'Bymax Bio — Your biohacking protocol, in real time',
     description:
-      'Tracker for peptides, hormones and injectables. Local-first, radical privacy, ready for your medical appointment. Coming soon to the App Store and Google Play.',
+      'Biohacking tracker for peptides, hormones and injectables. Local-first, radical privacy, ready for your medical appointment. Coming soon to the App Store and Google Play.',
     keywords: [
       // GLP-1 generic terms
       'semaglutide',
@@ -251,6 +252,7 @@ export const LOCALE_META: Record<
       'peptides',
       'injectable hormones',
       // Product terms
+      'biohacking',
       'injection tracker',
       'medication adherence',
       'injectable tracker',
@@ -260,9 +262,9 @@ export const LOCALE_META: Record<
     ]
   },
   es: {
-    title: 'Bymax Bio — Tu protocolo, en tiempo real',
+    title: 'Bymax Bio — Tu protocolo de biohacking, en tiempo real',
     description:
-      'Tracker de péptidos, hormonas e inyectables. Local-first, privacidad radical, listo para tu consulta médica. Próximamente en App Store y Google Play.',
+      'Tracker de biohacking para péptidos, hormonas e inyectables. Local-first, privacidad radical, listo para tu consulta médica. Próximamente en App Store y Google Play.',
     keywords: [
       // GLP-1 generic terms
       'semaglutida',
@@ -289,6 +291,7 @@ export const LOCALE_META: Record<
       'péptidos',
       'hormonas inyectables',
       // Product terms
+      'biohacking',
       'tracker de aplicación',
       'adherencia tratamiento',
       'tracker inyectables',

@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl'
 
+import { CopyrightLine } from '@/components/ui/CopyrightLine'
 import { Link } from '@/i18n/routing'
 import { cn } from '@/lib/cn'
 
@@ -28,7 +29,8 @@ const LEGAL_LINKS: ReadonlyArray<{ page: LegalPage; labelKey: LegalPage; href: s
  * preview's `.legal-footer`: a top-hairline band (760px inner) with the three
  * cross-links on the left and the mono copyright on the right. The link matching
  * `current` is soft-lime and carries `aria-current="page"`. Labels and the
- * copyright are read from the `legal.footer` catalog. Static, no JS.
+ * copyright are read from the `legal.footer` catalog. The year in the
+ * copyright comes from the visitor's clock (see `CopyrightLine`).
  *
  * @param props.current - the active legal page (`privacy` · `terms` · `disclaimer`),
  *   or omitted when the host page is not one of them.
@@ -58,7 +60,11 @@ export function LegalFooter({ current }: LegalFooterProps) {
             )
           })}
         </div>
-        <span className="font-mono text-xs text-subtle">{t('copyright')}</span>
+        <CopyrightLine
+          namespace="legal.footer"
+          serverYear={new Date().getFullYear()}
+          className="font-mono text-xs text-subtle"
+        />
       </div>
     </footer>
   )

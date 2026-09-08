@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
 import { Container } from '@/components/ui/Container'
+import { CopyrightLine } from '@/components/ui/CopyrightLine'
 import { StoreBadge } from '@/components/ui/StoreBadge'
 import { Link } from '@/i18n/routing'
 import { SOCIAL_LINKS, type SocialNetwork } from '@/lib/seo'
@@ -55,7 +56,7 @@ function SocialRow() {
   const t = useTranslations('footer.social')
 
   return (
-    <div className="mt-5">
+    <div>
       <h3 className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
         {t('heading')}
       </h3>
@@ -88,12 +89,15 @@ function SocialRow() {
 }
 
 /**
- * The footer's wide first column: logo and wordmark, the blurb, the two
- * app-store badges, and the follow row.
+ * The footer's wide first column: logo and wordmark, the blurb and the two
+ * app-store badges. The follow row is a sibling grid item rather than part of
+ * this column, so the stacked mobile order can slot the product links between
+ * the badges and it.
  *
  * The badges render without an `href` while the store listings do not exist, so
  * they show as labelled "coming soon" graphics rather than links that go
- * nowhere (see {@link StoreBadge}).
+ * nowhere (see {@link StoreBadge}). The block carries the `download` anchor
+ * that every download button on the page points at.
  *
  * @returns the brand column.
  */
@@ -114,11 +118,13 @@ function BrandColumn() {
         <span className="font-display text-[22px] text-primary">{t('brand')}</span>
       </div>
       <p className="max-w-[280px] font-body text-sm leading-normal text-body">{t('blurb')}</p>
-      <div className="mt-4 flex flex-col gap-2">
+      {/* Every download call to action on the page lands here — the one place
+          the store badges live, so the sticky nav's height is compensated for
+          when the anchor is followed. */}
+      <div id="download" className="mt-4 flex scroll-mt-24 flex-col gap-2">
         <StoreBadge store="apple" />
         <StoreBadge store="google" />
       </div>
-      <SocialRow />
     </div>
   )
 }
@@ -132,13 +138,22 @@ function BrandColumn() {
  *
  * @param props.column - the column's heading and ordered link labels.
  * @param props.columnIndex - its position, which selects the matching href row.
+ * @param props.className - optional grid-placement classes for the column.
  * @returns the footer column.
  */
-function LinkColumn({ column, columnIndex }: { column: FooterColumnText; columnIndex: number }) {
+function LinkColumn({
+  column,
+  columnIndex,
+  className
+}: {
+  column: FooterColumnText
+  columnIndex: number
+  className?: string
+}) {
   const linkClassName = 'text-sm text-body transition-colors duration-150 hover:text-ink'
 
   return (
-    <div>
+    <div className={className}>
       <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
         {column.heading}
       </h3>
@@ -167,9 +182,11 @@ function LinkColumn({ column, columnIndex }: { column: FooterColumnText; columnI
 
 /**
  * Site footer — a Server Component reproducing the preview's `.footer`. A
- * three-column grid ({@link BrandColumn} + product + legal) collapses to two
- * columns below 900px. Below the grid sit the medical disclaimer and the bottom
- * meta row. Column headings are mono uppercase.
+ * three-column grid ({@link BrandColumn} + product + legal, with the follow row
+ * wrapping under the brand column) collapses to a single stacked column below
+ * 900px, reordered so the product links sit right under the store badges and
+ * above the follow row: brand, product, follow, legal. Below the grid sit the
+ * medical disclaimer and the bottom meta row. Column headings are mono uppercase.
  *
  * @returns the site footer.
  */
@@ -180,12 +197,21 @@ export function Footer() {
   return (
     <footer className="border-t border-hairline pt-16 pb-8">
       <Container>
-        <div className="grid grid-cols-[2fr_1fr_1fr] gap-8 max-[900px]:grid-cols-2 max-[900px]:gap-6">
+        <div className="grid grid-cols-[2fr_1fr_1fr] gap-8 max-[900px]:grid-cols-1 max-[900px]:gap-7">
           <BrandColumn />
 
           {columns.map((column, columnIndex) => (
-            <LinkColumn key={column.heading} column={column} columnIndex={columnIndex} />
+            <LinkColumn
+              key={column.heading}
+              column={column}
+              columnIndex={columnIndex}
+              className={columnIndex === columns.length - 1 ? 'max-[900px]:order-last' : undefined}
+            />
           ))}
+
+          {/* Fourth grid item: wraps under the brand column on desktop, sits
+              between the product links and the legal column when stacked. */}
+          <SocialRow />
         </div>
 
         <p className="mt-12 max-w-[760px] border-t border-hairline pt-4 text-[13px] text-mute">
@@ -193,7 +219,7 @@ export function Footer() {
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-subtle">
-          <span>{t('copyright')}</span>
+          <CopyrightLine namespace="footer" serverYear={new Date().getFullYear()} />
         </div>
       </Container>
     </footer>

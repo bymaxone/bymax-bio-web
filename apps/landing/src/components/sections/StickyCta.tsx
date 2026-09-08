@@ -47,7 +47,7 @@ export function StickyCta() {
       className="fixed inset-x-0 bottom-0 z-90 hidden translate-y-[120%] items-center justify-between gap-3 border-t border-hairline bg-canvas/85 px-4 py-3 backdrop-blur-[14px] transition-transform duration-300 [-webkit-backdrop-filter:blur(14px)] max-[768px]:flex [&.show]:translate-y-0"
     >
       <span className="font-display text-[18px] text-ink">{t('stickyTagline')}</span>
-      <Button variant="primary" href="#precos">
+      <Button variant="primary" href="#download">
         {t('cta')}
       </Button>
     </div>

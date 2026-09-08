@@ -40,7 +40,7 @@ export function HeroCopy() {
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button variant="primary" size="lg" href="#precos">
+        <Button variant="primary" size="lg" href="#download">
           {t('ctaPrimary')}
         </Button>
         <Button variant="secondary" size="lg" href="#recursos">

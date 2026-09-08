@@ -4,6 +4,7 @@ import { Container } from '@/components/ui/Container'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHead } from '@/components/ui/SectionHead'
+import { useAppLocale } from '@/i18n/useAppLocale'
 
 import { CarouselClient } from './Carousel.client'
 import { CAROUSEL_SLIDES } from './carouselSlides'
@@ -19,6 +20,7 @@ import { CAROUSEL_SLIDES } from './carouselSlides'
  * @returns the app-tour carousel section.
  */
 export function Carousel() {
+  const locale = useAppLocale()
   const t = useTranslations('carousel')
 
   return (
@@ -28,7 +30,7 @@ export function Carousel() {
           <SectionHead eyebrow={t('eyebrow')} title={t('title')} />
         </Reveal>
         <Reveal>
-          <CarouselClient slides={CAROUSEL_SLIDES} />
+          <CarouselClient slides={CAROUSEL_SLIDES} locale={locale} />
         </Reveal>
       </Container>
     </Section>

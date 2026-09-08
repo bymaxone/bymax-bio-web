@@ -8,7 +8,7 @@
         "label": "Recursos"
       },
       {
-        "label": "Nível na corrente"
+        "label": "Atividade estimada"
       },
       {
         "label": "Privacidade"
@@ -34,7 +34,7 @@
     "eyebrow": "GLP-1 · Peptídeos · TRT · Vitaminas",
     "headlineLine1": "Seu protocolo,",
     "headlineLine2": "em tempo real.",
-    "subhead": "Registre cada aplicação, veja o nível do medicamento na sua corrente e exporte um relatório pronto pro seu médico. 100% no seu aparelho — sem cadastro.",
+    "subhead": "Registre cada aplicação, veja a atividade estimada do medicamento e exporte um relatório pronto pro seu médico. 100% no seu aparelho — sem cadastro.",
     "ctaPrimary": "Baixar grátis",
     "ctaSecondary": "Ver o app",
     "trustFree": "Grátis",
@@ -45,11 +45,11 @@
     "phoneRegisterAlt": "Tela de registro de aplicação do Bymax Bio",
     "phoneHomeAlt": "Dashboard do Bymax Bio",
     "hudDoseLabel": "Próxima dose",
-    "hudDoseValue": "11h <small>54min</small>",
-    "hudLevelLabel": "Nível estimado",
+    "hudDoseValue": "7 <small>dias</small>",
+    "hudLevelLabel": "Atividade estimada",
     "hudLevelValue": "94<small>%</small>",
-    "hudAdherenceLabel": "Adesão · 90d",
-    "hudAdherenceValue": "86<small>%</small>"
+    "hudAdherenceLabel": "Adesão · 180d",
+    "hudAdherenceValue": "80<small>%</small>"
   },
   "marquee": {
     "ariaLabel": "Funciona com todo protocolo",
@@ -58,15 +58,22 @@
       "Wegovy®",
       "Mounjaro®",
       "Zepbound®",
-      "Rybelsus®",
       "Saxenda®",
+      "Retatrutida",
       "BPC-157",
       "TB-500",
       "CJC-1295",
       "Ipamorelin",
+      "GHK-Cu",
       "Testosterona",
+      "Nandrolona",
+      "HGH",
+      "Estradiol",
+      "Progesterona",
+      "Metformina",
       "B12",
-      "D3"
+      "D3",
+      "MIC"
     ]
   },
   "problem": {
@@ -87,7 +94,7 @@
         "body": "A balança cai, mas nem todo quilo é gordura. Acompanhar medidas e bem-estar dá o quadro completo."
       },
       {
-        "title": "A rotação de sítio",
+        "title": "A rotação do local de aplicação",
         "body": "Aplicar sempre no mesmo lugar machuca. Um mapa 2D do corpo lembra onde foi a última — e sugere a próxima."
       },
       {
@@ -103,7 +110,7 @@
       {
         "num": "01 / 03",
         "title": "Sobe, atinge o pico, decai.",
-        "body": "O Bymax Bio estima o nível relativo do medicamento na sua corrente a partir das suas aplicações — e desenha a curva inteira, dose após dose."
+        "body": "O Bymax Bio estima a atividade relativa do medicamento a partir das suas aplicações — e desenha a curva inteira, dose após dose."
       },
       {
         "num": "02 / 03",
@@ -116,10 +123,10 @@
         "body": "Veja como o padrão do apetite acompanha a curva — e converse com seu médico sobre timing com dados, não palpites."
       }
     ],
-    "gaugeLabel": "Nível estimado · Retatrutida",
+    "gaugeLabel": "Atividade estimada · Retatrutida",
     "gaugeValue": "94<small> %</small>",
     "gaugeStatus": "No pico",
-    "chartAriaLabel": "Curva de atividade estimada do medicamento na corrente — sobe até o pico de hoje e decai até a próxima dose",
+    "chartAriaLabel": "Curva de atividade estimada do medicamento — sobe até o pico de hoje e decai até a próxima dose",
     "axisToday": "Hoje",
     "axisDose": "Dose",
     "axisNext": "Próxima",
@@ -130,11 +137,11 @@
     "eyebrow": "Registro sem fricção",
     "headlineLine1": "Registre uma aplicação",
     "headlineLine2": "em 4 toques.",
-    "subhead": "Medicamento, dose, data e hora, e o sítio no corpo. Um boneco 2D mostra onde você aplicou da última vez e sugere a rotação inteligente — frente ou costas, braço ou coxa.",
+    "subhead": "Medicamento, dose, data e hora, e o local de aplicação no corpo. Um boneco 2D mostra onde você aplicou da última vez e sugere a rotação inteligente — frente ou costas, braço ou coxa.",
     "featureShortcuts": "Atalhos: <ink>Agora · 3h atrás · Ontem</ink>",
     "featureReuse": "Reuse a última dose com um toque",
-    "featureSiteMap": "Mapa 2D de sítio com rotação sugerida",
-    "phoneAlt": "Tela de registro de aplicação com o boneco 2D de sítio de injeção",
+    "featureSiteMap": "Mapa 2D do local de aplicação com rotação sugerida",
+    "phoneAlt": "Tela de registro de aplicação com o boneco 2D de local de aplicação",
     "reminderLabel": "Lembrete",
     "reminderDose": "Hora da aplicação",
     "reminderWeigh": "Pese-se hoje"
@@ -148,7 +155,8 @@
     "headline": "90 dias de protocolo, em um relance.",
     "lead": "Cada célula acende quando você registra. O heatmap transforma sua disciplina em um padrão visível — e em registro objetivo pra levar ao consultório.",
     "metricAdherenceLabel": "Adesão média · últimos 90 dias",
-    "metricStreakLabel": "Registrados sem falhar",
+    "metricStreakLabel": "Dias registrados",
+    "metricStreakUnit": "dias",
     "gridAriaLabel": "Heatmap de adesão dos últimos 90 dias"
   },
   "pdf": {
@@ -161,29 +169,37 @@
       "Compartilhe por WhatsApp, e-mail ou AirDrop"
     ],
     "disclaimer": "Bymax Bio registra, não prescreve.",
-    "mockTitle": "Relatório de protocolo",
-    "mockBrand": "BYMAX BIO",
-    "mockPeriod": "01 mar – 30 mai 2026",
-    "mockGenerated": "Gerado no aparelho",
-    "rows": [
-      {
-        "k": "Medicamento",
-        "v": "Retatrutida"
-      },
-      {
-        "k": "Aplicações",
-        "v": "12"
-      },
-      {
-        "k": "Adesão",
-        "v": "86%"
-      },
-      {
-        "k": "Variação de peso",
-        "v": "−2,2 kg"
-      }
-    ],
-    "mockWeightLabel": "Peso · últimos 90 dias"
+    "mock": {
+      "brand": "Bymax Bio",
+      "title": "Relatório Bymax Bio",
+      "period": "Período: 10/06/2026 — 08/09/2026 (90 dias)",
+      "generated": "Gerado em 08/09/2026 às 10:08",
+      "summaryTitle": "Resumo",
+      "summary": [
+        "92 aplicação(ões)",
+        "18 registro(s) de peso",
+        "12 medida(s) corporal(is)",
+        "4 efeito(s) registrado(s)",
+        "90 dia(s) com nutrição"
+      ],
+      "applicationsHeading": "Aplicações",
+      "applicationsColumns": ["Data", "Medicamento", "Dose", "Local", "Nota"],
+      "applications": [
+        ["17/08/2026 11:11", "Tirzepatida", "15 mg", "Coxa direita", "—"],
+        ["24/08/2026 11:11", "Tirzepatida", "15 mg", "Coxa esquerda", "—"],
+        ["31/08/2026 11:11", "Tirzepatida", "15 mg", "Abdômen direito", "—"],
+        ["07/09/2026 11:11", "Tirzepatida", "15 mg", "Abdômen esquerdo", "—"]
+      ],
+      "weightHeading": "Peso",
+      "weightAverage": "Média do período: 56,4 kg",
+      "weightColumns": ["Data", "Valor", "Nota"],
+      "weights": [
+        ["28/08/2026 11:11", "53,9 kg", "—"],
+        ["02/09/2026 11:11", "52,8 kg", "—"],
+        ["07/09/2026 11:11", "51,8 kg", "—"]
+      ],
+      "ariaLabel": "Prévia do relatório em PDF gerado pelo app"
+    }
   },
   "carousel": {
     "eyebrow": "Tudo num lugar",
@@ -200,7 +216,7 @@
       {
         "tab": "Aplicação",
         "frameNum": "Aplicação",
-        "title": "Registre a aplicação e o sítio.",
+        "title": "Registre a aplicação e o local.",
         "body": "Quatro toques e um boneco 2D para rotacionar o local de injeção com inteligência.",
         "alt": "Aplicação"
       },
@@ -215,7 +231,7 @@
         "tab": "Métricas",
         "frameNum": "Métricas",
         "title": "Monitore efeitos e bem-estar.",
-        "body": "Peso, medidas, efeitos colaterais (1–5), nutrição e ciclo — um menu radial para registrar em segundos.",
+        "body": "Peso, medidas, efeitos (1–5) e bem-estar em um menu radial, pra registrar em segundos. Nutrição tem aba própria, e o ciclo fica em Saúde feminina.",
         "alt": "Métricas"
       },
       {
@@ -289,7 +305,7 @@
         "them": "Só GLP-1"
       },
       {
-        "label": "Nível do medicamento na corrente",
+        "label": "Atividade estimada do medicamento",
         "them": "Às vezes (pago)"
       },
       {
@@ -300,7 +316,7 @@
         "them": "Geralmente pago"
       },
       {
-        "label": "Mapa 2D de sítio de injeção"
+        "label": "Mapa 2D de local de aplicação"
       },
       {
         "label": "Português nativo (não tradução automática)",
@@ -316,17 +332,17 @@
   },
   "pricing": {
     "eyebrow": "Preço transparente",
-    "title": "Instale agora, fique grátis para sempre.",
+    "title": "Instale agora, ainda é grátis.",
     "body": "A maioria esconde o preço — a gente mostra. Bymax Bio é gratuito agora. Novos usuários pagarão R$ 14,90/mês quando ativarmos os planos.",
     "ribbon": "GRATUITO AGORA",
     "freeName": "Gratuito",
     "freePrice": "R$ 0",
     "freePriceStruck": "R$ 14,90",
     "pricePeriod": "/mês",
-    "freeNote": "Quem instala antes do lançamento dos planos mantém tudo grátis, pra sempre.",
+    "freeNote": "Grátis durante o período de lançamento, antes dos planos pagos.",
     "freeFeatures": [
       "Registro de aplicações e lembretes",
-      "Nível do medicamento na corrente",
+      "Atividade estimada do medicamento",
       "Heatmap de adesão e peso",
       "Multi-protocolo ilimitado",
       "PDF/CSV completo"
@@ -340,7 +356,8 @@
       "Mensal ou anual, pela App Store ou Google Play",
       "Cancele quando quiser"
     ],
-    "premiumCta": "Em breve"
+    "premiumCta": "Em breve",
+    "freeCta": "Baixar grátis"
   },
   "faq": {
     "eyebrow": "Perguntas frequentes",
@@ -348,27 +365,27 @@
     "items": [
       {
         "q": "O Bymax Bio é grátis mesmo?",
-        "a": "Sim. O app é gratuito agora — registro de aplicações, lembretes, nível na corrente, heatmap de adesão, multi-protocolo e exportação completa. Quando ativarmos planos pagos, quem já instalou continua com acesso gratuito enquanto usar o app. Novos usuários pagarão R$ 14,90/mês."
+        "a": "Sim. O app é gratuito agora — registro de aplicações, lembretes, atividade estimada, heatmap de adesão, multi-protocolo e exportação completa. Quando ativarmos planos pagos, quem já instalou continua com acesso gratuito enquanto usar o app. Novos usuários pagarão R$ 14,90/mês."
       },
       {
         "q": "Quais medicamentos ele acompanha?",
-        "a": "GLP-1 (Ozempic®, Wegovy®, Mounjaro®, Zepbound®, Rybelsus®, Saxenda® e compostos), peptídeos (BPC-157, TB-500, CJC-1295, Ipamorelin), hormônios (testosterona/TRT, HGH) e vitaminas injetáveis (B12, D3). São 25 medicamentos curados em 6 classes, e você pode adicionar os seus."
+        "a": "GLP-1 (semaglutida — Ozempic®, Wegovy®, Rybelsus®; tirzepatida — Mounjaro®, Zepbound®; liraglutida — Saxenda®, Victoza®; retatrutida e orforglipron), peptídeos de recuperação (BPC-157, TB-500), peptídeos de GH (CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon), hormônios (testosterona cipionato, enantato e propionato, nandrolona, HGH, estradiol oral e transdérmico, progesterona), metformina e vitaminas injetáveis (B12, D3, MIC). São 25 medicamentos curados em 6 classes, e você pode adicionar os seus."
       },
       {
         "q": "Meus dados ficam em segurança?",
-        "a": "Seus dados nunca saem do aparelho. Não há cadastro, login nem servidor — tudo é guardado localmente. O app funciona offline e você pode apagar tudo a qualquer momento. A única coisa que o app pode compartilhar — e só se você permitir — são estatísticas anônimas de uso, sem nenhum dado de saúde."
+        "a": "Seus dados nunca saem do aparelho. Não há cadastro, login nem servidor — tudo é guardado localmente. O app funciona offline e você pode apagar tudo a qualquer momento. A única coisa que o app compartilha são estatísticas anônimas de uso, sem nenhum dado de saúde — e você pode desligar isso em Ajustes › Privacidade."
       },
       {
         "q": "O Bymax Bio dá conselho médico?",
         "a": "Não. Bymax Bio registra, não prescreve. Ele organiza seus dados e os apresenta de forma clara — inclusive em PDF pro seu médico — mas qualquer decisão sobre dose ou tratamento é entre você e um profissional de saúde."
       },
       {
-        "q": "Como funciona o nível do medicamento na corrente?",
-        "a": "A partir das suas aplicações e da meia-vida estimada de cada medicamento, o app calcula a atividade estimada na sua corrente e desenha a curva: a linha sólida vem das aplicações que você registrou e a projeção tracejada mostra o decaimento até a próxima dose. É uma escala relativa — quanto você ainda tem a bordo, não um valor de exame. O recurso precisa de pelo menos 3 aplicações registradas e você o liga em Ajustes › Ferramentas."
+        "q": "Como funciona a atividade estimada do medicamento?",
+        "a": "A partir das suas aplicações e da meia-vida estimada de cada medicamento, o app calcula a atividade estimada do medicamento e desenha a curva: a linha sólida vem das aplicações que você registrou e a projeção tracejada mostra o decaimento até a próxima dose. É uma escala relativa — quanto você ainda tem a bordo, não um valor de exame. O recurso precisa de pelo menos 3 aplicações registradas e você o liga em Ajustes › Ferramentas."
       },
       {
         "q": "Funciona em iPhone e Android?",
-        "a": "Sim, em ambos. E a interface é nativa em português, inglês e espanhol — com copy curada por idioma, não tradução automática."
+        "a": "Sim, em ambos. E a interface é nativa em português, inglês e espanhol — com textos escritos em cada idioma, não tradução automática."
       },
       {
         "q": "Posso exportar para levar ao consultório?",
@@ -383,7 +400,7 @@
   "footer": {
     "brand": "Bymax Bio",
     "logoAlt": "Bymax Bio",
-    "blurb": "Seu protocolo, em tempo real. Tracker privacy-first para GLP-1, peptídeos, TRT e vitaminas injetáveis.",
+    "blurb": "Seu protocolo de biohacking, em tempo real. Tracker com privacidade em primeiro lugar, para GLP-1, peptídeos, TRT e vitaminas injetáveis.",
     "columns": [
       {
         "heading": "Produto",
@@ -392,7 +409,7 @@
             "label": "Recursos"
           },
           {
-            "label": "Nível na corrente"
+            "label": "Atividade estimada"
           },
           {
             "label": "Privacidade"
@@ -421,7 +438,7 @@
       }
     ],
     "disclaimer": "Bymax Bio registra, não prescreve. O app é uma ferramenta de organização pessoal e não substitui aconselhamento, diagnóstico ou tratamento médico. Marcas como Ozempic®, Wegovy®, Mounjaro® e Zepbound® pertencem aos seus respectivos detentores e são citadas apenas para fins de compatibilidade.",
-    "copyright": "© 2026 Bymax Bio",
+    "copyright": "© {year} Bymax Bio",
     "social": {
       "heading": "Siga",
       "instagram": "Bymax Bio no Instagram",
@@ -457,7 +474,7 @@
         "terms": "Termos de Uso",
         "disclaimer": "Aviso Médico"
       },
-      "copyright": "© 2026 Bymax Bio"
+      "copyright": "© {year} Bymax Bio"
     },
     "privacy": {
       "eyebrow": "Legal · Privacidade",
@@ -465,7 +482,7 @@
       "metaTitle": "Política de Privacidade — Bymax Bio",
       "metaDescription": "Bymax Bio é privacy-first: seus dados de saúde ficam no seu aparelho. Sem cadastro. Política alinhada à LGPD e ao GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Última atualização: 29 de abril de 2026",
+      "lastUpdated": "Última atualização: 8 de setembro de 2026",
       "intro": "A Bymax Bio é um aplicativo de acompanhamento de saúde pessoal mantido pelo time Bymax. Esta política descreve como tratamos seus dados pessoais e está alinhada à Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018) do Brasil e ao Regulamento Geral de Proteção de Dados (GDPR) da União Europeia.",
       "cards": [
         {
@@ -495,7 +512,7 @@
           "title": "Base legal",
           "paragraphs": [
             "<p>Tratamos seus dados pessoais com base no legítimo interesse na operação e melhoria do produto (Art. 7º, IX da LGPD), no cumprimento de obrigações legais e, quando aplicável, no seu consentimento.</p>",
-            "<p>A telemetria de uso e os relatórios de erro dependem do seu consentimento: o aplicativo pergunta uma vez, durante o onboarding, e nada é enviado enquanto você não autoriza. Você pode rever a escolha quando quiser em Ajustes › Privacidade.</p>",
+            "<p>A telemetria de uso e os relatórios de erro são tratados com base em legítimo interesse, ficam ativos por padrão e podem ser desativados por você a qualquer momento em Ajustes › Privacidade.</p>",
             "<p>Os dados de saúde sensíveis (incluindo registros de ciclo menstrual) ficam armazenados exclusivamente no seu dispositivo, não são enviados à telemetria nem a quaisquer terceiros, e podem ser apagados por você a qualquer momento.</p>"
           ]
         },
@@ -506,13 +523,13 @@
             "<list><item><strong>Telemetria anônima (PostHog)</strong> — eventos de uso agregados, sem informações de saúde sensíveis;</item><item><strong>Relatórios de erro (Sentry)</strong> — diagnósticos técnicos sanitizados, sem dados pessoais ou de saúde;</item><item><strong>Gerenciamento de assinaturas (RevenueCat)</strong> — recebe apenas o identificador local do aplicativo para associar suas compras feitas via Apple App Store ou Google Play.</item></list>",
             "<p>Os pagamentos das assinaturas, quando aplicáveis, são processados diretamente pela Apple App Store ou Google Play; não coletamos nem armazenamos dados de cartão.</p>",
             "<p>Não vendemos seus dados pessoais.</p>",
-            "<p><strong>Escopo:</strong> estas integrações (PostHog, Sentry e RevenueCat) aplicam-se exclusivamente ao aplicativo Bymax Bio para dispositivos móveis. Este site de divulgação não realiza analytics de produto — no máximo, métricas de tráfego agregadas do provedor de hospedagem (Vercel Analytics).</p>"
+            "<p><strong>Escopo:</strong> estas integrações (PostHog, Sentry e RevenueCat) aplicam-se exclusivamente ao aplicativo Bymax Bio para dispositivos móveis. Este site de divulgação não realiza analytics de produto — no máximo, métricas de tráfego agregadas do provedor de hospedagem (Cloudflare).</p>"
           ]
         },
         {
           "title": "Telemetria e relatórios de erro",
           "paragraphs": [
-            "<p>A telemetria de uso e os relatórios de falha ficam desligados até você autorizá-los. O aplicativo pede essa autorização uma única vez, durante o onboarding, e respeita a resposta — você pode mudá-la quando quiser em Ajustes › Privacidade, e ao desativar nenhum novo evento ou relatório será enviado.</p>",
+            "<p>Por padrão, a telemetria de uso e os relatórios de falha estão ativos para nos ajudar a entender problemas e melhorar o produto. Você pode desativá-los a qualquer momento em Ajustes › Privacidade — a partir desse momento, nenhum novo evento ou relatório será enviado.</p>",
             "<p>Os eventos enviados são limitados a uma lista pré-definida e nunca incluem dose, nome de medicamento, anotações pessoais, dados de ciclo menstrual ou outras informações sensíveis de saúde.</p>"
           ]
         },
