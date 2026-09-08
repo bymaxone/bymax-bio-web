@@ -115,7 +115,7 @@
       {
         "num": "02 / 03",
         "title": "Know when the effect drops.",
-        "body": "The dashed projection shows the decay until your next dose. No guesswork — you see exactly where you are on the curve."
+        "body": "The curve doesn't stop at today: it runs on to your next dose, showing the decay. No guessing — you see exactly where you are on it."
       },
       {
         "num": "03 / 03",
@@ -126,12 +126,10 @@
     "gaugeLabel": "Estimated activity · Tirzepatide",
     "gaugeValue": "94<small> %</small>",
     "gaugeStatus": "At peak",
-    "chartAriaLabel": "Estimated medication activity curve — rises to today's peak and decays until the next dose",
+    "chartAriaLabel": "Estimated medication activity curve — rises to the peak and decays towards the next dose, with a dot marking the current moment",
     "axisToday": "Today",
     "axisDose": "Dose",
-    "axisNext": "Next",
-    "legendMeasured": "Estimated",
-    "legendProjection": "Projection"
+    "axisNext": "Next"
   },
   "register": {
     "eyebrow": "Frictionless logging",
@@ -382,7 +380,7 @@
       },
       {
         "q": "How does the estimated medication activity work?",
-        "a": "From your logged shots and each medication's estimated half-life, the app works out your estimated activity and draws the curve: the solid line comes from the shots you logged, and the dashed projection shows the decay until your next dose. It's a relative scale — how much you still have on board, not a lab value. The feature needs at least 3 logged shots and you turn it on in Settings › Tools."
+        "a": "From your logged shots and each medication's estimated half-life, the app works out your estimated activity and draws a single curve — peak to decay — with a dot marking the current moment. It's a relative scale: how much you still have on board, not a lab value. It needs at least 3 logged shots, and you turn it on in Settings › Tools."
       },
       {
         "q": "Does it work on iPhone and Android?",
@@ -598,7 +596,7 @@
       "title": "Terms of Use",
       "metaTitle": "Terms of Use — Bymax Bio",
       "metaDescription": "Terms of use for Bymax Bio — an informational self-tracking tool for protocols. It does not constitute medical guidance.",
-      "lastUpdated": "Last updated: April 29, 2026",
+      "lastUpdated": "Last updated: September 8, 2026",
       "intro": "These Terms describe the rules for using the Bymax Bio app. By installing, accessing or using the app, you confirm that you have read, understood and accepted these Terms and the <link>Privacy Policy</link> in full. If you disagree with any clause, do not use the app.",
       "cards": [
         {
@@ -705,7 +703,7 @@
           "title": "Governing law and venue",
           "paragraphs": [
             "<p>These Terms are governed by the laws of the Federative Republic of Brazil, in particular the Consumer Defense Code (Law 8,078/1990), the Internet Civil Framework (Law 12,965/2014) and the LGPD (Law 13,709/2018).</p>",
-            "<p>The District of São Paulo is elected as the venue to settle disputes, without prejudice to the consumer's prerogative to file suit in their own jurisdiction.</p>"
+            "<p>The District of São José, Santa Catarina, is elected as the venue to settle disputes, without prejudice to the consumer's prerogative to file suit in their own jurisdiction.</p>"
           ]
         },
         {

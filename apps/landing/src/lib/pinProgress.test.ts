@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { computePinIndex } from './pinProgress'
+import { computePinIndex, pinScrollTarget } from './pinProgress'
 
 /** A 300vh section in an 800px viewport: pin range = 2400 - 800 = 1600px. */
 const SECTION_HEIGHT = 2400
@@ -86,5 +86,51 @@ describe('computePinIndex()', () => {
      */
     expect(computePinIndex(-200, 600, 800, FRAME_COUNT)).toBe(0)
     expect(computePinIndex(0, 800, 800, FRAME_COUNT)).toBe(0)
+  })
+})
+
+describe('pinScrollTarget', () => {
+  /**
+   * Round trip: the position a step scrolls to must select that same step.
+   *
+   * The two functions are each other's inverse, and nothing else checks that
+   * they agree — a step that scrolls to a position `computePinIndex` reads as a
+   * different frame would light up the wrong bar the moment the scroll settles.
+   */
+  it('lands on the frame it was asked for, for every frame', () => {
+    const sectionTop = 4000
+    const sectionHeight = 3000
+    const viewportHeight = 1000
+    const frameCount = 3
+
+    for (let index = 0; index < frameCount; index += 1) {
+      const scrollY = pinScrollTarget(sectionTop, sectionHeight, viewportHeight, frameCount, index)
+      // Once scrolled, the section's rect.top is its document offset minus scrollY.
+      const rectTop = sectionTop - scrollY
+      expect(computePinIndex(rectTop, sectionHeight, viewportHeight, frameCount)).toBe(index)
+    }
+  })
+
+  /**
+   * Boundary: the target sits at the middle of the frame's band.
+   *
+   * Frame 1 of 3 over a 2000px pin range spans 666.7..1333.3; its middle is
+   * 1000. Pinning the exact number protects the "middle, not the edge" choice —
+   * a target at the band's start is one rounded pixel away from the frame before.
+   */
+  it('targets the middle of the band, not its edge', () => {
+    expect(pinScrollTarget(0, 3000, 1000, 3, 1)).toBe(1000)
+  })
+
+  /**
+   * Collapsed mobile stack edge case.
+   *
+   * With no pin range (section height <= viewport) there is nothing to scroll
+   * through, so the target is the section itself — clicking still brings it into
+   * view instead of jumping to a computed negative offset.
+   */
+  it('returns the section top when there is no pin range', () => {
+    expect(pinScrollTarget(500, 800, 1000, 3, 2)).toBe(500)
+    expect(pinScrollTarget(500, 3000, 1000, 0, 0)).toBe(500)
   })
 })

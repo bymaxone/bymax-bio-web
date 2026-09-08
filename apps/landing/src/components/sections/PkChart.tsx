@@ -1,5 +1,3 @@
-import { type ReactNode } from 'react'
-
 import { useTranslations } from 'next-intl'
 
 import { Pill } from '@/components/ui/Pill'
@@ -49,13 +47,17 @@ function PkGrid() {
 }
 
 /**
- * The labelled chart SVG: grid lines, the measured line (the {@link PkLine}
- * client island), the dashed projection, the "now" marker, the data dot, and the
- * today/dose/next axis labels. There is deliberately no confidence band: the app
- * publishes a single estimated-activity curve and computes no uncertainty
- * interval, so drawing one here would illustrate a statistic that does not exist. `role="img"` + the
- * `aria-label` make the decorative inner shapes presentational. Coordinates and
- * `d` attributes are copied verbatim from the preview.
+ * The labelled chart SVG: grid lines, the estimated-activity curve (the
+ * {@link PkLine} client island), the dot marking the current moment, and the
+ * dose/today/next axis labels.
+ *
+ * What is deliberately absent is what the app does not draw. There is no
+ * confidence band: the app publishes a single curve and computes no uncertainty
+ * interval. There is no dashed projection series and no legend telling the two
+ * apart: the app plots one line over a window that already runs into the future,
+ * so a second, differently-styled series here would illustrate a distinction the
+ * product does not make. `role="img"` + the `aria-label` make the decorative
+ * inner shapes presentational.
  *
  * @returns the PK chart SVG.
  */
@@ -71,22 +73,10 @@ function PkChartSvg() {
       preserveAspectRatio="xMidYMid meet"
     >
       <PkGrid />
-      {/* measured line — draws on scroll */}
+      {/* the estimated-activity curve — draws on scroll */}
       <PkLine />
-      {/* projected decay (dashed) */}
-      <path
-        className="fill-none stroke-primary-soft opacity-[0.85] [stroke-dasharray:6_6]"
-        strokeWidth={2}
-        d="M250 79 Q300 110 340 140 T440 178"
-      />
-      {/* now marker */}
-      <line
-        className="stroke-hairline-strong [stroke-dasharray:3_3]"
-        x1="250"
-        y1="30"
-        x2="250"
-        y2="200"
-      />
+      {/* Current moment. The app marks "now" with a dot on the curve and nothing
+          else — no rule, no second series — so this dot is the whole marker. */}
       <circle
         className="fill-primary filter-[drop-shadow(0_0_5px_var(--color-lime-a70))]"
         cx="250"
@@ -107,59 +97,10 @@ function PkChartSvg() {
 }
 
 /**
- * One legend entry: a decorative line or dash marker followed by its label.
- *
- * @param props.marker - the decorative swatch element.
- * @param props.label - the entry text.
- * @returns the legend entry.
- */
-function PkLegendItem({ marker, label }: { marker: ReactNode; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-mute">
-      {marker}
-      {label}
-    </span>
-  )
-}
-
-/**
- * The two-item chart legend: a solid measured swatch and a dashed projection
- * swatch.
- *
- * @returns the legend row.
- */
-function PkChartLegend() {
-  const t = useTranslations('nivel')
-
-  return (
-    <div className="mt-4 flex flex-wrap gap-4">
-      <PkLegendItem
-        label={t('legendMeasured')}
-        marker={
-          <span
-            aria-hidden="true"
-            className="inline-block h-0 w-[14px] border-t-2 border-primary"
-          />
-        }
-      />
-      <PkLegendItem
-        label={t('legendProjection')}
-        marker={
-          <span
-            aria-hidden="true"
-            className="inline-block h-0 w-[14px] border-t-2 border-dashed border-primary-soft"
-          />
-        }
-      />
-    </div>
-  )
-}
-
-/**
  * Pharmacokinetic activity chart card (`.pk-card`). A static Server
- * Component composing the gauge header, the labelled SVG, and the legend; the
- * single interactive element — the measured curve that draws on scroll — is
- * delegated to the {@link PkLine} client island inside {@link PkChartSvg}.
+ * Component composing the gauge header and the labelled SVG; the single
+ * interactive element — the curve that draws on scroll — is delegated to the
+ * {@link PkLine} client island inside {@link PkChartSvg}.
  *
  * @returns the PK chart card filling the sticky-pin's `.pin-visual` slot.
  */
@@ -168,7 +109,6 @@ export function PkChart() {
     <div className="rounded-xl border border-hairline bg-surface-1 p-6 shadow-[0_24px_64px_rgba(0,0,0,0.55)]">
       <PkChartGauge />
       <PkChartSvg />
-      <PkChartLegend />
     </div>
   )
 }

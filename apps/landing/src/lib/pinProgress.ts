@@ -51,3 +51,37 @@ export function computePinIndex(
   const prog = Math.min(Math.max(-rectTop / total, 0), PROGRESS_CLAMP_MAX)
   return Math.floor(prog * frameCount)
 }
+
+/**
+ * The document scroll position that makes a given frame the active one — the
+ * inverse of {@link computePinIndex}, used by the clickable progress steps.
+ *
+ * Targets the MIDDLE of the frame's band (`(index + 0.5) / frameCount`) rather
+ * than its start. Landing exactly on a boundary is a coin flip between two
+ * frames once the browser rounds the scroll position, and a step that sometimes
+ * activates its neighbour reads as broken.
+ *
+ * @param sectionTop - the section's distance from the top of the document (px).
+ * @param sectionHeight - the section's `offsetHeight` (px; the 300vh container).
+ * @param viewportHeight - the viewport height (`window.innerHeight`, px).
+ * @param frameCount - the number of stacked text frames (e.g. `3`).
+ * @param index - the frame to scroll to.
+ * @returns the target `window.scrollY`; `sectionTop` when there is no pin range
+ *   to scroll through (the collapsed mobile stack) or no frames, which simply
+ *   brings the section into view.
+ */
+export function pinScrollTarget(
+  sectionTop: number,
+  sectionHeight: number,
+  viewportHeight: number,
+  frameCount: number,
+  index: number
+): number {
+  if (frameCount <= 0) return sectionTop
+
+  const total = sectionHeight - viewportHeight
+  if (total <= 0) return sectionTop
+
+  const progress = (index + 0.5) / frameCount
+  return sectionTop + progress * total
+}

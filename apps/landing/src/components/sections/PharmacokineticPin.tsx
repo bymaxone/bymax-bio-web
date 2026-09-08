@@ -18,8 +18,9 @@ type PinFrame = {
 /**
  * Pharmacokinetic sticky-pin section (`#nivel`). A 300vh scroll stage whose
  * inner frame pins below the nav (`top: --nav-offset`, the same offset the nav
- * uses) while three narration frames cross-fade and a three-dot progress
- * indicator advances in lockstep with scroll. Below 1024px it collapses to a
+ * uses) while three narration frames cross-fade and a three-step progress
+ * indicator advances in lockstep with scroll. The steps are buttons: clicking
+ * one scrolls to the position that selects its frame. Below 1024px it collapses to a
  * static vertical stack: every frame visible, dots hidden.
  *
  * This is a Server Component — all markup and copy (and the `PkChart` SVG)
@@ -70,13 +71,23 @@ export function PharmacokineticPin() {
             ))}
           </div>
 
+          {/* Progress steps. Buttons rather than decorative bars: the frames they
+              track are only reachable by scrolling the 300vh stage, and a reader
+              who wants the third one should not have to find the scroll distance
+              that selects it. The 2px bar sits inside a 24px-tall button so the
+              target meets the pointer-size minimum without thickening the bar. */}
           <div data-pin-dots className="mt-6 flex gap-1 max-[1024px]:hidden">
             {frames.map((frame, i) => (
-              <span
+              <button
                 key={frame.num}
+                type="button"
                 data-active={i === 0}
-                className="h-[2px] w-[34px] bg-hairline transition-[background] duration-300 data-[active=true]:bg-primary"
-              />
+                aria-label={frame.title}
+                aria-current={i === 0 ? 'step' : undefined}
+                className="group flex h-6 w-[34px] cursor-pointer items-center rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span className="h-[2px] w-full bg-hairline transition-[background] duration-300 group-hover:bg-primary-soft group-data-[active=true]:bg-primary" />
+              </button>
             ))}
           </div>
         </div>
