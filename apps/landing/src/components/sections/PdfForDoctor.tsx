@@ -114,9 +114,15 @@ export function PdfForDoctor() {
               {/* The app icon, not a coloured placeholder: the exported report
                   is branded, and the rounded corners match the icon as iOS and
                   Android render it. Decorative — the wordmark beside it names
-                  the brand. */}
+                  the brand.
+
+                  `icon-192` rather than the transparent `logo-helix-cut`: this
+                  mark sits on the card's white paper, and a transparent helix
+                  there loses the dark tile the icon has everywhere else — in the
+                  app's own Settings header included. The PWA icon carries that
+                  tile baked in, so the card shows the icon as the app does. */}
               <Image
-                src="/assets/logo-helix-cut.png"
+                src="/icon-192.png"
                 alt=""
                 width={32}
                 height={32}
