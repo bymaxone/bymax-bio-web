@@ -155,6 +155,7 @@
     "headline": "90 days of protocol, at a glance.",
     "lead": "Every cell lights up when you log. The heatmap turns your discipline into a visible pattern — and into an objective record to bring to your appointment.",
     "metricAdherenceLabel": "Average adherence · last 90 days",
+    "metricAdherenceUnit": "%",
     "metricStreakLabel": "Days logged",
     "metricStreakUnit": "days",
     "gridAriaLabel": "Adherence heatmap for the last 90 days"

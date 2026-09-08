@@ -155,6 +155,7 @@
     "headline": "90 dias de protocolo, em um relance.",
     "lead": "Cada célula acende quando você registra. O heatmap transforma sua disciplina em um padrão visível — e em registro objetivo pra levar ao consultório.",
     "metricAdherenceLabel": "Adesão média · últimos 90 dias",
+    "metricAdherenceUnit": "%",
     "metricStreakLabel": "Dias registrados",
     "metricStreakUnit": "dias",
     "gridAriaLabel": "Heatmap de adesão dos últimos 90 dias"

@@ -47,7 +47,8 @@ in three languages, plus the legal pages the stores require, served from Cloudfl
 - **🌍 Three catalogs, one truth.** Every user-facing string lives in
   `messages/{pt-BR,en,es}.json`, and `check:i18n` fails CI when the three drift apart. It is
   its own task, not part of `build` — a bare `pnpm build` will not catch a missing key, so run
-  the full gate. Nothing is hardcoded in a component, units included.
+  the full gate. Every string a visitor reads comes from a catalog, the units inside numbers
+  included.
 - **⚡ Static by default, Worker only where it must be.** Every page is prerendered and every
   asset is static. The Worker runs the locale middleware, the legal-slug redirects and the
   localized 404 — nothing else — which is what keeps the site inside the Cloudflare Free plan.
