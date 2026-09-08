@@ -138,7 +138,7 @@
     "headlineLine1": "Registra una aplicación",
     "headlineLine2": "en 4 toques.",
     "subhead": "Medicamento, dosis, fecha y hora, y el lugar de aplicación en el cuerpo. Un muñeco 2D muestra dónde aplicaste la última vez y sugiere la rotación inteligente — frente o espalda, brazo o muslo.",
-    "featureShortcuts": "Atajos: <ink>Ahora · hace 3 h · Ayer</ink>",
+    "featureShortcuts": "Atajos de fecha: <ink>Ahora · Ayer · Otro…</ink>",
     "featureReuse": "Reutiliza la última dosis con un toque",
     "featureSiteMap": "Mapa 2D del lugar de aplicación con rotación sugerida",
     "phoneAlt": "Pantalla de registro de aplicación con el muñeco 2D del lugar de aplicación",

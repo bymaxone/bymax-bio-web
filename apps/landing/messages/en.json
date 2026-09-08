@@ -138,7 +138,7 @@
     "headlineLine1": "Log a shot",
     "headlineLine2": "in 4 taps.",
     "subhead": "Medication, dose, date and time, and the site on your body. A 2D figure shows where you injected last time and suggests smart rotation — front or back, arm or thigh.",
-    "featureShortcuts": "Shortcuts: <ink>Now · 3h ago · Yesterday</ink>",
+    "featureShortcuts": "Date shortcuts: <ink>Now · Yesterday · Other…</ink>",
     "featureReuse": "Reuse your last dose with one tap",
     "featureSiteMap": "2D site map with suggested rotation",
     "phoneAlt": "Application log screen with the 2D injection-site figure",
