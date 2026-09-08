@@ -5,12 +5,12 @@
 <h1 align="center">bymax-bio-web</h1>
 
 <p align="center">
-  <strong>Marketing site for Bymax Bio</strong><br />
+  <strong>Web platform for Bymax Bio</strong><br />
   <sub>Next.js 16 · Three Locales · Cloudflare Workers · Zero Animation Libraries</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/bymaxone/bymax-bio-web/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bymaxone/bymax-bio-web/ci.yml?branch=main&style=flat-square&colorA=000000&label=CI" alt="CI status" /></a>
+  <a href="https://github.com/bymaxone/bymax-bio-web/actions/workflows/ci.yml"><img src="https://github.com/bymaxone/bymax-bio-web/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
   <a href="https://bymax.bio"><img src="https://img.shields.io/badge/deploy-Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" /></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" /></a>
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" /></a>
@@ -228,6 +228,10 @@ pnpm --filter @bymax/landing test:coverage
 the local gate exactly — **`pnpm turbo run type-check lint build test check:i18n`** — with
 pnpm-store and Turbo caching so unchanged code reruns fast. **Socket Security** runs as a
 separate status check for supply-chain review.
+
+The CI badge is GitHub's own, not shields.io: shields reads GitHub anonymously and cannot
+see a private repository's runs, so it renders "repo or workflow not found" however green
+they are.
 
 The CI job is a **required status check** on `main`, so a red PR cannot merge.
 `.github/dependabot.yml` opens weekly PRs for the pnpm tree and the pinned GitHub Actions; each
