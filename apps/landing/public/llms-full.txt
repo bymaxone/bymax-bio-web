@@ -5,7 +5,7 @@
 ## What it is
 
 Bymax Bio is a privacy-first mobile app (iOS + Android) that logs injections and applications,
-sends reminders, estimates the active drug level in the bloodstream based on half-life, shows
+sends reminders, estimates the medication's activity from its half-life, shows
 a 90-day adherence heatmap, and exports a doctor-ready PDF and CSV. Everything stays on-device —
 no account, no login, no server. Works fully offline.
 
@@ -21,10 +21,10 @@ to add custom ones.
 
 - On-device, offline, no login (radical privacy — data never leaves the device)
 - Application log with reminders
-- Estimated activity curve in the bloodstream (half-life based, relative scale, not a blood test;
+- Estimated activity curve (half-life based, relative scale, not a blood test;
   needs at least 3 logged shots and is enabled in Settings)
 - 90-day adherence heatmap and adherence metrics
-- Doctor-ready PDF report plus one CSV per section (up to 6), over 30, 90 or 180 days, everything
+- Doctor-ready report as a formatted PDF, or one CSV per section (up to 6), over 30, 90 or 180 days, everything
   or a custom range, shareable via WhatsApp, email or AirDrop
 - Multi-protocol support
 - Native interface in Portuguese (pt-BR), English and Spanish — curated copy, not machine translation
@@ -45,7 +45,7 @@ Plus custom medications added by the user.
 ## FAQ
 
 **Q: Is Bymax Bio really free?**
-A: Yes. The app is free right now — shot logging, reminders, bloodstream level, adherence heatmap,
+A: Yes. The app is free right now — shot logging, reminders, estimated activity, adherence heatmap,
 multi-protocol and full export. When paid plans are activated, anyone who already installed keeps
 free access for as long as they use the app. New users will pay $3.99/month (R$ 14,90 in Brazil).
 
@@ -63,19 +63,18 @@ A: No. Bymax Bio logs, it doesn't prescribe. It organizes your data and presents
 including a PDF for your doctor — but any decision about dose or treatment is between you and a
 healthcare professional.
 
-**Q: How does the medication level in the bloodstream work?**
+**Q: How does the estimated medication activity work?**
 A: From your logged shots and each medication's estimated half-life, the app works out your
-estimated activity and draws the curve: the solid line comes from the shots you logged and the
-dashed projection shows the decay until your next dose. It's a relative scale — how much you still
-have on board, not a lab value. The feature needs at least 3 logged shots and is turned on in
-Settings > Tools.
+estimated activity and draws a single curve — peak to decay — with a dot marking the current
+moment. It's a relative scale: how much you still have on board, not a lab value. It needs at
+least 3 logged shots, and you turn it on in Settings > Tools.
 
 **Q: Does it work on iPhone and Android?**
 A: Yes, on both. The interface is native in Portuguese, English and Spanish — with copy curated
 per language, not machine translation.
 
 **Q: Can I export to bring to my appointment?**
-A: Yes. Export a formatted PDF report and one CSV per section, filtered by 30, 90 or 180 days,
+A: Yes. Export a formatted PDF report, or one CSV per section, filtered by 30, 90 or 180 days,
 everything or a custom range, and share via WhatsApp, email or AirDrop in seconds.
 
 ## Important note
