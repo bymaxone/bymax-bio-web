@@ -6,9 +6,10 @@
  *
  * Exactly 72 of the 90 cells are filled, because the counters next to the grid
  * read 79% adherence over 72 logged days from the seeded protocol the carousel
- * screenshots show. An earlier pattern was ported pixel-for-pixel from the
- * static preview and filled 84 — a grid claiming 93% beside a card claiming
- * 79%. Recapture the screens and all three move together.
+ * screenshots show. The fill count is not decorative: it is the same figure the
+ * card states, drawn, so a grid whose filled count drifts from the counter
+ * contradicts it in the same eyeful. Recapture the screens and all three move
+ * together.
  */
 export const HEATMAP_PATTERN: readonly number[] = [
   1, 4, 1, 4, 3, 3, 0, 3, 4, 3, 2, 0, 3, 4, 0, 1, 4, 4, 3, 4, 2, 4, 0, 4, 3, 0, 4, 3, 4, 4, 4, 4, 4,

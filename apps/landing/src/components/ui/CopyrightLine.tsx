@@ -1,5 +1,13 @@
 'use client'
 
+/**
+ * The footer copyright notice, with the year read from the visitor's clock.
+ *
+ * Layer: UI primitive (client). The pages are prerendered, so a year computed
+ * on the server is the year of the build; this component exists to keep the
+ * notice current on a site that has not been redeployed since December.
+ */
+
 import { useSyncExternalStore } from 'react'
 
 import { useTranslations } from 'next-intl'

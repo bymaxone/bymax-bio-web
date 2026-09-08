@@ -81,8 +81,9 @@ describe('onboardingAsset', () => {
   /**
    * The locale is part of the onboarding path too.
    *
-   * The gallery once built this path inline at the call site, where nothing
-   * could check it; three locales must still produce three distinct paths.
+   * Three locales must produce three distinct paths. The rule lives here, and
+   * not at the call site, because a path assembled inline in a component is one
+   * no test can reach.
    */
   it('keys the path by locale', () => {
     // Arrange / Act

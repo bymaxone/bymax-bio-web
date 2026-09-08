@@ -36,9 +36,9 @@ function PriceFeatures({ features }: { features: readonly string[] }) {
  * two of them doubled the card's height. It points at the footer block that
  * holds the real badges, which is where every download link on the page goes.
  *
- * What it must never be is a button pointing at `#`: an earlier version ended
- * in one, which scrolled the visitor back to the top and taught them the
- * download does not work. The CTA goes where the badges actually are.
+ * What it must never be is a button pointing at `#`: that scrolls the visitor
+ * back to the top and teaches them the download does not work. The CTA goes
+ * where the badges actually are.
  *
  * @returns the free plan card.
  */

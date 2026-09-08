@@ -35,10 +35,11 @@ function MockTable({ columns, rows }: { columns: MockTableRow; rows: readonly Mo
       <tbody>
         {/* Keyed on the whole row, not its first cell: two applications logged
             at the same timestamp are ordinary in the app, and the date alone
-            would then repeat. The rows are static catalog text, so this is the
-            cheapest key that cannot collide. */}
+            would then repeat. Serialized rather than joined on a separator,
+            which a localized cell may itself contain — `['a|b', 'c']` and
+            `['a', 'b|c']` join to one string but serialize to two. */}
         {rows.map(row => (
-          <tr key={row.join('|')}>
+          <tr key={JSON.stringify(row)}>
             {row.map((cell, i) => (
               <td key={columns[i]}>{cell}</td>
             ))}

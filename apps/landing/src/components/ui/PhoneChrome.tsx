@@ -1,3 +1,17 @@
+/**
+ * The iPhone 17 device frame the landing draws around every app screenshot.
+ *
+ * Layer: UI primitive. Position-agnostic and screen-agnostic: the caller
+ * supplies placement through `className` and the screen content as children,
+ * so one frame serves a single static image, a stack of cross-fading ones, or
+ * anything else that belongs behind the glass.
+ *
+ * The chrome is CSS rather than a PNG overlay because the frame renders
+ * anywhere from 160px to 300px wide across the page, where a raster bezel
+ * would either blur or cost a second image request per phone. Every geometry
+ * constant below is a share of the box for the same reason.
+ */
+
 import { type HTMLAttributes, type ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
@@ -19,10 +33,10 @@ type PhoneChromeProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
  * The two numbers are not a typo and not an ellipse: a percentage radius is
  * resolved against the box's own width for the horizontal half and its own
  * height for the vertical half, so a *circular* corner on a 460:940 box needs
- * the second number to be the first divided by that 2.043 ratio. An earlier
- * pass used 11.1%, which drew a 30px corner on a 275px-wide phone and read as
- * a rounded rectangle rather than as a device; 13.8% is the simulator's own
- * corner, measured against the Dynamic Island as a ruler.
+ * the second number to be the first divided by that 2.043 ratio. 13.8% is the
+ * simulator's own corner, measured against the Dynamic Island as a ruler; 11.1%
+ * draws a 30px corner on a 275px-wide phone, which reads as a rounded rectangle
+ * rather than as a device.
  */
 const RADIUS_BODY = 'rounded-[13.8%/6.56%]'
 
@@ -56,8 +70,9 @@ const RIM_Y = '0.33%'
 
 /**
  * The Space Gray band between the rim and the glass. Near-black, with the sides
- * a shade lighter than the centre so the band still turns; an earlier version
- * swept a full conic gradient here and read as polished silver instead.
+ * a shade lighter than the centre so the band still turns. A full conic
+ * gradient here reads as polished silver instead — the narrow linear sweep is
+ * what keeps it anodised.
  */
 const CHROME = 'bg-[linear-gradient(90deg,#2b2b2f,#1a1a1c_6%,#151517_50%,#1a1a1c_94%,#2b2b2f)]'
 
@@ -72,8 +87,8 @@ const SCREEN_INSET_X = '3%'
 
 /**
  * {@link SCREEN_INSET_X} re-expressed against the frame height — see
- * {@link RIM_X} for why the two axes cannot share one number. Measured before
- * the fix: 8.4px of bezel at the sides against 17.2px top and bottom.
+ * {@link RIM_X} for why the two axes cannot share one number. Sharing one draws
+ * 8.4px of bezel at the sides against 17.2px top and bottom.
  *
  * 3% is the simulator's bezel. The Dynamic Island is 31% of the screen, so its
  * pixel width in a simulator capture gives the screen width, and the body
@@ -96,9 +111,9 @@ const BUTTON_RIGHT = 'bg-[linear-gradient(270deg,#2e2e32,#5f5f66)]'
  * Button width and outward offset, as shares of the frame width.
  *
  * Roughly two thirds of the width sits proud of the body — the simulator shows
- * the buttons standing about 10px off a 610px body. An earlier pass used a
- * third of these values, which left 2px of protrusion: correct in proportion,
- * invisible on screen.
+ * the buttons standing about 10px off a 610px body. A third of these values is
+ * correct in proportion but leaves 2px of protrusion, which is invisible on
+ * screen.
  */
 const BUTTON_WIDTH = '1.9%'
 

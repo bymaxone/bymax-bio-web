@@ -1,5 +1,15 @@
 'use client'
 
+/**
+ * The hero's home-screen phone, showing the greeting that matches the
+ * visitor's clock.
+ *
+ * Layer: UI adapter (client). The only client-side piece of the hero stage: it
+ * joins `useDaypart` to `PhoneFrame` so the rest of the stage stays a Server
+ * Component, since which of the three home screenshots is right is knowable
+ * only in the browser.
+ */
+
 import { type ComponentProps } from 'react'
 
 import { PhoneFrame } from '@/components/ui/PhoneFrame'
