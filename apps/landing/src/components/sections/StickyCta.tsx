@@ -87,7 +87,14 @@ export function StickyCta() {
       ref={ref}
       className="fixed inset-x-0 bottom-0 z-90 hidden translate-y-[120%] items-center justify-between gap-3 border-t border-hairline bg-canvas/85 px-4 py-3 backdrop-blur-[14px] transition-transform duration-300 [-webkit-backdrop-filter:blur(14px)] max-[768px]:flex [&.show]:translate-y-0"
     >
-      <span className="font-display text-[18px] text-ink">{t('stickyTagline')}</span>
+      {/* Tight leading because the tagline needs a second line: from 375px up it
+          breaks at the comma in pt-BR and es, and at the inherited leading that
+          pair stands taller than the button beside it. The non-breaking spaces in
+          those two catalogs keep the closing clause whole at every width; what
+          gives way on a narrower screen is the first clause, which takes the
+          break instead ("Tu protocolo de / biohacking, en tiempo real." at 360px)
+          and then a third line at 320px, growing the bar rather than clipping. */}
+      <span className="font-display text-[18px] leading-tight text-ink">{t('stickyTagline')}</span>
       <Button variant="primary" href="#download">
         {t('cta')}
       </Button>

@@ -7,7 +7,7 @@ import { Pill } from '@/components/ui/Pill'
 /**
  * Hero copy column — the left side of the hero grid, a Server Component
  * reproducing the preview's `.hero-copy`. Top to bottom: a mono eyebrow pill,
- * the Instrument-Serif headline whose second line is the lime italic
+ * the Instrument-Serif headline whose closing line is the lime italic
  * `serif-em`, the subhead, a primary/secondary CTA pair, and the trust strip.
  * The phone stage and the spotlight island are composed separately by `Hero`.
  *
