@@ -1,24 +1,10 @@
 #!/usr/bin/env node
 // @ts-check
-import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import {
-  copyFileSync,
-  existsSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  realpathSync,
-  rmSync,
-  statSync,
-  writeFileSync
-} from 'node:fs'
-import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
-
 /**
  * Renders the Open Graph and Twitter cards from the message catalogs.
+ *
+ * Layer: build script. It runs by hand and writes into `public/`; nothing in
+ * the app imports it, and it ships no code to the bundle.
  *
  * The cards carry the page's own headline, so they are generated from the
  * catalogs the page reads rather than drawn by hand — a hand-drawn card goes
@@ -41,6 +27,23 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
  * {@link findChromium}). The pure helpers are exported for the unit test, and
  * `main` only auto-runs when this file is the entry point.
  */
+
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import {
+  copyFileSync,
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  statSync,
+  writeFileSync
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const APP_DIR = join(SCRIPT_DIR, '..')
