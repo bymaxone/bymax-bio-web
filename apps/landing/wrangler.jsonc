@@ -62,7 +62,22 @@
       "custom_domain": true
     }
   ],
+  // A deploy applies this file wholesale and replaces the Worker's observability
+  // with what it declares, so anything that must survive one belongs here rather
+  // than in the dashboard. Head sampling stays at 1: a marketing site's traffic
+  // is small enough to keep whole, and a sampled trace of a rare error is worth
+  // little.
   "observability": {
-    "enabled": true
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
   }
 }
