@@ -1,3 +1,13 @@
+/**
+ * Unit tests for the social-card generator.
+ *
+ * Layer: unit.
+ * Goal: keep the committed cards honest. The images are binary and nobody reads
+ * them in review, so the two ways they rot — a locale with no card, and a card
+ * whose copy the catalogs have moved past — are asserted here instead.
+ * Mocks: none; the real catalogs, manifest and PNGs are read from disk.
+ */
+
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,16 +23,6 @@ import {
   locales,
   MANIFEST_PATH
 } from './build-social-cards.mjs'
-
-/**
- * Unit tests for the social-card generator.
- *
- * Layer: unit.
- * Goal: keep the committed cards honest. The images are binary and nobody reads
- * them in review, so the two ways they rot — a locale with no card, and a card
- * whose copy the catalogs have moved past — are asserted here instead.
- * Mocks: none; the real catalogs, manifest and PNGs are read from disk.
- */
 
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public')
 
