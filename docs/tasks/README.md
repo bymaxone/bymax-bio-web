@@ -13,6 +13,12 @@
 
 ## How these files are used
 
+**Store readiness (2026-09-09):** [Phase 11](phase-11-store-readiness.md) adds eight tasks for public
+disclosures, support, URL validation and Cloudflare-safe release verification. It coordinates with
+the mobile remediation plan (`bymax-bio-mobile/docs/tasks/phase-24-store-readiness.md`).
+For this phase, approved current product facts supersede historical verbatim preview-copy requirements;
+the current Cloudflare/OpenNext setup supersedes old Vercel deployment assumptions.
+
 Each file is the **executable plan for one roadmap phase**. A downstream AI agent picks a task, reads only
 that task's "Agent prompt (EN)" block + its REQUIRED READING, implements it, runs the verification gates, and
 then applies the **Self-update protocol** below. Run one task at a time, in dependency order, within a phase;
@@ -24,14 +30,14 @@ You can drive a task manually (copy the Agent-prompt block into an agent) or via
 
 ## Status legend (use exactly these)
 
-| Emoji | Meaning |
-|---|---|
-| 📋 | ToDo |
-| 🔄 | In Progress |
-| 👀 | Review |
-| ✅ | Done |
-| ⛔ | Blocked |
-| 🟡 | Partial |
+| Emoji | Meaning     |
+| ----- | ----------- |
+| 📋    | ToDo        |
+| 🔄    | In Progress |
+| 👀    | Review      |
+| ✅    | Done        |
+| ⛔    | Blocked     |
+| 🟡    | Partial     |
 
 Priority: `P0` (must, blocks the phase) · `P1` (should) · `P2` (nice-to-have).
 Size: `S` (≤1h) · `M` (1–3h) · `L` (3–6h).
@@ -72,14 +78,14 @@ COMPLETION PROTOCOL: the Self-update steps (below).
 
 ## Specialist Agents (assign one per task in its Agent-prompt header)
 
-| Agent | Use for |
-|---|---|
-| `bymax-quality:architect` | Repo/monorepo scaffold, Turborepo pipeline, folder structure, component API design, tokens architecture |
-| `general-purpose` | Implementation of components/sections/pages, configs, i18n wiring, route handlers, SEO metadata, CI/deploy |
-| `bymax-quality:typescript-reviewer` | Type design (props, generics), async correctness, after any non-trivial TS authored |
-| `bymax-quality:code-reviewer` | Quality/maintainability review after a section or primitive is built (MUST run before a task is ✅) |
-| `bymax-quality:security-reviewer` | Anything touching env/secrets (Resend waitlist), route handlers, robots/headers, supply-chain on `pnpm add` |
-| `bymax-quality:tester` | Tests for logic-bearing units (cn helper, count-up math, sticky-pin progress, email validation) |
+| Agent                               | Use for                                                                                                     |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `bymax-quality:architect`           | Repo/monorepo scaffold, Turborepo pipeline, folder structure, component API design, tokens architecture     |
+| `general-purpose`                   | Implementation of components/sections/pages, configs, i18n wiring, route handlers, SEO metadata, CI/deploy  |
+| `bymax-quality:typescript-reviewer` | Type design (props, generics), async correctness, after any non-trivial TS authored                         |
+| `bymax-quality:code-reviewer`       | Quality/maintainability review after a section or primitive is built (MUST run before a task is ✅)         |
+| `bymax-quality:security-reviewer`   | Anything touching env/secrets (Resend waitlist), route handlers, robots/headers, supply-chain on `pnpm add` |
+| `bymax-quality:tester`              | Tests for logic-bearing units (cn helper, count-up math, sticky-pin progress, email validation)             |
 
 > Default executor is `general-purpose`; pair it with the matching reviewer in the task's Verification.
 
@@ -97,7 +103,7 @@ COMPLETION PROTOCOL: the Self-update steps (below).
 - **i18n**: next-intl, locales `pt-BR` (default) · `en` · `es`, `localePrefix: 'as-needed'`, curated copy, key parity.
 - **Naming**: `PascalCase.tsx` components (one major piece/file) · `camelCase.ts` others · folders lowercase/camelCase.
 - **Small files**: components ideally < 200 lines, hard cap **500** — extract hooks/subcomponents past that.
-- **Comments English only**; JSDoc on every export; comment the *why*.
+- **Comments English only**; JSDoc on every export; comment the _why_.
 - **Zero suppression**: no `eslint-disable*`, `@ts-ignore`, `@ts-expect-error`, `as any` — fix the root cause.
 - **Accessibility**: WCAG AA; full `prefers-reduced-motion` parity; focus rings; aria on icon-only controls; alt text.
 - **🎯 #1 acceptance criterion of the whole build: effect/pixel parity with `docs/landing/preview/`.**
@@ -136,16 +142,17 @@ If blocked: set `Status` → ⛔ Blocked and add a `#### Blocker` note describin
 
 ## Phase files in this folder
 
-| File | Phase | Tasks |
-|---|---|---|
-| `phase-00-monorepo-bootstrap.md` | P0 | workspace + Turbo + lint/format/tsconfig/.vscode/hooks |
-| `phase-01-landing-scaffold-and-tokens.md` | P1 | Next app + fonts + `@theme` tokens + keyframes + cn() |
-| `phase-02-design-system-primitives.md` | P2 | Button/Card/Pill/Section/Reveal/Counter/PhoneFrame/GlassHud/icons |
-| `phase-03-sections-shell.md` | P3 | nav · hero · marquee · problem · footer |
-| `phase-04-sections-signature.md` | P4 | pharmacokinetic pin · register · heatmap · pdf |
-| `phase-05-sections-conversion.md` | P5 | carousel · privacy · compare · waitlist · pricing · faq · cta |
-| `phase-06-legal-pages.md` | P6 | privacy · terms · disclaimer + shared chrome |
-| `phase-07-i18n-pt-en-es.md` | P7 | next-intl routing + messages + switcher |
-| `phase-08-seo-and-ai-discoverability.md` | P8 | metadata · sitemap · robots+AI crawlers · llms.txt · JSON-LD |
-| `phase-09-performance-a11y-qa.md` | P9 | perf · a11y · reduced-motion · responsive · fidelity QA |
-| `phase-10-ci-and-deploy.md` | P10 | CI gate + Vercel deploy |
+| File                                                       | Phase | Tasks                                                                                  |
+| ---------------------------------------------------------- | ----- | -------------------------------------------------------------------------------------- |
+| `phase-00-monorepo-bootstrap.md`                           | P0    | workspace + Turbo + lint/format/tsconfig/.vscode/hooks                                 |
+| `phase-01-landing-scaffold-and-tokens.md`                  | P1    | Next app + fonts + `@theme` tokens + keyframes + cn()                                  |
+| `phase-02-design-system-primitives.md`                     | P2    | Button/Card/Pill/Section/Reveal/Counter/PhoneFrame/GlassHud/icons                      |
+| `phase-03-sections-shell.md`                               | P3    | nav · hero · marquee · problem · footer                                                |
+| `phase-04-sections-signature.md`                           | P4    | pharmacokinetic pin · register · heatmap · pdf                                         |
+| `phase-05-sections-conversion.md`                          | P5    | carousel · privacy · compare · waitlist · pricing · faq · cta                          |
+| `phase-06-legal-pages.md`                                  | P6    | privacy · terms · disclaimer + shared chrome                                           |
+| `phase-07-i18n-pt-en-es.md`                                | P7    | next-intl routing + messages + switcher                                                |
+| `phase-08-seo-and-ai-discoverability.md`                   | P8    | metadata · sitemap · robots+AI crawlers · llms.txt · JSON-LD                           |
+| `phase-09-performance-a11y-qa.md`                          | P9    | perf · a11y · reduced-motion · responsive · fidelity QA                                |
+| `phase-10-ci-and-deploy.md`                                | P10   | CI gate + Vercel deploy                                                                |
+| [phase-11-store-readiness.md](phase-11-store-readiness.md) | P11   | 0/8 · release contract, copy, legal/support, URLs, Cloudflare, assets and verification |
