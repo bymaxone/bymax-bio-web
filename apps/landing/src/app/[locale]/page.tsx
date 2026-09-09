@@ -1,3 +1,6 @@
+import { notFound } from 'next/navigation'
+
+import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { AdherenceHeatmap } from '@/components/sections/AdherenceHeatmap'
@@ -19,9 +22,47 @@ import { StickyCta } from '@/components/sections/StickyCta'
 import { Container } from '@/components/ui/Container'
 import { LimeDivider } from '@/components/ui/LimeDivider'
 import { Reveal } from '@/components/ui/Reveal'
-import { faqPageLd, organizationLd, softwareApplicationLd, parseFaqItems } from '@/lib/jsonLd'
+import { routing } from '@/i18n/routing'
+import {
+  faqPageLd,
+  jsonLdGraph,
+  organizationLd,
+  parseFaqItems,
+  parseStringList,
+  serializeJsonLd,
+  softwareApplicationLd
+} from '@/lib/jsonLd'
 import { LOCALE_META } from '@/lib/seo'
 import type { Locale } from '@/lib/seo'
+
+/**
+ * Builds the page's structured data in the active locale: the publisher
+ * (`Organization`), the app (`SoftwareApplication`, described by the canonical
+ * one-sentence definition and the pricing card's feature list) and the FAQ,
+ * linked in one `@graph`. Every string is read from the locale's catalogs so
+ * the structured data is in the same language as the rendered page.
+ *
+ * @param locale - the page's locale.
+ * @returns the serialized JSON-LD document.
+ */
+async function buildStructuredData(locale: Locale): Promise<string> {
+  const [faq, pricing] = await Promise.all([
+    getTranslations({ locale, namespace: 'faq' }),
+    getTranslations({ locale, namespace: 'pricing' })
+  ])
+
+  return serializeJsonLd(
+    jsonLdGraph([
+      organizationLd(),
+      softwareApplicationLd(
+        locale,
+        LOCALE_META[locale].definition,
+        parseStringList(pricing.raw('freeFeatures'), 'pricing.freeFeatures')
+      ),
+      faqPageLd(parseFaqItems(faq.raw('items')))
+    ])
+  )
+}
 
 /**
  * Landing home route. Composes the page in scroll order: the shell (sticky nav,
@@ -39,13 +80,10 @@ import type { Locale } from '@/lib/seo'
  * every nav link and CTA hash resolves to a real section; the 66px scroll offset
  * comes from the global `scroll-padding-top`.
  *
- * Three JSON-LD structured-data blocks are injected into the page body as
- * `<script type="application/ld+json">` tags — rendered before `<Nav />` so
- * they appear near the top of the HTML stream — for Google Rich Results and AI crawlers:
- * `SoftwareApplication`, `Organization`, and `FAQPage` (built from the locale's
- * `faq` catalog so each locale's structured data is in the correct language).
- * This is the only sanctioned use of `dangerouslySetInnerHTML` in the codebase —
- * the content is our own server-built JSON, never user input.
+ * One JSON-LD `<script>` is rendered before `<Nav />` so it appears near the top
+ * of the HTML stream (see {@link buildStructuredData}). This is the only
+ * sanctioned use of `dangerouslySetInnerHTML` in the codebase — the content is
+ * our own server-built JSON with `<` escaped, never user input.
  *
  * `setRequestLocale` keeps the route statically rendered (SSG) once the section
  * components read their copy through next-intl in the active locale.
@@ -55,31 +93,19 @@ import type { Locale } from '@/lib/seo'
  */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  setRequestLocale(locale)
 
-  // Read the FAQ items in the current locale for the FAQPage JSON-LD block.
-  const t = await getTranslations({ locale, namespace: 'faq' })
-  const faqItems = parseFaqItems(t.raw('items'))
-  // layout.tsx's notFound() guard runs before this page — locale is always valid here.
-  const { description } = LOCALE_META[locale as Locale]
+  // The locale middleware skips dotted paths, so `/anything.txt` reaches this
+  // route with the file name as the locale. The layout's own guard does not
+  // stop this page from rendering in parallel, so it must refuse too — a 404,
+  // not a crash on `LOCALE_META[locale]`.
+  if (!hasLocale(routing.locales, locale)) notFound()
+
+  setRequestLocale(locale)
+  const structuredData = await buildStructuredData(locale)
 
   return (
     <>
-      {/* SoftwareApplication structured data — describes Bymax Bio for Google Rich Results. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationLd(description)) }}
-      />
-      {/* Organization structured data — describes the Bymax publisher. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd()) }}
-      />
-      {/* FAQPage structured data — built from the locale catalog so the language matches the page. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd(faqItems)) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
       <Nav />
       <main id="main">
         <Hero />

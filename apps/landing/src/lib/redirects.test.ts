@@ -10,7 +10,15 @@
 import { describe, expect, it } from 'vitest'
 
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales'
-import { buildLegalRedirects } from '@/lib/redirects'
+import {
+  buildLegalRedirects,
+  buildRedirects,
+  buildRetiredFileRedirects,
+  prefixFor
+} from '@/lib/redirects'
+
+/** The three legal aliases external links point at. */
+const ALIAS_COUNT = 3
 
 describe('buildLegalRedirects', () => {
   /**
@@ -20,10 +28,25 @@ describe('buildLegalRedirects', () => {
    * the users of exactly that language, silently, because nothing else in the
    * build references these paths.
    */
-  it('emits one redirect per locale for each aliased slug', () => {
-    const redirects = buildLegalRedirects()
+  it('emits one redirect per prefixed locale for each aliased slug', () => {
+    const prefixed = LOCALES.length - 1
+    expect(buildLegalRedirects()).toHaveLength(ALIAS_COUNT * prefixed)
+  })
 
-    expect(redirects).toHaveLength(LOCALES.length * 3)
+  /**
+   * Every entry maps one source to one destination for good.
+   *
+   * Language negotiation lives in the middleware precisely because a redirect
+   * chosen from a request header must not be permanent — a 308 is cached by
+   * URL alone. The type has no place for a request condition, so what is left
+   * to hold here is that every source appears once and every entry is 308.
+   */
+  it('is deterministic and permanent throughout', () => {
+    const redirects = buildLegalRedirects()
+    const sources = redirects.map(entry => entry.source)
+
+    expect(new Set(sources).size).toBe(sources.length)
+    expect(redirects.every(entry => entry.permanent)).toBe(true)
   })
 
   /**
@@ -35,24 +58,25 @@ describe('buildLegalRedirects', () => {
    * 404 that no test but this one would notice.
    */
   it('maps every app-facing slug to the slug the site serves', () => {
-    const redirects = buildLegalRedirects()
-    const bySource = new Map(redirects.map(entry => [entry.source, entry.destination]))
+    const bySource = new Map(buildLegalRedirects().map(entry => [entry.source, entry.destination]))
 
-    expect(bySource.get('/privacy')).toBe('/privacidade')
-    expect(bySource.get('/terms')).toBe('/termos')
-    expect(bySource.get('/disclaimer')).toBe('/aviso-medico')
+    expect(bySource.get('/en/privacy')).toBe('/en/privacidade')
+    expect(bySource.get('/en/terms')).toBe('/en/termos')
+    expect(bySource.get('/en/disclaimer')).toBe('/en/aviso-medico')
   })
 
   /**
-   * Default locale is served unprefixed.
+   * The unprefixed alias belongs to the middleware, not to this table.
    *
-   * `localePrefix: 'as-needed'` puts pt-BR at the bare origin, so a prefixed
-   * `/pt-BR/privacy` source would never match the URL the app actually opens.
+   * Next resolves `redirects()` before the middleware, so an entry for
+   * `/privacy` here would answer first and the language the visitor asked for
+   * would never be consulted. `/pt-BR/privacy` is absent for a different
+   * reason: `localePrefix: 'as-needed'` means that URL does not exist.
    */
-  it('leaves the default locale unprefixed', () => {
+  it('leaves the unprefixed alias to the middleware', () => {
     const sources = buildLegalRedirects().map(entry => entry.source)
 
-    expect(sources).toContain('/privacy')
+    expect(sources).not.toContain('/privacy')
     expect(sources).not.toContain(`/${DEFAULT_LOCALE}/privacy`)
   })
 
@@ -71,19 +95,42 @@ describe('buildLegalRedirects', () => {
       expect(entry?.destination).toBe(`/${locale}/termos`)
     }
   })
+})
 
+describe('buildRetiredFileRedirects', () => {
   /**
-   * Permanence and uniqueness.
+   * A static file that was linked from outside keeps answering.
    *
-   * A duplicated source would make one of the two entries dead config, and a
-   * temporary redirect would keep search engines indexing the legacy slug as a
-   * separate URL.
+   * `/llms-full.txt` is referenced by external links. Without a redirect the
+   * request reaches the locale route with the file name as the locale, and a
+   * crawler holding a cached 200 keeps retrying instead of retiring the URL.
    */
-  it('emits unique sources and marks every redirect permanent', () => {
-    const redirects = buildLegalRedirects()
-    const sources = redirects.map(entry => entry.source)
+  it('sends the retired llms-full.txt to the generated llms.txt', () => {
+    expect(buildRetiredFileRedirects()).toEqual([
+      { source: '/llms-full.txt', destination: '/llms.txt', permanent: true }
+    ])
+  })
+})
 
-    expect(new Set(sources).size).toBe(sources.length)
-    expect(redirects.every(entry => entry.permanent)).toBe(true)
+describe('buildRedirects', () => {
+  /**
+   * The table next.config.ts consumes is the two lists, legal first.
+   */
+  it('concatenates the legal and retired-file redirects', () => {
+    expect(buildRedirects()).toEqual([...buildLegalRedirects(), ...buildRetiredFileRedirects()])
+  })
+})
+
+describe('prefixFor', () => {
+  /**
+   * The `as-needed` prefix rule, shared by the redirect table and the
+   * middleware so the two cannot build different URLs for the same locale.
+   */
+  it('drops the prefix for the default locale and keeps it for the others', () => {
+    expect(prefixFor(DEFAULT_LOCALE)).toBe('')
+
+    for (const locale of LOCALES.filter(candidate => candidate !== DEFAULT_LOCALE)) {
+      expect(prefixFor(locale)).toBe(`/${locale}`)
+    }
   })
 })

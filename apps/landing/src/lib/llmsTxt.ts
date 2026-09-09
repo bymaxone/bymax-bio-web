@@ -1,0 +1,83 @@
+/**
+ * @file Builder for `/llms.txt`, the llmstxt.org summary an LLM agent reads
+ * before (or instead of) the HTML. Generated from the same catalogs the page
+ * renders, so the two cannot disagree, and written in English, the file's
+ * lingua franca, with links to every locale. Layer: lib (pure).
+ */
+
+import { routing } from '@/i18n/routing'
+import type { FaqItem } from '@/lib/jsonLd'
+import {
+  LEGAL_SLUGS,
+  legalUrl,
+  localeUrl,
+  PUBLISHER_NAME,
+  PUBLISHER_URL,
+  SITE_NAME
+} from '@/lib/seo'
+import type { LegalSlug, Locale } from '@/lib/seo'
+
+/** The file is written in English, so its legal links point at the English pages. */
+export const FILE_LOCALE: Locale = 'en'
+
+/** The inputs the file is built from, all read from catalogs by the caller. */
+export interface LlmsTxtInput {
+  /** The canonical one-sentence definition of the product, in English. */
+  definition: string
+  /** The English feature bullets from the pricing card. */
+  features: string[]
+  /** The English FAQ items, in page order. */
+  faq: FaqItem[]
+  /** Human-readable locale names, keyed by locale, for the link list. */
+  localeNames: Record<Locale, string>
+  /** English legal page titles, keyed by route segment. */
+  legalTitles: Record<LegalSlug, string>
+}
+
+/**
+ * Renders the llms.txt document. Follows the spec's shape: H1, blockquote
+ * summary, prose sections, then H2 link lists with `[name](url): description`.
+ *
+ * @param input - catalog-sourced content, see {@link LlmsTxtInput}.
+ * @returns the complete file body.
+ */
+export function buildLlmsTxt(input: LlmsTxtInput): string {
+  const faq = input.faq.map(({ q, a }) => `**Q: ${q}**\nA: ${a}`).join('\n\n')
+  const features = input.features.map(feature => `- ${feature}`).join('\n')
+  const homes = routing.locales
+    .map(
+      locale => `- [Home (${input.localeNames[locale as Locale]})](${localeUrl(locale as Locale)})`
+    )
+    .join('\n')
+  const legal = LEGAL_SLUGS.map(
+    slug => `- [${input.legalTitles[slug]}](${legalUrl(FILE_LOCALE, slug)})`
+  ).join('\n')
+
+  return [
+    `# ${SITE_NAME}`,
+    '',
+    `> ${input.definition}`,
+    '',
+    '## What it is',
+    '',
+    `${SITE_NAME} is a mobile app for iOS and Android. There is no account, no login and no server: every record stays on the device and the app works offline. It logs, it does not prescribe — nothing in it is medical advice.`,
+    '',
+    '## Features',
+    '',
+    features,
+    '',
+    '## FAQ',
+    '',
+    faq,
+    '',
+    '## Publisher',
+    '',
+    `- [${PUBLISHER_NAME}](${PUBLISHER_URL})`,
+    '',
+    '## Pages',
+    '',
+    homes,
+    legal,
+    ''
+  ].join('\n')
+}

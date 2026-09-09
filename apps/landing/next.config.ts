@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
-import { buildLegalRedirects } from './src/lib/redirects'
+import { buildRedirects } from './src/lib/redirects'
 
 /**
  * Wraps the Next config so next-intl can load the per-request locale + messages.
@@ -31,7 +31,8 @@ const SECURITY_HEADERS = [
  * images sized to their render box via `next/image`. `headers()` applies the
  * baseline security headers above to all responses, and `redirects()` keeps
  * the legal URLs the mobile app has compiled into installed builds pointing at
- * the pages this site serves (see `src/lib/redirects.ts`).
+ * the pages this site serves, and the retired static files pointing at their
+ * replacements (see `src/lib/redirects.ts`).
  *
  * `experimental.optimizeCss` is deliberately absent. Under Turbopack the option
  * emits nothing — the single stylesheet lands in `.next/static/chunks` either
@@ -48,7 +49,7 @@ const nextConfig: NextConfig = {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }]
   },
   async redirects() {
-    return buildLegalRedirects()
+    return buildRedirects()
   }
 }
 

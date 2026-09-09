@@ -21,11 +21,10 @@ type FooterColumnText = { heading: string; links: FooterLinkText[] }
  * `footer.columns` array: first the in-page product anchors, then the real legal
  * routes (root-relative, so they render as Next `<Link>`).
  *
- * The catalog used to carry two more columns — "Trackers" and "Tools" — whose
- * every entry pointed at an inert `#`. They were dropped rather than left as
- * dead links: a footer link that silently does nothing costs more trust than the
- * SEO surface it was meant to hold, and the pages can come back with the columns
- * when they exist.
+ * A column belongs here only once its pages exist: a footer link that silently
+ * does nothing costs more trust than the SEO surface it is meant to hold, so a
+ * "Trackers" or "Tools" column waits for real routes rather than pointing every
+ * entry at an inert `#`.
  */
 const LINK_HREFS: ReadonlyArray<readonly string[]> = [
   ['#recursos', '#nivel', '#privacidade', '#precos', '#faq'],
@@ -109,7 +108,8 @@ function BrandColumn() {
       <div className="mb-3 flex items-center gap-2">
         <Image
           src="/assets/logo-helix-cut.png"
-          alt={t('logoAlt')}
+          alt=""
+          aria-hidden="true"
           width={34}
           height={34}
           loading="lazy"

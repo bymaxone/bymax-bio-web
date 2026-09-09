@@ -12,7 +12,7 @@
 import type { MetadataRoute } from 'next'
 
 import { routing } from '@/i18n/routing'
-import { legalUrl, LEGAL_SLUGS, localeUrl } from '@/lib/seo'
+import { buildLanguages, legalUrl, LEGAL_SLUGS, localeUrl } from '@/lib/seo'
 import type { Locale } from '@/lib/seo'
 
 /**
@@ -24,31 +24,28 @@ const HOME_PRIORITY = 1
 /** Legal pages are indexed but should not outrank the home page. */
 const LEGAL_PRIORITY = 0.3
 
+/*
+ * No `lastmod` on purpose. The only date available at build time is the
+ * repository's, and stamping twelve URLs with it on every commit publishes a
+ * per-repo value as the per-page signal the protocol defines — which search
+ * engines discard once it proves inaccurate. An absent field is honest.
+ */
+
 /**
  * Next.js sitemap route handler. Emits one entry per locale for the home page
  * and one per locale for each legal page, each carrying an
- * `alternates.languages` map covering all three hreflang variants, so a crawler
- * reaching any single URL can discover every localized version of that page.
- *
- * The legal pages were previously absent: they were reachable only through the
- * footer, shipped without a canonical, and their three translations looked like
- * duplicates of one another to a crawler.
+ * `alternates.languages` map covering every hreflang variant plus `x-default`,
+ * so a crawler reaching any single URL can discover every localized version of
+ * that page.
  *
  * @returns the full sitemap for the Bymax Bio landing.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Use the build-time date env var when set (CI stamps it); fall back to a
-  // fixed baseline so unchanged pages don't show as perpetually modified.
-  const lastModified = new Date(process.env.NEXT_PUBLIC_BUILD_DATE ?? '2026-06-06')
-
   // Pre-build the home hreflang map once — identical for every home entry.
-  const homeLanguages: Record<string, string> = Object.fromEntries(
-    routing.locales.map(loc => [loc, localeUrl(loc as Locale)])
-  )
+  const homeLanguages = buildLanguages(localeUrl)
 
   const home: MetadataRoute.Sitemap = routing.locales.map(locale => ({
     url: localeUrl(locale as Locale),
-    lastModified,
     changeFrequency: 'weekly',
     priority: HOME_PRIORITY,
     alternates: { languages: homeLanguages }
@@ -56,13 +53,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const legal: MetadataRoute.Sitemap = LEGAL_SLUGS.flatMap(slug => {
     // One hreflang map per slug — every locale's URL for this same page.
-    const languages: Record<string, string> = Object.fromEntries(
-      routing.locales.map(loc => [loc, legalUrl(loc as Locale, slug)])
-    )
+    const languages = buildLanguages(loc => legalUrl(loc, slug))
 
     return routing.locales.map(locale => ({
       url: legalUrl(locale as Locale, slug),
-      lastModified,
       changeFrequency: 'yearly' as const,
       priority: LEGAL_PRIORITY,
       alternates: { languages }
