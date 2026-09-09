@@ -134,6 +134,30 @@ describe('pickLanguage', () => {
     expect(pick('pt;q=0,pt;q=0.9,es;q=0.5')).toBe('es')
   })
 
+  it('lets a refusal bind the whole language family', () => {
+    /*
+     * Scenario: a header accepting one regional variant while refusing the
+     * bare family it belongs to.
+     * Rule: the site serves one page per family, and that page is tagged `en`,
+     * which is exactly what this header refuses — so it is not offered. The
+     * longest-match rule of RFC 9110 would accept `en-US` instead; this is a
+     * deliberate departure, recorded here so changing it has to be a decision
+     * rather than an accident. No real client sends this shape.
+     */
+    expect(pick('en-US;q=1,en;q=0')).toBe('pt')
+  })
+
+  it('treats a language the header never mentions as available', () => {
+    /*
+     * Scenario: a header that refuses the default and names nothing else.
+     * Rule: read strictly, `pt-BR;q=0` accepts nothing at all and there would
+     * be no page to serve. Treating an unmentioned language as available is
+     * the second deliberate departure, and the only reading that still hands
+     * the visitor something they did not object to.
+     */
+    expect(pick('pt-BR;q=0')).toBe('en')
+  })
+
   it('falls back when a wildcard is left with nothing acceptable', () => {
     /*
      * Scenario: every served language refused, with a wildcard still present.

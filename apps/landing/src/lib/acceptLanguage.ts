@@ -55,9 +55,23 @@ function parseRange(part: string): LanguageRange | undefined {
  * visitor said they do not accept it, so no path here may return it — not the
  * wildcard, and not the final fallback.
  *
- * Matching is on the primary subtag alone. `pt-PT` selects the Portuguese page
- * even though it is Brazilian Portuguese, which is far closer to what that
- * reader wants than the default would be.
+ * Matching is on the primary subtag alone, because the site serves one page per
+ * language family: `en-US` and `en-GB` both get the English page, and `pt-PT`
+ * gets the Brazilian one, which is far closer to that reader than the default.
+ *
+ * Two deliberate departures from a literal reading of RFC 9110 §12.5.4, both
+ * because the site's pages are families rather than regional variants:
+ *
+ * - A language the header never mentions is treated as available, not as
+ *   refused. Strictly, `pt-BR;q=0` accepts nothing at all; here it refuses
+ *   Portuguese and leaves English and Spanish standing, which is the only
+ *   reading that still serves the visitor a page they did not object to.
+ * - A refusal binds the whole family, so `en-US;q=1, en;q=0` resolves to the
+ *   fallback rather than to English. The longest-match rule would accept
+ *   `en-US`, but the page on offer is tagged `en` — the very range the header
+ *   refuses — and no real client sends this shape.
+ *
+ * Both are pinned by tests, so a future change of mind has to be deliberate.
  *
  * @param header - the raw `Accept-Language` value; may be null or empty.
  * @param served - the languages available, as primary subtags.
