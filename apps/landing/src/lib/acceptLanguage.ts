@@ -56,8 +56,9 @@ function parseRange(part: string): LanguageRange | undefined {
  *
  * Matching is on the primary subtag alone. `pt-PT` selects the Portuguese page
  * even though it is Brazilian Portuguese, which is far closer to what that
- * reader wants than the default would be. A `*` entry accepts anything, so it
- * resolves to `fallback`.
+ * reader wants than the default would be. A `*` entry accepts anything the
+ * header did not name, so it resolves to `fallback` — or, when the header
+ * refused that too, to the first served language it did not refuse.
  *
  * @param header - the raw `Accept-Language` value; may be null or empty.
  * @param served - the languages available, as primary subtags.
@@ -71,19 +72,27 @@ export function pickLanguage<T extends string>(
 ): T {
   if (!header) return fallback
 
-  const ranked = header
+  const ranges = header
     .split(',')
     .map(parseRange)
     .filter((range): range is LanguageRange => range !== undefined)
+
+  const refused = new Set(
+    ranges.filter(range => range.quality <= REFUSED).map(range => range.language)
+  )
+  // Sort is stable in every runtime this targets, so equal weights keep the
+  // visitor's own order — which is the tie-break the header intends.
+  const ranked = ranges
     .filter(range => range.quality > REFUSED)
-    // Sort is stable in every runtime this targets, so equal weights keep the
-    // visitor's own order — which is the tie-break the header intends.
     .sort((a, b) => b.quality - a.quality)
 
   for (const { language } of ranked) {
-    // `*` accepts anything not already refused above, so the site's own default
-    // answers it — and a `*` never revives a language refused at `q=0`.
-    if (language === '*') return fallback
+    // `*` accepts everything the header did not name, so it may not hand back a
+    // language named at `q=0`: the default answers it only when it survived
+    // that filter, otherwise the first served language that did.
+    if (language === '*') {
+      return [fallback, ...served].find(candidate => !refused.has(candidate)) ?? fallback
+    }
 
     const match = served.find(candidate => candidate === language)
     if (match !== undefined) return match

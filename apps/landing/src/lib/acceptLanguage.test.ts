@@ -98,4 +98,25 @@ describe('pickLanguage', () => {
     expect(pick('ja,*;q=0.5')).toBe('pt')
     expect(pickLanguage('*', ['en', 'es'], 'en')).toBe('en')
   })
+
+  it('never lets a wildcard hand back a language the header refused', () => {
+    /*
+     * Scenario: a header that accepts anything except the site's default.
+     * Rule: `*` covers what the header did not name, so it cannot resurrect a
+     * language named at q=0. The default is skipped and the first served
+     * language that survived the refusal answers instead.
+     */
+    expect(pick('pt;q=0,*;q=0.5')).toBe('en')
+    expect(pick('pt;q=0,en;q=0,*;q=0.5')).toBe('es')
+  })
+
+  it('falls back when a wildcard is left with nothing acceptable', () => {
+    /*
+     * Scenario: every served language refused, with a wildcard still present.
+     * Rule: there is no acceptable page left to serve, and a redirect still has
+     * to resolve somewhere, so the default answers rather than the request
+     * failing.
+     */
+    expect(pick('pt;q=0,en;q=0,es;q=0,*;q=0.5')).toBe('pt')
+  })
 })
