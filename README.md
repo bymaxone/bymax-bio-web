@@ -267,20 +267,40 @@ pnpm preview      # opennextjs-cloudflare build → populate cache → wrangler 
 
 ### Workers Builds (Git integration)
 
-Connect the repository in **Workers & Pages → Create → Import a repository**, then set:
+**Import a repository** creates a _new_ Worker, so it is the wrong door once `bymax-bio-web`
+exists. Connect the existing one from its own page: **Workers & Pages → bymax-bio-web →
+Settings → Build**, or the _Automate your CI_ card on its Overview tab.
 
-| Setting                         | Value                                    |
-| ------------------------------- | ---------------------------------------- |
-| Root directory                  | `apps/landing`                           |
-| Build command                   | `pnpm exec opennextjs-cloudflare build`  |
-| Deploy command (production)     | `pnpm exec opennextjs-cloudflare deploy` |
-| Deploy command (other branches) | `pnpm exec opennextjs-cloudflare upload` |
-| Build variable `NODE_VERSION`   | `24` (matches `.nvmrc`)                  |
+The dialog's defaults are all wrong for this project, and three of them fail quietly rather
+than loudly. Its field names differ from Cloudflare's docs, so they are given here verbatim:
 
-`deploy` and `upload` both populate the static-assets cache before handing off to Wrangler; a
-bare `wrangler deploy` would ship the Worker without it. The Worker's name in the dashboard must
-equal `name` in `wrangler.jsonc` (`bymax-bio-web`) or builds fail. Pull-request branches produce
-preview versions; `main` promotes to production.
+| Field (as the dialog labels it)      | Default                        | Set to                                   |
+| ------------------------------------ | ------------------------------ | ---------------------------------------- |
+| Production branch                    | `main`                         | `main`                                   |
+| Enable Preview builds                | checked                        | checked                                  |
+| Build command                        | `pnpm run build`               | `pnpm exec opennextjs-cloudflare build`  |
+| Deploy command                       | `npx wrangler deploy`          | `pnpm exec opennextjs-cloudflare deploy` |
+| Non-production branch deploy command | `npx wrangler versions upload` | `pnpm exec opennextjs-cloudflare upload` |
+| Path _(under Advanced settings)_     | `/`                            | `/apps/landing`                          |
+| Variable name / value                | empty                          | `NODE_VERSION` / `24` (matches `.nvmrc`) |
+| Build caching                        | off                            | off                                      |
+
+`deploy` and `upload` populate the static-assets cache before handing off to Wrangler, which is
+why the `wrangler` defaults must go: a bare `wrangler deploy` ships the Worker without that
+cache, and the site then serves every page from the server while logging a
+`StaticAssetsIncrementalCache` error — it looks deployed and is not. `pnpm run build` produces
+`.next` but no Worker bundle. Build caching stays off because a stale `.next` between runs
+surfaces as `TS2307: Cannot find module './routes.js'`, which reads as a code error and is not.
+
+The Worker's name in the dashboard must equal `name` in `wrangler.jsonc` (`bymax-bio-web`) or
+builds fail — connecting an existing Worker satisfies this by construction. Pull-request
+branches produce preview versions; `main` promotes to production.
+
+A build triggers on the next push to the production branch, not on connecting. Until one runs,
+the Worker's versions all read `source=wrangler`.
+
+Once builds are connected, stop running `opennextjs-cloudflare deploy` by hand: two paths
+publishing to one Worker is how uncommitted local work reaches production without passing CI.
 
 Production is bound to **`bymax.bio`** by the `routes` entry in `wrangler.jsonc`, so a deploy
 attaches the domain on its own. `workers_dev` is off, which keeps a second crawlable copy of the
