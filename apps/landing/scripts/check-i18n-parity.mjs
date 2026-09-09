@@ -1,9 +1,5 @@
 #!/usr/bin/env node
 // @ts-check
-import { readdirSync, readFileSync, realpathSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-
 /**
  * Key-parity gate for the trilingual message catalogs. `pt-BR` is the
  * authority: every other catalog in `messages/` must expose the EXACT same set
@@ -16,7 +12,15 @@ import { fileURLToPath } from 'node:url'
  * helpers (`leafPaths`, `diffPaths`) are exported for unit testing; `main` only
  * auto-runs when this file is the process entry point. Plain Node ESM with zero
  * dependencies to keep the supply chain minimal.
+ *
+ * Layer: verification script. It runs from `package.json` as a gate, reads
+ * `messages/` and reports; nothing in the app imports it, and it ships no
+ * code to the bundle.
  */
+
+import { readdirSync, readFileSync, realpathSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const MESSAGES_DIR = join(SCRIPT_DIR, '..', 'messages')

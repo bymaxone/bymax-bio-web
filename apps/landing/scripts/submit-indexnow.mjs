@@ -7,6 +7,10 @@
  * the participating engines (Bing, Yandex, Naver, Seznam). Google does not
  * participate — it discovers changes through the sitemap alone.
  *
+ * Layer: post-deploy script. It runs by hand once the site is live, reads the
+ * deployed sitemap and notifies external engines; nothing in the app imports
+ * it, and it ships no code to the bundle.
+ *
  * The sitemap is the URL list rather than a second one kept here, so a locale
  * or a legal page added to `app/sitemap.ts` is submitted without an edit to
  * this file. That also means the site must be live and serving the sitemap
