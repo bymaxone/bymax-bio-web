@@ -298,17 +298,20 @@ branches produce preview versions; `main` promotes to production.
 
 A build triggers on the next push to the production branch, not on connecting.
 
-To tell where a deployed version came from, read the version's metadata rather than its
-`source`, which says `wrangler` for every version — Workers Builds shells out to Wrangler
-like a hand-run deploy does. What separates them is `author_email`: a build carries the
-connected account's address, and a deploy run with an API token carries none. Among builds,
-the `workers/alias` annotation names the branch on a preview and is absent on production,
-so alias alone cannot tell a production build from a manual deploy.
+A version's metadata does not record what triggered it. `source` reads `wrangler` for every
+version, because Workers Builds shells out to Wrangler; `workers/triggered_by` reads
+`version_upload` for both. `author_email` and `author_id` identify whoever authenticated —
+which separates a build from a hand-run deploy here only because the manual path uses an API
+token, and would stop separating them the moment someone deploys after `wrangler login`.
+
+The authoritative answer is the Worker's **Builds** tab, which lists each build against the
+commit that caused it. What the version metadata does tell you is which kind of build made
+it: `workers/alias` carries the branch on a preview and is absent on production.
 
 ```bash
 curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/workers/scripts/bymax-bio-web/versions" \
-  | jq '.result.items[] | {n: .number, alias: .annotations["workers/alias"], by: .metadata.author_email}'
+  | jq '.result.items[] | {n: .number, alias: .annotations["workers/alias"]}'
 ```
 
 Once builds are connected, stop running `opennextjs-cloudflare deploy` by hand: two paths
