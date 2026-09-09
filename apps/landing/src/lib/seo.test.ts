@@ -197,6 +197,23 @@ describe('buildOpenGraph', () => {
     expect(og.images[0]).toMatchObject({ width: 1200, height: 630 })
     expect(og.images[0]?.alt).toBe(LOCALE_META.es.ogImageAlt)
   })
+
+  it.each(LOCALES)("%s: points at that locale's own card", locale => {
+    /*
+     * Scenario: the card a crawler fetches when someone shares each locale's URL.
+     * Rule: the image follows the URL's locale, because a link preview is
+     *       rendered once by the sharing platform and cached for everyone who
+     *       sees it — it can never follow an individual reader's language. A
+     *       single shared card would show one language's headline to all three
+     *       audiences, and nothing would fail to say so.
+     */
+    const og = buildOpenGraph(locale, `${SITE_URL}/${locale}`, 'Title', 'Description')
+
+    expect(og.images[0]?.url).toBe(`/og-image-${locale}.png`)
+    expect(buildTwitter(locale, 'Title', 'Description').images[0]?.url).toBe(
+      `/twitter-card-${locale}.png`
+    )
+  })
 })
 
 describe('buildTwitter', () => {
@@ -213,7 +230,9 @@ describe('buildTwitter', () => {
     expect(twitter.site).toBe(TWITTER_HANDLE)
     expect(twitter.creator).toBe(TWITTER_HANDLE)
     expect(twitter.title).toBe('Privacy Policy — Bymax Bio')
-    expect(twitter.images).toEqual([{ url: '/twitter-card.png', alt: LOCALE_META.en.ogImageAlt }])
+    expect(twitter.images).toEqual([
+      { url: '/twitter-card-en.png', alt: LOCALE_META.en.ogImageAlt }
+    ])
   })
 })
 

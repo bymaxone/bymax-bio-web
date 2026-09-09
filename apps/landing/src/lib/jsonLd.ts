@@ -15,6 +15,7 @@
 import { screenAsset } from '@/lib/screens'
 import {
   OFFER_CURRENCY,
+  ogImage,
   PUBLISHER_NAME,
   PUBLISHER_URL,
   SITE_NAME,
@@ -103,7 +104,7 @@ export const softwareApplicationLd = (
   operatingSystem: 'iOS, Android',
   inLanguage: locale,
   url: SITE_URL,
-  image: `${SITE_URL}/og-image.png`,
+  image: `${SITE_URL}${ogImage(locale)}`,
   logo: `${SITE_URL}/logo-mark-512.png`,
   screenshot: `${SITE_URL}${screenAsset(locale, 'home')}`,
   description,

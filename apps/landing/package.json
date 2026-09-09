@@ -2,7 +2,7 @@
   "name": "@bymax/landing",
   "version": "0.1.0",
   "private": true,
-  "description": "Bymax Bio landing page \u2014 Next.js App Router, three locales, deployed to Cloudflare Workers through OpenNext.",
+  "description": "Bymax Bio landing page — Next.js App Router, three locales, deployed to Cloudflare Workers through OpenNext.",
   "keywords": [
     "bymax-bio",
     "landing-page",
@@ -40,7 +40,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "clean": "rm -rf .next .turbo",
-    "submit:indexnow": "node scripts/submit-indexnow.mjs"
+    "submit:indexnow": "node scripts/submit-indexnow.mjs",
+    "build:social-cards": "node scripts/build-social-cards.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",
