@@ -1,0 +1,33 @@
+# Cache-Control for the assets Workers serves directly.
+#
+# Workers Assets answers `public, max-age=0, must-revalidate` for anything these
+# rules do not cover, which makes a browser revalidate every font, script and
+# stylesheet on every navigation: 118 KB of JavaScript, 77 KB of fonts and the
+# stylesheet per page view, kept at the edge (`cf-cache-status: HIT`) but never
+# in the browser.
+#
+# Wrangler concatenates the rules of every matching pattern, and `*` crosses
+# path separators — so the patterns below are kept disjoint. A file matched by
+# two rules would receive the directives twice in one header.
+
+# Build output. The file name carries a content hash, so a change produces a new
+# URL and the old one may be trusted for as long as the client keeps it.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images: the screenshots under /assets and the icons and social cards at the
+# root. Their names are stable rather than hashed, so this is a bounded lifetime
+# and deliberately not `immutable` — an updated screenshot reaches a returning
+# visitor within the day, and `stale-while-revalidate` keeps that refresh off
+# the critical path.
+/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/manifest.json
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/browserconfig.xml
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
