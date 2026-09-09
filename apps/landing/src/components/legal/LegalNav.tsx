@@ -3,8 +3,8 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
+import { Link } from '@/components/ui/AppLink'
 import { ArrowLeftIcon } from '@/components/ui/icons'
-import { Link } from '@/i18n/routing'
 
 /**
  * Minimal sticky nav for the legal pages — a Server Component reproducing the

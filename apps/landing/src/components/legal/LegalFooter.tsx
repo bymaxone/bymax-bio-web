@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 
+import { Link } from '@/components/ui/AppLink'
 import { CopyrightLine } from '@/components/ui/CopyrightLine'
-import { Link } from '@/i18n/routing'
 import { cn } from '@/lib/cn'
 
 /** Identifies which legal page is active, so its footer link is highlighted. */

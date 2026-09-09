@@ -4,10 +4,10 @@ import Image from 'next/image'
 
 import { useTranslations } from 'next-intl'
 
+import { Link } from '@/components/ui/AppLink'
 import { Container } from '@/components/ui/Container'
 import { CopyrightLine } from '@/components/ui/CopyrightLine'
 import { StoreBadge } from '@/components/ui/StoreBadge'
-import { Link } from '@/i18n/routing'
 import { SOCIAL_LINKS, type SocialNetwork } from '@/lib/seo'
 
 /** Human-readable text for one footer link, read from the catalog. */

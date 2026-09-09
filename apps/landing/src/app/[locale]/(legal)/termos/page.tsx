@@ -5,8 +5,8 @@ import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { LegalCard, LegalFooter } from '@/components/legal'
+import { Link } from '@/components/ui/AppLink'
 import { Eyebrow } from '@/components/ui/Eyebrow'
-import { Link } from '@/i18n/routing'
 import type { Locale } from '@/lib/seo'
 import { buildLegalMetadata, SUPPORT_EMAIL } from '@/lib/seo'
 
