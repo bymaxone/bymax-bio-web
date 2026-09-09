@@ -1,0 +1,101 @@
+/**
+ * @file Unit tests for `Accept-Language` negotiation.
+ *
+ * Layer: unit.
+ * Goal: hold the two rules a pattern list cannot express — entries rank by `q`
+ * weight rather than by position, and `q=0` is a refusal rather than a last
+ * resort — plus the fallbacks a header with nothing served must reach.
+ * Mocks: none; the function is pure.
+ */
+import { describe, expect, it } from 'vitest'
+
+import { pickLanguage } from './acceptLanguage'
+
+/** The site's served languages, in menu order, as primary subtags. */
+const SERVED = ['pt', 'en', 'es'] as const
+
+/**
+ * Negotiates against the site's real language set.
+ *
+ * @param header - the `Accept-Language` value to negotiate.
+ * @returns the chosen language.
+ */
+const pick = (header: string | null | undefined) => pickLanguage(header, SERVED, 'pt')
+
+describe('pickLanguage', () => {
+  it('returns the language a single-tag header asks for', () => {
+    /*
+     * Scenario: the ordinary header a phone sends for each of the three locales.
+     * Rule: a served language named by the header is the answer, matched on the
+     * primary subtag so a regional variant still resolves.
+     */
+    expect(pick('en-US,en;q=0.9')).toBe('en')
+    expect(pick('es-ES,es;q=0.9')).toBe('es')
+    expect(pick('pt-BR,pt;q=0.9')).toBe('pt')
+    expect(pick('pt-PT')).toBe('pt')
+  })
+
+  it('ranks by q weight, not by the order the entries appear', () => {
+    /*
+     * Scenario: an unserved primary language followed by two served ones whose
+     * weights disagree with their position.
+     * Rule: the header's own preference decides. This is the case a fixed list
+     * of patterns gets wrong, because it can only test entries in its own order.
+     */
+    expect(pick('ca,es;q=0.9,en;q=0.5')).toBe('es')
+    expect(pick('ca,en;q=0.5,es;q=0.9')).toBe('es')
+    expect(pick('de-DE,en;q=0.9')).toBe('en')
+    expect(pick('fr-FR,es;q=0.9')).toBe('es')
+  })
+
+  it('treats q=0 as a refusal rather than a last preference', () => {
+    /*
+     * Scenario: a header that names English only to reject it.
+     * Rule: `q=0` means the visitor does not accept that language, so it must
+     * never be selected — not even when it is the only served language present.
+     */
+    expect(pick('en;q=0')).toBe('pt')
+    expect(pick('ca,en;q=0,es;q=0.5')).toBe('es')
+    expect(pick('es;q=0,en;q=0.1')).toBe('en')
+  })
+
+  it('keeps the visitor’s order when weights tie', () => {
+    /*
+     * Scenario: two served languages at the same implicit weight.
+     * Rule: equal weights fall back to the order written, which is the only
+     * signal left about which the visitor prefers.
+     */
+    expect(pick('es,en')).toBe('es')
+    expect(pick('en,es')).toBe('en')
+  })
+
+  it('falls back when the header names nothing served, or nothing at all', () => {
+    /*
+     * Scenario: a language the site does not have, an absent header, an empty
+     * one, and unreadable entries.
+     * Rule: the default locale answers. A visitor is never left without a page,
+     * and a malformed header cannot throw on the edge.
+     */
+    expect(pick('ja-JP,ja;q=0.9')).toBe('pt')
+    expect(pick(null)).toBe('pt')
+    expect(pick(undefined)).toBe('pt')
+    expect(pick('')).toBe('pt')
+    expect(pick(',,;q=')).toBe('pt')
+    expect(pick('en;q=nonsense')).toBe('en')
+    // `.` satisfies the weight pattern but parses to NaN, so it falls back to
+    // the default weight rather than poisoning the ranking with a NaN.
+    expect(pick('en;q=.')).toBe('en')
+    expect(pick('ca;q=.,en;q=0.5')).toBe('en')
+  })
+
+  it('answers a wildcard with the default language', () => {
+    /*
+     * Scenario: a client that accepts anything.
+     * Rule: `*` matches whatever is left, so the site's own default answers it
+     * — and a `*` cannot revive a language refused at q=0.
+     */
+    expect(pick('*')).toBe('pt')
+    expect(pick('ja,*;q=0.5')).toBe('pt')
+    expect(pickLanguage('*', ['en', 'es'], 'en')).toBe('en')
+  })
+})
