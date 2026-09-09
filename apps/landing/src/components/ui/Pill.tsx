@@ -20,9 +20,9 @@ const PILL_BASE =
  */
 const PILL_VARIANTS: Record<PillVariant, string> = {
   eyebrow:
-    'border border-hairline bg-surface-1 px-[14px] py-1.5 font-mono uppercase tracking-[2px] text-primary-soft',
+    'border border-hairline bg-surface-1 px-3.5 py-1.5 font-mono uppercase tracking-[2px] text-primary-soft',
   success: 'border border-success-a50 bg-success-a13 text-success',
-  tag: 'border border-hairline bg-canvas px-[14px] py-1.5 text-body'
+  tag: 'border border-hairline bg-canvas px-3.5 py-1.5 text-body'
 }
 
 /**

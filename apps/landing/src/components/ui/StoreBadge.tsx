@@ -36,7 +36,7 @@ const STORE_GLYPHS: Record<Store, ReactNode> = {
 
 /** Shared chrome for both states — the hairline chip holding glyph + caption. */
 const BADGE_BASE =
-  'inline-flex min-w-[152px] items-center gap-3 rounded-md border border-hairline bg-surface-2 px-4 py-2.5'
+  'inline-flex min-w-38 items-center gap-3 rounded-md border border-hairline bg-surface-2 px-4 py-2.5'
 
 /**
  * The badge's inner lockup: the brand glyph beside the store's two-line caption

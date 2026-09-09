@@ -30,10 +30,10 @@ export function HeroStage() {
   const locale = useAppLocale()
 
   return (
-    <div className="relative z-1 flex h-[600px] items-center justify-center max-[1024px]:h-[560px] max-[560px]:h-[470px]">
+    <div className="relative z-1 flex h-150 items-center justify-center max-[1024px]:h-140 max-[560px]:h-117.5">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 flex w-[540px] -translate-x-1/2 -translate-y-1/2 items-center justify-center max-[1024px]:w-[440px] max-[1024px]:opacity-80 max-[640px]:hidden"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-0 flex w-135 -translate-x-1/2 -translate-y-1/2 items-center justify-center max-[1024px]:w-110 max-[1024px]:opacity-80 max-[640px]:hidden"
       >
         <Image
           src="/assets/logo-helix-crop.png"
@@ -52,7 +52,7 @@ export function HeroStage() {
         width={APP_SCREEN_SIZE.width}
         height={APP_SCREEN_SIZE.height}
         sizes="(max-width: 560px) 160px, 210px"
-        className="absolute left-[8%] z-1 w-[210px] translate-x-[-14%] rotate-[-9deg] opacity-[0.92] max-[560px]:left-[2%] max-[560px]:w-[160px]"
+        className="absolute left-[8%] z-1 w-52.5 translate-x-[-14%] rotate-[-9deg] opacity-[0.92] max-[560px]:left-[2%] max-[560px]:w-40"
       />
       <PhoneFrame
         src={screenAsset(locale, 'register')}
@@ -60,7 +60,7 @@ export function HeroStage() {
         width={APP_SCREEN_SIZE.width}
         height={APP_SCREEN_SIZE.height}
         sizes="(max-width: 560px) 160px, 210px"
-        className="absolute right-[8%] z-2 w-[210px] translate-x-[14%] rotate-[9deg] opacity-[0.96] max-[560px]:right-[2%] max-[560px]:w-[160px]"
+        className="absolute right-[8%] z-2 w-52.5 translate-x-[14%] rotate-[9deg] opacity-[0.96] max-[560px]:right-[2%] max-[560px]:w-40"
       />
       {/* No `priority`: the preload would name the morning variant, and every
           visitor after noon local time discards it and fetches a second image
@@ -71,7 +71,7 @@ export function HeroStage() {
         alt={t('phoneHomeAlt')}
         glow
         sizes="(max-width: 560px) 200px, 252px"
-        className="absolute z-3 w-[252px] max-[560px]:w-[200px]"
+        className="absolute z-3 w-63 max-[560px]:w-50"
       />
 
       <Reveal delay="d1" className="absolute left-[-2%] top-[6%] z-5 max-[560px]:left-[-4%]">

@@ -97,7 +97,7 @@ function PremiumPlanCard() {
       <PriceFeatures features={t.raw('premiumFeatures') as string[]} />
       <span
         aria-hidden="true"
-        className="mt-auto inline-flex w-full cursor-default items-center justify-center gap-2 rounded-sm border border-hairline bg-canvas px-[18px] py-[11px] font-body text-sm font-semibold leading-[1.2] text-ink pointer-events-none"
+        className="mt-auto inline-flex w-full cursor-default items-center justify-center gap-2 rounded-sm border border-hairline bg-canvas px-4.5 py-[11px] font-body text-sm font-semibold leading-[1.2] text-ink pointer-events-none"
       >
         {t('premiumCta')}
       </span>
@@ -126,7 +126,7 @@ export function Pricing() {
           <SectionHead center eyebrow={t('eyebrow')} title={t('title')} body={t('body')} />
         </Reveal>
 
-        <div className="mx-auto grid max-w-[780px] grid-cols-2 items-stretch gap-4 max-[700px]:max-w-[440px] max-[700px]:grid-cols-1">
+        <div className="mx-auto grid max-w-195 grid-cols-2 items-stretch gap-4 max-[700px]:max-w-110 max-[700px]:grid-cols-1">
           <Reveal>
             <FreePlanCard />
           </Reveal>

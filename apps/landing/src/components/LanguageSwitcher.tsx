@@ -96,7 +96,7 @@ export function LanguageSwitcher() {
         aria-controls={LIST_ID}
         className="flex items-center gap-1.5 rounded-sm border border-hairline px-2.5 py-1.5 font-mono text-xs text-mute transition-colors duration-150 hover:border-primary-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <GlobeIcon className="size-[14px]" />
+        <GlobeIcon className="size-3.5" />
         {/*
           The code drops below 900px, where the nav row also loses the section
           links: the globe alone keeps the control reachable on a 375px screen
@@ -127,7 +127,7 @@ export function LanguageSwitcher() {
                   )}
                 >
                   {localeNames[code]}
-                  {isCurrent && <CheckIcon className="size-[14px] text-primary" />}
+                  {isCurrent && <CheckIcon className="size-3.5 text-primary" />}
                 </button>
               </li>
             )

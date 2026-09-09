@@ -41,7 +41,7 @@ export function LegalFooter({ current }: LegalFooterProps) {
 
   return (
     <footer className="mt-16 border-t border-hairline px-4 py-12">
-      <div className="mx-auto flex max-w-[760px] flex-wrap items-center justify-between gap-4">
+      <div className="mx-auto flex max-w-190 flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap gap-4">
           {LEGAL_LINKS.map(link => {
             const isCurrent = link.page === current

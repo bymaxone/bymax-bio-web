@@ -22,7 +22,7 @@ export function HeroCopy() {
   const t = useTranslations('hero')
 
   return (
-    <div className="relative z-2 max-w-[600px]">
+    <div className="relative z-2 max-w-150">
       <Pill variant="eyebrow" className="mb-6">
         {t('eyebrow')}
       </Pill>
@@ -35,7 +35,7 @@ export function HeroCopy() {
         </span>
       </h1>
 
-      <p className="mb-8 max-w-[520px] font-body text-[clamp(18px,2.1vw,20px)] font-normal leading-[1.45] tracking-[-0.1px] text-body">
+      <p className="mb-8 max-w-130 font-body text-[clamp(18px,2.1vw,20px)] font-normal leading-[1.45] tracking-[-0.1px] text-body">
         {t('subhead')}
       </p>
 
@@ -51,14 +51,14 @@ export function HeroCopy() {
 
       <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 font-mono text-[12.5px] text-mute">
         <span className="inline-flex items-center gap-[7px]">
-          <CheckIcon className="size-[14px] text-primary" />
+          <CheckIcon className="size-3.5 text-primary" />
           {t('trustFree')}
         </span>
         <span aria-hidden="true" className="size-[3px] rounded-full bg-subtle" />
         <span className="inline-flex items-center gap-[7px]">{t('trustPlatforms')}</span>
         <span aria-hidden="true" className="size-[3px] rounded-full bg-subtle" />
         <span className="inline-flex items-center gap-[7px]">
-          <LockIcon className="size-[14px] text-primary" />
+          <LockIcon className="size-3.5 text-primary" />
           {t('trustNoLogin')}
         </span>
         <span aria-hidden="true" className="size-[3px] rounded-full bg-subtle" />

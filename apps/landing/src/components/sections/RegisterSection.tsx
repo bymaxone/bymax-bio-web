@@ -61,7 +61,7 @@ export function RegisterSection() {
           </ul>
         </Reveal>
 
-        <Reveal delay="d1" className="relative flex h-[600px] items-center justify-center">
+        <Reveal delay="d1" className="relative flex h-150 items-center justify-center">
           <PhoneFrame
             src={screenAsset(locale, 'register')}
             alt={t('phoneAlt')}
@@ -69,7 +69,7 @@ export function RegisterSection() {
             height={APP_SCREEN_SIZE.height}
             glow
             sizes="262px"
-            className="relative w-[262px]"
+            className="relative w-65.5"
           />
           <GlassHud
             label={t('reminderLabel')}

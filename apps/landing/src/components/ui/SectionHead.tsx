@@ -37,10 +37,7 @@ export function SectionHead({
   ...rest
 }: SectionHeadProps) {
   return (
-    <div
-      className={cn('mb-12 max-w-[720px]', center && 'mx-auto text-center', className)}
-      {...rest}
-    >
+    <div className={cn('mb-12 max-w-180', center && 'mx-auto text-center', className)} {...rest}>
       <Eyebrow className="mb-4 block">{eyebrow}</Eyebrow>
       <h2 className="mb-4 font-display text-[clamp(34px,4.6vw,56px)] font-normal leading-[1.12] tracking-[-0.025em] text-balance text-ink">
         {title}

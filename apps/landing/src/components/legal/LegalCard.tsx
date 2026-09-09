@@ -64,7 +64,7 @@ export function LegalCard({ title, variant = 'shield', children }: LegalCardProp
   return (
     <section className="rounded-lg border border-hairline bg-surface-1 p-6">
       <div className="mb-4 flex items-start gap-2">
-        <Icon className="mt-px size-[18px] shrink-0 text-primary" />
+        <Icon className="mt-px size-4.5 shrink-0 text-primary" />
         <h2 className="m-0 font-body text-sm font-semibold uppercase leading-[1.35] tracking-[1.2px] text-ink">
           {title}
         </h2>
