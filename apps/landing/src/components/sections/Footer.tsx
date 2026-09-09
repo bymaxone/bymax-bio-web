@@ -75,7 +75,7 @@ function SocialRow() {
                 stroke="currentColor"
                 strokeWidth={1.6}
                 aria-hidden="true"
-                className="size-[18px]"
+                className="size-4.5"
               >
                 {SOCIAL_GLYPHS[network]}
               </svg>
@@ -117,7 +117,7 @@ function BrandColumn() {
         />
         <span className="font-display text-[22px] text-primary">{t('brand')}</span>
       </div>
-      <p className="max-w-[280px] font-body text-sm leading-normal text-body">{t('blurb')}</p>
+      <p className="max-w-70 font-body text-sm leading-normal text-body">{t('blurb')}</p>
       {/* Every download call to action on the page lands here — the one place
           the store badges live, so the sticky nav's height is compensated for
           when the anchor is followed. */}
@@ -218,7 +218,7 @@ export function Footer() {
           <SocialRow />
         </div>
 
-        <p className="mt-12 max-w-[760px] border-t border-hairline pt-4 text-[13px] text-mute">
+        <p className="mt-12 max-w-190 border-t border-hairline pt-4 text-[13px] text-mute">
           {t('disclaimer')}
         </p>
 

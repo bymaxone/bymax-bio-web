@@ -32,7 +32,7 @@ export function Faq() {
           <SectionHead eyebrow={t('eyebrow')} title={t('title')} />
         </Reveal>
 
-        <div className="flex max-w-[820px] flex-col gap-3">
+        <div className="flex max-w-205 flex-col gap-3">
           {items.map((item, index) => (
             <Reveal key={item.q}>
               <details

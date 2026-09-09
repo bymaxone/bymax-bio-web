@@ -63,14 +63,14 @@ export const PHONE_FAN = [
   {
     key: 'left',
     glow: false,
-    className: 'absolute left-[8%] w-[210px] -translate-x-[14%] rotate-[-9deg] opacity-[0.92]'
+    className: 'absolute left-[8%] w-52.5 -translate-x-[14%] rotate-[-9deg] opacity-[0.92]'
   },
   {
     key: 'right',
     glow: false,
-    className: 'absolute right-[8%] w-[210px] translate-x-[14%] rotate-[9deg] opacity-[0.96]'
+    className: 'absolute right-[8%] w-52.5 translate-x-[14%] rotate-[9deg] opacity-[0.96]'
   },
-  { key: 'center', glow: true, className: 'relative z-10 w-[252px]' }
+  { key: 'center', glow: true, className: 'relative z-10 w-63' }
 ] as const
 
 /** The three floating HUD cards — `main` is the serif value, `unit` renders lime. */

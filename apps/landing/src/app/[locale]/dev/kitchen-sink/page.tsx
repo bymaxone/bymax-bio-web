@@ -152,7 +152,7 @@ export default function KitchenSinkPage() {
         </div>
       </Block>
       <Block title="Compositing — PhoneFrame fan · GlassHud">
-        <div className="relative flex h-[600px] items-center justify-center">
+        <div className="relative flex h-150 items-center justify-center">
           {PHONE_FAN.map(p => (
             <PhoneFrame
               key={p.key}

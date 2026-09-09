@@ -40,7 +40,7 @@ export function Nav() {
       aria-label={t('ariaLabel')}
       className="sticky top-0 z-100 border-b border-hairline bg-canvas/78 backdrop-blur-[14px] [-webkit-backdrop-filter:blur(14px)]"
     >
-      <Container className="flex h-[66px] items-center justify-between">
+      <Container className="flex h-16.5 items-center justify-between">
         <a
           href="#top"
           className="flex items-center gap-2 font-display text-[22px] tracking-[-0.5px] text-ink-strong"

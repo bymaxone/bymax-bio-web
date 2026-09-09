@@ -27,7 +27,7 @@ export function LegalNav() {
       aria-label={t('ariaLabel')}
       className="sticky top-0 z-100 border-b border-hairline bg-canvas/78 backdrop-blur-[14px] [-webkit-backdrop-filter:blur(14px)]"
     >
-      <div className="mx-auto flex h-[66px] max-w-[900px] items-center justify-between px-4">
+      <div className="mx-auto flex h-16.5 max-w-225 items-center justify-between px-4">
         <Link
           href="/"
           className="flex items-center gap-2 whitespace-nowrap font-display text-[22px] tracking-[-0.5px] text-ink-strong"

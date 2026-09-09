@@ -47,7 +47,7 @@ export function Problem() {
   return (
     <Section id="recursos">
       <Container>
-        <Reveal className="mb-12 max-w-[720px]">
+        <Reveal className="mb-12 max-w-180">
           <Eyebrow className="mb-4 block">{t('eyebrow')}</Eyebrow>
           <h2 className="mb-4 text-balance font-display text-[clamp(34px,4.6vw,56px)] font-normal leading-[1.12] tracking-tight text-ink">
             {t('title')}

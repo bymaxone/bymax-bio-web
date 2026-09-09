@@ -109,7 +109,7 @@ export function CarouselClient({ slides, locale }: CarouselClientProps) {
       </div>
 
       <div className="grid grid-cols-[280px_1fr] items-center gap-16 max-[768px]:grid-cols-1 max-[768px]:justify-items-center max-[768px]:gap-8">
-        <PhoneChrome className="w-[280px]">
+        <PhoneChrome className="w-70">
           {slides.map((slide, index) => (
             <Image
               key={slide.id}
@@ -128,7 +128,7 @@ export function CarouselClient({ slides, locale }: CarouselClientProps) {
           ))}
         </PhoneChrome>
 
-        <div className="max-w-[460px]">
+        <div className="max-w-115">
           {slides.map((slide, index) => (
             <div
               key={slide.id}

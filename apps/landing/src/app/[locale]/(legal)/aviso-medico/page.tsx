@@ -67,7 +67,7 @@ function AvisoMedicoContent() {
 
   return (
     <>
-      <main id="main" className="mx-auto w-full max-w-[800px] px-4 pt-24 pb-16">
+      <main id="main" className="mx-auto w-full max-w-200 px-4 pt-24 pb-16">
         <header className="mb-8 text-center">
           <Eyebrow className="mb-4 block">{t('disclaimer.eyebrow')}</Eyebrow>
           <h1 className="mb-3 text-balance font-display text-[clamp(40px,7vw,64px)] font-normal leading-[1.05] tracking-[-0.03em] text-ink-strong">
@@ -78,7 +78,7 @@ function AvisoMedicoContent() {
           </div>
         </header>
 
-        <p className="mx-auto mb-8 max-w-[720px] text-[17px] leading-[1.65] text-body [&_a]:text-primary-soft [&_strong]:text-ink">
+        <p className="mx-auto mb-8 max-w-180 text-[17px] leading-[1.65] text-body [&_a]:text-primary-soft [&_strong]:text-ink">
           {t('disclaimer.intro')}
         </p>
 

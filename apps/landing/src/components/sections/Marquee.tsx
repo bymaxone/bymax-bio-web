@@ -26,7 +26,7 @@ export function Marquee() {
   return (
     <section
       aria-label={t('ariaLabel')}
-      className="group relative overflow-hidden border-y border-hairline py-6 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:z-2 before:w-[120px] before:bg-[linear-gradient(90deg,var(--color-canvas),transparent)] before:content-[''] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-2 after:w-[120px] after:bg-[linear-gradient(270deg,var(--color-canvas),transparent)] after:content-['']"
+      className="group relative overflow-hidden border-y border-hairline py-6 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:z-2 before:w-30 before:bg-[linear-gradient(90deg,var(--color-canvas),transparent)] before:content-[''] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-2 after:w-30 after:bg-[linear-gradient(270deg,var(--color-canvas),transparent)] after:content-['']"
     >
       <div className="marquee-track flex w-max gap-8 animate-[marquee_55s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
         {brands.map(brand => (

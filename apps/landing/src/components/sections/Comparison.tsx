@@ -87,7 +87,7 @@ export function Comparison() {
                     <td className={`${CELL} text-left text-body`}>{copy?.label}</td>
                     <td className={`${CELL} border-x border-primary-faint bg-lime-a05 text-center`}>
                       {row.us.kind === 'yes' ? (
-                        <IcoYes className="inline-block size-[18px] align-middle" />
+                        <IcoYes className="inline-block size-4.5 align-middle" />
                       ) : (
                         <span className="font-display text-[22px] text-primary">
                           {copy?.amount}
@@ -97,7 +97,7 @@ export function Comparison() {
                     </td>
                     <td className={`${CELL} text-center text-mute`}>
                       {row.them.kind === 'no' ? (
-                        <IcoNo className="inline-block size-[18px] align-middle" />
+                        <IcoNo className="inline-block size-4.5 align-middle" />
                       ) : (
                         copy?.them
                       )}

@@ -35,7 +35,7 @@ export type ButtonProps = ButtonAsButton | ButtonAsAnchor
 
 /** Always-on base — reproduces `.btn` (radius-sm, DM Sans 600 14px, 11×18 padding). */
 const BUTTON_BASE =
-  'inline-flex items-center gap-2 whitespace-nowrap rounded-sm border border-transparent px-[18px] py-[11px] font-body text-sm font-semibold leading-[1.2] transition-[background,border-color,box-shadow,transform] duration-200 ease-[ease] [&_svg]:size-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-2 whitespace-nowrap rounded-sm border border-transparent px-4.5 py-[11px] font-body text-sm font-semibold leading-[1.2] transition-[background,border-color,box-shadow,transform] duration-200 ease-[ease] [&_svg]:size-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60'
 
 /**
  * Per-variant classes. `primary` carries the CSS `pulse-glow` keyframe and uses
@@ -50,7 +50,7 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
 }
 
 /** Large modifier — hero CTAs (16px label, 15×26 padding). */
-const BUTTON_LG = 'px-[26px] py-[15px] text-base'
+const BUTTON_LG = 'px-6.5 py-[15px] text-base'
 
 /** Narrows the union to the anchor branch. */
 function isAnchorProps(props: ButtonProps): props is ButtonAsAnchor {

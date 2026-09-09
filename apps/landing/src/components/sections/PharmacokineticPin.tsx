@@ -53,12 +53,12 @@ export function PharmacokineticPin() {
         <div className="relative">
           <Eyebrow className="block">{t('eyebrow')}</Eyebrow>
 
-          <div data-pin-frames className="relative h-[300px] max-[1024px]:h-auto">
+          <div data-pin-frames className="relative h-75 max-[1024px]:h-auto">
             {frames.map((frame, i) => (
               <div
                 key={frame.num}
                 data-active={i === 0}
-                className="absolute inset-0 flex translate-y-[18px] flex-col justify-center opacity-0 transition-[opacity,transform] duration-500 data-[active=true]:translate-y-0 data-[active=true]:opacity-100 max-[1024px]:relative max-[1024px]:mb-6 max-[1024px]:translate-y-0 max-[1024px]:opacity-100"
+                className="absolute inset-0 flex translate-y-4.5 flex-col justify-center opacity-0 transition-[opacity,transform] duration-500 data-[active=true]:translate-y-0 data-[active=true]:opacity-100 max-[1024px]:relative max-[1024px]:mb-6 max-[1024px]:translate-y-0 max-[1024px]:opacity-100"
               >
                 <span className="mb-3 block font-mono text-[13px] tracking-[2px] text-primary">
                   {frame.num}
@@ -84,9 +84,9 @@ export function PharmacokineticPin() {
                 data-active={i === 0}
                 aria-label={frame.title}
                 aria-current={i === 0 ? 'step' : undefined}
-                className="group flex h-6 w-[34px] cursor-pointer items-center rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="group flex h-6 w-8.5 cursor-pointer items-center rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <span className="h-[2px] w-full bg-hairline transition-[background] duration-300 group-hover:bg-primary-soft group-data-[active=true]:bg-primary" />
+                <span className="h-0.5 w-full bg-hairline transition-[background] duration-300 group-hover:bg-primary-soft group-data-[active=true]:bg-primary" />
               </button>
             ))}
           </div>
