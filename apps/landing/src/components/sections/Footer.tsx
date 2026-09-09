@@ -194,8 +194,12 @@ export function Footer() {
   const t = useTranslations('footer')
   const columns = t.raw('columns') as FooterColumnText[]
 
+  // Below 768px StickyCta is fixed to the bottom of the viewport, so the
+  // footer's closing rows need clearance to stay readable beneath it. 112px
+  // covers the bar at its tallest: 93px, the three-line tagline a 320px screen
+  // produces.
   return (
-    <footer className="border-t border-hairline pt-16 pb-8">
+    <footer className="border-t border-hairline pt-16 pb-8 max-[768px]:pb-28">
       <Container>
         <div className="grid grid-cols-[2fr_1fr_1fr] gap-8 max-[900px]:grid-cols-1 max-[900px]:gap-7">
           <BrandColumn />

@@ -73,7 +73,7 @@ export function CardTitle({ className, ...rest }: HTMLAttributes<HTMLHeadingElem
   return (
     <h3
       className={cn(
-        'mb-2 font-body text-[22px] font-semibold leading-[1.25] tracking-[-0.3px] text-ink',
+        'mb-2 font-body text-[22px] font-semibold leading-tight tracking-[-0.3px] text-ink',
         className
       )}
       {...rest}

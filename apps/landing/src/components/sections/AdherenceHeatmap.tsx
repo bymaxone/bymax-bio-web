@@ -68,18 +68,18 @@ export function AdherenceHeatmap() {
           <h2 className="mb-4 text-balance font-display text-[clamp(34px,4.6vw,56px)] font-normal leading-[1.12] tracking-tight text-ink">
             {t('headline')}
           </h2>
-          <p className="mb-8 font-body text-[18px] leading-[1.55] text-body">{t('lead')}</p>
+          <p className="mb-8 font-body text-lg leading-[1.55] text-body">{t('lead')}</p>
 
           <div className="flex flex-col gap-6">
             <div className="border-l-2 border-hairline pl-4">
               <MetricCounter value={79} suffix={t('metricAdherenceUnit')} />
-              <span className="mt-1 block font-body text-[12px] font-medium leading-[1.4] text-mute">
+              <span className="mt-1 block font-body text-xs font-medium leading-[1.4] text-mute">
                 {t('metricAdherenceLabel')}
               </span>
             </div>
             <div className="border-l-2 border-hairline pl-4">
               <MetricCounter value={80} suffix={` ${t('metricStreakUnit')}`} />
-              <span className="mt-1 block font-body text-[12px] font-medium leading-[1.4] text-mute">
+              <span className="mt-1 block font-body text-xs font-medium leading-[1.4] text-mute">
                 {t('metricStreakLabel')}
               </span>
             </div>

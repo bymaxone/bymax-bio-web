@@ -4,7 +4,8 @@ import { defineConfig } from 'vitest/config'
 
 /**
  * Vitest config for the landing app. Covers the logic-bearing units (helpers,
- * scroll/count math) plus the i18n parity gate's pure logic under `scripts/`;
+ * scroll/count math), the i18n parity gate's pure logic under `scripts/`, and
+ * the catalog-content invariants under `src/i18n/` that no key gate can see;
  * the default Node environment is enough since no DOM is exercised yet. Coverage
  * is collected from `src/lib/` (the App Router route files are verified visually,
  * not by unit tests) and held at 100% so a new untested helper fails the gate.

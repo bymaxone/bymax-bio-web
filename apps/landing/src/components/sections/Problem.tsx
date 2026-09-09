@@ -52,7 +52,7 @@ export function Problem() {
           <h2 className="mb-4 text-balance font-display text-[clamp(34px,4.6vw,56px)] font-normal leading-[1.12] tracking-tight text-ink">
             {t('title')}
           </h2>
-          <p className="font-body text-[18px] leading-[1.55] text-body">{t('lead')}</p>
+          <p className="font-body text-lg leading-[1.55] text-body">{t('lead')}</p>
         </Reveal>
 
         <div className="grid grid-cols-3 gap-4 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1">

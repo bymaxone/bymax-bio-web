@@ -143,7 +143,7 @@ export function CarouselClient({ slides, locale }: CarouselClientProps) {
               <h3 className="mb-3 font-display text-[clamp(27px,3.4vw,40px)] font-normal leading-[1.18] tracking-[-0.02em] text-balance text-ink">
                 {copy[index]?.title}
               </h3>
-              <p className="font-body text-[18px] leading-[1.55] text-body">{copy[index]?.body}</p>
+              <p className="font-body text-lg leading-[1.55] text-body">{copy[index]?.body}</p>
             </div>
           ))}
         </div>

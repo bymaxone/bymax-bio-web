@@ -94,7 +94,7 @@ export function PdfForDoctor() {
           <h2 className="mb-4 text-balance font-display text-[clamp(34px,4.6vw,56px)] font-normal leading-[1.12] tracking-tight text-ink">
             {t('headline')}
           </h2>
-          <p className="mb-6 font-body text-[18px] leading-[1.55] text-body">{t('lead')}</p>
+          <p className="mb-6 font-body text-lg leading-[1.55] text-body">{t('lead')}</p>
           <ul className="mb-6 mt-2 flex flex-col gap-3">
             {features.map(feature => (
               <li key={feature} className="flex items-start gap-2 text-[14px] text-body">

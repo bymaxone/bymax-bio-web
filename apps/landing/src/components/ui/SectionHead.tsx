@@ -45,7 +45,7 @@ export function SectionHead({
       <h2 className="mb-4 font-display text-[clamp(34px,4.6vw,56px)] font-normal leading-[1.12] tracking-[-0.025em] text-balance text-ink">
         {title}
       </h2>
-      {body && <p className="font-body text-[18px] leading-[1.55] text-body">{body}</p>}
+      {body && <p className="font-body text-lg leading-[1.55] text-body">{body}</p>}
     </div>
   )
 }
