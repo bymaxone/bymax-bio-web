@@ -18,6 +18,9 @@ const DRAW_THRESHOLD = 0.4
  * runs long before it scrolls into view — there is no fully-drawn flash on load,
  * and measuring avoids hardcoding a fragile hand-derived Bezier arc length.
  *
+ * The observed element is the path's owning `<svg>`, not the path: SVG children
+ * have no CSS box and WebKit never reports them as intersecting.
+ *
  * Under `prefers-reduced-motion` (or with no `IntersectionObserver`) it returns
  * `true` immediately and never observes; the global reduced-motion override
  * (`.draw-line { stroke-dashoffset: 0 }`) shows the final, fully-drawn line with
@@ -56,10 +59,17 @@ export function useDrawOnView(pathRef: RefObject<SVGPathElement | null>): boolea
       { threshold: DRAW_THRESHOLD }
     )
 
-    // Observe the path element directly (mirrors the preview's landing.js). The
-    // path lives inside the chart's viewBox, so its box tracks the curve and the
-    // 0.4 threshold fires when the chart is meaningfully on screen.
-    observer.observe(path)
+    // Observe the <svg>, never the path. SVG child elements generate no CSS box,
+    // and WebKit delivers no IntersectionObserver entries for such a target: a
+    // path passed here leaves the callback silent, so `.in` never lands and the
+    // dash offset stays at full length — a line that is drawn and completely
+    // invisible, beside a dot and grid that render fine. Blink observes SVG
+    // children regardless, so a desktop check does not cover this.
+    //
+    // The <svg> is a replaced element with a real box in every engine, and that
+    // box is the chart's, so the threshold measures the chart rather than the
+    // curve.
+    observer.observe(path.ownerSVGElement ?? path)
     return () => observer.disconnect()
   }, [pathRef])
 
