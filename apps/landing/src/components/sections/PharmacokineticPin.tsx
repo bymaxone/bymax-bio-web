@@ -66,7 +66,7 @@ export function PharmacokineticPin() {
                 <h2 className="mb-4 text-balance font-display text-[clamp(26px,3vw,34px)] font-normal leading-[1.18] tracking-[-0.5px] text-ink">
                   {frame.title}
                 </h2>
-                <p className="font-body text-[18px] leading-[1.55] text-body">{frame.body}</p>
+                <p className="font-body text-lg leading-[1.55] text-body">{frame.body}</p>
               </div>
             ))}
           </div>

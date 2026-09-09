@@ -44,7 +44,7 @@ export function GlassHud({ label, value, valueClassName, className, ...rest }: G
       <span className="font-mono text-[9.5px] uppercase tracking-[1.6px] text-mute">{label}</span>
       <span
         className={cn(
-          'font-display text-[24px] leading-none text-ink-strong [&_small]:text-[13px] [&_small]:text-primary',
+          'font-display text-2xl leading-none text-ink-strong [&_small]:text-[13px] [&_small]:text-primary',
           valueClassName
         )}
       >

@@ -45,7 +45,7 @@ export default function NotFound() {
         <h1 className="mb-6 font-display text-[clamp(34px,5vw,56px)] font-normal leading-[1.1] tracking-[-0.02em] text-balance text-ink-strong">
           {t('title')}
         </h1>
-        <p className="mb-8 max-w-[520px] font-body text-[17px] leading-[1.5] text-body">
+        <p className="mb-8 max-w-[520px] font-body text-[17px] leading-normal text-body">
           {t('body')}
         </p>
         <Button href={homeHref} variant="primary" size="lg">

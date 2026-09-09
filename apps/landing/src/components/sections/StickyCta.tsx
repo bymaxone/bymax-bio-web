@@ -94,7 +94,7 @@ export function StickyCta() {
           gives way on a narrower screen is the first clause, which takes the
           break instead ("Tu protocolo de / biohacking, en tiempo real." at 360px)
           and then a third line at 320px, growing the bar rather than clipping. */}
-      <span className="font-display text-[18px] leading-tight text-ink">{t('stickyTagline')}</span>
+      <span className="font-display text-lg leading-tight text-ink">{t('stickyTagline')}</span>
       <Button variant="primary" href="#download">
         {t('cta')}
       </Button>

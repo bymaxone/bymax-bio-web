@@ -50,7 +50,7 @@ export function RegisterSection() {
             <br />
             {t('headlineLine2')}
           </h2>
-          <p className="mb-6 font-body text-[18px] leading-[1.55] text-body">{t('subhead')}</p>
+          <p className="mb-6 font-body text-lg leading-[1.55] text-body">{t('subhead')}</p>
           <ul className="mb-6 mt-2 flex flex-col gap-3">
             {features.map(feature => (
               <li key={feature.id} className="flex items-start gap-2 text-[14px] text-body">
