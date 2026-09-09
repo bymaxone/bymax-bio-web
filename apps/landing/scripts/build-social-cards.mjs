@@ -209,7 +209,11 @@ function cardCss(format) {
     padding: 0 72px;
     overflow: hidden;
   }
-  .copy { flex: 1; max-width: 720px; }
+  /* min-width: 0 because a flex item's automatic minimum is its min-content
+     width: without it a locale whose longest word outgrows the column pushes
+     the row wider than the card and the render clips silently — still a
+     ~95 KB PNG, so the size floor would pass it. */
+  .copy { flex: 1; min-width: 0; max-width: 720px; }
   .eyebrow {
     display: inline-block;
     font-family: 'JetBrains Mono', monospace; font-weight: 500;
