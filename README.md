@@ -296,8 +296,23 @@ The Worker's name in the dashboard must equal `name` in `wrangler.jsonc` (`bymax
 builds fail — connecting an existing Worker satisfies this by construction. Pull-request
 branches produce preview versions; `main` promotes to production.
 
-A build triggers on the next push to the production branch, not on connecting. Until one runs,
-the Worker's versions all read `source=wrangler`.
+A build triggers on the next push to the production branch, not on connecting.
+
+A version's metadata does not record what triggered it. `source` reads `wrangler` for every
+version, because Workers Builds shells out to Wrangler; `workers/triggered_by` reads
+`version_upload` for both. `author_email` and `author_id` identify whoever authenticated —
+which separates a build from a hand-run deploy here only because the manual path uses an API
+token, and would stop separating them the moment someone deploys after `wrangler login`.
+
+The authoritative answer is the Worker's **Builds** tab, which lists each build against the
+commit that caused it. What the version metadata does tell you is which kind of build made
+it: `workers/alias` carries the branch on a preview and is absent on production.
+
+```bash
+curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/workers/scripts/bymax-bio-web/versions" \
+  | jq '.result.items[] | {n: .number, alias: .annotations["workers/alias"]}'
+```
 
 Once builds are connected, stop running `opennextjs-cloudflare deploy` by hand: two paths
 publishing to one Worker is how uncommitted local work reaches production without passing CI.
