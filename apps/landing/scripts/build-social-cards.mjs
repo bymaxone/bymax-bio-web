@@ -190,7 +190,7 @@ export function copyFor(locale) {
  */
 export const digest = copy =>
   createHash('sha256')
-    .update([copy.eyebrow, copy.line1, copy.line2, copy.support].join('\u0000'))
+    .update(JSON.stringify([copy.eyebrow, copy.line1, copy.line2, copy.support]))
     .digest('hex')
 
 /**
