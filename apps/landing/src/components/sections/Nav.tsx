@@ -17,8 +17,15 @@ const NAV_HREFS: readonly string[] = ['#recursos', '#nivel', '#privacidade', '#p
  * anchor links. Right: the functional {@link LanguageSwitcher} and the primary CTA.
  *
  * Below 900px the link row and the language switcher collapse (the preview has no
- * hamburger — the brand and CTA stay, and sections are reached via the mobile
- * sticky CTA + footer). The frosted tint is `bg-canvas/78` — the canvas token
+ * hamburger — sections are reached via the mobile sticky CTA + footer).
+ *
+ * Below 768px the CTA goes too, at the width where {@link StickyCta} takes over.
+ * Kept, it would only ever duplicate a button already in view — the hero's until
+ * the hero scrolls away, the sticky bar's after — and two identical lime buttons
+ * pinned to opposite edges split the page's focus. The bar is the one to keep on
+ * a phone: thumb's reach, and a tagline beside the action.
+ *
+ * The frosted tint is `bg-canvas/78` — the canvas token
  * at 78% alpha, equal to the preview's one-off `rgba(8,7,13,0.78)` — and the
  * `-webkit-` prefix keeps the blur in older Safari.
  *
@@ -63,7 +70,7 @@ export function Nav() {
 
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
-          <Button variant="primary" href="#download">
+          <Button variant="primary" href="#download" className="max-[768px]:hidden">
             {t('cta')}
           </Button>
         </div>
