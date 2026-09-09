@@ -91,9 +91,9 @@ export function StickyCta() {
           breaks at the comma in pt-BR and es, and at the inherited leading that
           pair stands taller than the button beside it. The non-breaking spaces in
           those two catalogs keep the closing clause whole at every width; what
-          gives way on a narrower screen is the first clause, which takes the
-          break instead ("Tu protocolo de / biohacking, en tiempo real." at 360px)
-          and then a third line at 320px, growing the bar rather than clipping. */}
+          gives way on a narrower screen is the opening clause, which takes the
+          break instead, and then a third line at 320px — the bar grows rather
+          than clipping. */}
       <span className="font-display text-lg leading-tight text-ink">{t('stickyTagline')}</span>
       <Button variant="primary" href="#download">
         {t('cta')}
