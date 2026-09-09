@@ -1,12 +1,15 @@
+/**
+ * @file Unit tests for the IndexNow submitter's pure helpers.
+ *
+ * Layer: unit.
+ * Goal: protect the two facts a submission depends on — the URL set comes from
+ * `<loc>` alone, and the key the payload claims is the one the site serves.
+ * Mocks: none; both helpers are pure or read the repository's own files.
+ */
 import { describe, expect, it } from 'vitest'
 
 import { parseSitemapUrls, readKey } from './submit-indexnow.mjs'
 
-/**
- * Unit tests for the IndexNow submitter's pure helpers. They protect the two
- * facts a submission depends on: the URL set comes from `<loc>` alone, and the
- * key the payload claims is the one the site actually serves.
- */
 describe('parseSitemapUrls', () => {
   it('reads every <loc> in document order', () => {
     /*

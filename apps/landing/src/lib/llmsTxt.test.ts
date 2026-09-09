@@ -1,3 +1,12 @@
+/**
+ * @file Unit tests for the llms.txt builder.
+ *
+ * Layer: unit.
+ * Goal: hold the file to the llmstxt.org shape — H1 then a blockquote summary —
+ * and prove every section is rendered from the caller's catalog content, which
+ * is what keeps the file from describing a product the page does not.
+ * Mocks: `@/i18n/routing`, whose next-intl navigation cannot load outside Next.
+ */
 import { describe, it, expect, vi } from 'vitest'
 
 // Same reason as seo.test.ts: next-intl's navigation cannot load outside Next.

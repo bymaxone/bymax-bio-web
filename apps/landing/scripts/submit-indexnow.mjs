@@ -1,12 +1,8 @@
 #!/usr/bin/env node
 // @ts-check
 
-import { readdirSync, readFileSync, realpathSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-
 /**
- * IndexNow submitter. Reads the deployed sitemap, extracts every `<loc>`, and
+ * @file IndexNow submitter. Reads the deployed sitemap, extracts every `<loc>`, and
  * submits the set in one request to `api.indexnow.org`, which fans it out to
  * the participating engines (Bing, Yandex, Naver, Seznam). Google does not
  * participate — it discovers changes through the sitemap alone.
@@ -25,7 +21,13 @@ import { fileURLToPath } from 'node:url'
  *
  * Usage: `node scripts/submit-indexnow.mjs [origin]` (default `https://bymax.bio`).
  * Plain Node ESM, zero dependencies.
+ *
+ * Layer: operations (post-deploy tooling).
  */
+
+import { readdirSync, readFileSync, realpathSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const PUBLIC_DIR = join(SCRIPT_DIR, '..', 'public')

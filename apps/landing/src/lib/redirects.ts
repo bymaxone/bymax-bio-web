@@ -78,6 +78,26 @@ export type SiteRedirect = {
 const prefixFor = (locale: string): string => (locale === DEFAULT_LOCALE ? '' : `/${locale}`)
 
 /**
+ * Matches an `Accept-Language` header whose **first** tag is this language:
+ * `en`, `en-US,…`, `en;q=0.9`. Next anchors a `has.value` regex at both ends,
+ * so the optional group has to cover whatever follows the tag.
+ *
+ * @param code - a two-letter language subtag.
+ * @returns the regex source for a `has` condition.
+ */
+const primaryIs = (code: string): string => `${code}([-;,].*)?`
+
+/**
+ * Matches a header that names this language somewhere after the first tag, as
+ * in `de-DE,en;q=0.9`. Used as a second tier: a visitor whose own language the
+ * site does not serve still reaches one they listed instead of the default.
+ *
+ * @param code - a two-letter language subtag.
+ * @returns the regex source for a `has` condition.
+ */
+const listsLater = (code: string): string => `.*[,;]\\s*${code}([-;,].*)?`
+
+/**
  * Expands {@link LEGAL_SLUG_ALIASES} across every locale the site serves.
  *
  * The app's links carry no locale, so the unprefixed alias is the one every
@@ -88,6 +108,15 @@ const prefixFor = (locale: string): string => (locale === DEFAULT_LOCALE ? '' : 
  * which keeps the default locale for everyone else. Prefixed aliases keep
  * their language as-is.
  *
+ * Matching runs in two tiers, because Next evaluates `has` conditions in order
+ * and each one is a plain regex: first the visitor's own primary language, then
+ * any served language they listed further down. Without the second tier a
+ * header like `de-DE,en;q=0.9` matches nothing and lands on Portuguese, when
+ * the visitor did say they read English. What the tiers cannot do is compare
+ * `q` values across two served languages — `fr,es;q=0.9,en;q=0.5` picks English
+ * because English is listed first here — which needs a parser rather than a
+ * table, and buys a case no real visitor of this site hits.
+ *
  * Every entry on an unprefixed alias is temporary, the fallback included: they
  * share one source whose destination varies by header, and a 308 there would
  * freeze the first visitor's language into that browser's cache (see
@@ -95,20 +124,20 @@ const prefixFor = (locale: string): string => (locale === DEFAULT_LOCALE ? '' : 
  * the URL, so they are permanent. Nothing is lost by that: these paths are not
  * in the sitemap, and each destination carries its own canonical.
  *
- * @returns the redirects for one locale × alias matrix, language-aware entries
- *   first so they are evaluated before the fallback.
+ * @returns the redirects for one locale × alias matrix, in evaluation order:
+ *   primary-language entries, then listed-language entries, then the fallback.
  */
 export function buildLegalRedirects(): SiteRedirect[] {
+  const served = LOCALES.filter(locale => locale !== DEFAULT_LOCALE)
+
   return Object.entries(LEGAL_SLUG_ALIASES).flatMap(([alias, slug]) => {
-    const byLanguage: SiteRedirect[] = LOCALES.filter(locale => locale !== DEFAULT_LOCALE).map(
-      locale => ({
+    const negotiated = (match: (code: string) => string): SiteRedirect[] =>
+      served.map(locale => ({
         source: `/${alias}`,
         destination: `${prefixFor(locale)}/${slug}`,
         permanent: false,
-        // A language tag's primary subtag opens the header: `en-US,en;q=0.9`.
-        has: [{ type: 'header', key: 'accept-language', value: `${locale.slice(0, 2)}.*` }]
-      })
-    )
+        has: [{ type: 'header', key: 'accept-language', value: match(locale.slice(0, 2)) }]
+      }))
 
     const byPrefix: SiteRedirect[] = LOCALES.map(locale => ({
       source: `${prefixFor(locale)}/${alias}`,
@@ -117,7 +146,7 @@ export function buildLegalRedirects(): SiteRedirect[] {
       permanent: locale !== DEFAULT_LOCALE
     }))
 
-    return [...byLanguage, ...byPrefix]
+    return [...negotiated(primaryIs), ...negotiated(listsLater), ...byPrefix]
   })
 }
 

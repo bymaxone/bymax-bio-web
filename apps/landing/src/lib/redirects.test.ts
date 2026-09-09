@@ -23,12 +23,13 @@ describe('buildLegalRedirects', () => {
    * the users of exactly that language, silently, because nothing else in the
    * build references these paths.
    */
-  it('emits one redirect per locale for each aliased slug, plus one per other language', () => {
+  it('emits the prefixed entries plus two negotiation tiers per served language', () => {
     const redirects = buildLegalRedirects()
 
-    // Per alias: one plain entry per locale, and one Accept-Language entry for
-    // every locale but the default.
-    expect(redirects).toHaveLength(ALIAS_COUNT * (LOCALES.length + LOCALES.length - 1))
+    // Per alias: one plain entry per locale, plus a primary-language and a
+    // listed-language entry for every locale but the default.
+    const served = LOCALES.length - 1
+    expect(redirects).toHaveLength(ALIAS_COUNT * (LOCALES.length + served * 2))
   })
 
   /**
@@ -41,18 +42,55 @@ describe('buildLegalRedirects', () => {
    * language tag and goes on (`en-US,en;q=0.9`).
    */
   it('routes the unprefixed alias by Accept-Language before the plain fallback', () => {
-    const redirects = buildLegalRedirects()
-    const forPrivacy = redirects.filter(entry => entry.source === '/privacy')
-    const [english, spanish, fallback] = forPrivacy
+    const forPrivacy = buildLegalRedirects().filter(entry => entry.source === '/privacy')
+    const destinations = forPrivacy.map(entry => entry.destination)
 
-    expect(english).toMatchObject({
-      destination: '/en/privacidade',
-      has: [{ type: 'header', key: 'accept-language', value: 'en.*' }]
+    // Order is the contract: Next takes the first entry whose conditions match,
+    // so both primary-language tests must precede both listed-language ones,
+    // and the unconditional fallback must come last.
+    expect(destinations).toEqual([
+      '/en/privacidade',
+      '/es/privacidade',
+      '/en/privacidade',
+      '/es/privacidade',
+      '/privacidade'
+    ])
+    expect(forPrivacy.at(-1)).toEqual({
+      source: '/privacy',
+      destination: '/privacidade',
+      permanent: false
     })
-    expect(spanish).toMatchObject({ destination: '/es/privacidade' })
-    expect(fallback).toEqual({ source: '/privacy', destination: '/privacidade', permanent: false })
-    expect(new RegExp(`^${english?.has?.[0]?.value}$`).test('en-US,en;q=0.9')).toBe(true)
-    expect(new RegExp(`^${english?.has?.[0]?.value}$`).test('pt-BR,pt;q=0.9')).toBe(false)
+  })
+
+  /**
+   * The conditions must decide a real `Accept-Language` header correctly.
+   *
+   * Next anchors each `has.value` at both ends and takes the first entry that
+   * matches, so these regexes are the whole negotiation. The case that drove
+   * the second tier is a visitor whose own language the site does not serve:
+   * `de-DE,en;q=0.9` matched nothing under a first-tag-only rule and landed on
+   * Portuguese, though they had said they read English.
+   */
+  it('picks the language a real header asks for, first tag or not', () => {
+    const forPrivacy = buildLegalRedirects().filter(entry => entry.source === '/privacy')
+
+    /** Mirrors how Next resolves the table: first entry whose regex matches. */
+    const negotiate = (header: string) =>
+      forPrivacy.find(entry => {
+        const pattern = entry.has?.[0]?.value
+        return pattern === undefined || new RegExp(`^${pattern}$`).test(header)
+      })?.destination
+
+    expect(negotiate('en-US,en;q=0.9')).toBe('/en/privacidade')
+    expect(negotiate('es-ES,es;q=0.9')).toBe('/es/privacidade')
+    expect(negotiate('pt-BR,pt;q=0.9')).toBe('/privacidade')
+    // The primary language wins over one listed behind it.
+    expect(negotiate('es-ES,en;q=0.5')).toBe('/es/privacidade')
+    // Unserved primary, served fallback: the second tier catches both of these.
+    expect(negotiate('de-DE,en;q=0.9')).toBe('/en/privacidade')
+    expect(negotiate('fr-FR,es;q=0.9')).toBe('/es/privacidade')
+    // Nothing served anywhere in the header: the default locale.
+    expect(negotiate('ja-JP,ja;q=0.9')).toBe('/privacidade')
   })
 
   /**

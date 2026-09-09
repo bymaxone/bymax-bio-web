@@ -1,3 +1,11 @@
+/**
+ * @file Unit tests for the catalog guards.
+ *
+ * Layer: unit.
+ * Goal: prove a catalog that lost a locale fails the build loudly, rather than
+ * silently dropping that language from the switcher and from llms.txt.
+ * Mocks: `@/i18n/routing`, whose next-intl navigation cannot load outside Next.
+ */
 import { describe, it, expect, vi } from 'vitest'
 
 // Same reason as seo.test.ts: next-intl's navigation cannot load outside Next.
