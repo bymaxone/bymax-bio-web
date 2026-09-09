@@ -2,13 +2,14 @@
 
 > **Source "spec"**: this repo has no `docs/specs/` file. The approved design inputs that act as the
 > spec are, in priority order:
+>
 > 1. [`docs/landing/preview/`](../landing/preview/) — the **finished, hand-built** HTML/CSS/JS page. **This is the
 >    pixel-and-effect source of truth. Replicating it exactly is the #1 acceptance criterion.**
 > 2. [`docs/landing/DESIGN.md`](../landing/DESIGN.md) — locked design system (tokens, components, animation tiers).
 > 3. [`docs/landing/BENCHMARK-E-BLUEPRINT.md`](../landing/BENCHMARK-E-BLUEPRINT.md) — competitive strategy + section rationale.
 > 4. [`docs/landing/STACK.md`](../landing/STACK.md) — proposed stack (see **Decisions** — we deviate on animation libs).
 >
-> **Last updated**: 2026-06-06 · **Status**: 🔄 In Progress (P10 next)
+> **Last updated**: 2026-09-09 · **Status**: 🔄 In Progress (P11 planned; historical P10 status requires reconciliation)
 > **Reference projects studied**: `bymax.one` (Next 16 landing — SEO/i18n/lint), `bymax-fitness-ai` (a prior
 > pnpm-workspaces example — different layout, **no Turborepo**, droplet deploy; consulted, not a structural/CI precedent).
 
@@ -16,14 +17,14 @@
 
 ## Status legend
 
-| Emoji | Meaning |
-|---|---|
-| 📋 | ToDo |
-| 🔄 | In Progress |
-| 👀 | Review |
-| ✅ | Done |
-| ⛔ | Blocked |
-| 🟡 | Partial |
+| Emoji | Meaning     |
+| ----- | ----------- |
+| 📋    | ToDo        |
+| 🔄    | In Progress |
+| 👀    | Review      |
+| ✅    | Done        |
+| ⛔    | Blocked     |
+| 🟡    | Partial     |
 
 ---
 
@@ -31,27 +32,29 @@
 
 > Update every time a phase moves status. Recompute % from the table below.
 
-**Overall progress**: 🔄 10 / 11 phases done (91%) · P10 in progress (2/4 tasks done, 2/4 pending live deploy)
-**Active phase**: P10 — ci-and-deploy (CI files done; Vercel dashboard + domain pending user)
+**Overall progress**: 🔄 10 / 12 phases done (83%) · P10 historical partial status retained · P11 planned (0/8 tasks)
+**Next workstream**: P11 — store-readiness. The site is already online through Cloudflare/OpenNext;
+P10's old Vercel deployment notes require evidence-based reconciliation, not automatic completion.
 **Blocked**: —
 
 ---
 
 ## Phase dashboard
 
-| ID | Phase | Status | Progress | Size | Last updated |
-|---|---|---|---|---|---|
-| P0 | monorepo-bootstrap | ✅ Done | 8/8 | M | 2026-06-04 |
-| P1 | landing-scaffold-and-tokens | ✅ Done | 6/6 | M | 2026-06-04 |
-| P2 | design-system-primitives | ✅ Done | 9/9 | L | 2026-06-04 |
-| P3 | sections-shell (nav · hero · marquee · problem · footer) | ✅ Done | 7/7 | L | 2026-06-04 |
-| P4 | sections-signature (pharmacokinetic pin · register · heatmap · pdf) | ✅ Done | 5/5 | L | 2026-06-04 |
-| P5 | sections-conversion (carousel · privacy · compare · pricing · faq · cta) | ✅ Done | 6/6 | L | 2026-06-05 |
-| P6 | legal-pages | ✅ Done | 5/5 | M | 2026-06-05 |
-| P7 | i18n-pt-en-es | ✅ Done | 6/6 | L | 2026-06-05 |
-| P8 | seo-and-ai-discoverability | ✅ Done | 6/6 | L | 2026-06-06 |
-| P9 | performance-a11y-qa | ✅ Done | 5/5 | M | 2026-06-06 |
-| P10 | ci-and-deploy | 🟡 Partial | 2/4 | M | 2026-06-06 |
+| ID  | Phase                                                                    | Status     | Progress | Size | Last updated |
+| --- | ------------------------------------------------------------------------ | ---------- | -------- | ---- | ------------ |
+| P0  | monorepo-bootstrap                                                       | ✅ Done    | 8/8      | M    | 2026-06-04   |
+| P1  | landing-scaffold-and-tokens                                              | ✅ Done    | 6/6      | M    | 2026-06-04   |
+| P2  | design-system-primitives                                                 | ✅ Done    | 9/9      | L    | 2026-06-04   |
+| P3  | sections-shell (nav · hero · marquee · problem · footer)                 | ✅ Done    | 7/7      | L    | 2026-06-04   |
+| P4  | sections-signature (pharmacokinetic pin · register · heatmap · pdf)      | ✅ Done    | 5/5      | L    | 2026-06-04   |
+| P5  | sections-conversion (carousel · privacy · compare · pricing · faq · cta) | ✅ Done    | 6/6      | L    | 2026-06-05   |
+| P6  | legal-pages                                                              | ✅ Done    | 5/5      | M    | 2026-06-05   |
+| P7  | i18n-pt-en-es                                                            | ✅ Done    | 6/6      | L    | 2026-06-05   |
+| P8  | seo-and-ai-discoverability                                               | ✅ Done    | 6/6      | L    | 2026-06-06   |
+| P9  | performance-a11y-qa                                                      | ✅ Done    | 5/5      | M    | 2026-06-06   |
+| P10 | ci-and-deploy                                                            | 🟡 Partial | 2/4      | M    | 2026-06-06   |
+| P11 | [store-readiness](../tasks/phase-11-store-readiness.md)                  | 📋 ToDo    | 0/8      | L    | 2026-09-09   |
 
 ---
 
@@ -67,7 +70,7 @@ P0 ─ P1 ─ P2 ─ P3 ─ P4 ─ P5 ─ P7 ─ P8 ─ P9 ─ P10
 ### Parallelization notes
 
 - **P0 → P1 → P2** are strictly sequential (bootstrap → app + tokens → primitives). Everything depends on them.
-- **P3, P4, P5** build the single landing page in three coherent slabs. They are sequential *by convention*
+- **P3, P4, P5** build the single landing page in three coherent slabs. They are sequential _by convention_
   (shared page file), but P4 and P5 are independent in content and could be split across two developers if the
   page composition is stubbed first.
 - **P6 (legal)** can run in parallel with P3–P5 as soon as **P2** (shared chrome: nav, footer, section, card) exists.
@@ -84,29 +87,48 @@ P0 ─ P1 ─ P2 ─ P3 ─ P4 ─ P5 ─ P7 ─ P8 ─ P9 ─ P10
 > different layout, no Turbo), `/bymax-workflow:standards`, and this repo's `docs/landing/DESIGN.md`. The matching Obsidian standard
 > is `03 - Resources/Landing Pages/Bymax Landing Page Standard.md`.
 
-| Area | Rule |
-|---|---|
-| Monorepo | pnpm workspaces + **Turborepo** (task pipeline + caching), `apps/*` + `packages/*`. |
-| Package manager | `pnpm@10.x` (pinned via `packageManager`). Commit `pnpm-lock.yaml`. |
-| Node | 24 LTS (`engines.node`). |
-| Framework | Next.js 16 (App Router) + React 19 + TypeScript 5.9 strict. **SSG / Server Components by default**; `'use client'` only for the interactive islands. |
-| Styling | Tailwind v4 (`@theme` tokens in CSS, no `tailwind.config.js`). Tokens mirror `DESIGN.md` 1:1. |
-| Dependencies | **Minimize for supply-chain safety.** Prefer native Next/Web APIs over libs. 7-day rule (pin a version only if ≥7 days old) + `pnpm audit` before every add. See Decisions for the motion/lenis removal. |
-| TypeScript | `strict: true`, `moduleResolution: bundler`, `@/*` path alias. No `any`. |
-| Naming | Components `PascalCase.tsx` (one major piece per file) · other files `camelCase.ts` · folders lowercase/`camelCase` · hooks `useX`. |
-| File size | Small files. Components ideally < 200 lines; hard cap 500 — extract hooks/subcomponents past that. |
-| Comments | **English only**, professional. JSDoc on every export. Comment the *why*. |
-| Lint | ESLint flat config + `@typescript-eslint`, `react`, `react-hooks`, `jsx-a11y`, `import` (ordered+alphabetized), `prettier`, `better-tailwindcss`. |
-| Format | Prettier — `singleQuote`, no semicolons, `tabWidth 2`, `trailingComma: none`, `printWidth 100`, `arrowParens: avoid` (matches `bymax.one`). |
-| Editor | `.vscode/settings.json` — format-on-save + `source.fixAll.eslint` + Prettier default formatter + `eslint.workingDirectories: [{mode:auto}]`. |
-| Suppression | **Banned**: `eslint-disable*`, `@ts-ignore`, `@ts-expect-error`, `as any`. Fix the root cause. |
-| Commits | Conventional Commits. Never commit without explicit user request; never commit secrets. |
-| Accessibility | WCAG AA min. Full `prefers-reduced-motion` parity (the preview already ships it). Keyboard + focus rings + aria on icon-only controls. |
-| Fidelity | **Every section, token, and effect must match `docs/landing/preview/`.** Reference the replication spec captured during P-work. |
+| Area            | Rule                                                                                                                                                                                                     |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monorepo        | pnpm workspaces + **Turborepo** (task pipeline + caching), `apps/*` + `packages/*`.                                                                                                                      |
+| Package manager | `pnpm@10.x` (pinned via `packageManager`). Commit `pnpm-lock.yaml`.                                                                                                                                      |
+| Node            | 24 LTS (`engines.node`).                                                                                                                                                                                 |
+| Framework       | Next.js 16 (App Router) + React 19 + TypeScript 5.9 strict. **SSG / Server Components by default**; `'use client'` only for the interactive islands.                                                     |
+| Styling         | Tailwind v4 (`@theme` tokens in CSS, no `tailwind.config.js`). Tokens mirror `DESIGN.md` 1:1.                                                                                                            |
+| Dependencies    | **Minimize for supply-chain safety.** Prefer native Next/Web APIs over libs. 7-day rule (pin a version only if ≥7 days old) + `pnpm audit` before every add. See Decisions for the motion/lenis removal. |
+| TypeScript      | `strict: true`, `moduleResolution: bundler`, `@/*` path alias. No `any`.                                                                                                                                 |
+| Naming          | Components `PascalCase.tsx` (one major piece per file) · other files `camelCase.ts` · folders lowercase/`camelCase` · hooks `useX`.                                                                      |
+| File size       | Small files. Components ideally < 200 lines; hard cap 500 — extract hooks/subcomponents past that.                                                                                                       |
+| Comments        | **English only**, professional. JSDoc on every export. Comment the _why_.                                                                                                                                |
+| Lint            | ESLint flat config + `@typescript-eslint`, `react`, `react-hooks`, `jsx-a11y`, `import` (ordered+alphabetized), `prettier`, `better-tailwindcss`.                                                        |
+| Format          | Prettier — `singleQuote`, no semicolons, `tabWidth 2`, `trailingComma: none`, `printWidth 100`, `arrowParens: avoid` (matches `bymax.one`).                                                              |
+| Editor          | `.vscode/settings.json` — format-on-save + `source.fixAll.eslint` + Prettier default formatter + `eslint.workingDirectories: [{mode:auto}]`.                                                             |
+| Suppression     | **Banned**: `eslint-disable*`, `@ts-ignore`, `@ts-expect-error`, `as any`. Fix the root cause.                                                                                                           |
+| Commits         | Conventional Commits. Never commit without explicit user request; never commit secrets.                                                                                                                  |
+| Accessibility   | WCAG AA min. Full `prefers-reduced-motion` parity (the preview already ships it). Keyboard + focus rings + aria on icon-only controls.                                                                   |
+| Fidelity        | **Every section, token, and effect must match `docs/landing/preview/`.** Reference the replication spec captured during P-work.                                                                          |
 
 ---
 
 ## Phase details
+
+### P11 — store-readiness
+
+- **Goal**: Align public disclosures and store-facing URLs with the evidenced mobile release.
+- **Execution plan**: [Phase 11 — Store Readiness and Public Disclosure Alignment](../tasks/phase-11-store-readiness.md).
+- **Scope**: Release-contract receipt, accurate localized marketing, legal/support pages, aliases and
+  locale behavior, Cloudflare access diagnosis, SEO/assets, local QA and a limited production check.
+- **Dependencies**: The mobile remediation plan (`bymax-bio-mobile/docs/tasks/phase-24-store-readiness.md`)
+  supplies accepted product/data facts and qualified assets. Local scaffolding can proceed while facts
+  are pending; final public claims and deployment depend on an accepted contract revision.
+- **Ownership boundary**: Native code, store forms and submissions remain mobile/release work.
+- **Current-source precedence**: Preserve visual design; replace outdated claims when contradicted by
+  the accepted contract. Use the existing Cloudflare/OpenNext runtime, not historical Vercel steps.
+- **Exit criteria**: All eight task checklists have evidence; localized disclosures match mobile;
+  legal/support URLs have recorded results; any rate-limited verification remains explicitly pending.
+  No production crawling, automatic WAF weakening or unapproved deployment/publication.
+
+The phase numbering preserves the original roadmap. This supplemental workstream has its own task
+dependencies; it does not require replaying completed phases or completing obsolete Vercel setup.
 
 ### P0 — monorepo-bootstrap
 
@@ -367,26 +389,26 @@ P0 ─ P1 ─ P2 ─ P3 ─ P4 ─ P5 ─ P7 ─ P8 ─ P9 ─ P10
 
 > Items 1–9 were **resolved with the user on 2026-06-03**.
 
-1. **Monorepo = pnpm workspaces + Turborepo, `apps/*` + `packages/*`.** ✅ *Decided: Turborepo from the start.*
+1. **Monorepo = pnpm workspaces + Turborepo, `apps/*` + `packages/*`.** ✅ _Decided: Turborepo from the start._
    `turbo.json` declares the `build`/`lint`/`type-check`/`dev` pipeline (`dependsOn: ['^build']`); root scripts run
    via `turbo run …` (task caching now + clean orchestration as future `apps/*`/`packages/*` are added). Note: with a single app today this is a deliberate bet on the planned `apps/web` + `apps/api`; until `packages/*` exist the `dependsOn: ['^build']` pipeline is a thin task-runner — accepted overhead for future-proofing.
-2. **No `motion`/`lenis` — native only.** ✅ *Decided: replicate the preview with native CSS +
-   IntersectionObserver/`requestAnimationFrame`.* The preview uses **zero** animation libraries, so this matches it
+2. **No `motion`/`lenis` — native only.** ✅ _Decided: replicate the preview with native CSS +
+   IntersectionObserver/`requestAnimationFrame`._ The preview uses **zero** animation libraries, so this matches it
    exactly **and** minimizes supply-chain surface. Keep `clsx` + `tailwind-merge`; prefer inline-SVG icons over
    `lucide-react`. Supersedes `STACK.md` (which listed motion+lenis) on this point.
-3. **Shared components are landing-scoped.** ✅ *Decided: components are shared only within the landing* —
+3. **Shared components are landing-scoped.** ✅ _Decided: components are shared only within the landing_ —
    co-located in `apps/landing/src/components` (a `ui/` subfolder for primitives). No `packages/ui` is planned;
    they lift out cleanly if a future app ever needs them.
-4. **i18n pt-BR/en/es now (P7).** ✅ *Decided: all three locales at launch* via next-intl, curated copy per
+4. **i18n pt-BR/en/es now (P7).** ✅ _Decided: all three locales at launch_ via next-intl, curated copy per
    language (sourced from the app's i18n bundles), `localePrefix: 'as-needed'` (pt-BR at `/`).
 5. **AI-engine SEO additions (P8).** `bymax.one` has no `llms.txt` and no named AI-crawler rules; we add both plus
-   `SoftwareApplication` + `FAQPage` JSON-LD to court ChatGPT/Claude/Perplexity. *✅ Decided 2026-06-03 — additive; the named allow-list is the 9-bot set defined in P8.*
+   `SoftwareApplication` + `FAQPage` JSON-LD to court ChatGPT/Claude/Perplexity. _✅ Decided 2026-06-03 — additive; the named allow-list is the 9-bot set defined in P8._
 6. **Tailwind v4 + Node 24 LTS.** v4 per `STACK.md`/fitness landing (`bymax.one` is still v3). Node 24 LTS
-   (Active LTS; matches `bymax.one`'s 24.x — fitness is 20.x — we standardize on **24** across `.nvmrc`/`engines.node`/CI). *✅ Decided 2026-06-03 (Node 24, aligning with `bymax.one`).*
+   (Active LTS; matches `bymax.one`'s 24.x — fitness is 20.x — we standardize on **24** across `.nvmrc`/`engines.node`/CI). _✅ Decided 2026-06-03 (Node 24, aligning with `bymax.one`)._
 7. **App folder name.** Landing lives at `apps/landing` (leaving `apps/web` for a future authenticated app and
-   `apps/api` for a future backend). *✅ Decided 2026-06-03.*
-8. **Analytics on the landing = none (site does not track).** ✅ *Decided 2026-06-03.* The privacy page's PostHog/Sentry telemetry disclosures refer to the **mobile app**; the marketing site ships no product analytics (at most Vercel Analytics). The privacy copy must carry a scope note to that effect (handled in P6).
-9. **License = proprietary.** ✅ *Decided 2026-06-03.* No OSS LICENSE file; this is a private marketing repo (P0 must not invent one).
+   `apps/api` for a future backend). _✅ Decided 2026-06-03._
+8. **Analytics on the landing = none (site does not track).** ✅ _Decided 2026-06-03._ The privacy page's PostHog/Sentry telemetry disclosures refer to the **mobile app**; the marketing site ships no product analytics (at most Vercel Analytics). The privacy copy must carry a scope note to that effect (handled in P6).
+9. **License = proprietary.** ✅ _Decided 2026-06-03._ No OSS LICENSE file; this is a private marketing repo (P0 must not invent one).
 
 ---
 
