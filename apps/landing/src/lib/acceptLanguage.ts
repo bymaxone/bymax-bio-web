@@ -51,14 +51,13 @@ function parseRange(part: string): LanguageRange | undefined {
  * Picks the best served language for an `Accept-Language` header.
  *
  * Entries are ranked by weight, ties keep the order the visitor wrote them in,
- * and anything at `q=0` is dropped rather than ranked last: the visitor said
- * they do not accept it, so falling back is more faithful than sending it.
+ * and anything at `q=0` is refused outright rather than ranked last: the
+ * visitor said they do not accept it, so no path here may return it — not the
+ * wildcard, and not the final fallback.
  *
  * Matching is on the primary subtag alone. `pt-PT` selects the Portuguese page
  * even though it is Brazilian Portuguese, which is far closer to what that
- * reader wants than the default would be. A `*` entry accepts anything the
- * header did not name, so it resolves to `fallback` — or, when the header
- * refused that too, to the first served language it did not refuse.
+ * reader wants than the default would be.
  *
  * @param header - the raw `Accept-Language` value; may be null or empty.
  * @param served - the languages available, as primary subtags.
@@ -80,23 +79,32 @@ export function pickLanguage<T extends string>(
   const refused = new Set(
     ranges.filter(range => range.quality <= REFUSED).map(range => range.language)
   )
+
+  /**
+   * The answer when the header names no served language it accepts: the
+   * default if it survived the refusals, otherwise the first served language
+   * that did. If every one of them was refused there is nothing acceptable
+   * left, and a redirect still has to resolve, so the default answers.
+   */
+  const bestRemaining = (): T =>
+    [fallback, ...served].find(candidate => !refused.has(candidate)) ?? fallback
+
+  // A language refused anywhere in the header stays refused, even if another
+  // entry also accepts it: a contradictory header is safer read as a refusal.
   // Sort is stable in every runtime this targets, so equal weights keep the
   // visitor's own order — which is the tie-break the header intends.
   const ranked = ranges
-    .filter(range => range.quality > REFUSED)
+    .filter(range => range.quality > REFUSED && !refused.has(range.language))
     .sort((a, b) => b.quality - a.quality)
 
   for (const { language } of ranked) {
-    // `*` accepts everything the header did not name, so it may not hand back a
-    // language named at `q=0`: the default answers it only when it survived
-    // that filter, otherwise the first served language that did.
-    if (language === '*') {
-      return [fallback, ...served].find(candidate => !refused.has(candidate)) ?? fallback
-    }
+    // `*` accepts everything the header did not name, so it may not hand back
+    // a language named at `q=0`.
+    if (language === '*') return bestRemaining()
 
     const match = served.find(candidate => candidate === language)
     if (match !== undefined) return match
   }
 
-  return fallback
+  return bestRemaining()
 }

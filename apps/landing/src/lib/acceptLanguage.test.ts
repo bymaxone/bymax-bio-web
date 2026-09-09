@@ -110,6 +110,30 @@ describe('pickLanguage', () => {
     expect(pick('pt;q=0,en;q=0,*;q=0.5')).toBe('es')
   })
 
+  it('honours a refusal with no wildcard at all', () => {
+    /*
+     * Scenario: a header that refuses the default and names nothing else the
+     * site serves, with no wildcard to fall through.
+     * Rule: the same refusal that binds the wildcard path binds the ordinary
+     * one. Returning the default here would send the single language the
+     * visitor ruled out, while two others they never objected to sit unused.
+     */
+    expect(pick('pt-BR;q=0')).toBe('en')
+    expect(pick('fr,pt;q=0')).toBe('en')
+    expect(pick('fr,pt;q=0,en;q=0')).toBe('es')
+  })
+
+  it('reads a language both refused and accepted as refused', () => {
+    /*
+     * Scenario: a contradictory header naming one language twice, once at q=0.
+     * Rule: a refusal anywhere wins. The header cannot be satisfied as written,
+     * and declining to send a language the visitor explicitly rejected is the
+     * safer of the two readings.
+     */
+    expect(pick('en;q=0,en;q=0.9')).toBe('pt')
+    expect(pick('pt;q=0,pt;q=0.9,es;q=0.5')).toBe('es')
+  })
+
   it('falls back when a wildcard is left with nothing acceptable', () => {
     /*
      * Scenario: every served language refused, with a wildcard still present.
@@ -118,5 +142,6 @@ describe('pickLanguage', () => {
      * failing.
      */
     expect(pick('pt;q=0,en;q=0,es;q=0,*;q=0.5')).toBe('pt')
+    expect(pick('pt;q=0,en;q=0,es;q=0')).toBe('pt')
   })
 })
