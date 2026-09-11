@@ -7,7 +7,7 @@ import { HomePhoneFrame } from '@/components/ui/HomePhoneFrame'
 import { PhoneFrame } from '@/components/ui/PhoneFrame'
 import { Reveal } from '@/components/ui/Reveal'
 import { useAppLocale } from '@/i18n/useAppLocale'
-import { APP_SCREEN_SIZE, screenAsset } from '@/lib/screens'
+import { screenAsset } from '@/lib/screens'
 
 /**
  * Hero stage — the right side of the hero grid, a Server Component reproducing
@@ -46,31 +46,34 @@ export function HeroStage() {
         />
       </div>
 
+      {/* `priority` on both: these are the first thing the page is about, and
+          without it `next/image` marks them `loading="lazy"`, which keeps them
+          out of the preload scanner entirely. Measured against production
+          before this: the two frames only began fetching at 1478ms, after the
+          load event, and finished past 2.2s — the page and the empty chrome
+          were on screen for two seconds before the screens arrived. */}
       <PhoneFrame
         src={screenAsset(locale, 'progress')}
         alt={t('phoneProgressAlt')}
-        width={APP_SCREEN_SIZE.width}
-        height={APP_SCREEN_SIZE.height}
-        sizes="(max-width: 560px) 160px, 210px"
+        priority
         className="absolute left-[8%] z-1 w-52.5 translate-x-[-14%] rotate-[-9deg] opacity-[0.92] max-[560px]:left-[2%] max-[560px]:w-40"
       />
       <PhoneFrame
         src={screenAsset(locale, 'register')}
         alt={t('phoneRegisterAlt')}
-        width={APP_SCREEN_SIZE.width}
-        height={APP_SCREEN_SIZE.height}
-        sizes="(max-width: 560px) 160px, 210px"
+        priority
         className="absolute right-[8%] z-2 w-52.5 translate-x-[14%] rotate-[9deg] opacity-[0.96] max-[560px]:right-[2%] max-[560px]:w-40"
       />
-      {/* No `priority`: the preload would name the morning variant, and every
-          visitor after noon local time discards it and fetches a second image
-          for the largest element on the stage. The helix behind it keeps the
-          eager load. */}
+      {/* The centre phone is the exception: its source is only settled after
+          hydration (`useDaypart`), so a preload here would name the morning
+          variant and every visitor after noon would discard it and fetch a
+          second image. Staying lazy also means the morning fetch never starts
+          before the swap. It is fast anyway now that the screenshots are served
+          from the static-asset store — see `AppScreenshot`. */}
       <HomePhoneFrame
         locale={locale}
         alt={t('phoneHomeAlt')}
         glow
-        sizes="(max-width: 560px) 200px, 252px"
         className="absolute z-3 w-63 max-[560px]:w-50"
       />
 

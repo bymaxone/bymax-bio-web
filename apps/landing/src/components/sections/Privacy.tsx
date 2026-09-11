@@ -1,9 +1,8 @@
 import { type ComponentType } from 'react'
 
-import Image from 'next/image'
-
 import { useTranslations } from 'next-intl'
 
+import { AppScreenshot } from '@/components/ui/AppScreenshot'
 import { Card, CardTitle } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
 import { DocIcon, type IconProps, ShieldCheckIcon, TrashIcon } from '@/components/ui/icons'
@@ -11,12 +10,7 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHead } from '@/components/ui/SectionHead'
 import { useAppLocale } from '@/i18n/useAppLocale'
-import {
-  APP_SCREEN_SIZE,
-  ONBOARDING_SCREENS,
-  onboardingAsset,
-  type OnboardingScreen
-} from '@/lib/screens'
+import { ONBOARDING_SCREENS, onboardingAsset, type OnboardingScreen } from '@/lib/screens'
 
 /** Reveal stagger key, or `undefined` for the first card (no delay). */
 type RevealDelay = 'd1' | 'd2' | undefined
@@ -71,15 +65,11 @@ function OnboardingGallery() {
     <div className="mt-6 flex flex-wrap justify-center gap-6">
       {ONBOARDING_SCREENS.map((screen, index) => (
         <figure key={screen} className="w-[calc(25%-18px)] max-[1024px]:w-[calc(50%-12px)]">
-          <Image
+          <AppScreenshot
             src={onboardingAsset(locale, screen)}
             alt={
               steps[index]?.alt || steps[index]?.label || `Onboarding screen ${stepNumber(screen)}`
             }
-            width={APP_SCREEN_SIZE.width}
-            height={APP_SCREEN_SIZE.height}
-            loading="lazy"
-            sizes="(max-width: 1024px) 45vw, 22vw"
             // Unframed on purpose: the device frame is reserved for the product "in
             // hand" (hero, register, carousel). Seven framed phones in a row would
             // read as a wall of hardware and bury the sequence, which is the point
