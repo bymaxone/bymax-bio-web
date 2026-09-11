@@ -48,10 +48,10 @@ export function HeroStage() {
 
       {/* `priority` on both: these are the first thing the page is about, and
           without it `next/image` marks them `loading="lazy"`, which keeps them
-          out of the preload scanner entirely. Measured against production
-          before this: the two frames only began fetching at 1478ms, after the
-          load event, and finished past 2.2s — the page and the empty chrome
-          were on screen for two seconds before the screens arrived. */}
+          out of the preload scanner entirely. Measured on this page, lazy: the
+          two frames start fetching only at 1478ms — after the load event — and
+          finish past 2.2s, leaving the chrome on screen with nothing behind
+          the glass for two seconds. */}
       <PhoneFrame
         src={screenAsset(locale, 'progress')}
         alt={t('phoneProgressAlt')}
@@ -68,8 +68,8 @@ export function HeroStage() {
           hydration (`useDaypart`), so a preload here would name the morning
           variant and every visitor after noon would discard it and fetch a
           second image. Staying lazy also means the morning fetch never starts
-          before the swap. It is fast anyway now that the screenshots are served
-          from the static-asset store — see `AppScreenshot`. */}
+          before the swap. It is fast regardless, because the screenshots are
+          served from the static-asset store — see `AppScreenshot`. */}
       <HomePhoneFrame
         locale={locale}
         alt={t('phoneHomeAlt')}

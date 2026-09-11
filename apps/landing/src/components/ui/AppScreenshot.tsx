@@ -19,15 +19,15 @@
  * the browser for a day.
  *
  * **What it costs, stated honestly.** Latency is traded for bytes, and the
- * exchange rate depends on the viewport. The sources are 804x1748 at 16-82 KB
- * and every device now gets that, where the optimizer sized each one to its
- * box. On a desktop the two are close — the hero's 210px frames drew the 640px
- * variant, 52 KB of AVIF against a 59 KB PNG. On a phone they are not: the
- * 160px frames drew the 384px variant at 18-20 KB, so the three hero frames go
- * from roughly 58 KB to 187 KB. Worth it on any ordinary connection, where
- * ~700ms of TTFB per image dominates; a loss on a slow one. The way out is
- * smaller sources rather than the optimizer, since the captures are 2x of a
- * 402pt screen and nothing here renders wider than 280px.
+ * exchange rate depends on the viewport: every device gets the 804x1748
+ * source, where the optimizer sizes each one to its box. On a desktop the two
+ * are close — the hero's 210px frames draw the 640px variant, 52 KB of AVIF
+ * against a 59 KB PNG. On a phone they are not: the 160px frames draw the
+ * 384px variant at 18-20 KB, against roughly 187 KB of PNG for the three hero
+ * frames. Worth it on any ordinary connection, where ~700ms of TTFB per image
+ * dominates; a loss on a slow one. The way out is smaller sources rather than
+ * the optimizer, since the captures are 2x of a 402pt screen and nothing here
+ * renders wider than 280px.
  *
  * The helix backdrop is the opposite case and stays optimized: 1.3 MB of source
  * that the transformation turns into 78 KB.
