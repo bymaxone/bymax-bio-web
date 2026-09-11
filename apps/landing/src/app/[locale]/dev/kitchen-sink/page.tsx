@@ -158,8 +158,6 @@ export default function KitchenSinkPage() {
               key={p.key}
               src={PHONE_PLACEHOLDER}
               alt=""
-              width={460}
-              height={940}
               glow={p.glow}
               className={p.className}
             />

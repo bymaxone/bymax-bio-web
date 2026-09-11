@@ -15,9 +15,9 @@ import { type ComponentProps } from 'react'
 import { PhoneFrame } from '@/components/ui/PhoneFrame'
 import { useDaypart } from '@/hooks/useDaypart'
 import { type Locale } from '@/i18n/locales'
-import { APP_SCREEN_SIZE, screenAsset } from '@/lib/screens'
+import { screenAsset } from '@/lib/screens'
 
-type HomePhoneFrameProps = Omit<ComponentProps<typeof PhoneFrame>, 'src' | 'width' | 'height'> & {
+type HomePhoneFrameProps = Omit<ComponentProps<typeof PhoneFrame>, 'src'> & {
   /** The page's locale, which picks the language of the screenshot. */
   locale: Locale
 }
@@ -35,12 +35,5 @@ type HomePhoneFrameProps = Omit<ComponentProps<typeof PhoneFrame>, 'src' | 'widt
  */
 export function HomePhoneFrame({ locale, ...rest }: HomePhoneFrameProps) {
   const daypart = useDaypart()
-  return (
-    <PhoneFrame
-      src={screenAsset(locale, 'home', daypart)}
-      width={APP_SCREEN_SIZE.width}
-      height={APP_SCREEN_SIZE.height}
-      {...rest}
-    />
-  )
+  return <PhoneFrame src={screenAsset(locale, 'home', daypart)} {...rest} />
 }

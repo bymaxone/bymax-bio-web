@@ -10,7 +10,7 @@ import { PhoneFrame } from '@/components/ui/PhoneFrame'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { useAppLocale } from '@/i18n/useAppLocale'
-import { APP_SCREEN_SIZE, screenAsset } from '@/lib/screens'
+import { screenAsset } from '@/lib/screens'
 
 /**
  * The four-tap dose-logging section — a Server Component reproducing the
@@ -65,10 +65,7 @@ export function RegisterSection() {
           <PhoneFrame
             src={screenAsset(locale, 'register')}
             alt={t('phoneAlt')}
-            width={APP_SCREEN_SIZE.width}
-            height={APP_SCREEN_SIZE.height}
             glow
-            sizes="262px"
             className="relative w-65.5"
           />
           <GlassHud

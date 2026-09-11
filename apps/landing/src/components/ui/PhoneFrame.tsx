@@ -1,28 +1,17 @@
 import { type HTMLAttributes } from 'react'
 
-import Image, { type StaticImageData } from 'next/image'
-
+import { AppScreenshot } from '@/components/ui/AppScreenshot'
 import { PhoneChrome } from '@/components/ui/PhoneChrome'
 
 type PhoneFrameProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  /** Screenshot source — an imported asset (`StaticImageData`) or a URL string. */
-  src: string | StaticImageData
+  /** Public path of the screenshot, from `screenAsset`. */
+  src: string
   /** Alt text — meaningful for content screenshots, `''` for decorative frames. */
   alt: string
-  /** Intrinsic image width (px) for `next/image`. */
-  width: number
-  /** Intrinsic image height (px) for `next/image`. */
-  height: number
   /** Adds the lime center-glow shadow (the hero's front phone). */
   glow?: boolean
-  /** Forwards `next/image` priority (eager-load above-the-fold frames). */
+  /** Eager-load and preload this one — for above-the-fold frames only. */
   priority?: boolean
-  /**
-   * `next/image` `sizes` hint — the frame renders far smaller than the
-   * screenshot's intrinsic width, so passing the rendered box width lets the
-   * optimizer serve a right-sized image instead of the full resolution.
-   */
-  sizes?: string
 }
 
 /**
@@ -35,27 +24,10 @@ type PhoneFrameProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
  * @param props - {@link PhoneFrameProps} (image + optional `glow`/`priority`).
  * @returns the device frame wrapping the screenshot.
  */
-export function PhoneFrame({
-  src,
-  alt,
-  width,
-  height,
-  glow = false,
-  priority = false,
-  sizes,
-  ...rest
-}: PhoneFrameProps) {
+export function PhoneFrame({ src, alt, glow = false, priority = false, ...rest }: PhoneFrameProps) {
   return (
     <PhoneChrome glow={glow} {...rest}>
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        priority={priority}
-        sizes={sizes}
-        className="size-full object-cover"
-      />
+      <AppScreenshot src={src} alt={alt} priority={priority} className="size-full object-cover" />
     </PhoneChrome>
   )
 }

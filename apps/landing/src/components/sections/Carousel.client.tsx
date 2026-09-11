@@ -2,15 +2,14 @@
 
 import { useRef, useState, type KeyboardEvent } from 'react'
 
-import Image from 'next/image'
-
 import { useTranslations } from 'next-intl'
 
+import { AppScreenshot } from '@/components/ui/AppScreenshot'
 import { PhoneChrome } from '@/components/ui/PhoneChrome'
 import { useDaypart } from '@/hooks/useDaypart'
 import { type Locale } from '@/i18n/locales'
 import { cn } from '@/lib/cn'
-import { APP_SCREEN_SIZE, screenAsset } from '@/lib/screens'
+import { screenAsset } from '@/lib/screens'
 import { nextTabIndex } from '@/lib/tablist'
 
 import { type CarouselSlide } from './carouselSlides'
@@ -39,7 +38,7 @@ type CarouselClientProps = {
 /**
  * Interactive island for the app-tour carousel. Owns the active-slide index and
  * renders the accessible tablist: a `role="tablist"` of `role="tab"` buttons, a
- * `PhoneChrome` holding cross-fading `next/image` screenshots, and a
+ * `PhoneChrome` holding cross-fading `AppScreenshot`s, and a
  * `.carousel-caption` of `role="tabpanel"` text panels. Selecting a tab (click,
  * `Enter`/`Space` via the native button, or arrow/Home/End keys) toggles the
  * active tab, image, and panel together — mirroring the preview's `select(i)`,
@@ -111,14 +110,10 @@ export function CarouselClient({ slides, locale }: CarouselClientProps) {
       <div className="grid grid-cols-[280px_1fr] items-center gap-16 max-[768px]:grid-cols-1 max-[768px]:justify-items-center max-[768px]:gap-8">
         <PhoneChrome className="w-70">
           {slides.map((slide, index) => (
-            <Image
+            <AppScreenshot
               key={slide.id}
               src={screenAsset(locale, slide.screen, daypart)}
               alt={copy[index]?.alt ?? ''}
-              width={APP_SCREEN_SIZE.width}
-              height={APP_SCREEN_SIZE.height}
-              sizes="264px"
-              loading="lazy"
               aria-hidden={index !== active}
               className={cn(
                 'absolute inset-0 size-full object-cover transition-opacity duration-350 ease-[ease]',

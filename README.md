@@ -358,6 +358,13 @@ fail instead. A landing with a fixed set of images stays well under the ceiling.
 preview does **not** transform: `wrangler dev` serves the original file, so sizes and formats
 are only verifiable on a deployed version.
 
+Not every image takes that path. The app screenshots are served straight from `public/assets/`
+through `AppScreenshot`, because a transformation is a Worker invocation whose response is not
+cached — the adapter sets `Cache-Control` on it only when the source asset already says
+`immutable` — and those files are small enough that the round trip costs more than the bytes it
+saves. What reaches the binding is the handful of images where it pays, the 1.3 MB helix
+backdrop above all. `apps/landing/AGENTS.md` §3 states the rule and the measurements behind it.
+
 ### Limits that matter (Free plan)
 
 100,000 requests/day · 10 ms CPU per request · 64 MiB Worker (uncompressed) · 20,000 static
