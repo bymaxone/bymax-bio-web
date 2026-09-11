@@ -342,9 +342,16 @@ receive the locale as a prop rather than re-reading it.
   Rich text uses `t.rich` with `<small>` for unit suffixes.
 - **Structure in code, copy in catalogs:** `carouselSlides.ts` and `ONBOARDING_STEPS` hold ids and
   file names; the parallel `slides` / `steps` arrays in the catalogs hold the words, paired by index.
-- **Images:** `next/image` with intrinsic `APP_SCREEN_SIZE` (804×1748) and a `sizes` hint matching
-  the rendered frame width; the Cloudflare Images binding handles resizing in production, the local
-  preview serves originals.
+- **Images — two paths, and which one an image takes is not a preference.** App screenshots go
+  through `components/ui/AppScreenshot`, which serves them from `public/assets/` **unoptimized**
+  and passes **no `sizes`**: they already ship at `APP_SCREEN_SIZE` (804×1748) and 16–82 KB, and
+  `unoptimized` emits no srcSet for a hint to steer. On Workers `/_next/image` is a Worker
+  invocation plus a transformation whose response carries no `Cache-Control` unless the source
+  asset's own header says `immutable` — which `public/_headers` deliberately withholds — so the
+  optimizer costs ~490 ms of uncached TTFB against ~79 ms for a `cf-cache-status: HIT`. Every
+  other image keeps `next/image` with a `sizes` hint matching its rendered width and is resized
+  by the Cloudflare Images binding in production; the helix backdrop is the case that earns it,
+  1.3 MB of source for 78 KB delivered. The local preview transforms nothing either way.
 - **Redirects:** legal slug aliases are generated in `src/lib/redirects.ts` from the locale list,
   imported relatively because `next.config.ts` cannot resolve path aliases.
 - **Design language:** the device frame is reserved for the product "in hand" (hero, register,
