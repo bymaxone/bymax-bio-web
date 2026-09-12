@@ -1,8 +1,7 @@
-import Image from 'next/image'
-
 import { useTranslations } from 'next-intl'
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
+import { BrandLockup } from '@/components/ui/BrandLockup'
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 
@@ -41,19 +40,8 @@ export function Nav() {
       className="sticky top-0 z-100 border-b border-hairline bg-canvas/78 backdrop-blur-[14px] [-webkit-backdrop-filter:blur(14px)]"
     >
       <Container className="flex h-16.5 items-center justify-between">
-        <a
-          href="#top"
-          className="flex items-center gap-2 font-display text-[22px] tracking-[-0.5px] text-ink-strong"
-        >
-          <Image
-            src="/assets/logo-helix-cut.png"
-            alt=""
-            aria-hidden="true"
-            width={30}
-            height={30}
-            className="rounded-[7px] object-cover"
-          />
-          <span>{t('brand')}</span>
+        <a href="#top" className="inline-flex">
+          <BrandLockup name={t('brand')} />
         </a>
 
         <div className="flex gap-6 max-[900px]:hidden">

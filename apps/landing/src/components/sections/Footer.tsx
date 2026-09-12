@@ -1,10 +1,9 @@
 import { type ReactNode } from 'react'
 
-import Image from 'next/image'
-
 import { useTranslations } from 'next-intl'
 
 import { Link } from '@/components/ui/AppLink'
+import { BrandLockup } from '@/components/ui/BrandLockup'
 import { Container } from '@/components/ui/Container'
 import { CopyrightLine } from '@/components/ui/CopyrightLine'
 import { StoreBadge } from '@/components/ui/StoreBadge'
@@ -105,18 +104,7 @@ function BrandColumn() {
 
   return (
     <div>
-      <div className="mb-3 flex items-center gap-2">
-        <Image
-          src="/assets/logo-helix-cut.png"
-          alt=""
-          aria-hidden="true"
-          width={34}
-          height={34}
-          loading="lazy"
-          className="rounded-md object-cover"
-        />
-        <span className="font-display text-[22px] text-primary">{t('brand')}</span>
-      </div>
+      <BrandLockup name={t('brand')} size="md" className="mb-3" />
       <p className="max-w-70 font-body text-sm leading-normal text-body">{t('blurb')}</p>
       {/* Every download call to action on the page lands here — the one place
           the store badges live, so the sticky nav's height is compensated for
