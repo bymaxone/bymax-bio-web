@@ -1,9 +1,8 @@
-import Image from 'next/image'
-
 import { useTranslations } from 'next-intl'
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { Link } from '@/components/ui/AppLink'
+import { BrandLockup } from '@/components/ui/BrandLockup'
 import { ArrowLeftIcon } from '@/components/ui/icons'
 
 /**
@@ -28,19 +27,8 @@ export function LegalNav() {
       className="sticky top-0 z-100 border-b border-hairline bg-canvas/78 backdrop-blur-[14px] [-webkit-backdrop-filter:blur(14px)]"
     >
       <div className="mx-auto flex h-16.5 max-w-225 items-center justify-between px-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2 whitespace-nowrap font-display text-[22px] tracking-[-0.5px] text-ink-strong"
-        >
-          <Image
-            src="/assets/logo-helix-cut.png"
-            alt=""
-            aria-hidden="true"
-            width={30}
-            height={30}
-            className="rounded-[7px] object-cover"
-          />
-          <span>{t('brand')}</span>
+        <Link href="/" className="inline-flex">
+          <BrandLockup name={t('brand')} className="whitespace-nowrap" />
         </Link>
 
         <div className="flex items-center gap-4">
