@@ -358,19 +358,28 @@ fail instead. A landing with a fixed set of images stays well under the ceiling.
 preview does **not** transform: `wrangler dev` serves the original file, so sizes and formats
 are only verifiable on a deployed version.
 
-Not every image takes that path. The app screenshots are served straight from `public/assets/`
-through `AppScreenshot`, because a transformation is a Worker invocation whose response is not
-cached — the adapter sets `Cache-Control` on it only when the source asset already says
-`immutable` — and those files are small enough that the round trip costs more than the bytes it
-saves. What reaches the binding is the handful of images where it pays, the 1.3 MB helix
-backdrop above all. `apps/landing/AGENTS.md` §3 states the rule and the measurements behind it.
+In practice no image on the landing takes that path. A transformation is a Worker invocation
+whose response is not cached — the adapter sets `Cache-Control` on it only when the source asset
+already says `immutable` — which measured at 371–856 ms of TTFB to deliver 78 KB that downloads
+in ~6 ms. Every image therefore ships pre-sized and served from the static-asset store, in the
+format that suits it: the localized app screenshots stay PNG, already 16–82 KB at their delivery
+size, while the brand marks are re-encoded to AVIF with a WebP behind them, because their sources
+run to megabytes. The binding stays configured so that an image added without `unoptimized` is
+still negotiated rather than silently served at full size.
+`apps/landing/AGENTS.md` §3 states the rule, the criterion for when a transform would pay, and
+the measurements behind both.
 
 ### Limits that matter (Free plan)
 
 100,000 requests/day · 10 ms CPU per request · 64 MiB Worker (uncompressed) · 20,000 static
-files of 25 MiB each. The current build uploads at **6,464 KiB (1,380 KiB gzip)** across **91
+files of 25 MiB each. The current build uploads at **6,846 KiB (1,452 KiB gzip)** across **113
 static files** — measured with `wrangler deploy --dry-run`, so re-measure rather than trust
 this line after a change that adds assets.
+
+The upload is larger than what any page fetches: the multi-megabyte source PNGs stay in
+`public/` as the masters the delivery assets are cut from, and `logo-helix-cut.png` is also the
+input `build:social-cards` reads. Neither is requested by a page, so neither is on any critical
+path.
 
 ---
 

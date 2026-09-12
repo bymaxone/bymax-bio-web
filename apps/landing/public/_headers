@@ -23,6 +23,16 @@
 /*.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# The same bargain for the brand marks, which ship as AVIF with a WebP behind
+# them. An extension the rules do not name falls back to Workers Assets'
+# `max-age=0, must-revalidate`, which would hand back every byte of the saving
+# these formats exist to produce — so a new image extension needs a line here.
+/*.avif
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /favicon.ico
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 

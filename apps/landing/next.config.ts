@@ -26,9 +26,11 @@ const SECURITY_HEADERS = [
 /**
  * Next.js configuration for the Bymax Bio landing app.
  * Tailwind v4 is wired through PostCSS (`postcss.config.mjs`) and fonts through
- * `next/font`. `images.formats` opts the optimizer into AVIF (then WebP) so the
- * multi-megabyte source logo PNGs are served as kilobyte-scale responsive
- * images sized to their render box via `next/image`. `headers()` applies the
+ * `next/font`. `images.formats` opts the optimizer into AVIF (then WebP); no
+ * image on the site reaches it today, since every one ships pre-sized and in
+ * its delivery format (see `AGENTS.md` §3 for why, and for when a transform
+ * would pay), but the setting stays so that an image added without
+ * `unoptimized` is negotiated rather than served raw. `headers()` applies the
  * baseline security headers above to all responses, and `redirects()` keeps
  * the legal URLs the mobile app has compiled into installed builds pointing at
  * the pages this site serves, and the retired static files pointing at their

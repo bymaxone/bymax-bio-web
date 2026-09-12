@@ -10,9 +10,15 @@
  *
  * The mark is decorative (`alt=""`, `aria-hidden`): the wordmark beside it
  * carries the name, so announcing the image would repeat it.
+ *
+ * It ships at 128px — three times the largest box it is drawn in, so it stays
+ * sharp at DPR 3 — as static files rather than through `next/image`, which on
+ * Workers means a Worker invocation and a Cloudflare Images transformation
+ * whose response carries no `Cache-Control`: measured against production at
+ * 269ms of TTFB on a desktop and 607ms on a phone, to deliver 2 KB. The WebP
+ * behind the AVIF is for Safari before 16.4. All three placements request the
+ * same URL, so only the first one costs anything.
  */
-
-import Image from 'next/image'
 
 import { cn } from '@/lib/cn'
 
@@ -55,14 +61,18 @@ export function BrandLockup({ name, size = 'sm', className }: BrandLockupProps) 
         className
       )}
     >
-      <Image
-        src="/assets/logo-helix-cut.png"
-        alt=""
-        aria-hidden="true"
-        width={mark}
-        height={mark}
-        className={cn('object-cover', radius)}
-      />
+      <picture>
+        <source srcSet="/assets/logo-helix-cut.avif" type="image/avif" />
+        <img
+          src="/assets/logo-helix-cut.webp"
+          alt=""
+          aria-hidden="true"
+          width={mark}
+          height={mark}
+          decoding="async"
+          className={cn('object-cover', radius)}
+        />
+      </picture>
       {name}
     </span>
   )

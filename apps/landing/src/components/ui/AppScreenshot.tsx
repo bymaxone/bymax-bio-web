@@ -29,8 +29,11 @@
  * the optimizer, since the captures are 2x of a 402pt screen and nothing here
  * renders wider than 280px.
  *
- * The helix backdrop is the opposite case and stays optimized: 1.3 MB of source
- * that the transformation turns into 78 KB.
+ * The brand marks reach the same destination by the other road: they are
+ * re-encoded to AVIF at author time and served as a `<picture>` from the same
+ * store, because their sources are large enough that shipping them raw would
+ * cost more than the transform ever did. Nothing on the page is left for
+ * `/_next/image` — `AGENTS.md` §3 carries the criterion for when it would pay.
  */
 
 import Image from 'next/image'
