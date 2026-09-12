@@ -361,9 +361,11 @@ are only verifiable on a deployed version.
 In practice no image on the landing takes that path. A transformation is a Worker invocation
 whose response is not cached — the adapter sets `Cache-Control` on it only when the source asset
 already says `immutable` — which measured at 371–856 ms of TTFB to deliver 78 KB that downloads
-in ~6 ms. Every image therefore ships pre-sized and already in AVIF (with WebP behind it), served
-from the static-asset store, and the binding stays configured so that an image added without
-`unoptimized` still gets resized rather than silently served at full size.
+in ~6 ms. Every image therefore ships pre-sized and served from the static-asset store, in the
+format that suits it: the localized app screenshots stay PNG, already 16–82 KB at their delivery
+size, while the brand marks are re-encoded to AVIF with a WebP behind them, because their sources
+run to megabytes. The binding stays configured so that an image added without `unoptimized` is
+still negotiated rather than silently served at full size.
 `apps/landing/AGENTS.md` §3 states the rule, the criterion for when a transform would pay, and
 the measurements behind both.
 

@@ -63,8 +63,14 @@ export function HeroStage() {
             a box that cannot scroll into view is treated as eager rather than
             as deferred forever. A `<source>` that does not match, on the other
             hand, is never requested, which is the whole point of the element.
-            Below 641px no source matches and the `<img>` falls back to
+            Below 640px no source matches and the `<img>` falls back to
             {@link BLANK_PIXEL}, which costs no request at all.
+
+            The 640 in the query is the wrapper's own boundary, not a number
+            beside it: Tailwind compiles `max-[640px]:hidden` to
+            `@media not all and (min-width: 640px)`, so the wrapper is *shown*
+            from 640 up. A source gated at 641 would leave 640 itself — and
+            every fractional width under it — visible with nothing to show.
 
             The AVIF is Cloudflare Images' own encode of the source PNG, so the
             bytes are the ones production already serves. The WebP behind it is
@@ -72,12 +78,12 @@ export function HeroStage() {
             that cannot read the AVIF. */}
         <picture>
           <source
-            media="(min-width: 641px)"
+            media="(min-width: 640px)"
             srcSet="/assets/logo-helix-crop.avif"
             type="image/avif"
           />
           <source
-            media="(min-width: 641px)"
+            media="(min-width: 640px)"
             srcSet="/assets/logo-helix-crop.webp"
             type="image/webp"
           />
