@@ -1,5 +1,3 @@
-import Image from 'next/image'
-
 import { useTranslations } from 'next-intl'
 
 import { Container } from '@/components/ui/Container'
@@ -116,19 +114,26 @@ export function PdfForDoctor() {
                   Android render it. Decorative — the wordmark beside it names
                   the brand.
 
-                  `icon-192` rather than the transparent `logo-helix-cut`: this
-                  mark sits on the card's white paper, and a transparent helix
-                  there loses the dark tile the icon has everywhere else — in the
-                  app's own Settings header included. The PWA icon carries that
-                  tile baked in, so the card shows the icon as the app does. */}
-              <Image
-                src="/icon-192.png"
-                alt=""
-                width={32}
-                height={32}
-                loading="lazy"
-                className="pdf-brand-mark"
-              />
+                  The PWA icon rather than the transparent `logo-helix-cut`:
+                  this mark sits on the card's white paper, and a transparent
+                  helix there loses the dark tile the icon has everywhere else —
+                  in the app's own Settings header included. The PWA icon
+                  carries that tile baked in, so the card shows the icon as the
+                  app does. It ships here pre-sized to 96px, three times the box
+                  it is drawn in, for the reason every other image on this page
+                  does: see `AppScreenshot`. */}
+              <picture>
+                <source srcSet="/assets/pdf-brand-mark.avif" type="image/avif" />
+                <img
+                  src="/assets/pdf-brand-mark.webp"
+                  alt=""
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  decoding="async"
+                  className="pdf-brand-mark"
+                />
+              </picture>
               <span>{t('mock.brand')}</span>
             </div>
             <div className="pdf-title">{t('mock.title')}</div>

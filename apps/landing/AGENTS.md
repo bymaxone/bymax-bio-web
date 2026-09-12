@@ -342,16 +342,25 @@ receive the locale as a prop rather than re-reading it.
   Rich text uses `t.rich` with `<small>` for unit suffixes.
 - **Structure in code, copy in catalogs:** `carouselSlides.ts` and `ONBOARDING_STEPS` hold ids and
   file names; the parallel `slides` / `steps` arrays in the catalogs hold the words, paired by index.
-- **Images — two paths, and which one an image takes is not a preference.** App screenshots go
-  through `components/ui/AppScreenshot`, which serves them from `public/assets/` **unoptimized**
-  and passes **no `sizes`**: they already ship at `APP_SCREEN_SIZE` (804×1748) and 16–82 KB, and
-  `unoptimized` emits no srcSet for a hint to steer. On Workers `/_next/image` is a Worker
-  invocation plus a transformation whose response carries no `Cache-Control` unless the source
-  asset's own header says `immutable` — which `public/_headers` deliberately withholds — so the
-  optimizer costs ~490 ms of uncached TTFB against ~79 ms for a `cf-cache-status: HIT`. Every
-  other image keeps `next/image` with a `sizes` hint matching its rendered width and is resized
-  by the Cloudflare Images binding in production; the helix backdrop is the case that earns it,
-  1.3 MB of source for 78 KB delivered. The local preview transforms nothing either way.
+- **Images — nothing on this page goes through `/_next/image`, and that is a measurement, not a
+  style.** On Workers the optimizer is a Worker invocation plus a Cloudflare Images
+  transformation whose response carries no `Cache-Control` unless the source asset's own header
+  says `immutable` — which `public/_headers` deliberately withholds so an updated screenshot
+  reaches a returning visitor. Measured against production: **371–856 ms of TTFB, re-paid on
+  every visit, to deliver 78 KB whose download takes ~6 ms.** The wait is the transform. So every
+  image ships pre-sized and in its delivery format, served from the static-asset store:
+  app screenshots through `components/ui/AppScreenshot` (`unoptimized`, and **no `sizes`** —
+  `unoptimized` emits no srcSet for a hint to steer), and the brand marks as a `<picture>` of
+  AVIF with WebP behind it for Safari before 16.4.
+  **The criterion for a new image:** the transform pays only when the bytes it saves cost more
+  than ~300–850 ms of uncached TTFB. Pre-size the asset and it never does — the 1.3 MB helix
+  source became a 78 KB AVIF once, at author time, instead of on every request.
+  **A new image extension needs a line in `public/_headers`**, or Workers Assets answers
+  `max-age=0, must-revalidate` and hands back the whole saving.
+  Two further traps, both measured rather than assumed: a `<source media>` that does not match is
+  never requested, but `loading="lazy"` inside a `display:none` ancestor **is** still fetched —
+  which is why the helix backdrop, hidden under 640px, gates its sources on width instead. And
+  the preload that `priority` emits carries no `media`, so it fetches on every phone regardless.
 - **Redirects:** legal slug aliases are generated in `src/lib/redirects.ts` from the locale list,
   imported relatively because `next.config.ts` cannot resolve path aliases.
 - **Design language:** the device frame is reserved for the product "in hand" (hero, register,
