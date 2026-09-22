@@ -1,6 +1,6 @@
 # Política de Privacidade — Bymax Bio
 
-**Última atualização**: [preencher com data no lançamento]
+**Última atualização**: 22 de setembro de 2026
 **URL pública**: bymax.bio/privacy (a ser ativada antes da submissão às lojas)
 
 Texto base abaixo. Revisão final com advogado recomendada antes do lançamento em jurisdições múltiplas (BR, US, UE).
@@ -11,7 +11,7 @@ Texto base abaixo. Revisão final com advogado recomendada antes do lançamento 
 
 Bymax Bio é um aplicativo de registro de protocolos de saúde (peptídeos, hormônios e vitaminas injetáveis), desenvolvido por **Maximiliano Salvatti**.
 
-**Contato de privacidade**: privacidade@bymax.bio
+**Contato de privacidade**: support@bymax.one
 
 **Controlador de dados (LGPD Art. 5, VI)**: Maximiliano Salvatti.
 
@@ -29,7 +29,7 @@ Bymax Bio foi desenhado com privacidade por padrão. **NÃO coletamos**:
 - Histórico de navegação externo
 - Dados biométricos
 
-## 3. Dados que coletamos (com seu consentimento)
+## 3. Dados que coletamos
 
 ### 3.1 Dados armazenados apenas no seu aparelho
 
@@ -44,7 +44,7 @@ Registros que você faz no app permanecem exclusivamente no seu dispositivo:
 
 **Esses dados nunca são enviados para servidores.** Saem do dispositivo apenas quando você explicitamente exporta PDF/CSV e compartilha.
 
-### 3.2 Identificador anônimo
+### 3.2 Identificador pseudônimo
 
 No primeiro uso, o app gera um UUID aleatório (`local_user_id`) que fica salvo localmente. Esse identificador:
 
@@ -52,28 +52,28 @@ No primeiro uso, o app gera um UUID aleatório (`local_user_id`) que fica salvo 
 - É passado para o **RevenueCat** como `appUserID` para atribuir futuras compras in-app
 - É enviado **hasheado (SHA-256)** para serviços de telemetria, não em claro
 
-Não é vinculável a você como pessoa natural.
+Para telemetria e relatórios de erro, o hash unidirecional não permite reconstituir o identificador original nem vinculá-lo a você. Já para o RevenueCat, o identificador é compartilhado em sua forma original junto ao recibo de compra da Apple ou do Google — que essas lojas associam à conta usada na compra — então esse identificador não deve ser tratado como não vinculável a você nesse fluxo.
 
-### 3.3 Telemetria anônima (opt-in)
+### 3.3 Telemetria pseudonimizada (ativa por padrão)
 
-Com seu consentimento explícito durante o onboarding, coletamos:
+Dados de uso e relatórios de erro ficam ativos por padrão a partir do primeiro uso, e não incluem seus registros de saúde:
 
-- **Eventos de uso anônimos** (ex: "aplicação registrada", "exportação gerada") — sem conteúdo pessoal, sem nome de medicamento, sem dose
-- **Relatórios de erro técnico** — sem conteúdo pessoal, stack traces sanitizadas
+- **Eventos de uso** (ex: "aplicação registrada", "exportação gerada") — sem conteúdo pessoal, sem nome de medicamento, sem dose, associados ao identificador pseudônimo descrito em 3.2
+- **Relatórios de erro técnico** — sem conteúdo pessoal, stack traces sanitizadas, associados ao mesmo identificador
 
-Você pode desligar a qualquer momento em **Ajustes → Privacidade**.
+Pseudonimizado não é anônimo: o identificador é estável por instalação, então os eventos formam uma série contínua ligada ao seu aparelho. Você pode desligar cada opção a qualquer momento em **Ajustes → Privacidade**; apagar os dados locais ou desinstalar o app não exclui a telemetria já enviada — consulte a seção 6 (Retenção) para solicitar essa exclusão.
 
 ## 4. Terceiros que processam dados
 
 | Terceiro            | Propósito                                      | Dados enviados                                             | Base legal                     | Jurisdição |
 | ------------------- | ---------------------------------------------- | ---------------------------------------------------------- | ------------------------------ | ---------- |
-| **PostHog**         | Analytics de uso anônimo                       | Eventos nomeados (ex: `application_logged`), UUID hasheado | Consentimento (Art. 7, I LGPD) | EUA        |
-| **Sentry**          | Relatórios de erro técnico                     | Stack traces sanitizadas, UUID hasheado                    | Consentimento                  | EUA        |
+| **PostHog**         | Analytics de uso pseudonimizado                | Eventos nomeados (ex: `application_logged`), UUID hasheado | Interesse legítimo (Art. 7, IX LGPD) | EUA        |
+| **Sentry**          | Relatórios de erro técnico                     | Stack traces sanitizadas, UUID hasheado                    | Interesse legítimo (Art. 7, IX LGPD) | EUA        |
 | **RevenueCat**      | Gerenciamento de compras in-app (quando ativo) | UUID, recibo de compra da Apple/Google                     | Contrato (Art. 7, V LGPD)      | EUA        |
 | **Apple App Store** | Distribuição e pagamentos                      | Conforme Apple Privacy Policy                              | Contrato                       | EUA        |
 | **Google Play**     | Distribuição e pagamentos                      | Conforme Google Privacy Policy                             | Contrato                       | EUA        |
 
-Transferência internacional: LGPD Art. 33 permite com consentimento.
+Transferência internacional: nossos provedores podem processar dados fora do Brasil; adotamos salvaguardas apropriadas, como cláusulas contratuais padrão, para garantir um nível de proteção compatível com a LGPD e o GDPR.
 
 ## 5. Seus direitos (LGPD Art. 18, GDPR Art. 15-21)
 
@@ -83,16 +83,16 @@ Você pode, a qualquer momento:
 - **Corrigir** dados — editando registros no app
 - **Exportar** dados — PDF ou CSV em Ajustes → Exportar
 - **Apagar** todos os dados — Ajustes → "Apagar todos os dados" (ação irreversível)
-- **Revogar consentimento** de telemetria — Ajustes → Privacidade
-- **Solicitar informações** adicionais — privacidade@bymax.bio
+- **Desativar** os dados de uso e relatórios de erro (opor-se ao tratamento por interesse legítimo) — Ajustes → Privacidade
+- **Solicitar informações** adicionais — support@bymax.one
 
 Respondemos em até **15 dias corridos** (LGPD Art. 19).
 
 ## 6. Retenção
 
-Dados ficam no seu dispositivo enquanto você usar o app. Ao desinstalar, SQLite e MMKV são removidos pelo sistema operacional.
+Dados ficam no seu dispositivo enquanto você usar o app. Ao desinstalar, SQLite e MMKV são removidos pelo sistema operacional — isso remove tudo que está no seu aparelho, mas não remove o que já tiver sido enviado a um provedor enquanto a telemetria estava ativa.
 
-Telemetria em PostHog e Sentry tem retenção padrão desses serviços (consulte suas políticas).
+Telemetria em PostHog e Sentry tem retenção padrão desses serviços (consulte suas políticas). Para solicitar a exclusão do que já foi enviado, use o contato da seção 11.
 
 ## 7. Segurança
 
@@ -103,7 +103,7 @@ Telemetria em PostHog e Sentry tem retenção padrão desses serviços (consulte
 
 ## 8. Crianças
 
-Bymax Bio é classificado **17+**. Não é destinado a menores de 17 anos. Não coletamos deliberadamente dados de crianças. Se descobrir que um menor forneceu dados, apague o app — dados ficam só no dispositivo.
+Bymax Bio é classificado **18+**. Não é destinado a menores de 18 anos. Não coletamos deliberadamente dados de crianças. Se descobrir que um menor forneceu dados, apague o app — isso remove os dados locais, mas não a telemetria já enviada a um provedor enquanto o app esteve em uso; para essa exclusão, entre em contato pela seção 11.
 
 ## 9. Mudanças nesta política
 
@@ -119,7 +119,7 @@ Foro: Comarca de [cidade], Brasil (a preencher).
 
 ## 11. Contato
 
-privacidade@bymax.bio
+support@bymax.one
 
 ---
 

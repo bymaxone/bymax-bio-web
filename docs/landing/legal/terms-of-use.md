@@ -1,6 +1,6 @@
 # Termos de Uso — Bymax Bio
 
-**Última atualização**: [preencher com data no lançamento]
+**Última atualização**: 22 de setembro de 2026
 **URL pública**: bymax.bio/terms (a ser ativada antes da submissão às lojas)
 
 Texto base abaixo. Revisão final com advogado recomendada antes do lançamento.
@@ -23,13 +23,13 @@ Bymax Bio **registra** o que você, usuário, informa voluntariamente. Os regist
 
 ## 2. Uso pretendido
 
-- Usuários maiores de 17 anos
+- Usuários com idade igual ou superior a 18 anos
 - Sob orientação de profissional de saúde habilitado
 - Para acompanhamento pessoal de protocolos já prescritos
 
 O app **não deve** ser usado:
 
-- Por menores de 17 anos
+- Por menores de 18 anos, mesmo sob supervisão de pais ou responsáveis legais
 - Como substituto de consulta médica
 - Como ferramenta de auto-prescrição
 - Para decisões clínicas não supervisionadas
@@ -106,7 +106,7 @@ Podemos atualizar estes termos. Alterações significativas serão notificadas n
 
 ## 12. Contato
 
-contato@bymax.bio | privacidade@bymax.bio
+support@bymax.one
 
 ---
 

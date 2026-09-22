@@ -33,7 +33,7 @@
     "eyebrow": "GLP-1 · Peptídeos · TRT · Vitaminas",
     "headlineLine1": "Seu protocolo de biohacking,",
     "headlineLine2": "em tempo real.",
-    "subhead": "Bymax Bio é o tracker de GLP-1, peptídeos, TRT e vitaminas injetáveis: registre cada aplicação, veja a atividade estimada do medicamento e exporte um relatório pronto pro seu médico. 100% no seu aparelho — sem cadastro.",
+    "subhead": "Bymax Bio é o tracker de GLP-1, peptídeos, TRT e vitaminas injetáveis: registre cada aplicação, veja a atividade estimada do medicamento e exporte um relatório pronto pro seu médico. Seus registros ficam no aparelho — sem cadastro.",
     "ctaPrimary": "Baixar grátis",
     "ctaSecondary": "Ver o app",
     "trustFree": "Grátis",
@@ -243,21 +243,21 @@
   },
   "privacy": {
     "eyebrow": "Privacidade por padrão",
-    "title": "Seus dados nunca saem do seu aparelho.",
+    "title": "Seus dados de saúde nunca saem do seu aparelho.",
     "body": "Outros apps falam de privacidade. O Bymax Bio é o mais extremo da categoria: não existe conta pra criar.",
     "onboardingLabel": "Onboarding · sem tela de “criar conta”",
     "cards": [
       {
         "title": "Sem cadastro, sem login",
-        "body": "Nenhum e-mail, nenhuma senha, nenhum servidor. Você abre o app e começa."
+        "body": "Nenhum e-mail, nenhuma senha. Você abre o app e começa."
       },
       {
         "title": "100% local",
-        "body": "Tudo guardado no aparelho, em banco local. Funciona offline — seus dados de saúde nunca saem dele."
+        "body": "Seus dados de saúde vivem num banco local e nunca saem do aparelho — mesmo offline."
       },
       {
         "title": "Apague tudo quando quiser",
-        "body": "Seus dados são seus. Um toque limpa tudo, sem pedir permissão a ninguém."
+        "body": "Seus dados são seus. Um toque limpa tudo no aparelho, sem pedir permissão a ninguém."
       }
     ],
     "steps": [
@@ -307,7 +307,7 @@
         "them": "Às vezes (pago)"
       },
       {
-        "label": "Sem cadastro · 100% no aparelho"
+        "label": "Sem cadastro · registros no aparelho"
       },
       {
         "label": "PDF/CSV pronto pro médico, sem paywall",
@@ -371,7 +371,7 @@
       },
       {
         "q": "Meus dados ficam em segurança?",
-        "a": "Seus dados nunca saem do aparelho. Não há cadastro, login nem servidor — tudo é guardado localmente. O app funciona offline e você pode apagar tudo a qualquer momento. A única coisa que o app compartilha são estatísticas anônimas de uso, sem nenhum dado de saúde — e você pode desligar isso em Ajustes › Privacidade."
+        "a": "Seus registros de saúde ficam no aparelho e só saem quando você exporta e compartilha. Não há cadastro nem login, e o app funciona offline. Dados de uso e relatórios de erro ficam ativos por padrão, não incluem seus registros de saúde e usam um identificador pseudônimo por instalação. Você pode desligar cada opção em Ajustes › Privacidade. Apagar os dados locais não exclui a telemetria já enviada; consulte a Política de Privacidade para solicitar essa exclusão."
       },
       {
         "q": "O Bymax Bio dá conselho médico?",
@@ -478,7 +478,7 @@
       "metaTitle": "Política de Privacidade — Bymax Bio",
       "metaDescription": "Bymax Bio é privacy-first: seus dados de saúde ficam no seu aparelho. Sem cadastro. Política alinhada à LGPD e ao GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Última atualização: 8 de setembro de 2026",
+      "lastUpdated": "Última atualização: 22 de setembro de 2026",
       "intro": "A Bymax Bio é um aplicativo de acompanhamento de saúde pessoal mantido pelo time Bymax. Esta política descreve como tratamos seus dados pessoais e está alinhada à Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018) do Brasil e ao Regulamento Geral de Proteção de Dados (GDPR) da União Europeia.",
       "cards": [
         {
@@ -500,7 +500,7 @@
           "title": "Como usamos seus dados",
           "paragraphs": [
             "<p>Fornecer e operar o aplicativo, personalizar a experiência, calcular gráficos e indicadores e cumprir obrigações legais.</p>",
-            "<p>Quando a telemetria está ativa, processamos eventos agregados e anônimos para entender o uso de recursos e melhorar o produto.</p>",
+            "<p>Enquanto os dados de uso estiverem ligados — e eles começam ligados —, processamos eventos pseudonimizados para entender quais recursos são usados e melhorar o produto. Pseudonimizado não é anônimo: o identificador é estável por instalação, então os eventos formam uma série contínua ligada ao seu aparelho.</p>",
             "<p>Não usamos seus dados de saúde para publicidade nem os vendemos a terceiros.</p>"
           ]
         },
@@ -516,7 +516,7 @@
           "title": "Compartilhamento com terceiros",
           "paragraphs": [
             "<p>Provedores que atuam por nossa conta sob acordos contratuais:</p>",
-            "<list><item><strong>Telemetria anônima (PostHog)</strong> — eventos de uso agregados, sem informações de saúde sensíveis;</item><item><strong>Relatórios de erro (Sentry)</strong> — diagnósticos técnicos sanitizados, sem dados pessoais ou de saúde;</item><item><strong>Gerenciamento de assinaturas (RevenueCat)</strong> — recebe apenas o identificador local do aplicativo para associar suas compras feitas via Apple App Store ou Google Play.</item></list>",
+            "<list><item><strong>Telemetria pseudonimizada (PostHog)</strong> — eventos de uso associados a um identificador pseudônimo, sem registros de saúde;</item><item><strong>Relatórios de erro (Sentry)</strong> — diagnósticos técnicos sanitizados associados a um identificador pseudônimo, sem registros de saúde;</item><item><strong>Gerenciamento de assinaturas (RevenueCat)</strong> — recebe apenas o identificador local do aplicativo para associar suas compras feitas via Apple App Store ou Google Play.</item></list>",
             "<p>Os pagamentos das assinaturas, quando aplicáveis, são processados diretamente pela Apple App Store ou Google Play; não coletamos nem armazenamos dados de cartão.</p>",
             "<p>Não vendemos seus dados pessoais.</p>",
             "<p><strong>Escopo:</strong> estas integrações (PostHog, Sentry e RevenueCat) aplicam-se exclusivamente ao aplicativo Bymax Bio para dispositivos móveis. Este site de divulgação não realiza analytics de produto — no máximo, métricas de tráfego agregadas do provedor de hospedagem (Cloudflare).</p>"
@@ -556,7 +556,7 @@
           "title": "Retenção de dados",
           "paragraphs": [
             "<p>Mantemos seus dados pelo tempo necessário para fornecer o serviço e cumprir obrigações legais.</p>",
-            "<p>Quando você solicita exclusão ou desinstala o aplicativo, os dados associados são removidos respeitando os prazos legais aplicáveis.</p>"
+            "<p>Desinstalar o aplicativo remove tudo o que está no seu aparelho. Não remove o que já tiver sido enviado a um provedor enquanto a opção estava ligada — para isso é preciso um pedido de exclusão, que atendemos pelo contato acima; peça antes de desinstalar ou apagar os dados locais, já que o identificador que nos permite localizar seus registros existe só no seu aparelho. Registros de compra são mantidos pelos prazos fiscais e contratuais aplicáveis.</p>"
           ]
         },
         {
@@ -569,7 +569,7 @@
         {
           "title": "Crianças",
           "paragraphs": [
-            "<p>O aplicativo é destinado a maiores de 17 anos. Não coletamos intencionalmente dados de menores de 17 anos.</p>",
+            "<p>O aplicativo é destinado a pessoas com 18 anos ou mais. Não coletamos intencionalmente dados de menores de 18 anos.</p>",
             "<p>Se você for responsável legal e identificar coleta indevida, entre em contato para que possamos remover.</p>"
           ]
         },
@@ -593,7 +593,7 @@
       "title": "Termos de Uso",
       "metaTitle": "Termos de Uso — Bymax Bio",
       "metaDescription": "Termos de uso do Bymax Bio — ferramenta informativa de autorregistro de protocolos. Não constitui orientação médica.",
-      "lastUpdated": "Última atualização: 8 de setembro de 2026",
+      "lastUpdated": "Última atualização: 22 de setembro de 2026",
       "intro": "Estes Termos descrevem as regras de uso do aplicativo Bymax Bio. Ao instalar, acessar ou usar o aplicativo, você declara ter lido, entendido e aceito integralmente estes Termos e a <link>Política de Privacidade</link>. Se não concordar com qualquer cláusula, não utilize o aplicativo.",
       "cards": [
         {
@@ -607,9 +607,9 @@
         {
           "title": "Elegibilidade",
           "paragraphs": [
-            "<p>O aplicativo é destinado a pessoas com idade igual ou superior a 17 anos.</p>",
+            "<p>O aplicativo é destinado a pessoas com idade igual ou superior a 18 anos.</p>",
             "<p>Ao usá-lo, você confirma ter a idade mínima exigida e plena capacidade civil.</p>",
-            "<p>O uso por menores só é permitido sob supervisão e responsabilidade dos pais ou responsáveis legais.</p>"
+            "<p>O uso por menores de 18 anos não é permitido, mesmo sob supervisão dos pais ou responsáveis legais.</p>"
           ]
         },
         {

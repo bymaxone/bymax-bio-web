@@ -55,7 +55,7 @@ cards hairline "de engenharia") é um diferencial visual real — e o `/ui-ux-pr
 2. **Ser dono de uma identidade visual que nenhum concorrente tem.** Lime-sobre-preto + serif
    editorial + hairline = memorável. Memorabilidade → votos → ranking.
 3. **Alargar o "wedge" além de GLP-1.** "GLP-1 **+ peptídeos + TRT + vitaminas injetáveis**" — é o
-   único tracker multi-protocolo. Some a **privacidade radical** (sem cadastro, 100% no aparelho) e
+   único tracker multi-protocolo. Some a **privacidade radical** (sem cadastro, registros no aparelho) e
    o **PDF pronto pro médico**: três diferenciais que nenhum concorrente combina.
 4. **Preço transparente + tabela comparativa.** A maioria esconde o preço. O Bymax planeja o
    **premium mais barato do set** (US$ 3,99/mês · R$ 14,90) — mostrar isso aberto, com uma tabela
@@ -323,14 +323,14 @@ do PDF** flutuando pra exportação. Sempre com **dados reais e números honesto
 | ⭐ | **Exportar PDF pro médico** | §9.7 "Pronto pra consulta" | **Mockup do PDF** flutuando + selo "registra, não prescreve" | Dose AI (portal), DoseDiary |
 | ✅ | **Métricas (peso/medidas/efeitos/nutrição/ciclo)** | §9.8 "Tudo num lugar" | **Carrossel de telas** (5 abas) com legenda verbo+resultado | Vivy |
 | ✅ | **Gráfico de peso + marcadores de dose** | dentro de §9.8 | Gráfico animado com marcadores de escalonamento | Mingo |
-| ✅ | **Onboarding (sem cadastro)** | §9.9 Privacidade | Mini-fluxo (3 telas) mostrando "sem login/sem servidor" | brecha (ninguém mostra) |
+| ✅ | **Onboarding (sem cadastro)** | §9.9 Privacidade | Mini-fluxo (3 telas) mostrando "sem login" | brecha (ninguém mostra) |
 | ✅ | **Catálogo de medicamentos** | §9.3 "Não é só GLP-1" | Grade/chips dos 21 medicamentos (GLP-1, peptídeos, TRT, vitaminas) | brecha (multi-protocolo) |
 | ➖ | **Calculadora de reconstituição** | rodapé / página de ferramenta | Página standalone (isca de SEO) | Glapp/Mingo (tools) |
 | ➖ | **Cards de notificação/lembrete** | hero + §9.5 | Fragmentos flutuantes "Hora da aplicação", "Pese-se hoje" | Pep |
 
 **Telas que o Bymax NÃO tem (e a decisão):** sem **feed de comunidade** e sem **AI chat/coach**
 (Vivy/Glippy/Glapp/Dose AI têm). **Decisão: não fingir.** Transformar a ausência de comunidade em
-*feature* ("seus dados não saem do aparelho") e usar a tagline secundária "**Inteligência para seu
+*feature* ("seus dados de saúde não saem do aparelho") e usar a tagline secundária "**Inteligência para seu
 protocolo**" + a curva farmacocinética como o ângulo "inteligente" — sem chatbot. (Reavaliar um
 módulo de *insights* tipo Glapp Wisdom no futuro.)
 
@@ -344,7 +344,7 @@ Três coisas que **nenhum concorrente combina** — devem aparecer acima da dobr
 1. **Multi-protocolo de verdade.** Não é "mais um tracker de Ozempic". É GLP-1 **+ peptídeos
    (BPC-157, TB-500…) + TRT/HGH + vitaminas injetáveis (B12, D3)**. Mensagem: *"O único tracker que
    acompanha todo o seu protocolo — não só a caneta."*
-2. **Privacidade radical / local-first.** **Sem cadastro, sem login, sem servidor, 100% no
+2. **Privacidade radical / local-first.** **Sem cadastro, sem login, seus registros no
    aparelho.** Phaze/Mingo/DoseDiary tocam em privacidade; o Bymax é o **mais extremo** (não existe
    conta). É um hook emocional forte numa categoria sensível.
 3. **Pronto pra consulta (PDF/CSV) sem fricção de paywall.** Relatório formatado que vira
@@ -371,7 +371,7 @@ Reforçadores secundários (também ownable): **mapa 2D de sítio de injeção**
 - **Eyebrow (mono):** `TRACKER DE GLP-1 · PEPTÍDEOS · TRT · VITAMINAS` (GLP-1 primeiro = ranking).
 - **Headline (Instrument Serif 80–112px):** **"Seu protocolo, em tempo real."**
 - **Subhead (≤2 frases):** *"Registre cada aplicação, veja o nível do medicamento na sua corrente e
-  exporte um relatório pronto pro seu médico. 100% no seu aparelho — sem cadastro."*
+  exporte um relatório pronto pro seu médico. Seus registros ficam no aparelho — sem cadastro."*
 - **CTAs:** `button-primary-lg` "Baixar grátis" + `button-ghost` "Ver o app ↓".
 - **Trust strip soldado embaixo do CTA** (tática Phaze) — honesto, pré-lançamento: `Grátis · iOS +
   Android · Sem login · 3 idiomas` (+ `live-data-card` lime pulsante quando houver números reais).
@@ -425,8 +425,9 @@ Reforçadores secundários (também ownable): **mapa 2D de sítio de injeção**
 
 ### 9.9 — Privacidade radical `[pattern 3]` ⭐ (diferencial)
 - **Eyebrow:** `PRIVACIDADE POR PADRÃO`.
-- **Headline:** *"Seus dados nunca saem do seu aparelho."*
-- 3 cards: sem cadastro/login · 100% local (SQLite no device) · apague tudo quando quiser. Mini-fluxo
+- **Headline:** *"Seus dados de saúde nunca saem do seu aparelho."*
+- 3 cards: sem cadastro/login · registros num banco local (SQLite no device) · apague tudo no
+  aparelho quando quiser. Mini-fluxo
   de **onboarding** mostrando que não há tela de "criar conta". (Cadeado lime sutil — *não* glass
   pesado.)
 

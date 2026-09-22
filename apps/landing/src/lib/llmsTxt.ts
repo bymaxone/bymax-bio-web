@@ -60,7 +60,7 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     '',
     '## What it is',
     '',
-    `${SITE_NAME} is a mobile app for iOS and Android. There is no account, no login and no server: every record stays on the device and the app works offline. It logs, it does not prescribe — nothing in it is medical advice.`,
+    `${SITE_NAME} is a mobile app for iOS and Android. There is no account or login: every health record stays on the device, and the app works offline. It logs, it does not prescribe — nothing in it is medical advice.`,
     '',
     '## Features',
     '',

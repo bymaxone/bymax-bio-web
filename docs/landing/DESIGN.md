@@ -1064,7 +1064,7 @@ For journalists. Provides downloadable brand assets.
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Brand assets section | Grid of `card-feature` each containing: asset preview (logo PNG, screenshot, etc.) + download link via `button-secondary` |
 | Press quotes         | If any, in `card-testimonial` style                                                                                       |
-| Contact for press    | `button-ghost` "press@bymax.bio →"                                                                                        |
+| Contact for press    | `button-ghost` "support@bymax.one →"                                                                                      |
 
 ### About — `/about` (future)
 

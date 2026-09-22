@@ -320,26 +320,26 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
   'pt-BR': {
     title: 'Bymax Bio: tracker de GLP-1, peptídeos e TRT',
     description:
-      'Tracker de protocolos injetáveis — GLP-1, peptídeos, TRT e vitaminas — 100% no seu aparelho, com PDF pronto pro médico. Em breve na App Store e no Google Play.',
+      'Tracker de protocolos injetáveis — GLP-1, peptídeos, TRT e vitaminas — registros no aparelho, com PDF pronto pro médico. Em breve na App Store e no Google Play.',
     definition:
-      'Bymax Bio é um tracker privacy-first para protocolos injetáveis — GLP-1, peptídeos, TRT e vitaminas — que guarda tudo no seu aparelho e exporta um PDF pronto pro médico.',
+      'Bymax Bio é um tracker privacy-first para protocolos injetáveis — GLP-1, peptídeos, TRT e vitaminas — que guarda seus registros de saúde no aparelho e exporta um PDF pronto pro médico.',
     ogImageAlt:
       'Card do Bymax Bio: a chamada da página e a hélice de DNA em lime sobre fundo escuro'
   },
   en: {
     title: 'Bymax Bio: GLP-1, peptide & TRT tracker',
     description:
-      'Injectable-protocol tracker — GLP-1, peptides, TRT and vitamins — 100% on your device, with a doctor-ready PDF. Coming soon to the App Store and Google Play.',
+      'Injectable-protocol tracker — GLP-1, peptides, TRT and vitamins — records stay on your device, with a doctor-ready PDF. Coming soon to iOS and Android.',
     definition:
-      'Bymax Bio is a privacy-first tracker for injectable protocols — GLP-1, peptides, TRT and vitamins — that keeps everything on your device and exports a doctor-ready PDF.',
+      'Bymax Bio is a privacy-first tracker for injectable protocols — GLP-1, peptides, TRT and vitamins — that keeps your health records on your device and exports a doctor-ready PDF.',
     ogImageAlt: 'Bymax Bio card: the page headline and the lime DNA helix on a dark background'
   },
   es: {
     title: 'Bymax Bio: tracker de GLP-1, péptidos y TRT',
     description:
-      'Tracker de protocolos inyectables — GLP-1, péptidos, TRT y vitaminas — 100% en tu dispositivo, con PDF para tu médico. Próximamente en App Store y Google Play.',
+      'Tracker de protocolos inyectables — GLP-1, péptidos, TRT y vitaminas — registros en tu dispositivo, con PDF para tu médico. Próximamente en iOS y Android.',
     definition:
-      'Bymax Bio es un tracker privacy-first para protocolos inyectables — GLP-1, péptidos, TRT y vitaminas — que guarda todo en tu dispositivo y exporta un PDF listo para tu médico.',
+      'Bymax Bio es un tracker privacy-first para protocolos inyectables — GLP-1, péptidos, TRT y vitaminas — que guarda tus registros de salud en tu dispositivo y exporta un PDF listo para tu médico.',
     ogImageAlt:
       'Tarjeta de Bymax Bio: el titular de la página y la hélice de ADN lima sobre fondo oscuro'
   }
