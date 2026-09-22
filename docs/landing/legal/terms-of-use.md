@@ -106,7 +106,7 @@ Podemos atualizar estes termos. Alterações significativas serão notificadas n
 
 ## 12. Contato
 
-contato@bymax.bio | privacidade@bymax.bio
+support@bymax.one
 
 ---
 

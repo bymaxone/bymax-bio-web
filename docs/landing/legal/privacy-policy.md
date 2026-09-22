@@ -11,7 +11,7 @@ Texto base abaixo. Revisão final com advogado recomendada antes do lançamento 
 
 Bymax Bio é um aplicativo de registro de protocolos de saúde (peptídeos, hormônios e vitaminas injetáveis), desenvolvido por **Maximiliano Salvatti**.
 
-**Contato de privacidade**: privacidade@bymax.bio
+**Contato de privacidade**: support@bymax.one
 
 **Controlador de dados (LGPD Art. 5, VI)**: Maximiliano Salvatti.
 
@@ -29,7 +29,7 @@ Bymax Bio foi desenhado com privacidade por padrão. **NÃO coletamos**:
 - Histórico de navegação externo
 - Dados biométricos
 
-## 3. Dados que coletamos (com seu consentimento)
+## 3. Dados que coletamos
 
 ### 3.1 Dados armazenados apenas no seu aparelho
 
@@ -44,7 +44,7 @@ Registros que você faz no app permanecem exclusivamente no seu dispositivo:
 
 **Esses dados nunca são enviados para servidores.** Saem do dispositivo apenas quando você explicitamente exporta PDF/CSV e compartilha.
 
-### 3.2 Identificador anônimo
+### 3.2 Identificador pseudônimo
 
 No primeiro uso, o app gera um UUID aleatório (`local_user_id`) que fica salvo localmente. Esse identificador:
 
@@ -67,8 +67,8 @@ Pseudonimizado não é anônimo: o identificador é estável por instalação, e
 
 | Terceiro            | Propósito                                      | Dados enviados                                             | Base legal                     | Jurisdição |
 | ------------------- | ---------------------------------------------- | ---------------------------------------------------------- | ------------------------------ | ---------- |
-| **PostHog**         | Analytics de uso pseudonimizado                | Eventos nomeados (ex: `application_logged`), UUID hasheado | Consentimento (Art. 7, I LGPD) | EUA        |
-| **Sentry**          | Relatórios de erro técnico                     | Stack traces sanitizadas, UUID hasheado                    | Consentimento                  | EUA        |
+| **PostHog**         | Analytics de uso pseudonimizado                | Eventos nomeados (ex: `application_logged`), UUID hasheado | Interesse legítimo (Art. 7, IX LGPD) | EUA        |
+| **Sentry**          | Relatórios de erro técnico                     | Stack traces sanitizadas, UUID hasheado                    | Interesse legítimo (Art. 7, IX LGPD) | EUA        |
 | **RevenueCat**      | Gerenciamento de compras in-app (quando ativo) | UUID, recibo de compra da Apple/Google                     | Contrato (Art. 7, V LGPD)      | EUA        |
 | **Apple App Store** | Distribuição e pagamentos                      | Conforme Apple Privacy Policy                              | Contrato                       | EUA        |
 | **Google Play**     | Distribuição e pagamentos                      | Conforme Google Privacy Policy                             | Contrato                       | EUA        |
@@ -83,8 +83,8 @@ Você pode, a qualquer momento:
 - **Corrigir** dados — editando registros no app
 - **Exportar** dados — PDF ou CSV em Ajustes → Exportar
 - **Apagar** todos os dados — Ajustes → "Apagar todos os dados" (ação irreversível)
-- **Revogar consentimento** de telemetria — Ajustes → Privacidade
-- **Solicitar informações** adicionais — privacidade@bymax.bio
+- **Desativar** os dados de uso e relatórios de erro (opor-se ao tratamento por interesse legítimo) — Ajustes → Privacidade
+- **Solicitar informações** adicionais — support@bymax.one
 
 Respondemos em até **15 dias corridos** (LGPD Art. 19).
 
@@ -119,7 +119,7 @@ Foro: Comarca de [cidade], Brasil (a preencher).
 
 ## 11. Contato
 
-privacidade@bymax.bio
+support@bymax.one
 
 ---
 
