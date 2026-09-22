@@ -54,20 +54,20 @@ No primeiro uso, o app gera um UUID aleatório (`local_user_id`) que fica salvo 
 
 Não é vinculável a você como pessoa natural.
 
-### 3.3 Telemetria anônima (opt-in)
+### 3.3 Telemetria pseudonimizada (ativa por padrão)
 
-Com seu consentimento explícito durante o onboarding, coletamos:
+Dados de uso e relatórios de erro ficam ativos por padrão a partir do primeiro uso, e não incluem seus registros de saúde:
 
-- **Eventos de uso anônimos** (ex: "aplicação registrada", "exportação gerada") — sem conteúdo pessoal, sem nome de medicamento, sem dose
-- **Relatórios de erro técnico** — sem conteúdo pessoal, stack traces sanitizadas
+- **Eventos de uso** (ex: "aplicação registrada", "exportação gerada") — sem conteúdo pessoal, sem nome de medicamento, sem dose, associados ao identificador pseudônimo descrito em 3.2
+- **Relatórios de erro técnico** — sem conteúdo pessoal, stack traces sanitizadas, associados ao mesmo identificador
 
-Você pode desligar a qualquer momento em **Ajustes → Privacidade**.
+Pseudonimizado não é anônimo: o identificador é estável por instalação, então os eventos formam uma série contínua ligada ao seu aparelho. Você pode desligar cada opção a qualquer momento em **Ajustes → Privacidade**; apagar os dados locais ou desinstalar o app não exclui a telemetria já enviada — consulte a seção 6 (Retenção) para solicitar essa exclusão.
 
 ## 4. Terceiros que processam dados
 
 | Terceiro            | Propósito                                      | Dados enviados                                             | Base legal                     | Jurisdição |
 | ------------------- | ---------------------------------------------- | ---------------------------------------------------------- | ------------------------------ | ---------- |
-| **PostHog**         | Analytics de uso anônimo                       | Eventos nomeados (ex: `application_logged`), UUID hasheado | Consentimento (Art. 7, I LGPD) | EUA        |
+| **PostHog**         | Analytics de uso pseudonimizado                | Eventos nomeados (ex: `application_logged`), UUID hasheado | Consentimento (Art. 7, I LGPD) | EUA        |
 | **Sentry**          | Relatórios de erro técnico                     | Stack traces sanitizadas, UUID hasheado                    | Consentimento                  | EUA        |
 | **RevenueCat**      | Gerenciamento de compras in-app (quando ativo) | UUID, recibo de compra da Apple/Google                     | Contrato (Art. 7, V LGPD)      | EUA        |
 | **Apple App Store** | Distribuição e pagamentos                      | Conforme Apple Privacy Policy                              | Contrato                       | EUA        |
@@ -90,9 +90,9 @@ Respondemos em até **15 dias corridos** (LGPD Art. 19).
 
 ## 6. Retenção
 
-Dados ficam no seu dispositivo enquanto você usar o app. Ao desinstalar, SQLite e MMKV são removidos pelo sistema operacional.
+Dados ficam no seu dispositivo enquanto você usar o app. Ao desinstalar, SQLite e MMKV são removidos pelo sistema operacional — isso remove tudo que está no seu aparelho, mas não remove o que já tiver sido enviado a um provedor enquanto a telemetria estava ativa.
 
-Telemetria em PostHog e Sentry tem retenção padrão desses serviços (consulte suas políticas).
+Telemetria em PostHog e Sentry tem retenção padrão desses serviços (consulte suas políticas). Para solicitar a exclusão do que já foi enviado, use o contato da seção 11.
 
 ## 7. Segurança
 
@@ -103,7 +103,7 @@ Telemetria em PostHog e Sentry tem retenção padrão desses serviços (consulte
 
 ## 8. Crianças
 
-Bymax Bio é classificado **17+**. Não é destinado a menores de 17 anos. Não coletamos deliberadamente dados de crianças. Se descobrir que um menor forneceu dados, apague o app — dados ficam só no dispositivo.
+Bymax Bio é classificado **18+**. Não é destinado a menores de 18 anos. Não coletamos deliberadamente dados de crianças. Se descobrir que um menor forneceu dados, apague o app — dados ficam só no dispositivo.
 
 ## 9. Mudanças nesta política
 

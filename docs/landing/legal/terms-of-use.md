@@ -23,13 +23,13 @@ Bymax Bio **registra** o que você, usuário, informa voluntariamente. Os regist
 
 ## 2. Uso pretendido
 
-- Usuários maiores de 17 anos
+- Usuários maiores de 18 anos
 - Sob orientação de profissional de saúde habilitado
 - Para acompanhamento pessoal de protocolos já prescritos
 
 O app **não deve** ser usado:
 
-- Por menores de 17 anos
+- Por menores de 18 anos, mesmo sob supervisão de pais ou responsáveis legais
 - Como substituto de consulta médica
 - Como ferramenta de auto-prescrição
 - Para decisões clínicas não supervisionadas
