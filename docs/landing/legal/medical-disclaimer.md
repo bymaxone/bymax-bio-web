@@ -31,11 +31,11 @@ Bymax Bio é uma ferramenta de **registro**. Não substitui orientação médica
 - Registra aplicações que você informa voluntariamente
 - Organiza suas próprias anotações
 - Gera relatórios com seus dados para compartilhar com seu médico
-- Funciona 100% no seu aparelho
+- Mantém seus registros no aparelho
 
 **Ao continuar, você confirma que:**
 
-- É maior de 17 anos
+- Tem 18 anos ou mais
 - Está sob orientação de profissional de saúde habilitado
 - Compreende que o Bymax Bio é uma ferramenta de registro, não de aconselhamento
 
@@ -62,11 +62,11 @@ Bymax Bio is a **tracking** tool. It doesn't replace medical advice, diagnosis o
 - Log applications you voluntarily record
 - Organize your own notes
 - Generate reports with your data to share with your doctor
-- Work 100% on your device
+- Keep your records on your device
 
 **By continuing, you confirm that:**
 
-- You are over 17 years old
+- You are 18 years old or older
 - You are under the guidance of a qualified healthcare professional
 - You understand that Bymax Bio is a tracking tool, not a medical advice tool
 
@@ -93,11 +93,11 @@ Bymax Bio es una herramienta de **registro**. No reemplaza consejo médico, diag
 - Registra aplicaciones que ingresas voluntariamente
 - Organiza tus propias notas
 - Genera informes con tus datos para compartir con tu médico
-- Funciona 100% en tu dispositivo
+- Mantiene tus registros en tu dispositivo
 
 **Al continuar, confirmas que:**
 
-- Eres mayor de 17 años
+- Tienes 18 años o más
 - Estás bajo la orientación de un profesional de salud habilitado
 - Comprendes que Bymax Bio es una herramienta de registro, no de asesoramiento
 
