@@ -371,7 +371,7 @@
       },
       {
         "q": "Is my data safe?",
-        "a": "Your data never leaves your device. There's no sign-up, login or server — everything is stored locally. The app works offline and you can erase everything at any time. The only thing the app shares is anonymous usage statistics, with no health data whatsoever — and you can turn that off in Settings › Privacy."
+        "a": "Your health records stay on your device and only leave when you export and share them. No sign-up or login is required, and the app works offline. Usage data and crash reports are enabled by default, exclude your health records and use a pseudonymous identifier per installation. You can turn each option off in Settings › Privacy. Deleting local data does not erase telemetry already sent; see the Privacy Policy to request its deletion."
       },
       {
         "q": "Does Bymax Bio give medical advice?",
@@ -478,7 +478,7 @@
       "metaTitle": "Privacy Policy — Bymax Bio",
       "metaDescription": "Bymax Bio is privacy-first: your health data stays on your device. No sign-up. A policy aligned with the LGPD and the GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Last updated: September 8, 2026",
+      "lastUpdated": "Last updated: September 22, 2026",
       "intro": "Bymax Bio is a personal health-tracking app maintained by the Bymax team. This policy explains how we handle your personal data and is aligned with Brazil's General Data Protection Law (LGPD, Law 13,709/2018) and the European Union's General Data Protection Regulation (GDPR).",
       "cards": [
         {
@@ -500,7 +500,7 @@
           "title": "How we use your data",
           "paragraphs": [
             "<p>To provide and operate the app, personalize your experience, calculate charts and indicators and meet legal obligations.</p>",
-            "<p>When telemetry is enabled, we process aggregated, anonymous events to understand feature usage and improve the product.</p>",
+            "<p>While usage data is on — and it starts on — we process pseudonymous events to understand which features are used and improve the product. Pseudonymous is not anonymous: the identifier is stable per installation, so the events form a continuous series tied to your device.</p>",
             "<p>We do not use your health data for advertising, nor do we sell it to third parties.</p>"
           ]
         },
@@ -516,7 +516,7 @@
           "title": "Sharing with third parties",
           "paragraphs": [
             "<p>Providers acting on our behalf under contractual agreements:</p>",
-            "<list><item><strong>Anonymous telemetry (PostHog)</strong> — aggregated usage events, without sensitive health information;</item><item><strong>Crash reports (Sentry)</strong> — sanitized technical diagnostics, without personal or health data;</item><item><strong>Subscription management (RevenueCat)</strong> — receives only the app's local identifier to associate your purchases made via the Apple App Store or Google Play.</item></list>",
+            "<list><item><strong>Pseudonymized telemetry (PostHog)</strong> — usage events associated with a pseudonymous identifier, without health records;</item><item><strong>Crash reports (Sentry)</strong> — sanitized technical diagnostics associated with a pseudonymous identifier, without health records;</item><item><strong>Subscription management (RevenueCat)</strong> — receives only the app's local identifier to associate your purchases made via the Apple App Store or Google Play.</item></list>",
             "<p>Subscription payments, when applicable, are processed directly by the Apple App Store or Google Play; we do not collect or store card data.</p>",
             "<p>We do not sell your personal data.</p>",
             "<p><strong>Scope:</strong> these integrations (PostHog, Sentry and RevenueCat) apply exclusively to the Bymax Bio mobile app. This marketing site does not run product analytics — at most, aggregated traffic metrics from the hosting provider (Cloudflare).</p>"
@@ -556,7 +556,7 @@
           "title": "Data retention",
           "paragraphs": [
             "<p>We retain your data for as long as needed to provide the service and meet legal obligations.</p>",
-            "<p>When you request deletion or uninstall the app, the associated data is removed within applicable legal timeframes.</p>"
+            "<p>Uninstalling the app removes everything held on your device. It does not remove anything already sent to a provider while an option was on — that takes a deletion request, which we handle through the contact above. Purchase records are kept for the applicable tax and contractual periods.</p>"
           ]
         },
         {
@@ -569,7 +569,7 @@
         {
           "title": "Children",
           "paragraphs": [
-            "<p>The app is intended for users aged 17 and older. We do not knowingly collect data from minors under 17.</p>",
+            "<p>The app is intended for users aged 18 and older. We do not knowingly collect data from minors under 18.</p>",
             "<p>If you are a legal guardian and identify improper collection, contact us so we can remove it.</p>"
           ]
         },
@@ -593,7 +593,7 @@
       "title": "Terms of Use",
       "metaTitle": "Terms of Use — Bymax Bio",
       "metaDescription": "Terms of use for Bymax Bio — an informational self-tracking tool for protocols. It does not constitute medical guidance.",
-      "lastUpdated": "Last updated: September 8, 2026",
+      "lastUpdated": "Last updated: September 22, 2026",
       "intro": "These Terms describe the rules for using the Bymax Bio app. By installing, accessing or using the app, you confirm that you have read, understood and accepted these Terms and the <link>Privacy Policy</link> in full. If you disagree with any clause, do not use the app.",
       "cards": [
         {
@@ -607,9 +607,9 @@
         {
           "title": "Eligibility",
           "paragraphs": [
-            "<p>The app is intended for people aged 17 or older.</p>",
+            "<p>The app is intended for people aged 18 or older.</p>",
             "<p>By using it, you confirm that you meet the minimum age and have full legal capacity.</p>",
-            "<p>Use by minors is permitted only under the supervision and responsibility of parents or legal guardians.</p>"
+            "<p>Use by anyone under 18 is not permitted, even under the supervision of parents or legal guardians.</p>"
           ]
         },
         {
