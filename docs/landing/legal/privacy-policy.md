@@ -52,7 +52,7 @@ No primeiro uso, o app gera um UUID aleatório (`local_user_id`) que fica salvo 
 - É passado para o **RevenueCat** como `appUserID` para atribuir futuras compras in-app
 - É enviado **hasheado (SHA-256)** para serviços de telemetria, não em claro
 
-Não é vinculável a você como pessoa natural.
+Para telemetria e relatórios de erro, o hash unidirecional não permite reconstituir o identificador original nem vinculá-lo a você. Já para o RevenueCat, o identificador é compartilhado em sua forma original junto ao recibo de compra da Apple ou do Google — que essas lojas associam à conta usada na compra — então esse identificador não deve ser tratado como não vinculável a você nesse fluxo.
 
 ### 3.3 Telemetria pseudonimizada (ativa por padrão)
 
