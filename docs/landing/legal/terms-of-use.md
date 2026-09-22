@@ -23,7 +23,7 @@ Bymax Bio **registra** o que você, usuário, informa voluntariamente. Os regist
 
 ## 2. Uso pretendido
 
-- Usuários maiores de 18 anos
+- Usuários com idade igual ou superior a 18 anos
 - Sob orientação de profissional de saúde habilitado
 - Para acompanhamento pessoal de protocolos já prescritos
 
