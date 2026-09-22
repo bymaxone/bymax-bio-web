@@ -33,7 +33,7 @@
     "eyebrow": "GLP-1 · Peptides · TRT · Vitamins",
     "headlineLine1": "Your biohacking protocol,",
     "headlineLine2": "live.",
-    "subhead": "Bymax Bio is the tracker for GLP-1, peptides, TRT and injectable vitamins: log every shot, see your medication's estimated activity, and export a report ready for your doctor. 100% on your device — no sign-up.",
+    "subhead": "Bymax Bio is the tracker for GLP-1, peptides, TRT and injectable vitamins: log every shot, see your medication's estimated activity, and export a report ready for your doctor. Your records stay on your device — no sign-up.",
     "ctaPrimary": "Download free",
     "ctaSecondary": "See the app",
     "trustFree": "Free",
@@ -307,7 +307,7 @@
         "them": "Sometimes (paid)"
       },
       {
-        "label": "No sign-up · 100% on device"
+        "label": "No sign-up · records stay on device"
       },
       {
         "label": "Doctor-ready PDF/CSV, no paywall",
