@@ -73,7 +73,7 @@ Pseudonimizado não é anônimo: o identificador é estável por instalação, e
 | **Apple App Store** | Distribuição e pagamentos                      | Conforme Apple Privacy Policy                              | Contrato                       | EUA        |
 | **Google Play**     | Distribuição e pagamentos                      | Conforme Google Privacy Policy                             | Contrato                       | EUA        |
 
-Transferência internacional: LGPD Art. 33 permite com consentimento.
+Transferência internacional: nossos provedores podem processar dados fora do Brasil; adotamos salvaguardas apropriadas, como cláusulas contratuais padrão, para garantir um nível de proteção compatível com a LGPD e o GDPR.
 
 ## 5. Seus direitos (LGPD Art. 18, GDPR Art. 15-21)
 
@@ -103,7 +103,7 @@ Telemetria em PostHog e Sentry tem retenção padrão desses serviços (consulte
 
 ## 8. Crianças
 
-Bymax Bio é classificado **18+**. Não é destinado a menores de 18 anos. Não coletamos deliberadamente dados de crianças. Se descobrir que um menor forneceu dados, apague o app — dados ficam só no dispositivo.
+Bymax Bio é classificado **18+**. Não é destinado a menores de 18 anos. Não coletamos deliberadamente dados de crianças. Se descobrir que um menor forneceu dados, apague o app — isso remove os dados locais, mas não a telemetria já enviada a um provedor enquanto o app esteve em uso; para essa exclusão, entre em contato pela seção 11.
 
 ## 9. Mudanças nesta política
 
