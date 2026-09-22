@@ -243,21 +243,21 @@
   },
   "privacy": {
     "eyebrow": "Privacidad por defecto",
-    "title": "Tus datos nunca salen de tu dispositivo.",
+    "title": "Tus datos de salud nunca salen de tu dispositivo.",
     "body": "Otras apps hablan de privacidad. Bymax Bio va más lejos que cualquiera: no hay cuenta que crear.",
     "onboardingLabel": "Onboarding · sin pantalla de “crear cuenta”",
     "cards": [
       {
         "title": "Sin registro, sin login",
-        "body": "Ningún correo, ninguna contraseña, ningún servidor. Abres la app y empiezas."
+        "body": "Ningún correo, ninguna contraseña. Abres la app y empiezas."
       },
       {
         "title": "100% local",
-        "body": "Todo guardado en el dispositivo, en base local. Funciona offline — tus datos de salud nunca salen de él."
+        "body": "Tus datos de salud viven en una base local y nunca salen de tu dispositivo — incluso offline."
       },
       {
         "title": "Borra todo cuando quieras",
-        "body": "Tus datos son tuyos. Un toque limpia todo, sin pedir permiso a nadie."
+        "body": "Tus datos son tuyos. Un toque limpia todo en tu dispositivo, sin pedir permiso a nadie."
       }
     ],
     "steps": [

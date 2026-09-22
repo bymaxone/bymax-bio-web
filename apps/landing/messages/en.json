@@ -243,21 +243,21 @@
   },
   "privacy": {
     "eyebrow": "Private by default",
-    "title": "Your data never leaves your device.",
+    "title": "Your health data never leaves your device.",
     "body": "Other apps talk about privacy. Bymax Bio goes further than any of them: there's no account to create.",
     "onboardingLabel": "Onboarding · no “create account” screen",
     "cards": [
       {
         "title": "No sign-up, no login",
-        "body": "No email, no password, no server. You open the app and start."
+        "body": "No email, no password. You open the app and start."
       },
       {
         "title": "100% local",
-        "body": "Everything stored on your device, in a local database. Works offline — your health data never leaves it."
+        "body": "Your health records live in a local database and never leave your device — even offline."
       },
       {
         "title": "Erase it all whenever you want",
-        "body": "Your data is yours. One tap wipes everything. No permission needed."
+        "body": "Your data is yours. One tap wipes everything on your device. No permission needed."
       }
     ],
     "steps": [
