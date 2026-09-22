@@ -1,6 +1,6 @@
 # Política de Privacidade — Bymax Bio
 
-**Última atualização**: [preencher com data no lançamento]
+**Última atualização**: 22 de setembro de 2026
 **URL pública**: bymax.bio/privacy (a ser ativada antes da submissão às lojas)
 
 Texto base abaixo. Revisão final com advogado recomendada antes do lançamento em jurisdições múltiplas (BR, US, UE).

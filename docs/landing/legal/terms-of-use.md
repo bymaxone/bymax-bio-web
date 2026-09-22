@@ -1,6 +1,6 @@
 # Termos de Uso — Bymax Bio
 
-**Última atualização**: [preencher com data no lançamento]
+**Última atualização**: 22 de setembro de 2026
 **URL pública**: bymax.bio/terms (a ser ativada antes da submissão às lojas)
 
 Texto base abaixo. Revisão final com advogado recomendada antes do lançamento.
