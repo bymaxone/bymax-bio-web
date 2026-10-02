@@ -763,12 +763,11 @@
           ]
         },
         {
-          "title": "Educational calculators",
+          "title": "Activity estimate",
           "paragraphs": [
-            "<p>The Reconstitution Calculator and the medication Activity Estimate are mathematical and educational tools.</p>",
-            "<p>The Reconstitution Calculator only applies formulas (concentration and volume) based on the dose you enter — it does not suggest which dose to take; that decision belongs solely to your doctor.</p>",
+            "<p>The medication Activity Estimate is a mathematical tool and explains inside the app how it calculates and where it is not reliable.</p>",
             "<p>The Activity Estimate uses average pharmacokinetic parameters drawn from the literature and does not account for individual variation, renal function, food or drug interactions.</p>",
-            "<p>Neither of these tools replaces validation by a pharmacist or physician before administering the medication.</p>"
+            "<p>It does not measure blood concentration, does not indicate a dose or an application time, and does not replace guidance from a pharmacist or physician.</p>"
           ]
         },
         {
