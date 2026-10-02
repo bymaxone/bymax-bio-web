@@ -11,10 +11,11 @@ packages:
 # because a scanner told to skip dev dependencies stays blind after the advisory
 # is gone.
 #
-# The four advisory pins below are EXACT on purpose. A caret would resolve to
-# whatever npm published most recently, which repeatedly lands a release younger
-# than the 7-day minimum age this project installs under; an exact pin is both
-# reproducible and auditable against that rule. Each pin is the first patched
+# The advisory pins below, other than the two js-yaml ranges, are EXACT on
+# purpose. A caret would resolve to whatever npm published most recently, which
+# repeatedly lands a release younger than the 7-day minimum age this project
+# installs under; an exact pin is both reproducible and auditable against that
+# rule. Each pin is the first patched
 # release for its advisory, so raising one is a deliberate edit here, reviewed
 # like any other dependency change.
 overrides:
@@ -31,11 +32,18 @@ overrides:
   # Two DoS advisories on the 1.x line: unbounded expansion length, then the
   # unbounded intermediate arrays that bypassed the first mitigation. Only the
   # 1.x line is affected — the 5.x copy in the tree needs no override.
-  'brace-expansion@1': 1.1.18
+  # Later: stack exhaustion through uncontrolled recursion (nested brace groups
+  # and parseCommaParts) and quadratic-time expansion of `{a},b}`; 1.1.21 is
+  # the first release to close all three.
+  'brace-expansion@1': 1.1.21
   # Host confusion and SSRF via percent-encoded scheme normalization, malformed
   # IPv6 normalization, repeated hostname percent-decoding, and skipped IDN
   # canonicalization. Reached through ajv, via commitlint's config validator.
-  fast-uri: 3.1.6
+  # Later: host confusion via an unbalanced authority bracket, authority
+  # injection via an unvalidated port in serialize, and inconsistent host case
+  # normalization via percent-encoded octets; 3.1.8 is the first release to
+  # close all three.
+  fast-uri: 3.1.8
   # Unbounded memory growth (no cache eviction) across distinct query results,
   # leading to eventual OOM. Reached through the build's browser-target lookup.
   browserslist: 4.28.7
@@ -44,3 +52,9 @@ overrides:
   # Reached through miniflare, which wrangler pulls for the local Workers
   # runtime; next's own copy already resolves to the patched release.
   sharp: 0.35.4
+  # Ten advisories on the 7.x line (two high, five moderate, three low), among
+  # them a process crash from a malformed DEFLATE block in WebSocket
+  # permessage-deflate decompression; 7.29.1 is the first release to close all
+  # ten. Reached through miniflare, which wrangler pulls for the local Workers
+  # runtime.
+  'undici@7': 7.29.1
