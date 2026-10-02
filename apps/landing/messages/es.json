@@ -724,7 +724,7 @@
       "title": "Aviso médico",
       "metaTitle": "Aviso Médico — Bymax Bio",
       "metaDescription": "Bymax Bio es un diario personal de salud con finalidad informativa y organizativa. No constituye asesoramiento médico, diagnóstico ni tratamiento.",
-      "lastUpdated": "Última actualización: 29 de abril de 2026",
+      "lastUpdated": "Última actualización: 2 de octubre de 2026",
       "intro": "Bymax Bio es un diario personal de salud, creado para ayudarte a registrar y visualizar información sobre tu propio tratamiento. La información mostrada en la aplicación tiene una finalidad exclusivamente informativa y organizativa, y no constituye asesoramiento médico, diagnóstico ni tratamiento.",
       "cards": [
         {
@@ -763,12 +763,11 @@
           ]
         },
         {
-          "title": "Calculadoras educativas",
+          "title": "Estimación de actividad",
           "paragraphs": [
-            "<p>La Calculadora de Reconstitución y la Estimación de Actividad del medicamento son herramientas matemáticas y educativas.</p>",
-            "<p>La Calculadora de Reconstitución solo aplica fórmulas (concentración y volumen) con base en la dosis que tú indicas — no sugiere qué dosis tomar; esa decisión es exclusivamente de tu médico.</p>",
+            "<p>La Estimación de Actividad del medicamento es una herramienta matemática y explica dentro de la app cómo calcula y dónde no es fiable.</p>",
             "<p>La Estimación de Actividad utiliza parámetros farmacocinéticos promedio extraídos de la literatura y no considera variaciones individuales, función renal, alimentación ni interacciones medicamentosas.</p>",
-            "<p>Ninguna de estas herramientas sustituye la validación por un farmacéutico o médico antes de la administración del medicamento.</p>"
+            "<p>No mide la concentración en sangre, no indica dosis ni horario de aplicación y no sustituye la orientación de un farmacéutico o médico.</p>"
           ]
         },
         {
