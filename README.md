@@ -247,8 +247,8 @@ goes through the same gate, and no update auto-merges — a human reviews every 
 ## 🚢 Deploy (Cloudflare Workers)
 
 The site runs on **Cloudflare Workers** through the OpenNext adapter
-(`@opennextjs/cloudflare`), on the **Free plan**. Every prerendered page and every file under
-`public/` is served as a static asset. Config lives in `apps/landing/`: `wrangler.jsonc`
+(`@opennextjs/cloudflare`), on the **Free plan**. Files under `public/` are served as static
+assets, and the Worker answers prerendered pages from those same assets. Config lives in `apps/landing/`: `wrangler.jsonc`
 (Worker name, bindings, compatibility flags) and `open-next.config.ts` (read-only static-assets
 cache — no R2, KV or Durable Objects).
 
