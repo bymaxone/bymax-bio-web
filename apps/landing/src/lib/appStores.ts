@@ -39,14 +39,14 @@ const IOS_DEVICE = /\b(?:iPhone|iPad|iPod)\b/
 const ANDROID_DEVICE = /\bAndroid\b/i
 
 /**
- * A crawler, by the `+https://…` contact URL crawlers sign their header with
- * (Googlebot, Bingbot, AdsBot) or the `spider` in a name that carries none
- * (Bytespider). Googlebot Smartphone and Bytespider name Android and the
- * mobile Bingbot and AdsBot name an iPhone, so this is tested before either
- * device. A bare "bot" is not a mark: phone models such as `CUBOT X30`
- * contain it.
+ * A crawler, by one of the three ways crawlers sign a header that otherwise
+ * imitates a phone: a `(compatible; …)` comment, which no phone browser sends
+ * (Googlebot, Bingbot, AdsBot, Bytespider, Google-InspectionTool, GoogleOther);
+ * a `+https://…` contact URL (Applebot); or a `-Google` product token
+ * (Storebot-Google, DuplexWeb-Google). Tested before either device pattern.
+ * A bare "bot" is not a mark: phone models such as `CUBOT X30` contain it.
  */
-const CRAWLER = /\+https?:\/\/|spider/i
+const CRAWLER = /\(compatible;|\+https?:\/\/|-Google\b/i
 
 /**
  * Picks the store a device installs from, read from its `User-Agent`.
