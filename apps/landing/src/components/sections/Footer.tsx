@@ -7,6 +7,7 @@ import { BrandLockup } from '@/components/ui/BrandLockup'
 import { Container } from '@/components/ui/Container'
 import { CopyrightLine } from '@/components/ui/CopyrightLine'
 import { StoreBadge } from '@/components/ui/StoreBadge'
+import { STORE_URLS } from '@/lib/appStores'
 import { SOCIAL_LINKS, type SocialNetwork } from '@/lib/seo'
 
 /** Human-readable text for one footer link, read from the catalog. */
@@ -92,10 +93,9 @@ function SocialRow() {
  * this column, so the stacked mobile order can slot the product links between
  * the badges and it.
  *
- * The badges render without an `href` while the store listings do not exist, so
- * they show as labelled "coming soon" graphics rather than links that go
- * nowhere (see {@link StoreBadge}). The block carries the `download` anchor
- * that every download button on the page points at.
+ * The badges link straight to the store listings in {@link STORE_URLS}, the
+ * same ones the `/app` short link picks between. The block carries the
+ * `download` anchor that every download button on the page points at.
  *
  * @returns the brand column.
  */
@@ -110,8 +110,8 @@ function BrandColumn() {
           the store badges live, so the sticky nav's height is compensated for
           when the anchor is followed. */}
       <div id="download" className="mt-4 flex scroll-mt-24 flex-col gap-2">
-        <StoreBadge store="apple" />
-        <StoreBadge store="google" />
+        <StoreBadge store="apple" href={STORE_URLS.apple} />
+        <StoreBadge store="google" href={STORE_URLS.google} />
       </div>
     </div>
   )

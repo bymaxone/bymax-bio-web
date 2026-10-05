@@ -50,14 +50,14 @@ in three languages, plus the legal pages the stores require, served from Cloudfl
   the full gate. Every string a visitor reads comes from a catalog, the units inside numbers
   included.
 - **⚡ Static by default, Worker only where it must be.** Every page is prerendered and every
-  asset is static. The Worker runs the locale middleware, the legal-slug redirects and the
-  localized 404 — nothing else — which is what keeps the site inside the Cloudflare Free plan.
+  asset is static, which is what keeps the site inside the Cloudflare Free plan.
 - **🎨 Native CSS only.** No animation library, no component library. Reveals are
   `IntersectionObserver`, the marquee and the float are keyframes, and reduced motion neutralises
   both through one global rule.
-- **🚫 No honest-looking dead ends.** Store badges render as labelled "coming soon" graphics
-  rather than links to `#`, and every download call to action lands on the one block that holds
-  them.
+- **🚫 No honest-looking dead ends.** Every download call to action lands on the one block that
+  holds the store badges, which link to the listings; a badge without a listing renders as a
+  labelled graphic rather than a link to `#`. `bymax.bio/app` sends a phone to its own store and
+  anything else to that block.
 
 ---
 
@@ -247,9 +247,8 @@ goes through the same gate, and no update auto-merges — a human reviews every 
 ## 🚢 Deploy (Cloudflare Workers)
 
 The site runs on **Cloudflare Workers** through the OpenNext adapter
-(`@opennextjs/cloudflare`), on the **Free plan**. Every prerendered page and every file under
-`public/` is served as a static asset; the Worker itself only runs the locale middleware, the
-legal-slug redirects and the localized 404. Config lives in `apps/landing/`: `wrangler.jsonc`
+(`@opennextjs/cloudflare`), on the **Free plan**. Files under `public/` are served as static
+assets, and the Worker answers prerendered pages from those same assets. Config lives in `apps/landing/`: `wrangler.jsonc`
 (Worker name, bindings, compatibility flags) and `open-next.config.ts` (read-only static-assets
 cache — no R2, KV or Durable Objects).
 
