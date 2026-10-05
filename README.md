@@ -50,9 +50,7 @@ in three languages, plus the legal pages the stores require, served from Cloudfl
   the full gate. Every string a visitor reads comes from a catalog, the units inside numbers
   included.
 - **⚡ Static by default, Worker only where it must be.** Every page is prerendered and every
-  asset is static. The Worker runs the locale middleware, the legal-slug redirects, the `/app`
-  short link and the localized 404 — nothing else — which is what keeps the site inside the
-  Cloudflare Free plan.
+  asset is static, which is what keeps the site inside the Cloudflare Free plan.
 - **🎨 Native CSS only.** No animation library, no component library. Reveals are
   `IntersectionObserver`, the marquee and the float are keyframes, and reduced motion neutralises
   both through one global rule.
