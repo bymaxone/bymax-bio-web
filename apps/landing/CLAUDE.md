@@ -31,7 +31,7 @@
 
 **5. Download and Pricing**
 
-- Every download CTA points at `#download` (footer badges). Badges have no `href` until launch.
+- Every download CTA points at `#download` (footer badges). Store URLs live in `src/lib/appStores.ts`, shared with the `/app` short link.
 - Never a button pointing at `#`. Pricing says free **during launch**, never "forever".
 
 **6. Cloudflare Adapter**

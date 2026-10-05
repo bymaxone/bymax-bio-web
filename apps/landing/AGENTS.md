@@ -253,8 +253,9 @@ file, restart it before believing the preview.
 ### The download path ends at the store badges, and nowhere else
 
 Every download call to action points at `#download`, the badge block in the footer. The badges
-render without an `href` on purpose while the listings do not exist (`role="img"`, not a dead
-link). Never reintroduce a button pointing at `#`, and never put badges inside the pricing card:
+link to the listings in `src/lib/appStores.ts`, which the `/app` short link (middleware) also
+reads; a badge without an `href` renders inert (`role="img"`, not a dead link). Never reintroduce
+a button pointing at `#`, and never put badges inside the pricing card:
 a price stays a price. Pricing copy says the app is free **during the launch period**; it does not
 promise "forever", because a reinstall after plans launch is not free.
 

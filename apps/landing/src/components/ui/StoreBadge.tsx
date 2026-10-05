@@ -2,17 +2,16 @@ import { type ReactNode } from 'react'
 
 import { useTranslations } from 'next-intl'
 
+import { type Store } from '@/lib/appStores'
 import { cn } from '@/lib/cn'
 
-/** The two stores the app ships to. Selects both the glyph and the copy keys. */
-export type Store = 'apple' | 'google'
-
 type StoreBadgeProps = {
-  /** Which store lockup to render. */
+  /** Which store lockup to render; selects both the glyph and the copy keys. */
   store: Store
   /**
-   * The store listing URL. Omit it while the app is still unreleased: the badge
-   * then renders as a labelled, non-interactive graphic instead of a dead link.
+   * The store listing URL. Omit it only for a store the app is not listed on:
+   * the badge then renders as a labelled, non-interactive graphic instead of a
+   * dead link.
    */
   href?: string
   className?: string
@@ -77,8 +76,8 @@ function StoreLockup({ store }: { store: Store }) {
 /**
  * App-store download badge, in two states.
  *
- * With an `href` it is a link that lifts its border on hover. Without one — the
- * state the site ships in until the listings exist — it renders as a `<span>`
+ * With an `href` it is a link that lifts its border on hover. Without one — for
+ * a store without a listing — it renders as a `<span>`
  * carrying `role="img"` and a "coming soon" accessible name, dimmed and with a
  * visible "coming soon" pill. `role="img"` is load-bearing: a bare `<span>` has
  * the implicit `generic` role, which ARIA forbids naming, so an `aria-label` on

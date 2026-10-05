@@ -3,7 +3,10 @@
  * locale and applies the `as-needed` prefix before routes render; the only
  * piece of i18n wiring that runs on every matched request.
  *
- * It also answers the mobile app's unprefixed legal links. Those URLs are
+ * It also answers two fixed addresses that carry no locale. The first is the
+ * `/app` short link, which sends a phone to its own store and anything else to
+ * the site's store badges in the visitor's language. The second is the mobile
+ * app's unprefixed legal links. Those URLs are
  * compiled into installed builds and carry no locale, and site-wide locale
  * detection is off (see `i18n/routing.ts`), so without this they would all land
  * on Portuguese. `next.config.ts` cannot do it: `redirects()` matches a header
@@ -30,6 +33,7 @@ import createMiddleware from 'next-intl/middleware'
 import { DEFAULT_LOCALE, LOCALES } from './i18n/locales'
 import { routing } from './i18n/routing'
 import { pickLanguage } from './lib/acceptLanguage'
+import { APP_LINK_PATH, STORE_URLS, storeForUserAgent } from './lib/appStores'
 import { LEGAL_SLUG_ALIASES, prefixFor } from './lib/redirects'
 
 /**
@@ -52,6 +56,22 @@ const SERVED_LANGUAGES = [...LOCALE_BY_LANGUAGE.keys()] as string[]
 const DEFAULT_LANGUAGE = DEFAULT_LOCALE.split('-')[0] as string
 
 /**
+ * The served locale the visitor's `Accept-Language` header prefers.
+ *
+ * @param request - the incoming request.
+ * @returns the negotiated locale, the default one when nothing served matches.
+ */
+function negotiateLocale(request: NextRequest): string {
+  const language = pickLanguage(
+    request.headers.get('accept-language'),
+    SERVED_LANGUAGES,
+    DEFAULT_LANGUAGE
+  )
+
+  return LOCALE_BY_LANGUAGE.get(language) ?? DEFAULT_LOCALE
+}
+
+/**
  * Answers an unprefixed legal alias in the visitor's own language.
  *
  * The response is a 307: the destination depends on a request header, and a
@@ -66,27 +86,47 @@ function redirectLegalAlias(request: NextRequest): NextResponse | undefined {
 
   if (slug === undefined) return undefined
 
-  const language = pickLanguage(
-    request.headers.get('accept-language'),
-    SERVED_LANGUAGES,
-    DEFAULT_LANGUAGE
-  )
-  const locale = LOCALE_BY_LANGUAGE.get(language) ?? DEFAULT_LOCALE
-  const destination = new URL(`${prefixFor(locale)}/${slug}`, request.url)
+  const destination = new URL(`${prefixFor(negotiateLocale(request))}/${slug}`, request.url)
 
   destination.search = request.nextUrl.search
   return NextResponse.redirect(destination, 307)
 }
 
 /**
- * Edge entry point: the legal aliases first, then the locale layer for
- * everything else.
+ * Answers the `/app` short link: a phone goes to the store it installs from,
+ * anything else to the store badges on the home page, in its own language.
+ *
+ * A 307 for the same reason as the legal aliases — the destination depends on
+ * request headers, so it must never be cached by URL. The query string follows
+ * the visitor to the site, where campaign parameters are read; a store listing
+ * is left with its own URL, since neither store documents a meaning for one.
+ *
+ * @param request - the incoming request.
+ * @returns the redirect, or `undefined` when the path is not the short link.
+ */
+function redirectAppLink(request: NextRequest): NextResponse | undefined {
+  if (request.nextUrl.pathname !== APP_LINK_PATH) return undefined
+
+  const store = storeForUserAgent(request.headers.get('user-agent'))
+
+  if (store !== undefined) return NextResponse.redirect(STORE_URLS[store], 307)
+
+  const destination = new URL(prefixFor(negotiateLocale(request)) || '/', request.url)
+
+  destination.search = request.nextUrl.search
+  destination.hash = 'download'
+  return NextResponse.redirect(destination, 307)
+}
+
+/**
+ * Edge entry point: the short link and the legal aliases first, then the
+ * locale layer for everything else.
  *
  * @param request - the incoming request.
  * @returns the middleware response.
  */
 export default function middleware(request: NextRequest) {
-  return redirectLegalAlias(request) ?? handleLocale(request)
+  return redirectAppLink(request) ?? redirectLegalAlias(request) ?? handleLocale(request)
 }
 
 /**
