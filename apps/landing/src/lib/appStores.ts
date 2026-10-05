@@ -39,6 +39,16 @@ const IOS_DEVICE = /\b(?:iPhone|iPad|iPod)\b/
 const ANDROID_DEVICE = /\bAndroid\b/i
 
 /**
+ * A crawler, by the `+https://…` contact URL crawlers sign their header with
+ * (Googlebot, Bingbot, AdsBot) or the `spider` in a name that carries none
+ * (Bytespider). Googlebot Smartphone and Bytespider name Android and the
+ * mobile Bingbot and AdsBot name an iPhone, so this is tested before either
+ * device. A bare "bot" is not a mark: phone models such as `CUBOT X30`
+ * contain it.
+ */
+const CRAWLER = /\+https?:\/\/|spider/i
+
+/**
  * Picks the store a device installs from, read from its `User-Agent`.
  *
  * @param userAgent - the request's `User-Agent` header, if any.
@@ -46,7 +56,7 @@ const ANDROID_DEVICE = /\bAndroid\b/i
  *   absent header — a visitor the short link sends to the site instead.
  */
 export function storeForUserAgent(userAgent: string | null): Store | undefined {
-  if (userAgent === null) return undefined
+  if (userAgent === null || CRAWLER.test(userAgent)) return undefined
   if (IOS_DEVICE.test(userAgent)) return 'apple'
   if (ANDROID_DEVICE.test(userAgent)) return 'google'
   return undefined

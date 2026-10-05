@@ -28,7 +28,17 @@ const USER_AGENTS = {
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15',
   windowsChrome:
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
-  googlebot: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
+  androidCubot:
+    'Mozilla/5.0 (Linux; Android 10; CUBOT X30) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36',
+  googlebot: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+  googlebotSmartphone:
+    'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.7204.183 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+  bingbotMobile:
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+  bytespider:
+    'Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)',
+  adsBotMobile:
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 14_7_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Mobile/15E148 Safari/604.1 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)'
 } as const
 
 describe('storeForUserAgent', () => {
@@ -46,11 +56,28 @@ describe('storeForUserAgent', () => {
 
   it('sends Android browsers and web views to Google Play', () => {
     /*
-     * Scenario: Chrome on a Pixel and the system web view an Android app embeds.
-     * Rule: both are Android devices and install from Google Play.
+     * Scenario: Chrome on a Pixel, the system web view an Android app embeds,
+     * and a phone whose brand name ends in "BOT".
+     * Rule: all are Android devices and install from Google Play — a model name
+     * that happens to contain "bot" is not a crawler.
      */
     expect(storeForUserAgent(USER_AGENTS.androidChrome)).toBe('google')
     expect(storeForUserAgent(USER_AGENTS.androidWebView)).toBe('google')
+    expect(storeForUserAgent(USER_AGENTS.androidCubot)).toBe('google')
+  })
+
+  it('leaves crawlers that impersonate a phone to the site', () => {
+    /*
+     * Scenario: Googlebot Smartphone and Bytespider, which name Android, and
+     * Bingbot and AdsBot for mobile, which name an iPhone.
+     * Rule: a crawler is never a device that installs anything, whatever phone
+     * its header imitates. Mobile-first indexing makes the Android one the
+     * crawler Google reads the site with, so it must see the page, not a store.
+     */
+    expect(storeForUserAgent(USER_AGENTS.googlebotSmartphone)).toBeUndefined()
+    expect(storeForUserAgent(USER_AGENTS.bingbotMobile)).toBeUndefined()
+    expect(storeForUserAgent(USER_AGENTS.adsBotMobile)).toBeUndefined()
+    expect(storeForUserAgent(USER_AGENTS.bytespider)).toBeUndefined()
   })
 
   it('leaves desktops, crawlers and a missing header to the site', () => {
