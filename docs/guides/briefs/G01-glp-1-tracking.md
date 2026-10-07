@@ -1,6 +1,6 @@
 # G01 — Diário de GLP-1: aplicações, peso e sintomas
 
-> **Slug**: `glp-1-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Diário de GLP-1: aplicações, peso e sintomas" / en "GLP-1 diary: injections, weight and symptoms" / es "Diario de GLP-1: aplicaciones, peso y síntomas" · **Depende de**: capturas en/es (telas.md, pendente #1); correções mobile #13 (rótulo "média por dia com registro" no PDF de nutrição) e #14 (placeholder da nota de nutrição) do relatório da rodada 2; correção #5 (sugestão de local fora das zonas de bula) antes de mostrar a sugestão no mapa; publicação de G06 `estimated-activity-explained` antes da seção `#estimated-activity` ir ao ar
+> **Slug**: `glp-1-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Diário de GLP-1: aplicações, peso e sintomas" / en "GLP-1 diary: injections, weight and symptoms" / es "Diario de GLP-1: aplicaciones, peso y síntomas" · **Depende de**: capturas en/es (telas.md, pendente #1); correções mobile #13 (rótulo "média por dia com registro" no PDF de nutrição) e #14 (placeholder da nota de nutrição) do relatório da rodada 2; publicação de G06 `estimated-activity-explained` antes da seção `#estimated-activity` ir ao ar
 
 ## Intenção
 
@@ -178,7 +178,7 @@ Evitar "canetas emagrecedoras" (gíria de imprensa que embute promessa de eficá
 - **Lote**: o formulário de aplicação não tem campo de lote. Decidir se o guia sugere anotá-lo na nota (até 500 caracteres) com a ressalva de que não autentica a caneta, ou se omite o tema.
 - **Vários locais por aplicação**: o registro tem um local. A bula brasileira do Wegovy 7,2 mg pede três aplicações de 2,4 mg a pelo menos 5 cm uma da outra. Decidir com produto se o guia orienta algo (e o efeito disso na atividade estimada) ou se não toca no assunto.
 - **Frequência de itens do catálogo**: confirmar se é editável na tela `45-medication-detail-2` antes de dizer "ponto de partida editável".
-- **Sugestão de próximo local**: não descrever a sugestão até a correção #5 (zonas fora das bulas de GLP-1) estar no app; o texto diz "escolha entre os locais da bula do seu produto".
+- **Sugestão de próximo local**: o mapa não filtra zonas (decisão de 2026-10-07), então a sugestão pode apontar flanco ou glúteo, que as bulas de GLP-1 não listam. O texto descreve a sugestão como conveniência e diz "escolha entre os locais da bula do seu produto".
 - **Permissões de notificação**: verificar como o app pede a permissão (Android 13+, alarme exato) e conferir no aparelho os nomes de menu em pt-BR/es (pendência #9 do relatório 1).
 - **Nutrição no PDF**: confirmar que a correção #13 trocou o rótulo para "média por dia com registro" antes de citar o texto do PDF; recapturar `23b` se o placeholder mudar (#14).
 - **Atividade estimada**: a seção só vai ao ar depois de G06; o estado padrão das capturas (`featureRichUser`) deixa o recurso ligado, então a legenda precisa dizer que vem desligado.

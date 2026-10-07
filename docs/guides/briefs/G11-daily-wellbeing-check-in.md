@@ -21,7 +21,7 @@ No Bymax Bio, o bem-estar é uma nota única por dia, escolhida entre cinco rost
 - **Gráfico "Bem-estar após aplicação (últimos 90 dias)":** média da nota do dia da aplicação até 6 dias depois. Só aparece com dados suficientes: o app pede pelo menos 3 semanas de registros (tecnicamente, pelo menos 3 dias após a aplicação, cada um com pelo menos 3 ciclos). Antes disso, mostra "Log wellbeing for at least 3 weeks to see the correlation" (en).
 - Com o ciclo menstrual ligado, aparece também "Bem-estar por fase do ciclo (últimos 90 dias)" (ver G14).
 - **Guardado só no aparelho** e não enviado à telemetria (comentário no código: "never sent to analytics"; a política de privacidade lista "daily wellbeing" como dado inserido pelo usuário).
-- **Provavelmente fora da exportação** (PDF/CSV): a lista de seções não inclui bem-estar. **Pendente de confirmação no código** (ponto #11).
+- **Exportação do bem-estar:** hoje (`c60d228b`) fora da exportação; com o PR 2 do mobile entra como seção opcional, **desmarcada por padrão** — ao escrever, descrever o comportamento da versão publicada.
 - **O app não tem nenhum texto de crise** (CVV, 988, 024). O guia é o lugar desse quadro.
 - A escala de 5 rostos **não é** o WHO-5 nem outro instrumento validado.
 - Contexto geral do produto: sem conta; registros locais (SQLite + MMKV); **backup desativado**; sem criptografia própria do app (só a do sistema). Telemetria (PostHog + Sentry) ligada por padrão, com dois interruptores, identificador SHA-256 e sem valores de saúde. Ver G04.
@@ -35,7 +35,7 @@ No Bymax Bio, o bem-estar é uma nota única por dia, escolhida entre cinco rost
 | `log-your-day` | Como registrar o seu dia | Pelo cartão do Início ou pelo botão +; o cartão some depois de 7 dias sem nota, e tudo bem parar | [8] | `11-home-2` (recorte do card), `70-fab-menu` (recorte: bem-estar) |
 | `read-the-pattern` | Como ler o padrão depois de cada aplicação | Gráfico do dia 0 ao dia 6; por que espera 3 semanas; padrão descritivo, não causa | [10] | Captura #7 (📷 🔧); `35-progress-advanced-2` só como estado vazio, se útil |
 | `what-it-is-not` | O que esta nota não é | Não é teste nem escala validada (não é o WHO-5); registrar não trata nem piora em média; se pesar, pare | [7] [8] [9] [13] | — |
-| `bring-it-to-your-appointment` | Como levar o padrão para a consulta | Mostrar a tela (o bem-estar provavelmente não entra no PDF); cansaço nas bulas e o elo com o guia de efeitos colaterais | [6] [14] [9] | `11-home-2` ou captura #7 |
+| `bring-it-to-your-appointment` | Como levar o padrão para a consulta | Mostrar a tela, ou marcar a seção Bem-estar ao exportar na versão com o PR 2 do mobile; cansaço nas bulas e o elo com o guia de efeitos colaterais | [6] [14] [9] | `11-home-2` ou captura #7 |
 | `what-regulators-say` | Humor e medicamentos GLP-1: o que os reguladores concluíram (em outubro de 2026) | Parágrafo curto e datado: PRAC 2024, FDA 2026, resultados dos ensaios e um sinal contrário | [1] [2] [3] [4] [5] [15] | — |
 | `where-it-is-stored` | Onde fica o registro | No aparelho, fora da telemetria, sem backup; link para G04 | Fatos do app | — |
 | `practical-questions` | Perguntas práticas | 4–6 perguntas abaixo | — | — |
@@ -83,7 +83,7 @@ O quadro de apoio deve aparecer **no topo**, não no fim. Repetir uma versão cu
 | "O gráfico mostra que o remédio faz você se sentir pior" | Média descritiva, não causa | "Um padrão que vale mencionar" |
 | "Registrar o bem-estar melhora o humor" | Efeito nulo em ECRs [7] | "Ajuda a lembrar e a descrever" |
 | "Você vai se sentir melhor quando emagrecer" | Estigma [11] | Não incluir |
-| "Leve o bem-estar no PDF" | Provavelmente fora da exportação (ponto #11) | "Mostre a tela na consulta" |
+| "O bem-estar vai no PDF" (sem condição) | Hoje não vai; com o PR 2 é seção opcional desmarcada | Conforme a versão publicada: "mostre a tela" ou "marque a seção Bem-estar ao exportar" |
 | Falar de TRT, peptídeos ou vitaminas e humor a partir de dados de GLP-1 | Os dados são de GLP-1 | Não incluir |
 
 ## Perguntas práticas
@@ -141,7 +141,7 @@ Não usar: os estudos de farmacovigilância (Tobaiqy 2024; Wang 2025), cujos res
 ## Pendências antes de escrever
 
 - **Ponto #6:** corrigir no mobile o título "Wellbeing after injection" / "Bienestar tras la inyección" e só então fazer a captura #7. Conferir se o gráfico inclui medicamentos orais.
-- **Ponto #11:** confirmar no código (`useExport.ts`, seções de exportação, CSV de nutrição) que o bem-estar não entra no PDF nem no CSV. Se entrar, reescrever `bring-it-to-your-appointment`.
+- **PR 2 do mobile:** bem-estar e ciclo entram na exportação como seções desmarcadas por padrão. Reescrever `bring-it-to-your-appointment` conforme a versão publicada.
 - **Ponto #14:** o placeholder da nota de nutrição ("Como você está se sentindo?") se confunde com o bem-estar. Não mostrar `23b` neste guia até a correção.
 - **Ponto #15:** decisão de produto sobre um link de apoio na tela de bem-estar. Até lá, o quadro do guia é a única fonte.
 - Confirmar o texto exato do estado vazio do gráfico em pt-BR e es (só o en foi citado na nota).

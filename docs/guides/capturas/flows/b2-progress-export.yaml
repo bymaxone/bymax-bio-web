@@ -11,19 +11,6 @@ env:
     timeout: 15000
 - runFlow: common/settle.yaml
 - takeScreenshot: "30-progress-1"
-- tapOn:
-    id: 'medication-level-methodology-link'
-    optional: true
-- runFlow: common/settle.yaml
-- takeScreenshot: "30m-activity-methodology"
-- runFlow: common/start.yaml
-- tapOn:
-    id: 'tab-progress'
-- extendedWaitUntil:
-    visible:
-      id: 'progress-panels'
-    timeout: 15000
-- runFlow: common/settle.yaml
 - runFlow: common/scroll.yaml
 - takeScreenshot: "31-progress-2"
 - runFlow: common/scroll.yaml

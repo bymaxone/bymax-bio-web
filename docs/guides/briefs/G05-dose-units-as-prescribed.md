@@ -20,7 +20,7 @@ Registre a dose e a unidade exatamente como estão na sua receita ou no rótulo:
 - O medicamento não guarda dose. No registro da aplicação, o campo de dose vem vazio, com a indicação "Dose prescrita pelo seu médico".
 - A dose é obrigatória, maior que 0 e no máximo 10.000.
 - "Usar última dose" copia o valor e a unidade da aplicação anterior daquele medicamento.
-- Item do catálogo: a unidade vem do catálogo e não pode ser trocada (a tela de detalhe mostra "Unidade de dose" e que os dados "vêm do catálogo").
+- Item do catálogo: a unidade vem do catálogo e fica fixa no cadastro do medicamento (a tela de detalhe mostra "Unidade de dose" e que os dados "vêm do catálogo"); no registro de cada aplicação a unidade pode ser escolhida.
 - Medicamento personalizado: você escolhe a unidade (mg/mcg/UI/mL), além de nome, classe, via, frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), rodízio e notas.
 - Nota da aplicação de até 500 caracteres; registros podem ser editados e excluídos depois.
 - O registro de aplicação não faz conversão entre unidades. Os termos de uso dizem que o app "does not auto-fill dose values and does not validate incorrect entries".
@@ -33,7 +33,7 @@ Registre a dose e a unidade exatamente como estão na sua receita ou no rótulo:
 | `why-units-matter` | Por que a unidade importa | Erros documentados de 5 a 20 vezes a dose; "0.25 mg (5 units)" virou "25 units"; doses em mL e "unidades" em vez de mg; abreviações perigosas | [1] [2] [3] | — |
 | `the-four-units` | As quatro unidades do app | mg, mcg, UI e mL por extenso na primeira menção; zero à esquerda (0,25 mg); "mcg", nunca "µg" | [3] | `47-medication-custom-1` (recorte: seletor de unidade) |
 | `log-as-prescribed` | Registrar como está na receita | Campo vazio por desenho; digitar valor da receita; "Usar última dose" só quando a receita não mudou; corrigir depois se errar | [6] [7] | `71-application-form-1` (recorte: dose + unidade + "Usar última dose") |
-| `where-the-unit-comes-from` | De onde vem a unidade | Catálogo: unidade fixa; personalizado: você escolhe a da receita; se a unidade do catálogo não bate com a sua receita, fale com o prescritor ou farmacêutico antes de registrar | fatos do app | `45-medication-detail-2` (recorte: "Unidade de dose", "vêm do catálogo") |
+| `where-the-unit-comes-from` | De onde vem a unidade | Catálogo: unidade fixa no cadastro (escolhível em cada aplicação); personalizado: você escolhe a da receita; se a unidade do catálogo não bate com a sua receita, fale com o prescritor ou farmacêutico antes de registrar | fatos do app | `45-medication-detail-2` (recorte: "Unidade de dose", "vêm do catálogo") |
 | `syringe-units-are-not-iu` | "Unidades" da seringa não são UI | Marcas de seringa medem volume; UI é outra grandeza; não use UI como substituta; peça a dose em mg, mcg, UI ou mL e anote a redação original na nota | [1] (inferência a partir do alerta, não frase citável) | — |
 | `frequency-is-part-of-it` | A frequência também faz parte da prescrição | Caso documentado de dose mensal tomada todo dia; registre a frequência da receita; a do catálogo não é recomendação | [5] | — |
 | `why-no-autofill` | Por que o registro não preenche nem converte | Software que calcula dose é tratado como dispositivo médico; um registro com histórico fica fora; o app guarda o que a receita diz | [8] (pt-BR) / substituições | — |

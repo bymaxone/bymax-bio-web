@@ -44,7 +44,7 @@
 
 | ID  | Fase                                                          | Status  | Progresso | Tamanho | Atualizado |
 | --- | ------------------------------------------------------------- | ------- | --------- | ------- | ---------- |
-| GP0 | Pré-requisitos: correções no app, decisões, checagens manuais | 📋 A fazer | 0/5    | M       | 2026-10-07 |
+| GP0 | Pré-requisitos: correções no app, decisões, checagens manuais | 🔄 Em andamento | 1/5 | M       | 2026-10-07 |
 | GP1 | Capturas finais pt-BR/en/es e preparo dos assets              | 📋 A fazer | 0/4    | M       | 2026-10-07 |
 | GP2 | Redação da onda 1 (G01–G04) nos três idiomas                  | 📋 A fazer | 0/4    | L       | 2026-10-07 |
 | GP3 | Infraestrutura dos guias (issue #77)                          | 📋 A fazer | 0/7    | L       | 2026-10-07 |

@@ -24,6 +24,9 @@ no simulador do iPhone, com dados fictícios do seed de desenvolvimento do `byma
   xcrun simctl spawn <UDID> defaults write one.bymax.bio EXDevMenuShowFloatingActionButton -bool NO
   ```
 - Java para o Maestro: o `openjdk@17` do Homebrew (keg-only, não aparece no `java_home`).
+- **Atividade estimada ligada** (Ajustes › Ferramentas) antes de `b2`, `b6` e das capturas do card no Início: o
+  `featureRichUser` não liga o recurso, que vem desligado. O `b6` para com uma asserção nomeada quando ele está
+  desligado.
 
 ## Rodar
 
@@ -38,9 +41,9 @@ cd docs/guides/capturas/flows
 | Roteiro                 | Cenário           | Telas                                                    |
 | ----------------------- | ----------------- | -------------------------------------------------------- |
 | `b1-home-metrics.yaml`  | `featureRichUser` | 10–12, 20–23b                                            |
-| `b2-progress-export.yaml` | `featureRichUser` | 30–39                                                  |
+| `b2-progress-export.yaml` | `featureRichUser` | 30–39 (a metodologia, `30m`, fica no `b6`)             |
 | `b3-logging.yaml`       | `featureRichUser` | 70–80                                                    |
-| `b4-settings.yaml`      | `featureRichUser` | 50–51, 57, 44–46 (para no botão voltar; o resto está em `b4b`) |
+| `b4-settings.yaml`      | `featureRichUser` | 50–51, 57, 44–46                                         |
 | `b4b-settings.yaml`     | `featureRichUser` | 40–42b, 47–48, 52–60                                     |
 | `b5-cycle.yaml`         | `cycleEnabled`    | 90–96                                                    |
 | `b6-extras.yaml`        | `featureRichUser` | 30m (metodologia), 79 (cintura)                          |

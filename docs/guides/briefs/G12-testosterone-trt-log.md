@@ -1,6 +1,6 @@
 # G12 — Diário de TRT: como registrar a reposição de testosterona prescrita
 
-> **Slug**: `testosterone-trt-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar a reposição de testosterona prescrita (TRT)" / en "How to log prescribed testosterone replacement therapy (TRT)" / es "Cómo registrar la terapia de sustitución de testosterona prescrita" · **Depende de**: ponto #4 do relatório R2 (filtrar locais do mapa por via; rótulos IM indicando glúteo profundo; **correção pedida ao mobile**), ponto #8 (termos de uso ainda citam Durateston® e "Depo-Testosterona®"), ponto #9 (comentário no seed atribui o Deposteron® à Eurofarma; não nomear fabricante); captura #8 de `telas.md` (fluxo de testosterona IM depois da correção de zonas), cenário de seed com testosterona (não existe em `e2e-fixtures.ts`) e captura #1 (en/es); revisão regulatória brasileira (CFM/ANVISA, publicidade de medicamentos)
+> **Slug**: `testosterone-trt-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar a reposição de testosterona prescrita (TRT)" / en "How to log prescribed testosterone replacement therapy (TRT)" / es "Cómo registrar la terapia de sustitución de testosterona prescrita" · **Depende de**: PR 1 do mobile (regra IM: mapa livre, sem sugestão de próximo local, sem último local e sem rodízio — o mapa não filtra zonas), ponto #8 (termos de uso ainda citam Durateston® e "Depo-Testosterona®"), ponto #9 (comentário no seed atribui o Deposteron® à Eurofarma; não nomear fabricante); captura #8 de `telas.md` (fluxo de testosterona IM depois do PR 1 do mobile), cenário de seed com testosterona (não existe em `e2e-fixtures.ts`) e captura #1 (en/es); revisão regulatória brasileira (CFM/ANVISA, publicidade de medicamentos)
 
 ## Intenção
 
@@ -82,7 +82,7 @@ Evitar gíria de academia nos três idiomas: ciclo, blast/cruise, TPC/PCT, stack
 | "Mais energia, libido, músculo, antienvelhecimento" | Alegação de benefício; vedada pelo CFM em contexto estético [8] | Não incluir |
 | "TRAVERSE provou que é seguro para o coração" / "a FDA tirou a advertência" | TRAVERSE usou gel; a bula ganhou advertência de pressão [3] | Não incluir |
 | Abdome ou flanco para produto intramuscular; técnica de aplicação; autoaplicação de produto de clínica | As bulas IM citam glúteo [1] [10]; o Aveed só é aplicado em serviço de saúde [11] | "Registre o local usado, conforme o prescritor" |
-| "Siga a sugestão de próximo local do app" (enquanto o ponto #4 não for corrigido) | A sugestão hoje pode cair em zona SC | "Escolha o local onde a aplicação foi feita" |
+| "Siga a sugestão de próximo local do app" | Para medicamento só IM o app deixa de sugerir local (PR 1 do mobile); antes disso, a sugestão pode cair em zona SC | "Escolha o local onde a aplicação foi feita" |
 | Atividade estimada como "seu nível de testosterona" | É desenho do registro, não exame | "Um desenho do seu registro; não serve para mudar dose" (G06) |
 | Nandrolona ou outros anabolizantes | Fora do guia | Não incluir |
 | Durateston® como "enantato"; nomear o fabricante do Deposteron® | Combinação de quatro ésteres; atribuição não verificada | "Combinação de quatro ésteres"; não nomear |

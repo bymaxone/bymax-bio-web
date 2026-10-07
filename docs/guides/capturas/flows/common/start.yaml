@@ -6,6 +6,7 @@ appId: one.bymax.bio
     visible:
       id: 'fab-center'
     timeout: 60000
+    optional: true
 - runFlow:
     when:
       visible:

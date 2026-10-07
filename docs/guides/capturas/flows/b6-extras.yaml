@@ -10,6 +10,9 @@ env:
       id: 'progress-panels'
     timeout: 15000
 - runFlow: common/scroll.yaml
+- assertVisible:
+    text: 'Como esta estimativa é calculada'
+    label: 'Atividade estimada precisa estar ligada (Ajustes › Ferramentas)'
 - tapOn:
     text: 'Como esta estimativa é calculada'
 - runFlow: common/settle.yaml

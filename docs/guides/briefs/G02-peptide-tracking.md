@@ -1,6 +1,6 @@
 # G02 — Tracker de peptídeos: registros e lembretes
 
-> **Slug**: `peptide-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Tracker de peptídeos: registros e lembretes" / en "Peptide tracker: records and reminders" / es "Tracker de péptidos: registros y recordatorios" · **Depende de**: capturas en/es (telas.md, pendente #1); correções mobile #4 e #5 do relatório da rodada 2 (zonas do mapa por via e sugestão de próximo local) e recaptura de `73` depois delas; #12 (como a unidade `iu` aparece na tela); recorte de `40-catalog-1` nas classes, sem destacar nomes de compostos (regra 7 de telas.md)
+> **Slug**: `peptide-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Tracker de peptídeos: registros e lembretes" / en "Peptide tracker: records and reminders" / es "Tracker de péptidos: registros y recordatorios" · **Depende de**: capturas en/es (telas.md, pendente #1); PR 1 do mobile (regra IM: sem sugestão, sem último local e sem rodízio para medicamento só IM; o mapa não filtra zonas); #12 (como a unidade `iu` aparece na tela); recorte de `40-catalog-1` nas classes, sem destacar nomes de compostos (regra 7 de telas.md)
 
 ## Intenção
 
@@ -18,7 +18,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 
 - Ao adicionar um medicamento, a tela oferece "Escolher do catálogo" ou "Adicionar personalizado", com o aviso de que o app registra e não prescreve.
 - Catálogo com 25 entradas em 6 classes: GLP-1 (semaglutida, tirzepatida, retatrutida, liraglutida, orforglipron); peptídeos de recuperação (BPC-157, TB-500); peptídeos de GH (CJC-1295, ipamorelina, hexarelin, GHK-Cu, epitalon); hormônios; metformina; vitaminas.
-- A unidade de um item do catálogo vem do catálogo e não pode ser trocada.
+- A unidade de um item do catálogo vem do catálogo e fica fixa no cadastro do medicamento; no registro de cada aplicação a unidade pode ser escolhida.
 - Medicamento personalizado: nome, classe (inclui "outro"), via (sc/im/oral/transdérmica/outra), unidade (mg/mcg/UI/mL), frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), interruptor de rodízio e notas.
 - O medicamento não guarda dose. No registro da aplicação a dose nunca vem preenchida ("Dose prescrita pelo seu médico"); "Usar última dose" copia valor e unidade.
 - Registro da aplicação: medicamento, data (Hoje / Ontem / Outro; até 365 dias para trás e 7 para frente, com confirmação acima de 30 dias para trás ou mais de 1 dia para frente), dose (maior que 0, até 10.000), local no mapa do corpo (12 zonas, frente e costas, com "Não informar"), nota até 500 caracteres. Editar e excluir depois.

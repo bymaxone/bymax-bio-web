@@ -20,7 +20,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 - Formatos: PDF ou ZIP de CSVs, com um CSV por seção.
 - Período: chips de 30, 90 e 180 dias e intervalo personalizado (seletor de datas). Não há chip "tudo" no modal de exportação.
 - Seções: aplicações, peso, medidas, efeitos, nutrição e atividade estimada. A seção de atividade estimada só aparece quando o recurso está ligado (vem desligado; Ajustes › Ferramentas).
-- Ciclo menstrual **não** é exportado; bem-estar provavelmente também não (a confirmar).
+- Ciclo menstrual e bem-estar: hoje (`c60d228b`) fora da exportação; com o PR 2 do mobile entra como seção opcional, **desmarcada por padrão** — ao escrever, descrever o comportamento da versão publicada.
 - O PDF diz que não é um documento médico.
 - Nutrição no PDF: três médias (hidratação, calorias, proteína) calculadas só sobre os dias com registro daquele valor, e linha com a contagem de dias; sem as notas e sem gráfico. No CSV: uma linha por dia com registro (data, hidratação, calorias, proteína, nota), UTF-8 com BOM.
 - O arquivo é gerado no aparelho e vai para a folha de compartilhamento do sistema; o app apaga a cópia do seu cache depois de 1 hora. O que acontece depois depende do destino que você escolher.
@@ -83,7 +83,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 | "O formato que os médicos preferem" | O nível ideal de resumo é incerto | "Resumo por seção e em ordem de data" |
 | "O relatório é a sua reconciliação de medicamentos" | É processo profissional | "Uma lista datada para apoiar a conversa" |
 | "Exportar todo o histórico" / chip "Tudo" | O modal não tem esse chip | "30, 90, 180 dias ou intervalo personalizado" |
-| "Leve seu ciclo/bem-estar no PDF" | Ciclo fora da exportação; bem-estar provavelmente fora | "Essas telas ficam no app; mostre-as se quiser" |
+| "Seu ciclo/bem-estar vão no PDF" (sem condição) | Hoje fora; com o PR 2 são seções opcionais desmarcadas | Conforme a versão publicada: "mostre as telas" ou "marque as seções ao exportar" |
 | "Média diária de hidratação" sem ressalva | A média é por dia com registro | "Média dos dias em que você registrou" |
 | "O relatório é um documento médico / laudo" | O próprio PDF diz que não é | "Um resumo do que você registrou" |
 | "O app notifica a ANVISA/FDA/AEMPS" ou "o sintoma foi causado pelo remédio" | O app não notifica; registro é suspeita | Apontar VigiMed, MedWatch, notificaRAM |
@@ -149,7 +149,7 @@ Opcionais: Microsoft Support, "Import or export text (.txt or .csv) files" (com 
 - **Fluxo real**: refazer o passo a passo no app atual (`src/features/export/`), conferindo nomes de botões, a ordem formato → período → seções e o que a pré-visualização mostra antes da folha de compartilhamento.
 - **Capturas**: pré-visualização e página 1 do PDF fictício (#2), lista de arquivos do ZIP (#3), todas em en/es (#1). A amostra pública precisa do selo "Exemplo fictício" e de dados de seed.
 - **CSV**: confirmar nomes dos arquivos e cabeçalhos por locale, separador de campo, separador decimal e BOM em todas as seções (o BOM só está confirmado para nutrição). Sem isso, a dica de abertura no Excel fica genérica.
-- **Bem-estar**: confirmar que fica fora da exportação (correção #11); ciclo já confirmado fora.
+- **Ciclo e bem-estar**: com o PR 2 do mobile entram como seções desmarcadas por padrão; recapturar `37`/`38` e reescrever o passo das seções.
 - **Rótulo da média**: só citar o texto do PDF de nutrição depois da correção #13.
 - **Análises avançadas**: confirmar se alguma análise de Progresso entra no PDF; até lá, a seção diz que elas ficam no app.
 - **Atividade estimada no arquivo**: confirmar que o PDF e o CSV rotulam a seção como estimativa de modelo, não medição (pendência #3 do relatório 1).

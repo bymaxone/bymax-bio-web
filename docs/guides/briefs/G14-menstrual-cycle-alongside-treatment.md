@@ -23,7 +23,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 - **Gráficos** (últimos 90 dias): "peso por fase do ciclo" e "bem-estar por fase do ciclo". O de bem-estar precisa de cerca de 3 semanas de notas (ver G11).
 - **Textos do app:** "Seus dados de ciclo ficam somente neste dispositivo", e o aviso de Ajustes diz que a ferramenta "não é um rastreador de fertilidade".
 - **"Limpar dados de ciclo"** em Ajustes, com confirmação.
-- **Os dados do ciclo não entram na exportação** (PDF nem CSV). Confirmado no código.
+- **Exportação do ciclo:** hoje (`c60d228b`) fora da exportação; com o PR 2 do mobile entra como seção opcional, **desmarcada por padrão** — ao escrever, descrever o comportamento da versão publicada.
 - Contexto geral: sem conta; registros locais (SQLite + MMKV); **backup desativado** (Android `allowBackup=false`; no iOS o banco fica excluído do backup, ainda não verificado em aparelho); sem criptografia própria do app. Telemetria (PostHog + Sentry) ligada por padrão, com dois interruptores e sem valores de saúde. Ver G04.
 
 ## Estrutura do guia
@@ -35,8 +35,8 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 | `calendar-and-estimates` | Calendário, fases e previsão: tudo estimado | Fases por calendário; a faixa "ovulatória" é fixa; a previsão melhora com mais ciclos, mas continua estimativa; não é rastreador de fertilidade; ressalva para contracepção hormonal | [1] [2] [3] | `94-metrics-cycle-2` (🔧 se "estimada" for adicionado), `91-home-cycle-2` (recorte do card) |
 | `weight-and-wellbeing-by-phase` | Peso e bem-estar por fase | Gráficos descritivos; variação média pequena em torno da menstruação; comparar dias parecidos do ciclo | [4] [5] | Captura #10 (📷) |
 | `dose-dates-in-your-history` | As datas de início e de aumento de dose no seu histórico | As bulas divergem sobre anticoncepcional oral; pergunte ao prescritor ou ao farmacêutico; o histórico mostra as datas a que elas se referem | [6] [7] [8] [9] | `44-medication-detail-1` (recorte: histórico com dose) |
-| `bring-it-to-your-appointment` | Levar o ciclo para a consulta | O ciclo não entra no PDF; mostre a tela ou anote as datas; o resto do histórico vai pelo G03 | Fatos do app | `93-metrics-cycle-1` |
-| `privacy-and-clearing` | Privacidade e como apagar os dados do ciclo | Opt-in, no aparelho, sem backup, fora da exportação; "Limpar dados de ciclo" com confirmação; por que dado de ciclo é sensível | [10] [11] [12] | `54-settings-health` |
+| `bring-it-to-your-appointment` | Levar o ciclo para a consulta | Hoje o ciclo não entra no PDF (mostre a tela ou anote as datas); com o PR 2 do mobile, marcar a seção Ciclo, que vem desmarcada; o resto do histórico vai pelo G03 | Fatos do app | `93-metrics-cycle-1` |
+| `privacy-and-clearing` | Privacidade e como apagar os dados do ciclo | Opt-in, no aparelho, sem backup, só sai num arquivo se você marcar a seção (PR 2); "Limpar dados de ciclo" com confirmação; por que dado de ciclo é sensível | [10] [11] [12] | `54-settings-health` |
 | `practical-questions` | Perguntas práticas | 4–6 perguntas abaixo | — | — |
 
 ## Fatos-chave com fonte
@@ -59,7 +59,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
    - A FTC fechou acordo com um app de fertilidade que compartilhou dados de saúde com Facebook e Google [10].
    - Em apps de saúde da mulher, 87% compartilhavam dados com terceiros [11].
    - Os dados reprodutivos eram, "in most cases, completely disregarded" nas políticas de privacidade [12].
-   - No Bymax Bio, o ciclo vem desligado, fica no aparelho, sem backup e fora da exportação, e pode ser apagado em Ajustes. O guia descreve esse comportamento sem prometer proteção jurídica.
+   - No Bymax Bio, o ciclo vem desligado, fica no aparelho, sem backup e só sai num arquivo exportado se você marcar a seção (desmarcada por padrão, PR 2 do mobile), e pode ser apagado em Ajustes. O guia descreve esse comportamento sem prometer proteção jurídica.
 
 ## Terminologia pt-BR / en / es
 
@@ -86,7 +86,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 | "Usar GLP-1 no início da gravidez é seguro" | Os próprios autores dos estudos negam prova de segurança | Não incluir |
 | "A fase lútea causa 1–2 kg de retenção" | Sem respaldo; a média medida é de cerca de meio quilo, em torno da menstruação [4] | "Em estudos, a variação média em torno da menstruação é de cerca de meio quilo" |
 | "Ciclo fora de X–Y dias é anormal"; "28 dias é o normal" | Diagnóstico; só 15–16% têm 28 dias [1] [3] | Não incluir. As durações do app são só ajustes |
-| "Leve o ciclo no PDF" | Os dados do ciclo não entram na exportação | "Mostre a tela ou anote as datas" |
+| "O ciclo vai no PDF" (sem condição) | Hoje não vai; com o PR 2 é seção opcional desmarcada | Conforme a versão publicada: "mostre a tela" ou "marque a seção Ciclo ao exportar" |
 | "Protegido por lei", "100% privado", "não pode ser intimado", "nunca sai do aparelho" | Sem fonte para proteção jurídica; a exportação de outros dados e a telemetria existem | "Fica no aparelho, sem backup, fora da exportação, e você pode apagar" |
 | "Correlacione o ciclo com o seu protocolo" | "Protocolo" é termo evitado pela issue #77 (ponto #10) | "Veja o ciclo ao lado das suas aplicações" |
 | Conselho sobre amamentação | As bulas conflitam | Não incluir |
@@ -97,7 +97,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 - **"O app avisa se a menstruação atrasar?"** Não. Ele estima a próxima data. Se o seu ciclo mudar, converse com um profissional de saúde.
 - **"Uso pílula. Faz sentido ligar o recurso?"** Você pode registrar o sangramento e os sintomas. As fases do calendário, porém, não descrevem um ciclo com contracepção hormonal.
 - **"Comecei a tirzepatida e uso pílula. O que faço?"** O guia não responde a isso. As bulas divergem entre países: pergunte ao prescritor ou ao farmacêutico. O histórico do app mostra as datas de início e de cada aumento de dose.
-- **"Como mostro o ciclo à ginecologista, se ele não vai no PDF?"** Abra o calendário na consulta ou anote as datas de início das últimas menstruações.
+- **"Como mostro o ciclo à ginecologista?"** Abra o calendário na consulta ou anote as datas; na versão com o PR 2 do mobile, marque a seção Ciclo ao exportar.
 - **"Quero apagar só os dados do ciclo."** Em Ajustes › Saúde feminina, use "Limpar dados de ciclo" e confirme. A ação não pode ser desfeita.
 
 ## Links internos
