@@ -21,7 +21,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 - A unidade de um item do catálogo vem do catálogo e não pode ser trocada.
 - Medicamento personalizado: nome, classe (inclui "outro"), via (sc/im/oral/transdérmica/outra), unidade (mg/mcg/UI/mL), frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), interruptor de rodízio e notas.
 - O medicamento não guarda dose. No registro da aplicação a dose nunca vem preenchida ("Dose prescrita pelo seu médico"); "Usar última dose" copia valor e unidade.
-- Registro da aplicação: medicamento, data (Agora / Ontem / Outra; até 365 dias para trás e 7 para frente, com confirmação acima de 30 dias para trás ou mais de 1 dia para frente), dose (maior que 0, até 10.000), local no mapa do corpo (12 zonas, frente e costas, com "Não informar"), nota até 500 caracteres. Editar e excluir depois.
+- Registro da aplicação: medicamento, data (Hoje / Ontem / Outro; até 365 dias para trás e 7 para frente, com confirmação acima de 30 dias para trás ou mais de 1 dia para frente), dose (maior que 0, até 10.000), local no mapa do corpo (12 zonas, frente e costas, com "Não informar"), nota até 500 caracteres. Editar e excluir depois.
 - O detalhe de cada medicamento mostra o histórico com dose e local por aplicação, a identidade (classe, via, unidade), o esquema, o rodízio, as notas e o lembrete.
 - Lembretes: liga/desliga e horário por medicamento (padrão 08:00), interruptor geral, check-in semanal de peso e medidas (segunda-feira). Só notificações locais.
 - Efeitos colaterais: 15 do catálogo mais personalizados, intensidade 1–5, vínculo opcional com o medicamento e a última aplicação.
@@ -101,7 +101,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 
 - **Posso registrar vários medicamentos ao mesmo tempo?** Sim. Cada aplicação é ligada a um medicamento, e cada um tem histórico, unidade, rodízio e lembrete próprios. No registro, escolha o medicamento antes de digitar a dose.
 - **O produto que uso não está no catálogo. E agora?** Adicione um medicamento personalizado com o nome, a via, a unidade e a frequência que constam na receita ou no rótulo. A classe "outro" existe para o que não se encaixa.
-- **Por que não consigo trocar a unidade de um item do catálogo?** A unidade vem do catálogo. Se a sua receita usa outra unidade, fale com o prescritor ou farmacêutico antes de registrar; o guia de unidades explica o porquê.
+- **A unidade do catálogo não é a da minha receita. E agora?** Fale com o prescritor ou farmacêutico antes de registrar; o guia de unidades explica o porquê.
 - **O app funciona sem internet?** Os registros, o histórico e os lembretes funcionam no aparelho, e não há conta. Veja no guia de privacidade o que sai do aparelho (telemetria desligável) e o que acontece se você trocar de celular.
 - **O lembrete não tocou. O que verificar?** Se o lembrete daquele medicamento está ligado, se o interruptor geral está ligado e se o sistema permite notificações do app. Detalhes no guia de lembretes.
 - **Posso levar essa lista ao médico?** Sim, exportando PDF ou CSV com o período e as seções que você escolher. O arquivo só sai do aparelho quando você compartilha.

@@ -22,14 +22,13 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
   - nota opcional.
 - **Gráfico de peso** com períodos 30d, 90d, 180d e Tudo, e histórico (`20-metrics-weight`).
 - **Medidas**: cintura, quadril, peito e braço, em cm ou polegadas (`21-metrics-measures`):
-  - faixa de 10 a 250 cm;
   - nota de até 280 caracteres;
   - histórico por medida (`79-measure-waist-log`).
 - **Instruções de medição por tipo de medida** (`measures.protocol.*`) na folha de novo registro. A captura ainda falta (pendente nº 6).
 - **Progresso**: grade 2×2 das medidas com a variação no período (`32-progress-3`, recorte).
 - **Lembrete semanal** de peso e medidas, com segunda-feira como padrão (`52-settings-notifications`).
 - **Exportação**: as seções "peso" e "medidas" entram no PDF e no ZIP de CSVs, com período de 30, 90 ou 180 dias ou personalizado (`37-export-1`).
-- Não está nos fatos verificados, mas o relatório da rodada 2 descreve: uma linha de bem-estar sobreposta ao gráfico de peso e, com o ciclo ligado, o cartão "peso por fase do ciclo (últimos 90 dias)". Ver Pendências.
+- Não está nos fatos verificados, mas o relatório da rodada 2 descreve, com o ciclo ligado, o cartão "peso por fase do ciclo (últimos 90 dias)". Ver Pendências.
 - Registros ficam no aparelho, sem conta e sem backup.
 
 ## Estrutura do guia
@@ -105,7 +104,6 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 - `/guides/medication-reminders`: o check-in semanal.
 - `/guides/doctor-report`: exportar peso e medidas.
 - `/guides/menstrual-cycle-alongside-treatment`: peso por fase. Linkar só quando o G14 estiver publicado e se o cartão "peso por fase" for confirmado.
-- `/guides/daily-wellbeing-check-in`: se a linha de bem-estar no gráfico de peso for confirmada.
 - `/guides/on-device-privacy`: os registros ficam no aparelho.
 
 ## Metadados (rascunho)
@@ -139,7 +137,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 1. **Captura pendente nº 6** (`telas.md`): folha de nova medida com as instruções. Caminho: Métricas › Medidas › card › "Novo registro".
 2. **Ler o texto de `measures.protocol.*`** nos três idiomas e conferir se a instrução da cintura segue um marco (OMS ou NHLBI) e se as instruções de quadril, peito e braço são coerentes. Se alguma instrução contradisser as fontes, abrir um item para o time mobile antes de publicar.
 3. **Ponto nº 7 da rodada 2.** Confirmar que o comentário "luteal phase causes 1-2kg fluid retention" em `classifyWeightByPhase.ts` não vaza para nenhuma string visível. Ele não pode aparecer em captura.
-4. **Linha de bem-estar e cartão "peso por fase".** O relatório da rodada 2 descreve os dois no contexto do peso, mas eles não constam nos fatos verificados. Confirmar no código e nas capturas antes de mencioná-los. Se não forem confirmados, os links para G11 e G14 saem.
+4. **Cartão "peso por fase".** O relatório da rodada 2 o descreve no contexto do peso, mas ele não consta nos fatos verificados. Confirmar no código e nas capturas antes de mencioná-lo. Se não for confirmado, o link para G14 sai.
 5. **Unidades.** Confirmar onde se troca kg/lb e cm/in (provavelmente `58-settings-account`) e se o histórico converte os registros antigos ou guarda a unidade de cada um. A faixa aceita só foi verificada em kg e cm; não citar o equivalente em lb ou polegadas.
 6. **Aviso fora de 20–500 kg.** Capturar ou transcrever o texto exato do aviso, para descrevê-lo como checagem de digitação.
 7. **Captura pendente nº 1** (en/es) e strings en/es de "Tudo", "Novo registro" e dos nomes das quatro medidas.

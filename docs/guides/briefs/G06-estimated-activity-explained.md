@@ -10,7 +10,7 @@ Quem liga o recurso, ou vê o card no Início, quer saber o que significa "Alta"
 
 ## Resposta direta
 
-A atividade estimada é uma curva **relativa**. O app a calcula a partir das aplicações que você registrou e de parâmetros médios publicados, e ela mostra em que ponto do seu próprio padrão de aplicações você está. Ela não mede nada no seu sangue nem no seu corpo e não indica quando aplicar nem quanto aplicar. O recurso vem desligado: você o liga em Ajustes › Ferramentas, e ele só aparece depois de três aplicações registradas de um medicamento injetável compatível do catálogo.
+A atividade estimada é uma curva **relativa**. O app a calcula a partir das aplicações que você registrou e de parâmetros médios publicados, e ela mostra em que ponto do seu próprio padrão de aplicações você está. Ela não mede nada no seu sangue nem no seu corpo e não indica quando aplicar nem quanto aplicar. O recurso vem desligado: você o liga em Ajustes › Ferramentas, e só estima depois de três aplicações registradas de um medicamento injetável compatível do catálogo.
 
 ## O que o app faz (fatos verificados)
 
@@ -22,7 +22,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e a nota
 - **Modelo.** Um compartimento, com absorção e eliminação de primeira ordem (função de Bateman). O app soma uma curva por aplicação, escalada pela dose registrada, e divide o total pelo pico de um padrão simulado com a dose média e o intervalo médio do próprio usuário. O resultado fica entre 0 e 1, e 100% quer dizer "no pico do seu padrão".
 - **Medidor** com faixas Alta, Média e Baixa (en High/Medium/Low; es Alta/Media/Baja). Alta fica acima de 0,7, Média entre 0,4 e 0,7 e Baixa abaixo de 0,4. As chaves internas são peak/active/trough, mas a interface usa faixas "because a trough reads as when the next dose is due" (`gaugeGeometry.ts`).
 - **Gráfico de 14 dias**, de 7 dias antes a 7 dias depois de hoje. O trecho futuro supõe que não haverá nova aplicação, ou seja, é só a queda da curva. Há também uma minicurva de ±3 dias no card.
-- **"Próximo pico"** aparece na tela. O **próximo vale nunca aparece**, por desenho: um momento em que o nível chega ao fundo seria lido como hora da próxima dose (`MedicationLevelCard.tsx`).
+- O **próximo vale nunca aparece**, por desenho: um momento em que o nível chega ao fundo seria lido como hora da próxima dose (`MedicationLevelCard.tsx`).
 - **Folha "Como esta estimativa é calculada"** (`30m-activity-methodology-1` e `-2`), com quatro partes: o que o percentual significa, de onde vêm os números, onde a estimativa é frágil e o que a tela não diz. Trecho do app: "Ele não mede nada no seu sangue e não é um resultado de exame… 100% quer dizer 'no pico do seu padrão', não concentração máxima nem efeito máximo. O percentual de dois medicamentos diferentes não é comparável entre si."
 - **Aviso fixo:** "Estimativa baseada em parâmetros médios. Consulte seu médico." Dica da metodologia: "Estimativa relativa. Não é uma medição."
 - **Compostos sem bula aprovada** (`parameterBasis: 'literature'`) mostram um aviso de incerteza mais forte: "Este composto não tem bula aprovada… A incerteza é bem maior." A marcação `'label'` quer dizer só que existe uma bula para conferir, não que cada número saiu dela.
@@ -77,7 +77,7 @@ Evite "vale/trough/valle" como termo da interface: o app não o mostra. "Vale" c
 | "Seu nível no sangue", "concentração", "quanto remédio tem no corpo" | Nada é medido; o próprio app diz "não mede nada no seu sangue" | "Uma curva relativa, feita a partir do seu registro e de médias publicadas" |
 | "Monitore/meça seus níveis" | Sugere medição | "Estimativa relativa, não medição" |
 | "Saiba quando reaplicar", "aplique quando estiver Baixa", "otimize o horário", "evite o vale" | Seria orientação de horário e dose, o que pode mudar o enquadramento regulatório [10] [11] [12] | "A curva não indica horário nem dose; essas decisões são suas com o seu médico" |
-| "Próximo vale" ou "medidor de pico e vale" | Não existe na interface, por desenho | "O app mostra só o próximo pico" |
+| "Próximo vale" ou "medidor de pico e vale" | Não existe na interface, por desenho | "O app não mostra vale" |
 | "% mais alto = mais efeito, mais saciedade, mais náusea" | Tolerância e saturação [7] [8] [13] | "Não é uma relação de um para um; alguns efeitos diminuem com o tempo" |
 | "A curva não tem nada a ver com o efeito" | Exagero na outra direção: existe relação exposição-resposta ao longo de semanas [8] | "Não é uma relação de um para um" |
 | "Personalizado", "preciso para você", "validado", "considera seu peso ou rim" | Usa médias populacionais e ignora covariáveis individuais | "Usa médias publicadas; não considera peso, rim, fígado nem local" |
@@ -90,7 +90,7 @@ Evite "vale/trough/valle" como termo da interface: o app não o mostra. "Vale" c
 ## Perguntas práticas
 
 1. **"Alta" quer dizer que o remédio está fazendo mais efeito agora?** Não. "Alta" quer dizer que a curva está acima de 70% do pico do seu próprio padrão de registros. Efeito e curva não andam juntos dia a dia [7] [8].
-2. **Por que o card não aparece para o meu medicamento?** Faltam três aplicações registradas, o medicamento é personalizado ou tem via oral ou transdérmica, ou o item do catálogo não tem parâmetros. O guia lista os casos, sem nomear produto como "não suportado" de forma depreciativa.
+2. **Por que a estimativa não aparece para o meu medicamento?** Faltam três aplicações registradas, o medicamento é personalizado ou tem via oral ou transdérmica, ou o item do catálogo não tem parâmetros. O guia lista os casos, sem nomear produto como "não suportado" de forma depreciativa.
 3. **Posso usar o gráfico para decidir quando aplicar?** Não. O trecho futuro supõe que você não fará nova aplicação, e o app não mostra o "vale" justamente para não sugerir horário. Horário e dose vêm da sua prescrição.
 4. **Registrei uma dose errada. A curva muda?** Muda, e muda duas vezes: na aplicação e na referência de 100%, que usa a sua dose média. Corrigir o registro corrige a curva.
 5. **Por que o meu medicamento mostra um aviso de incerteza maior?** Porque não existe bula aprovada para conferir os parâmetros. Explique sem nomear compostos sem registro como destaque (regra 7 de `telas.md`).
@@ -138,7 +138,7 @@ Evite "vale/trough/valle" como termo da interface: o app não o mostra. "Vale" c
 
 ## Pendências antes de escrever
 
-1. **Captura pendente nº 5** (`telas.md`): estado "registre pelo menos 3 aplicações", com o cenário `oneMedication`. A seção `turn-it-on` precisa dela, ou de um texto sem tela.
+1. **Captura pendente nº 5** (`telas.md`): estado "registre pelo menos 3 aplicações", com o cenário `twoApplications`. A seção `turn-it-on` precisa dela, ou de um texto sem tela.
 2. **Estado padrão das capturas.** `featureRichUser` deixa o recurso ligado (regra 8 de `telas.md`). O texto e as legendas devem dizer que ele vem desligado.
 3. **Diálogo de aviso ao ligar.** Confirmar o texto exato nos três idiomas e decidir se ele entra como recorte de tela.
 4. **Seção da exportação.** Confirmar no PDF e no CSV o rótulo da seção de atividade estimada, que deve dizer estimativa de modelo e escala relativa, nunca medição (pendência nº 3 do relatório da rodada 1). Confirmar também que desligar o recurso tira a seção da exportação.

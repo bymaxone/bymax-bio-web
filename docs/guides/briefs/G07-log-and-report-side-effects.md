@@ -40,7 +40,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 |---|---|---|---|---|
 | `why-date-and-intensity` | Por que anotar a data e a intensidade | Bulas e ensaios: efeitos gastrointestinais predominam e se concentram no aumento de dose. Cansaço no início. Reações no local da aplicação | [1] [2] [3] [4] [5] | — |
-| `effect-catalog` | Os efeitos do catálogo e os personalizados | Os 6 grupos e os 15 efeitos, inclusive os "positivos" (mais energia, bom humor, sono melhor). Quando criar um efeito personalizado | app | `75-effect-catalog` |
+| `effect-catalog` | Os efeitos do catálogo e os personalizados | Os 6 grupos e os 15 efeitos, inclusive os "positivos" (mais energia, humor bom, sono melhor). Quando criar um efeito personalizado | app | `75-effect-catalog` |
 | `log-an-effect` | Como registrar um efeito | Botão + › Efeito, escolha, intensidade, medicamento, "vincular à última aplicação", nota | app | `70-fab-menu`, `76-effect-log` |
 | `intensity-scale` | O que a intensidade de 1 a 5 quer dizer | Uma nota pessoal para comparar dias, não uma graduação clínica | inferência do relatório | `76-effect-log` (recorte) |
 | `history-and-patterns` | Histórico e análises | Histórico por efeito. "Dose × efeitos" e "efeitos por medicamento" mostram coincidências no tempo, não causa | app | `22b-metrics-effects-2`, `34-progress-advanced-1`, `35-progress-advanced-2` |
@@ -100,7 +100,7 @@ Em es, reservar "notificar/notificación" para o regulador e usar "informe" para
 2. **Preciso marcar a intensidade?** Sim, de 1 a 5, e não há valor pré-selecionado. Escolha o número que você usaria para comparar com outro dia. Não existe resposta "certa".
 3. **Vale a pena vincular o efeito à última aplicação?** O vínculo é opcional. Ele ajuda a ver, no histórico e em "dose × efeitos", quanto tempo depois da aplicação o efeito apareceu. É essa a informação que o profissional costuma perguntar.
 4. **Notificar ao VigiMed (ou MedWatch, ou notificaRAM) substitui falar com o médico?** Não. São caminhos diferentes. Em sintomas graves, procure atendimento urgente.
-5. **Posso registrar um dia bom?** Sim. O catálogo inclui "mais energia", "bom humor" e "sono melhor". Para uma nota do dia como um todo, veja o guia de bem-estar.
+5. **Posso registrar um dia bom?** Sim. O catálogo inclui "mais energia", "humor bom" e "sono melhor". Para uma nota do dia como um todo, veja o guia de bem-estar.
 6. **Os efeitos entram no relatório?** Sim. A seção "efeitos" sai no PDF e no ZIP de CSVs, para o período escolhido.
 
 ## Links internos

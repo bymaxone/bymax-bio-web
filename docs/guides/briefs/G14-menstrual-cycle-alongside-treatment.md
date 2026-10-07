@@ -22,7 +22,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 - **Fases** (menstrual, folicular, ovulatória, lútea) são **estimativas de calendário com dias fixos**. A fase ovulatória é fixa em D13–15. Foi pedido ao mobile que ela seja rotulada como estimativa (ponto #10).
 - **Gráficos** (últimos 90 dias): "peso por fase do ciclo" e "bem-estar por fase do ciclo". O de bem-estar precisa de cerca de 3 semanas de notas (ver G11).
 - **Textos do app:** "Seus dados de ciclo ficam somente neste dispositivo", e o aviso de Ajustes diz que a ferramenta "não é um rastreador de fertilidade".
-- **"Limpar dados de ciclo"** em Ajustes, com dupla confirmação.
+- **"Limpar dados de ciclo"** em Ajustes, com confirmação.
 - **Os dados do ciclo não entram na exportação** (PDF nem CSV). Confirmado no código.
 - Contexto geral: sem conta; registros locais (SQLite + MMKV); **backup desativado** (Android `allowBackup=false`; no iOS o banco fica excluído do backup, ainda não verificado em aparelho); sem criptografia própria do app. Telemetria (PostHog + Sentry) ligada por padrão, com dois interruptores e sem valores de saúde. Ver G04.
 
@@ -36,7 +36,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 | `weight-and-wellbeing-by-phase` | Peso e bem-estar por fase | Gráficos descritivos; variação média pequena em torno da menstruação; comparar dias parecidos do ciclo | [4] [5] | Captura #10 (📷) |
 | `dose-dates-in-your-history` | As datas de início e de aumento de dose no seu histórico | As bulas divergem sobre anticoncepcional oral; pergunte ao prescritor ou ao farmacêutico; o histórico mostra as datas a que elas se referem | [6] [7] [8] [9] | `44-medication-detail-1` (recorte: histórico com dose) |
 | `bring-it-to-your-appointment` | Levar o ciclo para a consulta | O ciclo não entra no PDF; mostre a tela ou anote as datas; o resto do histórico vai pelo G03 | Fatos do app | `93-metrics-cycle-1` |
-| `privacy-and-clearing` | Privacidade e como apagar os dados do ciclo | Opt-in, no aparelho, sem backup, fora da exportação; "Limpar dados de ciclo" com dupla confirmação; por que dado de ciclo é sensível | [10] [11] [12] | `54-settings-health` |
+| `privacy-and-clearing` | Privacidade e como apagar os dados do ciclo | Opt-in, no aparelho, sem backup, fora da exportação; "Limpar dados de ciclo" com confirmação; por que dado de ciclo é sensível | [10] [11] [12] | `54-settings-health` |
 | `practical-questions` | Perguntas práticas | 4–6 perguntas abaixo | — | — |
 
 ## Fatos-chave com fonte
@@ -98,7 +98,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 - **"Uso pílula. Faz sentido ligar o recurso?"** Você pode registrar o sangramento e os sintomas. As fases do calendário, porém, não descrevem um ciclo com contracepção hormonal.
 - **"Comecei a tirzepatida e uso pílula. O que faço?"** O guia não responde a isso. As bulas divergem entre países: pergunte ao prescritor ou ao farmacêutico. O histórico do app mostra as datas de início e de cada aumento de dose.
 - **"Como mostro o ciclo à ginecologista, se ele não vai no PDF?"** Abra o calendário na consulta ou anote as datas de início das últimas menstruações.
-- **"Quero apagar só os dados do ciclo."** Em Ajustes › Saúde feminina, use "Limpar dados de ciclo" e confirme duas vezes. A ação não pode ser desfeita.
+- **"Quero apagar só os dados do ciclo."** Em Ajustes › Saúde feminina, use "Limpar dados de ciclo" e confirme. A ação não pode ser desfeita.
 
 ## Links internos
 
@@ -149,7 +149,7 @@ Não usar: o ACOG CO 651 (texto completo e reafirmação **[não verificado]**; 
 - **Ponto #7:** remover ou corrigir o comentário "1–2 kg" em `classifyWeightByPhase.ts` e conferir que ele não vaza para a interface.
 - **Ponto #17:** confirmar que nenhum evento de telemetria revela a ativação do ciclo. O texto do app diz que os dados do ciclo "never sent to third parties"; o guia só repete isso depois da confirmação.
 - **Captura #10:** gráficos "peso por fase" e "bem-estar por fase" com o cenário `cycleEnabled` (Progresso › Análises avançadas), em pt-BR, en e es.
-- Confirmar o nome exato da ação em pt-BR, en e es ("Limpar dados de ciclo"; o relatório R2 escreve "Apagar dados do ciclo") e o texto do aviso exibido ao ligar o recurso.
+- Confirmar o nome exato da ação em pt-BR, en e es ("Limpar dados de ciclo") e o texto do aviso exibido ao ligar o recurso.
 - Confirmar a string es do interruptor em Ajustes.
 - Revisar a cada 6 meses a seção `dose-dates-in-your-history`: as bulas de tirzepatida e o MHRA mudaram em 2025–2026, e a bula brasileira não foi lida.
 - Lembrar que o estado das capturas (`cycleEnabled`) deixa o ciclo **ligado**. O texto deve dizer que ele vem **desligado** na instalação.

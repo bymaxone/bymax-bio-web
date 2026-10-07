@@ -31,7 +31,7 @@ O Bymax Bio não tem conta: os registros de saúde que você digita ficam guarda
 
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 |---|---|---|---|---|
-| `no-account-records-on-device` | Sem conta: seus registros ficam no aparelho | O que é guardado e onde; a Bymax não tem cópia, então não pode recuperar nem apagar seus registros "a pedido" | fatos do app | onboarding › privacidade (`onboardingAsset(locale,'privacy')`, já no site) |
+| `no-account-records-on-device` | Sem conta: seus registros ficam no aparelho | O que é guardado e onde; a Bymax não tem cópia, então não pode recuperar nem apagar seus registros "a pedido" | fatos do app | onboarding › privacidade (`onboardingAsset(locale,'04-privacy')`, já no site) |
 | `why-local-storage-matters` | Por que guardar no aparelho importa | Contexto: estudos de tráfego mostram que apps de saúde compartilham dados com terceiros, sobretudo por SDKs; ações da FTC por "app events"; sempre com a amostra de cada estudo e sem comparar com a Bymax | [1] [2] [3] [4] [5] | — |
 | `offline` | O que funciona sem internet | Registro, histórico, lembretes locais e geração do relatório acontecem no aparelho; o que usa rede: envio de telemetria e relatórios de erro quando ligados, abrir versões online das políticas, compartilhar um arquivo | fatos do app (a confirmar fluxo a fluxo) | — |
 | `records-vs-telemetry` | Registros de saúde × dados de uso e relatórios de erro | O que a telemetria é, que vem ligada, o que não leva (valores de saúde), identificador pseudônimo (hash), onde desligar os dois interruptores | [6] [7] | `55-settings-privacy-1` |

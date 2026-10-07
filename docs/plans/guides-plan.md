@@ -35,7 +35,7 @@
 
 **Geral**: 📋 0 / 8 fases · briefs dos 15 guias prontos (material), nenhum guia escrito.
 **Próximo passo**: GP2 (redação da onda 1) e GP3 (infra da #77) em paralelo; a sessão do
-`bymax-bio-mobile` aplica as 21 correções e as decisões de produto enviadas em 2026-10-07 (GP0).
+`bymax-bio-mobile` aplica as correções e as decisões de produto enviadas em 2026-10-07 (GP0).
 **Bloqueado**: capturas finais e guias que dependem de correções no app (ver GP0).
 
 ---

@@ -21,7 +21,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
   - Costas (`73-application-bodymap-back`): braço esquerdo e direito (tríceps), flanco esquerdo e direito, glúteo esquerdo e direito.
 - **"Último local"** aparece no mapa ao registrar uma aplicação.
 - **Sugestão de próximo local**, calculada por um algoritmo de rodízio.
-- **Rodízio por medicamento**: liga e desliga em "Habilitar rotação de locais", no detalhe do medicamento (`45-medication-detail-2`, recorte).
+- **Rodízio por medicamento**: liga e desliga no detalhe do medicamento (`45-medication-detail-2`, recorte).
 - **Histórico de locais**: cada aplicação mostra dose e local no detalhe do medicamento (`44-medication-detail-1`).
 - **Zonas e via** — regra decidida pelo usuário em 2026-10-07: o mapa **não filtra zonas**. Medicamento SC mantém as 12 zonas, a sugestão de próximo local, o destaque do último local e a opção de rodízio, inclusive para GLP-1 (flanco e glúteo continuam disponíveis); medicamento só IM (testosterona, nandrolona) tem o mapa livre para marcar onde a aplicação foi feita, **sem** sugestão de próximo local, **sem** destaque do último local e **sem** a opção de rodízio. O guia **não** pode dizer que o app restringe GLP-1 a abdome/coxa/braço nem IM ao glúteo.
 - Não verificado: se uma aplicação aceita **mais de um local**. Ver Pendências.
@@ -36,7 +36,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 | `body-map` | O mapa corporal do app | 12 zonas e "Não informar". O mapa tem zonas a mais (flanco, glúteo) que as bulas de GLP-1 não citam | app | `72-application-bodymap-front`, `73-application-bodymap-back` |
 | `log-the-site` | Registrar o local numa aplicação | Do formulário ao mapa. "Último local". "Não informar" quando não quiser registrar | app | `71-application-form-1`, `72-application-bodymap-front` |
 | `suggested-next-site` | A sugestão de próximo local | O que é e o que não é. Escolha entre os locais da sua bula | app; [1] | `72-application-bodymap-front` (🔧 se a sugestão mudar) |
-| `rotation-setting` | Ligar ou desligar o rodízio por medicamento | "Habilitar rotação de locais" no detalhe do medicamento | app | `45-medication-detail-2` (recorte) |
+| `rotation-setting` | Ligar ou desligar o rodízio por medicamento | Interruptor no detalhe do medicamento | app | `45-medication-detail-2` (recorte) |
 | `site-history` | Ver onde você aplicou | Histórico por aplicação, com dose e local | app; [10] | `44-medication-detail-1` |
 | `intramuscular` | Medicamentos intramusculares | **Pendente da correção mobile.** Registre o local onde a aplicação foi feita, conforme o prescritor. Sem técnica IM | app | 📷🔧 mapa para medicamento IM (`telas.md` G08, linha 5) |
 | `site-reactions` | Reação no local da aplicação | Anotar como efeito personalizado, com o local. Link para o G07 | — | — |
@@ -67,7 +67,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 | Conceito | pt-BR | en | es |
 |---|---|---|---|
 | Rodízio (prosa) | rodízio dos locais de aplicação (evitar "rode", que é pt-PT) | rotate injection sites | rotar las zonas de inyección / rotación |
-| Rodízio (string do app) | "Habilitar rotação de locais" (citar como está na tela) | conferir string en | conferir string es |
+| Rodízio (string do app) | "Habilitar rotação de locais de aplicação" (citar como está na tela) | conferir string en | conferir string es |
 | Local | local de aplicação | injection site | zona / lugar de inyección |
 | Abdome / coxa / braço | abdome / coxa / parte superior do braço | abdomen / thigh / upper arm | abdomen / muslo / parte superior del brazo |
 | Parte de trás do braço | parte de trás do braço (tríceps, no mapa) | back of the upper arm | parte posterior de la parte superior del brazo |
@@ -150,5 +150,5 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 4. **Local na exportação.** Confirmar se o local de cada aplicação sai no PDF e no CSV antes de linkar o G03 com essa promessa.
 5. **Setid do Mounjaro.** A ref. 1 usa `0818426a…` (IFU, via openFDA), e o G06 usa `d2d7da5d…`. Escolher a bula atual do fabricante e alinhar os três briefs.
 6. **Bulas brasileiras** de Mounjaro, Victoza e Saxenda não foram abertas, porque o Bulário bloqueou o acesso automático. Não usar "rodízio" como redação de bula em pt-BR sem conferir.
-7. **Strings en/es** de "Último local", "Não informar", "Habilitar rotação de locais" e dos nomes das 12 zonas. Falta também a captura pendente nº 1.
+7. **Strings en/es** de "Último local", "Não informar", "Habilitar rotação de locais de aplicação" e dos nomes das 12 zonas. Falta também a captura pendente nº 1.
 8. **Marcas.** Princípio ativo primeiro. Ozempic®, Wegovy®, Saxenda® e Victoza® são marcas da Novo Nordisk A/S; Mounjaro® e Zepbound® são da Eli Lilly and Company; Xyosted® é de terceiro. Incluir o rodapé "A Bymax Bio não tem vínculo com essas empresas nem é endossada por elas".

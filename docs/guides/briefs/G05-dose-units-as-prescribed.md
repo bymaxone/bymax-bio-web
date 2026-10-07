@@ -84,7 +84,7 @@ Usar vírgula decimal e zero à esquerda em pt-BR e es (0,25 mg) e ponto em en (
 
 - **Por que o campo de dose vem vazio?** Porque a dose é da sua receita, não do app. Preencher automaticamente poderia repetir um valor errado ou desatualizado.
 - **Minha receita diz "unidades" (de seringa). Escolho UI?** Não. "Unidades" de seringa medem volume; UI é unidade internacional, outra grandeza. Peça ao prescritor ou ao farmacêutico a dose em mg, mcg, UI ou mL e anote na nota da aplicação como a receita está escrita.
-- **O medicamento do catálogo está em mg, mas minha receita está em outra unidade. O que faço?** A unidade de um item do catálogo não muda. Antes de registrar, confirme com o prescritor ou farmacêutico como a dose deve ser escrita.
+- **O medicamento do catálogo está em mg, mas minha receita está em outra unidade. O que faço?** Antes de registrar, confirme com o prescritor ou farmacêutico como a dose deve ser escrita.
 - **Errei a unidade ou o valor num registro antigo. Dá para corrigir?** Sim: abra o registro no histórico do medicamento e edite ou exclua.
 - **"Usar última dose" é seguro?** É um atalho que copia o valor e a unidade da aplicação anterior. Use só quando a sua receita não mudou desde então.
 - **O app me diz se a dose está alta ou baixa?** Não. Ele registra o que você digita e não avalia a dose.

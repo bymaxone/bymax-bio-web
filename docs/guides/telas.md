@@ -20,7 +20,7 @@
    `resize(804,1748,{kernel:'lanczos3'}).png({palette:true,quality:90,effort:10})`), servido sem
    otimização em tempo de execução, igual às telas atuais da landing.
 4. **Dynamic Island.** `simctl io screenshot` não desenha a pílula. Telas exibidas dentro de
-   `PhoneChrome`/`AppScreenshot` já recebem a moldura; telas exibidas soltas precisam da pílula
+   `PhoneChrome` já recebem a moldura; telas exibidas soltas precisam da pílula
    composta (`rect x=276.5 y=27.5 w=251 h=73 rx=36.5 fill=rgb(8,8,9)` em 804×1748).
 5. **Barra de status padronizada**: 11:11, Wi-Fi, 4 barras, bateria branca (`--batteryState
    discharging --batteryLevel 100`).
@@ -39,7 +39,7 @@
 ## Inventário das capturas (pt-BR)
 
 Arquivos originais (1206×2622) em `.claude/research/screens/pt-BR/` — pasta local ignorada pelo git;
-os roteiros em [`capturas/flows/`](capturas/flows/) recriam todas.
+os roteiros em [`capturas/flows/`](capturas/flows/) recriam todas menos a `43`.
 
 | ID | Tela | O que mostra |
 | --- | --- | --- |
@@ -155,7 +155,7 @@ Legenda de estado: ✅ capturada (pt-BR) · 🔧 recapturar depois da correção
 
 | Ordem | Tela | Seção | Estado |
 | --- | --- | --- | --- |
-| 1 | Onboarding › privacidade (já no site: `onboardingAsset(locale,'privacy')`) | sem conta, registros no aparelho | ✅ (site) |
+| 1 | Onboarding › privacidade (já no site: `onboardingAsset(locale,'04-privacy')`) | sem conta, registros no aparelho | ✅ (site) |
 | 2 | `55-settings-privacy-1` | dados de uso e relatórios de erro (interruptores) | ✅ |
 | 3 | `56-settings-privacy-2` | apagar todos os dados | ✅ |
 | 4 | `37-export-1` | o arquivo sai só quando você exporta | ✅ |
@@ -276,9 +276,9 @@ Legenda de estado: ✅ capturada (pt-BR) · 🔧 recapturar depois da correção
 | 2 | Pré-visualização do PDF e página de exemplo | G03 | Exportar › Gerar no simulador; a folha de compartilhar mostra o PDF; salvar o arquivo e renderizar a página 1 |
 | 3 | Lista de CSVs do ZIP | G03 | gerar ZIP e listar o conteúdo (pode ser tabela em HTML em vez de captura) |
 | 4 | Confirmação de apagar dados | G04 | Ajustes › Privacidade › Apagar todos os dados (não confirmar) |
-| 5 | Estado "registre pelo menos 3 aplicações" | G06 | cenário com < 3 aplicações (`oneMedication`) |
+| 5 | Estado "registre pelo menos 3 aplicações" | G06 | cenário com < 3 aplicações (`twoApplications`) |
 | 6 | Folha de nova medida com instruções | G10 | Métricas › Medidas › card › "Novo registro" |
-| 7 | Bem-estar após aplicação com dados | G11 | cenário `matureUser` (≥3 semanas de bem-estar) |
+| 7 | Bem-estar após aplicação com dados | G11 | cenário `effectsByMedication` (≥3 semanas de bem-estar) |
 | 8 | Fluxo de testosterona IM | G12 | depois do PR 1 do mobile (regra IM) |
 | 9 | Fluxo de B12 | G13 | depois da correção das descrições no mobile |
 | 10 | Gráficos por fase do ciclo | G14 | `cycleEnabled` + Progresso › Análises avançadas |

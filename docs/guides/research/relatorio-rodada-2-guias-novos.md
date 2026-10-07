@@ -86,7 +86,7 @@ Substituição para en e es: no lugar da ref. 8, U.S. FDA, "Policy for Device So
 
 **Títulos de trabalho.** pt-BR: "Como registrar efeitos colaterais e notificar uma suspeita (VigiMed)". en: "How to log side effects and report a suspected reaction (MedWatch)". es: "Cómo registrar efectos adversos y notificar una sospecha (notificaRAM)".
 
-**Pergunta do leitor.** "Tive náusea dois dias depois da aplicação. Como registro isso, e devo contar a alguém além do médico?" **Recurso do app.** São 15 efeitos de catálogo mais efeitos personalizados, com intensidade de 1 a 5 (de "leve" a "grave"). A seção "efeitos" entra na exportação em PDF e CSV.
+**Pergunta do leitor.** "Tive náusea dois dias depois da aplicação. Como registro isso, e devo contar a alguém além do médico?" **Recurso do app.** São 15 efeitos de catálogo mais efeitos personalizados, com intensidade de 1 a 5 (de "leve" a "severo"). A seção "efeitos" entra na exportação em PDF e CSV.
 
 #### Fatos-chave a incluir
 
@@ -242,7 +242,7 @@ Opcional para es: AEMPS CIMA, prospecto do Ozempic (convenção "Muy frecuentes 
 
 **Títulos de trabalho.** pt-BR: "Peso e medidas: como medir sempre do mesmo jeito". en: "Weight and body measurements: measuring the same way every time". es: "Peso y medidas: cómo medir siempre de la misma forma".
 
-**Pergunta do leitor.** "Meu peso subiu esta semana. É real?" **Recurso do app.** O app registra peso e medidas, com check-in semanal (segunda-feira por padrão). Mostra o gráfico de peso com a linha de bem-estar sobreposta e, se o ciclo estiver ativado, o cartão "peso por fase do ciclo (últimos 90 dias)". As seções "peso" e "medidas" entram na exportação.
+**Pergunta do leitor.** "Meu peso subiu esta semana. É real?" **Recurso do app.** O app registra peso e medidas, com check-in semanal (segunda-feira por padrão). Mostra o gráfico de peso e, se o ciclo estiver ativado, o cartão "peso por fase do ciclo (últimos 90 dias)". As seções "peso" e "medidas" entram na exportação.
 
 #### Fatos-chave a incluir
 
@@ -353,7 +353,7 @@ Estes guias explicam recursos específicos. Neles o risco de promessa clínica �
 
 **Títulos de trabalho.** pt-BR: "Atividade estimada: o que o gráfico mostra e o que ele não mostra". en: "Estimated activity: what the chart shows and what it doesn't". es: "Actividad estimada: qué muestra el gráfico y qué no".
 
-**Pergunta do leitor.** "O que significa 'Alta' no medidor? Isso é o nível do remédio no meu sangue?" **Recurso do app.** O recurso vem desligado por padrão e só aparece com pelo menos 3 aplicações registradas. Vale só para entradas de catálogo subcutâneas ou intramusculares que tenham parâmetros. Ficam de fora os itens personalizados, os orais, os transdérmicos, o hexarelin e o epitalon. O medidor mostra "Alta/Média/Baixa": acima de 0,7, entre 0,4 e 0,7 e abaixo de 0,4. O app mostra o "Próximo pico", mas **nunca** o próximo vale. O gráfico de 14 dias vai de 7 dias antes a 7 dias depois, e o trecho futuro supõe que não haverá nova aplicação. Há uma folha de metodologia, um aviso, e uma seção própria na exportação.
+**Pergunta do leitor.** "O que significa 'Alta' no medidor? Isso é o nível do remédio no meu sangue?" **Recurso do app.** O recurso vem desligado por padrão e só aparece com pelo menos 3 aplicações registradas. Vale só para entradas de catálogo subcutâneas ou intramusculares que tenham parâmetros. Ficam de fora os itens personalizados, os orais, os transdérmicos, o hexarelin e o epitalon. O medidor mostra "Alta/Média/Baixa": acima de 0,7, entre 0,4 e 0,7 e abaixo de 0,4. O app **nunca** mostra o próximo vale. O gráfico de 14 dias vai de 7 dias antes a 7 dias depois, e o trecho futuro supõe que não haverá nova aplicação. Há uma folha de metodologia, um aviso, e uma seção própria na exportação.
 
 #### Fatos-chave a incluir
 
@@ -415,7 +415,7 @@ Substituições por locale. Para pt-BR, a bula profissional brasileira do Ozempi
 
 **Títulos de trabalho.** pt-BR: "Bem-estar diário: um toque por dia e o padrão depois de cada aplicação". en: "Daily wellbeing check-in: one tap a day and the pattern after each application". es: "Bienestar diario: un toque al día y el patrón después de cada aplicación".
 
-**Pergunta do leitor.** "Por que me sinto pior nos dias depois da aplicação, e como mostro isso ao médico?" **Recurso do app.** Uma nota global por dia, numa escala de 5 rostos ("Como foi hoje?", de "Muito mal" a "Muito bem"). Não há campos de humor, energia ou sono. Tocar de novo no rosto escolhido apaga a nota. Os dias sem nota ficam vazios e não contam como dia ruim. O cartão se esconde depois de 7 dias seguidos sem registro. Uma linha aparece sob o gráfico de peso. O gráfico "Bem-estar após aplicação (últimos 90 dias)" mostra a média do dia 0 ao dia 6 depois de cada aplicação e só aparece com pelo menos 3 dias-offset, cada um com pelo menos 3 ciclos. Quando o ciclo menstrual está ativo, aparece também o cartão "por fase do ciclo". O guia deve dizer que o bem-estar **não aparece entre as seções de exportação**. Para levá-lo à consulta, mostre a tela. Isso é inferência a partir da lista de seções; confirme no código.
+**Pergunta do leitor.** "Por que me sinto pior nos dias depois da aplicação, e como mostro isso ao médico?" **Recurso do app.** Uma nota global por dia, numa escala de 5 rostos ("Como foi hoje?", de "Muito mal" a "Muito bem"). Não há campos de humor, energia ou sono. Os dias sem nota ficam vazios e não contam como dia ruim. O cartão se esconde depois de 7 dias seguidos sem registro. O gráfico "Bem-estar após aplicação (últimos 90 dias)" mostra a média do dia 0 ao dia 6 depois de cada aplicação e só aparece com pelo menos 3 dias-offset, cada um com pelo menos 3 ciclos. Quando o ciclo menstrual está ativo, aparece também o cartão "por fase do ciclo". O guia deve dizer que o bem-estar **não aparece entre as seções de exportação**. Para levá-lo à consulta, mostre a tela. Isso é inferência a partir da lista de seções; confirme no código.
 
 #### Fatos-chave a incluir
 
@@ -595,7 +595,7 @@ Não use a bula do Rubranova (só transcrição secundária, **[não verificado]
 
 **Títulos de trabalho.** pt-BR: "Ciclo menstrual junto com o tratamento: o que o app registra e o que ele não prevê". en: "Your menstrual cycle alongside treatment: what the app logs and what it doesn't predict". es: "El ciclo menstrual junto al tratamiento: qué registra la app y qué no predice".
 
-**Pergunta do leitor.** "Meu ciclo mudou desde que comecei o tratamento. Como registro isso para mostrar à ginecologista?" **Recurso do app.** O recurso é opt-in e vem desligado. Registra início e fim do período e seis sintomas com intensidade de 1 a 5: cólica, inchaço, alteração de humor, cansaço, dor de cabeça e sensibilidade mamária. **Não** há campo de fluxo. As fases são estimativas de calendário com dias fixos (folicular até D12, "ovulatória" D13–15, lútea D16 em diante). A previsão é a média dos intervalos registrados quando há dois inícios ou mais; antes disso, usa o padrão de 28 dias. Há os cartões "peso por fase" e "bem-estar por fase" (últimos 90 dias) e a opção "Apagar dados do ciclo". Os dados do ciclo **não entram na exportação**. O app diz que "não é um rastreador de fertilidade".
+**Pergunta do leitor.** "Meu ciclo mudou desde que comecei o tratamento. Como registro isso para mostrar à ginecologista?" **Recurso do app.** O recurso é opt-in e vem desligado. Registra início e fim do período e seis sintomas com intensidade de 1 a 5: cólica, inchaço, alteração de humor, cansaço, dor de cabeça e sensibilidade mamária. **Não** há campo de fluxo. As fases são estimativas de calendário com dias fixos (folicular até D12, "ovulatória" D13–15, lútea D16 em diante). A previsão é a média dos intervalos registrados quando há dois inícios ou mais; antes disso, usa o padrão de 28 dias. Há os cartões "peso por fase" e "bem-estar por fase" (últimos 90 dias) e a opção "Limpar dados de ciclo". Os dados do ciclo **não entram na exportação**. O app diz que "não é um rastreador de fertilidade".
 
 #### Fatos-chave a incluir
 
@@ -706,7 +706,7 @@ As notas leram o código mobile e acharam textos e comportamentos que contradize
 
 | # | Ponto | Onde | Guia(s) | Correção sugerida | Estado |
 |---|---|---|---|---|---|
-| 1 | Metilcobalamina descrita como **subcutânea** ("via subcutânea" / "subcutaneous" / "subcutánea"), enquanto o seed diz `['im']` | `src/shared/i18n/bundles/*.json` (~l. 455–461) vs `seeds/medications.ts` | 14, 5 | Texto neutro, sem via, ou via alinhada ao seed. O guia manda registrar a via da receita | Confirmado no código |
+| 1 | Metilcobalamina descrita como **subcutânea** ("via subcutânea" / "subcutaneous" / "subcutánea"), enquanto o seed diz `['im']` | `src/shared/i18n/bundles/*.json` (~l. 374) vs `seeds/medications.ts` | 14, 5 | Texto neutro, sem via, ou via alinhada ao seed. O guia manda registrar a via da receita | Confirmado no código |
 | 2 | MIC "para metabolismo lipídico" / "for lipid metabolism", alegação de benefício | mesmas strings | 14 | "Combinação de metionina, inositol e colina" | Confirmado no código |
 | 3 | Metilcobalamina com `parameterBasis: 'label'` sem bula injetável aprovada encontrada (EUA, Espanha) | `seeds/medications.ts` | 11, 14 | Rever para `'literature'`, ou documentar a bula usada | Confirmado no código; Brasil não checado |
 | 4 | Testosterona IM (e nandrolona) recebe sugestão de próximo local em **abdome e flanco**, zonas subcutâneas que nenhuma bula IM cita | `application/types.ts` (mesmas 12 zonas para SC e IM) | 7, 13 | Filtrar locais por via (IM → glúteo; coxa ou braço só se o prescritor usar); a justificativa de rodízio por lipo-hipertrofia é conceito de SC | Confirmado no código |

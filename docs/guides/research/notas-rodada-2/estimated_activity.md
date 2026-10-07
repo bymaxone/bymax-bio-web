@@ -15,7 +15,7 @@ Access date for every source: 2026-10-07, unless a different date is stated. Ver
 ### Takeaway
 The model works like this. It sums one Bateman curve per logged application, with each curve scaled by that application's logged dose. It then divides the sum by a simulated steady-state peak built from the user's own mean dose and mean interval, and caps the result at 1. So 100% means "at the peak of your own logged pattern". It is not a concentration, not a maximum effect, and not comparable between medications. Several details differ from the brief and the guide must follow the code:
 - The gauge words are **High / Medium / Low** (Alta/Média/Baixa; Alta/Media/Baja), not "Peak/Trough".
-- The **next trough is deliberately not shown**. Only "Next peak" is shown.
+- The **next trough is deliberately not shown**.
 
 ### Cited Findings
 - File header: "Uses a one-compartment SC absorption model (Bateman function) to superpose contributions of all recorded applications… This is an EDUCATIONAL estimate based on population-average pharmacokinetic parameters. Individual variation, food, renal function, and other factors are not accounted for. Never present output as clinical guidance." (`services/estimatePlasmaLevel.ts`, lines 1–12) [V-code]
@@ -256,7 +256,7 @@ Across Brazil, the US and the EU, the trigger for medical-device status is softw
   - **1.4.1**: "Apps must clearly disclose data and methodology to support accuracy claims relating to health measurements… Apps should remind users to check with a doctor."
 
   — [Apple guidelines](https://developer.apple.com/app-store/review/guidelines/) [V-doc; no "last updated" date shown]
-- Internal record: on **2026-10-01** App Review rejected Bymax Bio 1.0 (14) under 1.4.2 because the app "calcula dosagens médicas". The only screenshot showed the **reconstitution calculator**, not the estimated-activity feature. The calculator was then removed from the app. (`bymax-bio-mobile/docs/operations/store-evidence/calculator-release-decision.md` §8) [V-code/doc]. Correction to the brief: the rejection concerned the calculator. The estimated activity feature was not the cited reason.
+- Internal record: on **2026-10-01** App Review rejected Bymax Bio 1.0 (14) under 1.4.2 because the app "calcula dosagens médicas". The only screenshot showed the **reconstitution calculator**, not the estimated-activity feature. The calculator was then removed from iOS. (`bymax-bio-mobile/docs/operations/store-evidence/calculator-release-decision.md` §8) [V-code/doc]. Correction to the brief: the rejection concerned the calculator. The estimated activity feature was not the cited reason.
 
 ### Inferences
 - The guide should frame the feature as a visual summary of the user's own log, using published averages, for education. It should say plainly that it does **not** calculate, recommend or adjust doses or timing. This matches the categories that stay outside device status (ANVISA Q16/Q11; FDA's tracking examples) and stays clear of Q66 and of FDA's and MDCG's dose-calculation examples.
