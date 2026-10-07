@@ -4,13 +4,13 @@
 
 ## Intenção
 
-Quem usa um tratamento injetável (na maioria das vezes, GLP-1) e quer registrar o ciclo menstrual no mesmo lugar, para mostrar à ginecologista ou ao prescritor. A pergunta típica é: "meu ciclo mudou desde que comecei o tratamento. Como registro isso para mostrar na consulta?". O guia explica como ligar o recurso, registrar início, fim e sintomas, ler o calendário como estimativa e cruzar peso e bem-estar por fase. Também deixa claro o que o recurso não é: não é rastreador de fertilidade, não prevê ovulação e só entra no PDF se você marcar a seção.
+Quem usa um tratamento injetável (na maioria das vezes, GLP-1) e quer registrar o ciclo menstrual no mesmo lugar, para mostrar à ginecologista ou ao prescritor. A pergunta típica é: "meu ciclo mudou desde que comecei o tratamento. Como registro isso para mostrar na consulta?". O guia explica como ligar o recurso, registrar início, fim e sintomas, ler o calendário como estimativa e cruzar peso e bem-estar por fase. Também deixa claro o que o recurso não é: não é rastreador de fertilidade, não prevê ovulação e não entra no PDF por padrão.
 
 Guia curto (M, risco **alto**: contracepção e gravidez). Não traz conselho sobre contracepção, fertilidade, gravidez ou amamentação. Não haverá página por marca (por exemplo, "Mounjaro e anticoncepcional").
 
 ## Resposta direta
 
-No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saúde feminina. Com ele, você marca o início e o fim da menstruação e seis sintomas com intensidade de 1 a 5, e compara peso e bem-estar por fase. As fases e a previsão da próxima menstruação são estimativas de calendário: o app não é um rastreador de fertilidade, e os dados do ciclo ficam no aparelho; só saem num arquivo se você marcar a seção Ciclo ao exportar (ela vem desmarcada).
+No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saúde feminina. Com ele, você marca o início e o fim da menstruação e seis sintomas com intensidade de 1 a 5, e compara peso e bem-estar por fase. As fases e a previsão da próxima menstruação são estimativas de calendário: o app não é um rastreador de fertilidade, e os dados do ciclo ficam no aparelho e, por padrão, fora da exportação.
 
 ## O que o app faz (fatos verificados)
 
@@ -87,7 +87,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 | "A fase lútea causa 1–2 kg de retenção" | Sem respaldo; a média medida é de cerca de meio quilo, em torno da menstruação [4] | "Em estudos, a variação média em torno da menstruação é de cerca de meio quilo" |
 | "Ciclo fora de X–Y dias é anormal"; "28 dias é o normal" | Diagnóstico; só 15–16% têm 28 dias [1] [3] | Não incluir. As durações do app são só ajustes |
 | "O ciclo vai no PDF" (sem condição) | Hoje não vai; com o PR 2 é seção opcional desmarcada | Conforme a versão publicada: "mostre a tela" ou "marque a seção Ciclo ao exportar" |
-| "Protegido por lei", "100% privado", "não pode ser intimado", "nunca sai do aparelho" | Sem fonte para proteção jurídica; a exportação de outros dados e a telemetria existem | "Fica no aparelho, sem backup, só sai num arquivo se você marcar a seção, e você pode apagar" |
+| "Protegido por lei", "100% privado", "não pode ser intimado", "nunca sai do aparelho" | Sem fonte para proteção jurídica; a exportação de outros dados e a telemetria existem | "Fica no aparelho, sem backup, por padrão fora da exportação, e você pode apagar" |
 | "Correlacione o ciclo com o seu protocolo" | "Protocolo" é termo evitado pela issue #77 (ponto #10) | "Veja o ciclo ao lado das suas aplicações" |
 | Conselho sobre amamentação | As bulas conflitam | Não incluir |
 
@@ -105,7 +105,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 - `/guides/consistent-weight-and-measurements` (G10): peso por fase e comparação de dias parecidos.
 - `/guides/daily-wellbeing-check-in` (G11): bem-estar por fase.
 - `/guides/glp-1-tracking` (G01): datas de início e de aumento de dose.
-- `/guides/doctor-report` (G03): o que entra no relatório (o ciclo só com a seção marcada).
+- `/guides/doctor-report` (G03): o que entra no relatório (o ciclo não entra por padrão).
 - `/guides/on-device-privacy` (G04) e `/guides/evaluate-health-app-privacy` (G15).
 - Páginas legais: `/privacidade`, `/aviso-medico`.
 
