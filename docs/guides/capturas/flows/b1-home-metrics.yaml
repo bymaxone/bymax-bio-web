@@ -1,0 +1,50 @@
+appId: one.bymax.bio
+env:
+  SETTLE: 2500
+---
+- runFlow: common/start.yaml
+- takeScreenshot: "10-home-1"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "11-home-2"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "12-home-3"
+- tapOn:
+    id: 'tab-metrics'
+- tapOn:
+    id: 'metrics-tab-weight'
+- extendedWaitUntil:
+    visible:
+      id: 'metrics-panel-weight'
+    timeout: 10000
+- runFlow: common/settle.yaml
+- takeScreenshot: "20-metrics-weight"
+- tapOn:
+    id: 'metrics-tab-measures'
+- extendedWaitUntil:
+    visible:
+      id: 'metrics-panel-measures'
+    timeout: 10000
+- runFlow: common/settle.yaml
+- takeScreenshot: "21-metrics-measures"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "21b-metrics-measures-2"
+- tapOn:
+    id: 'metrics-tab-effects'
+- extendedWaitUntil:
+    visible:
+      id: 'metrics-panel-effects'
+    timeout: 10000
+- runFlow: common/settle.yaml
+- takeScreenshot: "22-metrics-effects"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "22b-metrics-effects-2"
+- tapOn:
+    id: 'metrics-tab-nutrition'
+- extendedWaitUntil:
+    visible:
+      id: 'metrics-panel-nutrition'
+    timeout: 10000
+- runFlow: common/settle.yaml
+- takeScreenshot: "23-metrics-nutrition"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "23b-metrics-nutrition-2"

@@ -1,0 +1,10 @@
+appId: one.bymax.bio
+---
+- swipe:
+    start: '50%, 78%'
+    end: '50%, 28%'
+    duration: 500
+- runFlow:
+    file: settle.yaml
+    env:
+      SETTLE: 1500

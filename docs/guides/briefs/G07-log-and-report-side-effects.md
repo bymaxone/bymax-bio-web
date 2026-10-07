@@ -1,0 +1,151 @@
+# G07 — Como registrar efeitos colaterais e notificar uma suspeita
+
+> **Slug**: `log-and-report-side-effects` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar efeitos colaterais e notificar uma suspeita (VigiMed)" / en "How to log side effects and report a suspected reaction (MedWatch)" / es "Cómo registrar efectos adversos y notificar una sospecha (notificaRAM)" · **Depende de**: captura pendente nº 1 de `telas.md` (telas en/es); strings pt-BR/es da escala de intensidade (ver Pendências)
+
+## Intenção
+
+A pergunta típica é: "Tive náusea dois dias depois da aplicação. Como registro isso, e devo contar a alguém além do médico?". O guia ensina a registrar um efeito com data, intensidade e vínculo com a aplicação. Mostra onde ver o histórico e as análises, e como levar isso à consulta. Também separa duas coisas que o leitor costuma confundir: **registrar no app** é uma anotação pessoal, e **notificar uma suspeita** à autoridade sanitária é um passo do cidadão, por um canal oficial. O app não notifica ninguém.
+
+Este guia não faz triagem de sintomas ("é normal", "passa em X dias"), não recomenda remédios para náusea e não diz que um sintoma foi causado pelo medicamento.
+
+## Resposta direta
+
+No Bymax Bio, você registra um efeito pelo botão + › Efeito. Escolhe um dos 15 efeitos do catálogo ou cria um personalizado, marca a intensidade de 1 a 5 e, se quiser, vincula o registro ao medicamento e à última aplicação. O histórico e as análises em Progresso ajudam a descrever ao seu profissional o que aconteceu e quando. Se você suspeitar de uma reação a um medicamento, pode também notificá-la você mesmo à autoridade sanitária (VigiMed no Brasil). O app guarda o registro, mas não envia nada a ninguém.
+
+## O que o app faz (fatos verificados)
+
+Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas.md`.
+
+- **Catálogo de 15 efeitos em grupos** (`75-effect-catalog`):
+  - gastrointestinal: náusea, vômito, constipação, diarreia, refluxo e inchaço (en: nausea, vomiting, constipation, diarrhea, reflux, bloating);
+  - apetite: "food noise" e perda de apetite (food noise, appetite loss);
+  - neurológico: dor de cabeça (headache);
+  - energia: cansaço e mais energia (tiredness, higher energy);
+  - humor: humor baixo e bom humor (low mood, good mood);
+  - sono: insônia e sono melhor (insomnia, better sleep).
+
+  Os nomes em pt-BR e es devem ser copiados do bundle, não destes rascunhos.
+- **Efeito personalizado** com nome de 2 a 60 caracteres.
+- **Intensidade de 1 a 5, sem valor padrão.** Os rótulos em inglês são Mild, Light, Moderate, Strong e Severe. Em pt-BR, a tela `76-effect-log` mostra "Moderado".
+- **Vínculos opcionais**: com um medicamento e com a última aplicação (`76-effect-log`).
+- **Nota** de até 500 caracteres.
+- **Histórico** em Métricas › Efeitos, com contagem por efeito e intensidade por registro (`22-metrics-effects`, `22b-metrics-effects-2`).
+- **Progresso › Análises avançadas**: "dose × efeitos" (`34-progress-advanced-1`) e "efeitos por medicamento" (`35-progress-advanced-2`).
+- **Exportação**: a seção "efeitos" entra no PDF e no ZIP de CSVs, com período de 30, 90 ou 180 dias ou personalizado (`37-export-1`).
+- **O app não notifica nenhuma autoridade** (ANVISA, FDA ou AEMPS).
+- Registros ficam no aparelho, sem conta e sem backup. Não prometer recuperação.
+
+## Estrutura do guia
+
+| Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
+|---|---|---|---|---|
+| `why-date-and-intensity` | Por que anotar a data e a intensidade | Bulas e ensaios: efeitos gastrointestinais predominam e se concentram no aumento de dose. Cansaço no início. Reações no local da aplicação | [1] [2] [3] [4] [5] | — |
+| `effect-catalog` | Os efeitos do catálogo e os personalizados | Os 6 grupos e os 15 efeitos, inclusive os "positivos" (mais energia, bom humor, sono melhor). Quando criar um efeito personalizado | app | `75-effect-catalog` |
+| `log-an-effect` | Como registrar um efeito | Botão + › Efeito, escolha, intensidade, medicamento, "vincular à última aplicação", nota | app | `70-fab-menu`, `76-effect-log` |
+| `intensity-scale` | O que a intensidade de 1 a 5 quer dizer | Uma nota pessoal para comparar dias, não uma graduação clínica | inferência do relatório | `76-effect-log` (recorte) |
+| `history-and-patterns` | Histórico e análises | Histórico por efeito. "Dose × efeitos" e "efeitos por medicamento" mostram coincidências no tempo, não causa | app | `22b-metrics-effects-2`, `34-progress-advanced-1`, `35-progress-advanced-2` |
+| `when-to-tell-your-clinician` | O que as bulas pedem para comunicar | Náusea, vômito e diarreia persistentes, pelo risco de desidratação. Em sintomas graves, atendimento urgente. Sem triagem | [1] [7] [8] | — |
+| `report-a-suspected-reaction` | Notificar uma suspeita à autoridade sanitária | Registrar não é notificar. Canal do cidadão por locale. "Suspeita", não causa. Sem canal para peptídeo sem registro | [6] [9] | — |
+| `take-it-to-your-appointment` | Levar o histórico à consulta | Seção "efeitos" no PDF e no CSV. Link para o G03 | [7] | `37-export-1` |
+| `questions` | Perguntas práticas | Ver abaixo | — | — |
+
+## Fatos-chave com fonte
+
+- **Efeitos gastrointestinais predominam.** Na tabela agregada da bula americana do Wegovy, náusea aparece em **44% contra 16%** no placebo, diarreia em 30% contra 16% e vômito em 24% contra 6% [1]. No STEP 1, náusea e diarreia foram os eventos mais comuns, "typically transient and mild-to-moderate in severity" [5].
+- **Eles se concentram no aumento de dose.** No SURMOUNT-1, os eventos gastrointestinais ocorreram "primarily during dose escalation" [4]. Por isso faz sentido anotar a data e vincular o efeito à aplicação: o padrão no tempo é a informação útil.
+- **Cansaço no início.** A bula do Saxenda diz que astenia, fadiga e tontura foram relatadas "mainly… within the first 12 weeks" e "often co-reported with gastrointestinal events" [3].
+- **Reação no local da aplicação** aparece em 6–8% com Zepbound, contra 2% no placebo [2]. O catálogo não tem esse item: registre como efeito personalizado e anote o local. Faz a ligação com o G08.
+- **O que as bulas pedem para comunicar.** As bulas de Wegovy, Zepbound e Ozempic orientam a "promptly report… persistent (or extended) nausea, vomiting, and diarrhea to their healthcare provider", por risco de lesão renal aguda por desidratação [1]. O guia cita a orientação e remete à bula. Não parafraseia outras advertências (pancreatite, vesícula etc.).
+- **Registrar ajuda a conversa, com evidência moderada e não específica de GLP-1.** Uma revisão Cochrane de 116 ECRs concluiu que devolver medidas relatadas pelo paciente "probably produces moderate improvements in communication" (SMD 0,36) [7]. Preencher esses relatos "gives them permission to raise issues with clinicians" [8].
+- **Relatos de pacientes acrescentam informação.** Eles descrevem "the severity and impact of ADRs on daily life" [6].
+- **Notificar é direito do cidadão nos três mercados** [9]:
+  - Brasil: o VigiMed recebe notificações de "cidadãos, profissionais de saúde…";
+  - EUA: o consumidor usa o Formulário FDA 3500B, que tem versão em espanhol, e "Your health care provider is NOT required to report";
+  - Espanha: o canal é o notificaRAM.
+- **A escala de 1 a 5 é pessoal.** Ela não é uma graduação clínica validada. Isso é inferência do relatório, mas é segura de dizer.
+
+## Terminologia pt-BR / en / es
+
+| Conceito | pt-BR | en | es |
+|---|---|---|---|
+| Efeitos colaterais (consumidor) | efeitos colaterais | side effects | efectos adversos (escolher um termo e mantê-lo; notificaRAM usa "efecto adverso") |
+| Termo regulatório | suspeita de evento adverso | suspected adverse reaction | sospecha de reacción adversa (RAM) |
+| Notificar ao regulador | notificar (VigiMed) | report (MedWatch, Form FDA 3500B) | notificar (notificaRAM) |
+| Registrar no app | registrar / anotar | log | registrar |
+| Intensidade | intensidade (de 1 a 5) | intensity (Mild · Light · Moderate · Strong · Severe) | intensidad (de 1 a 5) |
+| Aumento de dose | aumento de dose (escalonamento) | dose escalation | aumento progresivo de la dosis |
+| Profissional de saúde | profissional de saúde | clinician / health care provider | profesional sanitario (es-ES) / profesional de la salud |
+| Relatório (app) × notificação (regulador) | relatório × notificação | report (app) × report (FDA): explicar no texto | informe × notificación |
+
+Em es, reservar "notificar/notificación" para o regulador e usar "informe" para o arquivo exportado. Em en, "report" tem os dois sentidos, então o texto deve desambiguar ("export a report" × "report to the FDA").
+
+## O que não afirmar
+
+| Frase proibida | Por quê | Alternativa segura |
+|---|---|---|
+| "O app notifica a ANVISA/FDA/AEMPS" ou "registrar já conta como notificação" | O app não envia nada | "O app guarda o seu registro; notificar é um passo seu, pelo canal oficial" |
+| "Este sintoma foi causado pelo medicamento" | VigiMed e AEMPS falam em "suspeita" | "Uma suspeita, que o profissional ou a autoridade avaliam" |
+| "É normal", "passa em X dias", "tome X para a náusea" | Triagem e conselho clínico; as bulas têm advertências que não cabem em paráfrase | "Leia a bula; em sintomas graves, procure atendimento urgente" |
+| "A intensidade 1–5 é uma escala clínica" | Não é validada | "Uma nota pessoal para comparar dias" |
+| "Registrar melhora a segurança ou reduz efeitos" | Não há evidência | "Ajuda a descrever o que aconteceu e quando" |
+| "Dose × efeitos mostra o que causa seus sintomas" | A análise mostra coincidência no tempo | "Mostra quando os efeitos coincidiram com cada dose registrada" |
+| "Mais energia/bom humor/sono melhor são benefícios do tratamento" | São só opções de registro | "O catálogo também permite anotar dias bons" |
+| Canal de notificação para peptídeo sem registro | Rota incerta; o relatório veta | Não indicar canal |
+| "Pule ou adie o aumento de dose se tiver náusea" | Conselho de tratamento | "Converse com o profissional que prescreveu" |
+| "Seus dados vão para o médico automaticamente" | O compartilhamento é sempre iniciado pelo usuário | "Você exporta e escolhe com quem compartilhar" |
+
+## Perguntas práticas
+
+1. **O efeito que eu sinto não está no catálogo (por exemplo, dor abdominal ou vermelhidão no local). E agora?** Crie um efeito personalizado, com nome de 2 a 60 caracteres, e use a nota para o detalhe. No caso do local, anote onde aplicou e veja o guia de rodízio.
+2. **Preciso marcar a intensidade?** Sim, de 1 a 5, e não há valor pré-selecionado. Escolha o número que você usaria para comparar com outro dia. Não existe resposta "certa".
+3. **Vale a pena vincular o efeito à última aplicação?** O vínculo é opcional. Ele ajuda a ver, no histórico e em "dose × efeitos", quanto tempo depois da aplicação o efeito apareceu. É essa a informação que o profissional costuma perguntar.
+4. **Notificar ao VigiMed (ou MedWatch, ou notificaRAM) substitui falar com o médico?** Não. São caminhos diferentes. Em sintomas graves, procure atendimento urgente.
+5. **Posso registrar um dia bom?** Sim. O catálogo inclui "mais energia", "bom humor" e "sono melhor". Para uma nota do dia como um todo, veja o guia de bem-estar.
+6. **Os efeitos entram no relatório?** Sim. A seção "efeitos" sai no PDF e no ZIP de CSVs, para o período escolhido.
+
+## Links internos
+
+- `/guides/glp-1-tracking`: contexto do diário. A seção `#nutrition-and-hydration` é relevante em náusea, vômito e diarreia (o app registra a ingestão de líquidos, sem meta).
+- `/guides/doctor-report`: como exportar a seção "efeitos".
+- `/guides/injection-site-rotation`: reações no local da aplicação.
+- `/guides/daily-wellbeing-check-in`: nota do dia que complementa este guia. Linkar nos dois sentidos quando o G11 for publicado.
+- `/guides/peptide-tracking`: lembrar que não há canal indicado para peptídeo sem registro.
+- `/guides/on-device-privacy`: os registros ficam no aparelho.
+
+## Metadados (rascunho)
+
+| Locale | Title (≤60) | Description (≤160) |
+|---|---|---|
+| pt-BR | Efeitos colaterais: como registrar e notificar | Registre efeitos com data, intensidade de 1 a 5 e vínculo com a aplicação, e saiba como notificar uma suspeita ao VigiMed. |
+| en | Side effects: how to log them and report a reaction | Log side effects with date, 1–5 intensity and a link to the application, and learn how to report a suspected reaction to FDA. |
+| es | Efectos adversos: cómo registrarlos y notificarlos | Registra efectos con fecha, intensidad de 1 a 5 y vínculo con la aplicación, y aprende a notificar una sospecha en notificaRAM. |
+
+## Referências
+
+1. U.S. Food and Drug Administration. WEGOVY (semaglutide) prescribing information and Medication Guide. DailyMed, setid ee06186f-2aa3-4990-a760-757579d8f77b (efetiva 18/06/2026). https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b [verificado]
+2. U.S. Food and Drug Administration. ZEPBOUND (tirzepatide) prescribing information. DailyMed, setid 487cd7e7-434c-4925-99fa-aa80b1cc776b (efetiva 28/08/2026). https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b [verificado]
+3. U.S. Food and Drug Administration. SAXENDA (liraglutide) prescribing information. DailyMed, setid 3946d389-0926-4f77-a708-0acb8153b143 (efetiva 25/02/2026). https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3946d389-0926-4f77-a708-0acb8153b143 [verificado]
+4. Jastreboff AM, Aronne LJ, Ahmad NN, et al. Tirzepatide Once Weekly for the Treatment of Obesity. N Engl J Med. 2022;387(3):205-216. doi:10.1056/NEJMoa2206038. PMID 35658024. https://pubmed.ncbi.nlm.nih.gov/35658024/ [verificado: resumo]
+5. Wilding JPH, Batterham RL, Calanna S, et al. Once-Weekly Semaglutide in Adults with Overweight or Obesity. N Engl J Med. 2021;384(11):989-1002. doi:10.1056/NEJMoa2032183. PMID 33567185. https://pubmed.ncbi.nlm.nih.gov/33567185/ [verificado: resumo]
+6. Inácio P, Cavaco A, Airaksinen M. The value of patient reporting to the pharmacovigilance system: a systematic review. Br J Clin Pharmacol. 2017;83(2):227-246. doi:10.1111/bcp.13098. PMID 27558545. https://pubmed.ncbi.nlm.nih.gov/27558545/ [verificado: resumo]
+7. Gibbons C, Porter I, Gonçalves-Bradley DC, et al. Routine provision of feedback from patient-reported outcome measurements to healthcare providers and patients in clinical practice. Cochrane Database Syst Rev. 2021;10(10):CD011589. doi:10.1002/14651858.CD011589.pub2. PMID 34637526. https://pubmed.ncbi.nlm.nih.gov/34637526/ [verificado: resumo]
+8. Greenhalgh J, Gooding K, Gibbons E, et al. How do patient reported outcome measures (PROMs) support clinician-patient communication and patient care? A realist synthesis. J Patient Rep Outcomes. 2018;2:42. doi:10.1186/s41687-018-0061-6. PMID 30294712. https://pubmed.ncbi.nlm.nih.gov/30294712/ [verificado: resumo]
+9. Canal de notificação por locale (cada versão do guia cita só o seu):
+   - pt-BR: Agência Nacional de Vigilância Sanitária. Notificar eventos adversos de medicamentos e vacinas no VigiMed. https://www.gov.br/pt-br/servicos/notificar-eventos-adversos-de-medicamentos-e-vacinas-no-vigimed [verificado]
+   - en: U.S. Food and Drug Administration. Reporting Serious Problems to FDA (MedWatch, Form FDA 3500B). https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program/reporting-serious-problems-fda [verificado]
+   - es: AEMPS. Notificación de sospechas de reacciones adversas a medicamentos (RAM) de uso humano. https://www.aemps.gob.es/medicamentos-de-uso-humano/farmacovigilancia-de-medicamentos-de-uso-humano/notificacion-de-sospechas-de-reacciones-adversas-a-medicamentos-ram-de-uso-humano/ [verificado]; notificaRAM, https://www.notificaram.es/ [verificado]
+
+**Substituições por locale.**
+- es (opcional): para a convenção europeia de frequência ("Muy frecuentes (pueden afectar a más de 1 de cada 10 personas)"), o prospecto do Ozempic na CIMA: https://cima.aemps.es/cima/dochtml/p/1171251003/P_1171251003.html [verificado]
+- es para leitores nos EUA: a página da FDA (ref. 9, en) traz o "Formulario FDA 3500B" em espanhol. Decidir se a versão es cita os dois canais, com a ressalva de país.
+
+**Não usar:** Shafei et al. 2023 (fatores de notificação por pacientes), cujo resumo não foi lido [não verificado]. Também não usar a afirmação de que o VigiMed é o único canal para manipulados, que veio só de fonte secundária.
+
+## Pendências antes de escrever
+
+1. **Strings pt-BR e es** dos 15 efeitos, dos 6 grupos e dos 5 níveis de intensidade. Só "Moderado" foi visto em captura. Copiar do bundle `src/shared/i18n/bundles/*.json`, porque os nomes deste brief são rascunho.
+2. **Captura pendente nº 1** (`telas.md`): todas as telas em en e es.
+3. **Rótulos das análises.** Confirmar os títulos exatos de "dose × efeitos" e "efeitos por medicamento" nos três idiomas. Conferir se `35-progress-advanced-2` mostra o gráfico de bem-estar vazio, com o título "injection" ainda não corrigido (ponto nº 6 da rodada 2). Se mostrar, recortar ou recapturar depois da correção.
+4. **Vínculo com a aplicação.** Confirmar se o vínculo é sempre com a **última** aplicação do medicamento escolhido ou se dá para escolher outra. O texto do guia segue o que a tela permitir.
+5. **Setid único do Ozempic** (citado na frase sobre desidratação): alinhar com G06 e G08.
+6. **Revisão por locale** dos nomes de menu dos canais (Formulário 3500B, notificaRAM por comunidade autônoma) na data da publicação.
