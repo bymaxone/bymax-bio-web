@@ -1,6 +1,6 @@
 # G03 — Como preparar seu relatório para a consulta
 
-> **Slug**: `doctor-report` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como preparar seu relatório para a consulta" / en "How to prepare your report for an appointment" / es "Cómo preparar tu informe para la consulta" · **Depende de**: capturas pendentes #1 (en/es), #2 (pré-visualização e página de exemplo fictício do PDF) e #3 (lista de CSVs do ZIP) de telas.md; correções mobile #11 (ciclo e bem-estar fora da exportação), #13 (rótulo "média por dia com registro") e #16 (preset "all" sem chip) do relatório da rodada 2; pendência #4 do relatório 1 (separador e decimal do CSV em pt-BR/es)
+> **Slug**: `doctor-report` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como preparar seu relatório para a consulta" / en "How to prepare your report for an appointment" / es "Cómo preparar tu informe para la consulta" · **Depende de**: capturas pendentes #1 (en/es), #2 (pré-visualização e página de exemplo fictício do PDF) e #3 (lista de CSVs do ZIP) de telas.md; PR 2 do mobile (ciclo e bem-estar como seções opcionais, desmarcadas por padrão), #13 (rótulo "média por dia com registro") e #16 (preset "all" sem chip) do relatório da rodada 2; pendência #4 do relatório 1 (separador e decimal do CSV em pt-BR/es)
 
 ## Intenção
 
@@ -37,7 +37,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 | `choose-the-period` | Escolher o período | 30/90/180 dias ou intervalo personalizado; dica: desde a última consulta | fatos do app; [2] | `39-export-custom-period` |
 | `pdf-or-csv` | PDF ou CSV: qual levar | PDF resumido e em ordem de data para a consulta; ZIP com um CSV por seção para quem quer planilha; nota de abertura no Excel (BOM, importação) | [4] [5] [13] [14] | lista do ZIP (📷 #3, pode ser tabela HTML) |
 | `fictional-sample` | Um exemplo fictício | Página 1 de um PDF gerado com dados de seed, rotulada "Exemplo fictício" | — | página de exemplo (📷 #2) |
-| `what-the-report-does-not-show` | Seções vazias e o que o relatório não mostra | Só aparece o que foi registrado; período sem registro = seção vazia; médias de nutrição por dia com registro; atividade estimada só se ligada e rotulada como estimativa; ciclo e bem-estar ficam fora | fatos do app | — |
+| `what-the-report-does-not-show` | Seções vazias e o que o relatório não mostra | Só aparece o que foi registrado; período sem registro = seção vazia; médias de nutrição por dia com registro; atividade estimada só se ligada e rotulada como estimativa; ciclo e bem-estar só com a seção marcada (PR 2 do mobile; hoje ficam fora) | fatos do app | — |
 | `in-app-analyses` | Análises no app que ajudam a conversa | Análises avançadas (dose × efeitos) para mostrar na tela; não entram no arquivo (a confirmar) | — | `34-progress-advanced-1` |
 | `sharing` | Compartilhar: você decide, o destino passa a valer | Sai só quando você toca em compartilhar; o app apaga a cópia do cache em 1 hora; uma cópia salva em outro app ou enviada segue as regras de quem recebe; preferir canal combinado com a clínica e apagar cópias desnecessárias | [12] [15] [16] | — |
 | `logging-is-not-reporting` | Registrar um efeito não é notificar | O app não notifica ninguém; um registro é suspeita, não causa; canais do cidadão por país → G07 | [10] [11] | — |
@@ -99,7 +99,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 - **PDF ou CSV?** PDF para ler na consulta: é resumido e segue a ordem das datas. O ZIP traz um CSV por seção, útil para quem quer abrir em planilha. Se os acentos aparecerem errados no Excel, importe pelo menu de dados escolhendo UTF-8.
 - **Por que uma seção veio vazia?** O relatório só mostra o que foi registrado no período. Uma seção sem registros fica vazia, e a atividade estimada só aparece se o recurso estiver ligado.
 - **O arquivo fica guardado no app?** Não. O app gera o arquivo, abre a folha de compartilhamento e apaga a própria cópia depois de 1 hora. Se você salvar o arquivo em outro lugar, essa cópia fica onde você salvou.
-- **Meus registros de ciclo e bem-estar entram?** Ciclo não entra. Se quiser falar disso, mostre as telas no próprio app.
+- **Meus registros de ciclo e bem-estar entram?** Só se você marcar as seções, que vêm desmarcadas (versão com o PR 2 do mobile); na versão atual não entram, e você pode mostrar as telas no próprio app.
 - **Registrar um efeito colateral já avisa a agência sanitária?** Não. Se quiser notificar uma suspeita, use o canal oficial do seu país (VigiMed, MedWatch ou notificaRAM).
 
 ## Links internos

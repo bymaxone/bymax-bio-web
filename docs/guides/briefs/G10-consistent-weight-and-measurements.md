@@ -87,7 +87,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 | "O app avisa quando seu peso está fora do normal" | O aviso é só de faixa de digitação (fora de 20–500 kg) | "O app avisa valores fora de uma faixa de digitação plausível" |
 | "Ganhou peso? Algo está errado com o tratamento" | Leitura moral e clínica | "Uma oscilação de dias pode ser água; converse com o profissional sobre a tendência" |
 | "Obesos", "excesso", "lute contra a balança" | Estigma [10] | Linguagem que põe a pessoa primeiro |
-| "Leve o ciclo/bem-estar no PDF" | Não entram na exportação (ponto nº 11 da rodada 2) | Não mencionar aqui |
+| "Leve o ciclo/bem-estar no PDF" | Hoje não entram; com o PR 2 do mobile são seções opcionais desmarcadas, assunto do G03 | Não mencionar aqui; o G03 trata da exportação |
 
 ## Perguntas práticas
 

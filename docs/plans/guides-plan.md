@@ -306,7 +306,7 @@ ciclo; G15 é checklist genérico, sem concorrentes nem capturas de loja.
 | 2026-10-07 | Hub agrupado por necessidade (registrar · acompanhar · levar à consulta · privacidade) em vez da lista simples de 4 da #77 | ✅ Decidido (usuário) |
 | 2026-10-07 | Referências num registro tipado (`guideSources.ts`), com `citation` no JSON-LD                            | ✅ Decidido (usuário) |
 | 2026-10-07 | Início: GP2 (redação onda 1) e GP3 (infra #77) em paralelo                                                 | ✅ Decidido (usuário) |
-| 2026-10-07 | App: ciclo e bem-estar entram na exportação como seções **desmarcadas por padrão**                         | ✅ Decidido (usuário) → mobile |
+| 2026-10-07 | App: ciclo e bem-estar entram na exportação como seções **desmarcadas por padrão**                         | ✅ Decidido (usuário) → mobile (PR 2) |
 | 2026-10-07 | App: remover o "adiar" (não ligado) e o preset "tudo" da exportação (sem chip)                             | ✅ Decidido (usuário) → mobile |
 | 2026-10-07 | App: incluir hidroxocobalamina; campo de lote na aplicação                                                | ✅ Decidido (usuário) → mobile (PR 2) |
 | 2026-10-07 | App: o mapa **não filtra zonas**. SC mantém as 12 zonas, sugestão, último local e rodízio (inclusive GLP-1); medicamento só IM fica com mapa livre, sem sugestão, sem último local e sem rodízio. Guias não dizem que o app restringe locais | ✅ Decidido (usuário, na sessão do mobile) → PR 1 |
