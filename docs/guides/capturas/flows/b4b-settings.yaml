@@ -9,8 +9,14 @@ env:
     id: 'settings-row-medications'
 - tapOn:
     id: 'settings-medications-add-cta'
+- extendedWaitUntil:
+    visible:
+      id: 'medication-new-catalog-cta'
+    timeout: 5000
+- runFlow: common/settle.yaml
+- takeScreenshot: "43-medication-new"
 - tapOn:
-    text: 'Escolher do catálogo'
+    id: 'medication-new-catalog-cta'
 - runFlow: common/settle.yaml
 - takeScreenshot: "40-catalog-1"
 - runFlow: common/scroll.yaml

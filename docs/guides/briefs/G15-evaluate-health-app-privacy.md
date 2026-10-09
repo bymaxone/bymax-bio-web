@@ -162,6 +162,6 @@ Não usar: o estudo CHI 2024 da Duke e o número de 84% da ORCHA (ambos **[não 
 - Verificado no código (`src/features/export/services/cleanup.ts`): o app apaga a própria cópia exportada do cache em 1 hora, se continuar aberto, ou na primeira abertura depois disso. O arquivo já compartilhado fica fora do controle do app; o guia não promete mais que isso.
 - Conferir se os rótulos da App Store e do Google Play declaram uso e falhas de forma coerente com este guia (pedido de consistência da AEPD).
 - Conferir os nomes localizados das seções das lojas ("Segurança dos dados", "Seguridad de los datos") antes de citá-los.
-- Decidir com o time se o guia fica separado ou vira a seção "como comparar com outros apps" do G04. Se for fundido, o total de guias cai para 14.
+- **Guia separado do G04** — decidido em 2026-10-07 (plano, "Decisões"): G15 é um guia próprio da onda 3.
 - Revisar anualmente as definições das lojas e o estado de LGPD, RGPD e HIPAA citados. Nenhuma frase do guia promete conformidade.
 - Revisão jurídica leve do parágrafo `what-the-law-says`. O relatório R2 observa que o legítimo interesse não está entre as bases do art. 11 da LGPD para dado sensível. Essa é uma inferência interna, que sustenta a regra de nunca enviar valores de saúde, e **não** entra no texto público.

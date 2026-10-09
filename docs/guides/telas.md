@@ -45,7 +45,7 @@
 ## Inventário das capturas (pt-BR)
 
 Arquivos originais (1206×2622) em `.claude/research/screens/pt-BR/` — pasta local ignorada pelo git;
-os roteiros em [`capturas/flows/`](capturas/flows/) recriam todas menos a `43`.
+os roteiros em [`capturas/flows/`](capturas/flows/) recriam todas.
 
 | ID | Tela | O que mostra |
 | --- | --- | --- |
