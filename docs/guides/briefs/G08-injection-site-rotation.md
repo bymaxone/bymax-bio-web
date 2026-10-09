@@ -10,7 +10,7 @@ O mapa tem mais zonas do que as bulas de GLP-1 listam. O guia precisa dizer isso
 
 ## Resposta direta
 
-Ao registrar uma aplicação no Bymax Bio, você marca o local num mapa do corpo com 12 zonas, ou escolhe "Não informar". Nos medicamentos de aplicação subcutânea, o app mostra o último local usado e sugere um próximo local para ajudar no rodízio; nos de aplicação intramuscular, você só marca onde aplicou. Escolha sempre entre os locais que a bula do seu produto indica e siga a orientação de quem prescreveu. A sugestão é uma conveniência do app, não uma recomendação clínica.
+Ao registrar uma aplicação no Bymax Bio, você marca o local num mapa do corpo com 12 zonas, ou escolhe "Não informar". Nos medicamentos de aplicação subcutânea com rodízio ligado, o app mostra o último local usado e sugere um próximo local; nos de aplicação intramuscular, você só marca onde aplicou. Escolha sempre entre os locais que a bula do seu produto indica e siga a orientação de quem prescreveu. A sugestão é uma conveniência do app, não uma recomendação clínica.
 
 ## O que o app faz (fatos verificados)
 
