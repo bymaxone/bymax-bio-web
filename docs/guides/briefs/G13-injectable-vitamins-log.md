@@ -34,7 +34,7 @@ No Bymax Bio, você registra cada aplicação de vitamina injetável como qualqu
 
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 | --- | --- | --- | --- | --- |
-| `what-you-can-log` | O que dá para registrar | Quatro entradas do catálogo e o medicamento personalizado; o app registra, não prescreve | Fatos do app | — (texto, regra 7) |
+| `what-you-can-log` | O que dá para registrar | Entradas do catálogo e o medicamento personalizado; o app registra, não prescreve | Fatos do app | — (texto, regra 7) |
 | `b12-as-prescribed` | B12 injetável: registre como foi prescrita | Medicamento de prescrição para deficiência diagnosticada; a bula define a via; registre a via da receita; hidroxocobalamina como personalizada | [1] [2] [3] | — (texto, regra 7) |
 | `frequency-and-reminders` | A frequência da receita e os lembretes | Algumas causas pedem aplicação por toda a vida; troca de frequência já causou dano; registrar a frequência exatamente como prescrita | [4] [9] | — (texto, regra 7) |
 | `note-product-and-source` | Anote produto, concentração e farmácia | Campo de nota; produtos manipulados já tiveram recall por potência incorreta | [10] [13] | `74-application-form-end` (recorte: nota), opcional |
