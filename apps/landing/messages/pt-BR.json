@@ -257,7 +257,7 @@
       },
       {
         "title": "Apague seus registros quando quiser",
-        "body": "Um toque em Ajustes apaga seus registros do aparelho. O identificador local continua, e o que já foi enviado não é apagado por esse toque."
+        "body": "Em Ajustes, “Apagar todos os dados”, com confirmação, apaga seus registros do aparelho. O identificador local continua, e essa ação não apaga o que já foi enviado."
       }
     ],
     "steps": [
@@ -507,8 +507,8 @@
         {
           "title": "Base legal",
           "paragraphs": [
-            "<p>Tratamos seus dados pessoais com base no legítimo interesse na operação e melhoria do produto (Art. 7º, IX da LGPD), no cumprimento de obrigações legais e, quando aplicável, no seu consentimento.</p>",
-            "<p>Os dados de uso e os relatórios de erro são tratados com base no nosso legítimo interesse em manter o aplicativo funcionando e melhorá-lo (Art. 7º, IX da LGPD), não no seu consentimento: os dois serviços são iniciados na primeira abertura, antes de você ser perguntado. Desligar cada um, na tela que faz a pergunta ou em Ajustes › Privacidade, é a sua oposição a esse tratamento, e o envio para na hora.</p>",
+            "<p>Tratamos seus dados pessoais com base no legítimo interesse na operação e melhoria do produto (Art. 7º, IX da LGPD; Art. 6(1)(f) do GDPR), no cumprimento de obrigações legais e, quando aplicável, no seu consentimento.</p>",
+            "<p>Os dados de uso e os relatórios de erro são tratados com base no nosso legítimo interesse em manter o aplicativo funcionando e melhorá-lo (Art. 7º, IX da LGPD; Art. 6(1)(f) do GDPR), não no seu consentimento: os dois serviços são iniciados na primeira abertura, antes de você ser perguntado. Desligar cada um, na tela que faz a pergunta ou em Ajustes › Privacidade, é a sua oposição a esse tratamento, e o envio para na hora.</p>",
             "<p>Os dados de saúde sensíveis (incluindo registros de ciclo menstrual) ficam armazenados no seu aparelho e podem ser apagados por você a qualquer momento. Eles não entram nos eventos de uso e só saem do aparelho se você mesmo os exportar e compartilhar o arquivo gerado. Os relatórios de erro passam por um filtro que busca retirar informações de saúde antes do envio, mas esse filtro ainda não foi verificado contra o tráfego real de produção (veja Telemetria e relatórios de erro).</p>"
           ]
         },
@@ -541,7 +541,7 @@
         {
           "title": "Transferências internacionais",
           "paragraphs": [
-            "<p>Nossos prestadores podem processar dados em países fora do Brasil.</p>",
+            "<p>Nossos prestadores podem processar dados em países fora do Brasil e fora do seu país.</p>",
             "<p>Adotamos salvaguardas apropriadas, como cláusulas contratuais padrão, para garantir nível de proteção compatível com a LGPD e o GDPR.</p>"
           ]
         },
@@ -551,7 +551,7 @@
             "<p>Acesso, correção, exclusão, anonimização, portabilidade, oposição ao tratamento baseado em legítimo interesse e revogação de consentimento sobre seus dados pessoais.</p>",
             "<p>Para exercer esses direitos, escreva para <mail>support@bymax.one</mail>.</p>",
             "<p>Você também pode apagar seus registros do aparelho em Ajustes › Apagar todos os dados; o que essa ação preserva está descrito em Retenção de dados.</p>",
-            "<p>Se entender que seu pedido não foi atendido, você pode apresentar reclamação à ANPD, a Autoridade Nacional de Proteção de Dados do Brasil.</p>"
+            "<p>Se entender que seu pedido não foi atendido, você pode apresentar reclamação à ANPD, a Autoridade Nacional de Proteção de Dados do Brasil, ou à autoridade de proteção de dados de onde você mora — na União Europeia, a autoridade de controle do seu país.</p>"
           ]
         },
         {
@@ -806,7 +806,7 @@
         {
           "title": "Notificações e lembretes",
           "paragraphs": [
-            "<p>Os lembretes do Bymax Bio são notificações locais, agendadas no próprio aparelho, e podem falhar por motivos fora do nosso controle: permissões de notificação negadas, modos de economia de bateria e os limites de agendamento do sistema operacional. O iOS limita quantas notificações um app pode manter pendentes, por isso o aplicativo mantém no máximo 40 lembretes agendados ao mesmo tempo.</p>",
+            "<p>Os lembretes do Bymax Bio são notificações locais, agendadas no próprio aparelho, e podem falhar por motivos fora do nosso controle: permissões de notificação negadas, modos de economia de bateria e os limites de agendamento do sistema operacional. O iOS limita quantas notificações um app pode manter pendentes, por isso o aplicativo limita quantos lembretes deixa agendados ao mesmo tempo.</p>",
             "<p>Não trate as notificações do aplicativo como alertas críticos de saúde nem como substituto de despertador para medicamentos de uso obrigatório.</p>"
           ]
         },

@@ -257,7 +257,7 @@
       },
       {
         "title": "Erase your records whenever you want",
-        "body": "One tap in Settings erases your records from the device. The local identifier stays, and that tap doesn't erase what was already sent."
+        "body": "In Settings, Delete all data, after a confirmation, erases your records from the device. The local identifier stays, and that action doesn't erase what was already sent."
       }
     ],
     "steps": [
@@ -806,7 +806,7 @@
         {
           "title": "Notifications and reminders",
           "paragraphs": [
-            "<p>Bymax Bio reminders are local notifications scheduled on your device, and they may fail for reasons outside our control: denied notification permissions, battery-saving modes and the operating system's scheduling limits. iOS caps how many notifications an app can keep pending, so the app keeps at most 40 reminders scheduled at any one time.</p>",
+            "<p>Bymax Bio reminders are local notifications scheduled on your device, and they may fail for reasons outside our control: denied notification permissions, battery-saving modes and the operating system's scheduling limits. iOS caps how many notifications an app can keep pending, so the app limits how many reminders it keeps scheduled at any one time.</p>",
             "<p>Do not treat the app's notifications as critical health alerts or as a substitute for an alarm for medications that must be taken on schedule.</p>"
           ]
         },

@@ -257,7 +257,7 @@
       },
       {
         "title": "Borra tus registros cuando quieras",
-        "body": "Un toque en Ajustes borra tus registros del dispositivo. El identificador local se mantiene, y ese toque no borra lo que ya se envió."
+        "body": "En Ajustes, Borrar todos los datos, tras una confirmación, borra tus registros del dispositivo. El identificador local se mantiene, y esa acción no borra lo que ya se envió."
       }
     ],
     "steps": [
@@ -806,7 +806,7 @@
         {
           "title": "Notificaciones y recordatorios",
           "paragraphs": [
-            "<p>Los recordatorios de Bymax Bio son notificaciones locales programadas en tu dispositivo, y pueden fallar por motivos fuera de nuestro control: permisos de notificación denegados, modos de ahorro de batería y los límites de programación del sistema operativo. iOS limita cuántas notificaciones puede mantener pendientes una app, por eso la aplicación mantiene como máximo 40 recordatorios programados a la vez.</p>",
+            "<p>Los recordatorios de Bymax Bio son notificaciones locales programadas en tu dispositivo, y pueden fallar por motivos fuera de nuestro control: permisos de notificación denegados, modos de ahorro de batería y los límites de programación del sistema operativo. iOS limita cuántas notificaciones puede mantener pendientes una app, por eso la aplicación limita cuántos recordatorios deja programados a la vez.</p>",
             "<p>No trates las notificaciones de la aplicación como alertas críticas de salud ni como sustituto de una alarma para medicamentos de uso obligatorio.</p>"
           ]
         },
