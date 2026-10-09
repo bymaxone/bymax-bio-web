@@ -70,7 +70,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 |---|---|---|---|
 | Efeitos colaterais (consumidor) | efeitos colaterais | side effects | efectos adversos (escolher um termo e mantê-lo; notificaRAM usa "efecto adverso") |
 | Termo regulatório | suspeita de evento adverso | suspected adverse reaction | sospecha de reacción adversa (RAM) |
-| Notificar ao regulador | notificar (VigiMed) | report (MedWatch, Form FDA 3500B) | notificar (notificaRAM) |
+| Notificar ao regulador | notificar (VigiMed, no Brasil) | report (MedWatch, Form FDA 3500B, in the US) | notificar (notificaRAM, en España) |
 | Registrar no app | registrar / anotar | log | registrar |
 | Intensidade | intensidade (de 1 a 5) | intensity (Mild · Light · Moderate · Strong · Severe) | intensidad (de 1 a 5) |
 | Aumento de dose | aumento de dose (escalonamento) | dose escalation | aumento progresivo de la dosis |
@@ -99,7 +99,7 @@ Em es, reservar "notificar/notificación" para o regulador e usar "informe" para
 1. **O efeito que eu sinto não está no catálogo (por exemplo, dor abdominal ou vermelhidão no local). E agora?** Crie um efeito personalizado, com nome de 2 a 60 caracteres, e use a nota para o detalhe. No caso do local, anote onde aplicou e veja o guia de rodízio.
 2. **Preciso marcar a intensidade?** Sim, de 1 a 5, e não há valor pré-selecionado. Escolha o número que você usaria para comparar com outro dia. Não existe resposta "certa".
 3. **Vale a pena vincular o efeito à última aplicação?** O vínculo é opcional e liga o efeito à aplicação mais recente que você registrou, de qualquer medicamento. Se você usa mais de um, confira qual foi a última antes de vincular. Ele ajuda a ver, no histórico e em "Dose × efeitos", quanto tempo depois da aplicação o efeito apareceu. É essa a informação que o profissional costuma perguntar.
-4. **Notificar à autoridade sanitária (VigiMed, MedWatch, notificaRAM ou a do seu país) substitui falar com o médico?** Não. São caminhos diferentes. Em sintomas graves, procure atendimento urgente.
+4. **Notificar à autoridade sanitária do seu país (VigiMed no Brasil, MedWatch nos EUA, notificaRAM na Espanha) substitui falar com o médico?** Não. São caminhos diferentes. Em sintomas graves, procure atendimento urgente.
 5. **Posso registrar um dia bom?** Sim. O catálogo inclui "mais energia", "humor bom" e "sono melhor". Para uma nota do dia como um todo, veja o guia de bem-estar.
 6. **Os efeitos entram no relatório?** Sim. A seção "efeitos" sai no PDF e no ZIP de CSVs, para o período escolhido, agrupada por medicamento, com a contagem e a intensidade média de cada efeito. As datas de cada registro ficam no histórico do app.
 

@@ -61,7 +61,7 @@ Setas "→ Gxx" para guias ainda não publicados só viram link depois que o gui
 - Listas de perguntas preparadas aumentaram a participação e a lembrança da informação (oncologia; analogia, não prova para relatórios de app) — [8]
 - OMS: reconciliação é um processo "in which health care professionals partner with patients"; manter lista completa "in paper or electronic form" — [9]
 - Relatos de pacientes descrevem "the severity and impact of ADRs on daily life, complementing information derived from HCPs" — [10]
-- VigiMed, MedWatch (Formulário FDA 3500B, com versão em espanhol) e notificaRAM aceitam notificação direta do cidadão — [11]
+- VigiMed (Brasil), MedWatch (EUA; Formulário FDA 3500B, com versão em espanhol) e notificaRAM (Espanha) aceitam notificação direta do cidadão — [11]
 - Ferramentas eHealth: "little or no evidence" de melhora na reconciliação feita por clínicos, embora pacientes as achem úteis para a comunicação — [12]
 - O RFC 4180 "does not specify an Internet standard of any kind" — [13]; o Excel abre UTF-8 corretamente "if it was saved with BOM" — [14]
 - Depois que os dados chegam a um app que não é entidade coberta, "the information is no longer subject to the protections of the HIPAA Rules" (contexto EUA; aplicar a um arquivo exportado é inferência) — [15]
@@ -95,7 +95,7 @@ Setas "→ Gxx" para guias ainda não publicados só viram link depois que o gui
 | "O CSV avisa que a atividade é estimada" | Só o PDF traz o aviso; o CSV tem `estimatedLevel` e `parameterBasis`, uma frase sobre a origem dos parâmetros | "No PDF, a seção vem com o aviso de estimativa" |
 | "Média diária de hidratação" sem ressalva | A média é por dia com registro | "Média dos dias em que você registrou" |
 | "O relatório é um documento médico / laudo" | O próprio PDF diz que não é | "Um resumo do que você registrou" |
-| "O app notifica a ANVISA/FDA/AEMPS" ou "o sintoma foi causado pelo remédio" | O app não notifica; registro é suspeita | Apontar VigiMed, MedWatch, notificaRAM |
+| "O app notifica a ANVISA/FDA/AEMPS" ou "o sintoma foi causado pelo remédio" | O app não notifica; registro é suspeita | Apontar o canal do país (VigiMed no Brasil, MedWatch nos EUA, notificaRAM na Espanha) ou a autoridade sanitária do país do leitor |
 | "Use o relatório como backup" / "importe de volta" | Não há importação nem restauração | "É uma cópia de leitura; o app não importa arquivos" |
 | "O arquivo continua protegido aonde for" / "a Bymax pode revogar o envio" | Depois de enviado, segue o destino | "Compartilhe por um canal de confiança" |
 | "RFC 4180 é o padrão oficial" | Ele próprio diz que é Informational | "Formato documentado (RFC 4180)" |
@@ -109,7 +109,7 @@ Setas "→ Gxx" para guias ainda não publicados só viram link depois que o gui
 - **Por que uma seção veio vazia?** O relatório só mostra o que foi registrado no período. Uma seção sem registros fica vazia, e a atividade estimada só aparece se o recurso estiver ligado.
 - **O arquivo fica guardado no app?** Não. O app gera o arquivo, abre a folha de compartilhamento e apaga a própria cópia em 1 hora, ou na primeira abertura depois dela. Se você salvar o arquivo em outro lugar, essa cópia fica onde você salvou.
 - **Meus registros de ciclo e bem-estar entram?** Só se você marcar as seções, que vêm desmarcadas e só aparecem com o recurso ligado. Do ciclo saem os eventos que você registrou, nunca as fases estimadas.
-- **Registrar um efeito colateral já avisa a agência sanitária?** Não. Se quiser notificar uma suspeita, use o canal oficial do seu país (VigiMed, MedWatch ou notificaRAM).
+- **Registrar um efeito colateral já avisa a agência sanitária?** Não. Se quiser notificar uma suspeita, use o canal oficial do seu país (VigiMed no Brasil, MedWatch nos EUA, notificaRAM na Espanha; em outro país, a autoridade sanitária local).
 
 ## Links internos
 
