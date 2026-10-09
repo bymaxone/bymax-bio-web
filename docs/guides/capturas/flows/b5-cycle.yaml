@@ -1,0 +1,28 @@
+appId: one.bymax.bio
+env:
+  SETTLE: 2500
+---
+- runFlow: common/start.yaml
+- takeScreenshot: "90-home-cycle-1"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "91-home-cycle-2"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "92-home-cycle-3"
+- tapOn:
+    id: 'tab-metrics'
+- tapOn:
+    id: 'metrics-tab-cycle'
+- runFlow: common/settle.yaml
+- takeScreenshot: "93-metrics-cycle-1"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "94-metrics-cycle-2"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "95-metrics-cycle-3"
+- tapOn:
+    id: 'cycle-day-today'
+- extendedWaitUntil:
+    visible:
+      id: 'daylog-sheet'
+    timeout: 8000
+- runFlow: common/settle.yaml
+- takeScreenshot: "96-cycle-daylog"

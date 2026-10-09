@@ -1,0 +1,26 @@
+appId: one.bymax.bio
+---
+- stopApp
+- openLink: "bymaxbio://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081"
+- extendedWaitUntil:
+    visible:
+      id: 'fab-center'
+    timeout: 60000
+    optional: true
+- runFlow:
+    when:
+      visible:
+        text: 'This is the developer menu'
+    commands:
+      - tapOn:
+          text: 'Continue'
+          optional: true
+- openLink: "bymaxbio:///_dev/seed?scenario=${SCENARIO}&locale=${LOCALE}&now=${NOW}"
+- extendedWaitUntil:
+    visible:
+      id: 'fab-center'
+    timeout: 30000
+- runFlow:
+    file: settle.yaml
+    env:
+      SETTLE: 4000

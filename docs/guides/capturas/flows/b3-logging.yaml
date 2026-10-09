@@ -1,0 +1,79 @@
+appId: one.bymax.bio
+env:
+  SETTLE: 2500
+---
+- runFlow: common/start.yaml
+- tapOn:
+    id: 'fab-center'
+- extendedWaitUntil:
+    visible:
+      id: 'fab-node-application'
+    timeout: 5000
+- runFlow: common/settle.yaml
+- takeScreenshot: "70-fab-menu"
+- tapOn:
+    id: 'fab-node-application'
+- extendedWaitUntil:
+    visible:
+      id: 'application-dose-input'
+    timeout: 10000
+- runFlow: common/settle.yaml
+- takeScreenshot: "71-application-form-1"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "72-application-bodymap-front"
+- tapOn:
+    id: 'bodymap-toggle-back'
+- extendedWaitUntil:
+    visible:
+      id: 'bodymap-zone-flank_r'
+    timeout: 8000
+- runFlow: common/settle.yaml
+- takeScreenshot: "73-application-bodymap-back"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "74-application-form-end"
+- runFlow: common/start.yaml
+- tapOn:
+    id: 'fab-center'
+- tapOn:
+    id: 'fab-node-effect'
+- extendedWaitUntil:
+    visible:
+      text: 'Gastrointestinal'
+    timeout: 8000
+- runFlow: common/settle.yaml
+- takeScreenshot: "75-effect-catalog"
+- tapOn:
+    text: 'Náusea'
+- extendedWaitUntil:
+    visible:
+      text: 'Registrar efeito'
+    timeout: 8000
+- tapOn:
+    id: 'intensity-dot-3'
+- runFlow: common/settle.yaml
+- takeScreenshot: "76-effect-log"
+- runFlow: common/start.yaml
+- tapOn:
+    id: 'fab-center'
+- tapOn:
+    id: 'fab-node-weight'
+- runFlow: common/settle.yaml
+- takeScreenshot: "77-weight-log"
+- runFlow: common/start.yaml
+- tapOn:
+    id: 'fab-center'
+- tapOn:
+    id: 'fab-node-measure'
+- runFlow: common/settle.yaml
+- takeScreenshot: "78-measure-log"
+- runFlow: common/start.yaml
+- tapOn:
+    id: 'fab-center'
+- tapOn:
+    id: 'fab-node-wellbeing'
+- extendedWaitUntil:
+    visible:
+      text: 'Muito bem'
+    timeout: 8000
+- runFlow: common/settle.yaml
+- takeScreenshot: "80-wellbeing-log"

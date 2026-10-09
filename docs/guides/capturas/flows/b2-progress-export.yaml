@@ -1,0 +1,64 @@
+appId: one.bymax.bio
+env:
+  SETTLE: 2500
+---
+- runFlow: common/start.yaml
+- tapOn:
+    id: 'tab-progress'
+- extendedWaitUntil:
+    visible:
+      id: 'progress-panels'
+    timeout: 15000
+- runFlow: common/settle.yaml
+- takeScreenshot: "30-progress-1"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "31-progress-2"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "32-progress-3"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "33-progress-4"
+- scrollUntilVisible:
+    element:
+      text: 'Análises avançadas'
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    text: 'Análises avançadas'
+- runFlow: common/settle.yaml
+- takeScreenshot: "34-progress-advanced-1"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "35-progress-advanced-2"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "36-progress-advanced-3"
+- scrollUntilVisible:
+    element:
+      text: 'Exportar relatório'
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    text: 'Exportar relatório'
+- extendedWaitUntil:
+    visible:
+      text: 'Formato'
+    timeout: 8000
+- runFlow: common/settle.yaml
+- takeScreenshot: "37-export-1"
+- swipe:
+    start: '50%, 80%'
+    end: '50%, 45%'
+    duration: 500
+- runFlow: common/settle.yaml
+- takeScreenshot: "38-export-2"
+- tapOn:
+    text: 'Personalizado'
+    # index 0 is the Progress filter chip behind the export sheet
+    index: 1
+# The range sheet is not exposed to the accessibility tree; the export chip
+# turning selected is the observable sign that its tap opened it.
+- extendedWaitUntil:
+    visible:
+      text: 'Personalizado'
+      selected: true
+    timeout: 8000
+- runFlow: common/settle.yaml
+- takeScreenshot: "39-export-custom-period"

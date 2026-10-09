@@ -1,0 +1,36 @@
+appId: one.bymax.bio
+env:
+  SETTLE: 2500
+---
+- runFlow: common/start.yaml
+- tapOn:
+    id: 'tab-progress'
+- extendedWaitUntil:
+    visible:
+      id: 'progress-panels'
+    timeout: 15000
+- runFlow: common/scroll.yaml
+- assertVisible:
+    text: 'Como esta estimativa é calculada'
+    label: 'Atividade estimada precisa estar ligada (Ajustes › Ferramentas)'
+- tapOn:
+    text: 'Como esta estimativa é calculada'
+- runFlow: common/settle.yaml
+- takeScreenshot: "30m-activity-methodology-1"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "30m-activity-methodology-2"
+- runFlow: common/start.yaml
+- tapOn:
+    id: 'tab-metrics'
+- tapOn:
+    id: 'metrics-tab-measures'
+- extendedWaitUntil:
+    visible:
+      id: 'measure-card-waist'
+    timeout: 10000
+- tapOn:
+    id: 'measure-card-waist'
+- runFlow: common/settle.yaml
+- takeScreenshot: "79-measure-waist-log"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "79b-measure-waist-log-2"

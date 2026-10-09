@@ -1,0 +1,7 @@
+appId: one.bymax.bio
+---
+- extendedWaitUntil:
+    visible:
+      id: 'element-that-never-exists'
+    timeout: ${SETTLE}
+    optional: true

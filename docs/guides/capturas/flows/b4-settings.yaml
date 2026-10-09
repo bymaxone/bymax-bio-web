@@ -1,0 +1,35 @@
+appId: one.bymax.bio
+env:
+  SETTLE: 2500
+---
+- runFlow: common/start.yaml
+- tapOn:
+    id: 'tab-settings'
+- extendedWaitUntil:
+    visible:
+      id: 'settings-row-medications'
+    timeout: 10000
+- runFlow: common/settle.yaml
+- takeScreenshot: "50-settings-1"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "51-settings-2"
+- swipe:
+    start: '50%, 30%'
+    end: '50%, 85%'
+    duration: 400
+- tapOn:
+    id: 'settings-row-medications'
+- runFlow: common/settle.yaml
+- takeScreenshot: "57-settings-medications"
+- tapOn:
+    text: 'Tirzepatida'
+- extendedWaitUntil:
+    visible:
+      text: 'Histórico'
+    timeout: 10000
+- runFlow: common/settle.yaml
+- takeScreenshot: "44-medication-detail-1"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "45-medication-detail-2"
+- runFlow: common/scroll.yaml
+- takeScreenshot: "46-medication-detail-3"
