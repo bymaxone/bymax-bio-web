@@ -148,6 +148,7 @@ Não usar: o ACOG CO 651 (texto completo e reafirmação **[não verificado]**; 
 
 ## Pendências antes de escrever
 
+- **Cópia do site** (tarefa 2.5 do plano): publicar só depois que `/privacidade` e a seção de privacidade da landing deixarem de prometer que os dados de saúde "nunca saem do aparelho" ou "não são enviados à telemetria nem a quaisquer terceiros", com a ressalva dos relatórios de erro e a menção ao RevenueCat, para que site e guia não se contradigam.
 - **Ponto #10** — verificado: as fases aparecem como "{{phase}} (estimada)" com a legenda "As fases são estimadas pelas datas do calendário, não medidas."; a descrição de Ajustes é "Acompanhe seu ciclo junto com seus medicamentos." Recapturar `94`.
 - **Ponto #7** — verificado: o comentário "1–2 kg" saiu de `classifyWeightByPhase.ts` e não há string visível com ele.
 - **Ponto #17** — verificado (`src/shared/observability/events.ts`): abrir a aba Ciclo gera `metrics_tab_viewed` com `tab: 'cycle'`; nenhum evento de uso leva dados do ciclo. O aviso de Ajustes ainda diz "nunca são enviados a terceiros"; o guia não repete a frase e descreve o evento.

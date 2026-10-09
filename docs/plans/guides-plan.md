@@ -46,7 +46,7 @@ decisões de produto enviadas ao `bymax-bio-mobile` em 2026-10-07 já estão no 
 | --- | ------------------------------------------------------------- | ------- | --------- | ------- | ---------- |
 | GP0 | Pré-requisitos: correções no app, decisões, checagens manuais | 🔄 Em andamento | 2/5 | M       | 2026-10-09 |
 | GP1 | Capturas finais pt-BR/en/es e preparo dos assets              | 📋 A fazer | 0/4    | M       | 2026-10-07 |
-| GP2 | Redação da onda 1 (G01–G04) nos três idiomas                  | 📋 A fazer | 0/4    | L       | 2026-10-07 |
+| GP2 | Redação da onda 1 (G01–G04) nos três idiomas e cópia do site  | 📋 A fazer | 0/5    | L       | 2026-10-07 |
 | GP3 | Infraestrutura dos guias (issue #77)                          | 📋 A fazer | 0/7    | L       | 2026-10-07 |
 | GP4 | Publicação da onda 1 e verificação pós-deploy                 | 📋 A fazer | 0/3    | S       | 2026-10-07 |
 | GP5 | Onda 2 (G05–G10)                                              | 📋 A fazer | 0/6    | L       | 2026-10-07 |
@@ -239,6 +239,7 @@ es (naturais, com as substituições de fonte do brief) → revisão final nos t
 | 2.2 | G02 `peptide-tracking` (quadro regulatório datado)                 | 📋 |
 | 2.3 | G03 `doctor-report` (exemplo fictício do PDF; PDF × CSV)            | 📋 |
 | 2.4 | G04 `on-device-privacy` (sem backup; telemetria pseudônima)         | 📋 |
+| 2.5 | Cópia do site: `/privacidade` e a seção de privacidade da landing nos três idiomas com "ligado por padrão", "pseudônimo", a ressalva dos relatórios de erro e o RevenueCat, sem "nunca saem do aparelho"; pré-requisito para publicar G04 (e, depois, G14 e G15) | 📋 |
 
 **Aceite**: 12 versões completas e distintas; cada afirmação rastreável a uma fonte do brief ou ao
 código; notas de fonte prontas para o PR (a #77 pede notas que tornem os fatos revisáveis).

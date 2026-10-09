@@ -1,6 +1,6 @@
 # G01 — Diário de GLP-1: aplicações, peso e sintomas
 
-> **Slug**: `glp-1-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Diário de GLP-1: aplicações, peso e sintomas" / en "GLP-1 diary: injections, weight and symptoms" / es "Diario de GLP-1: aplicaciones, peso y síntomas" · **Depende de**: capturas en/es (telas.md, pendente #1); publicação de G06 `estimated-activity-explained` antes da seção `#estimated-activity` ir ao ar
+> **Slug**: `glp-1-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Diário de GLP-1: aplicações, peso e sintomas" / en "GLP-1 diary: injections, weight and symptoms" / es "Diario de GLP-1: aplicaciones, peso y síntomas" · **Depende de**: capturas en/es (telas.md, pendente #1); a seção `#estimated-activity` vai ao ar na onda 1, e o link para G06 `estimated-activity-explained` só entra depois que ele for publicado (convenção 11)
 
 ## Intenção
 
@@ -183,6 +183,6 @@ Evitar "canetas emagrecedoras" (gíria de imprensa que embute promessa de eficá
 - **Sugestão de próximo local**: o mapa não filtra zonas (decisão de 2026-10-07), então a sugestão pode apontar flanco ou glúteo, que as bulas de GLP-1 não listam. A sugestão e o "Último local" consideram as aplicações de todos os medicamentos. O texto descreve a sugestão como conveniência e diz "escolha entre os locais da bula do seu produto".
 - **Permissões de notificação** — verificado no código: o app pede a permissão só ao salvar um medicamento do catálogo com lembrete ligado ou ao ligar "Lembretes ativos"; não pede permissão de alarme exato. Falta conferir no aparelho os nomes de menu do sistema em pt-BR/es (pendência #9 do relatório 1).
 - **Nutrição no PDF** — verificado: o PDF diz "Hidratação média: … ml por dia com registro" (idem calorias e proteína) e o placeholder da nota é "Observação do dia"; recapturar `23b` se a captura atual mostrar outro placeholder.
-- **Atividade estimada**: a seção só vai ao ar depois de G06; o estado padrão das capturas (`featureRichUser`) deixa o recurso ligado, então a legenda precisa dizer que vem desligado.
+- **Atividade estimada**: a seção vai ao ar com G01 na onda 1, sem o link para G06 até ele ser publicado (convenção 11); as capturas o mostram ligado (telas.md, regra 8), então a legenda precisa dizer que vem desligado.
 - **Dados americanos** (Rodriguez 2025) sinalizados como dos EUA nas versões pt-BR e es.
 - **Corrigenda 2026 do Advisory** [19] não lidas: não citar números dele.
