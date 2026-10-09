@@ -156,7 +156,7 @@ Não usar: o estudo CHI 2024 da Duke e o número de 84% da ORCHA (ambos **[não 
 - **Ponto #17 (bloqueante para `bymax-bio-answers`):** auditar a lista de eventos do PostHog e a sanitização do Sentry. A frase "os eventos não levam valores de saúde" só vale se também não houver nomes de medicamentos nem eventos que revelem uma condição (por exemplo, "ativou o ciclo menstrual").
 - **Android 12+:** conferir `dataExtractionRules` (seções `<cloud-backup>` e `<device-transfer>`). Até lá, o guia não afirma nem recuperação nem impossibilidade de transferência.
 - **iOS:** verificar em aparelho que o banco fica fora do Backup do iCloud. Até lá, escrever "o app desativa o backup dos registros" e não "os registros nunca aparecem num backup" (a exclusão no iOS é só uma dica ao sistema).
-- Confirmar o fato citado no relatório R2 de que "o arquivo exportado é apagado do cache depois de uma hora". Ele não está na lista de fatos verificados. Só usar depois de conferir no código.
+- Verificado no código (`src/features/export/services/cleanup.ts`): o app apaga a própria cópia exportada do cache em 1 hora, se continuar aberto, ou na próxima abertura, se tiver sido fechado antes. O arquivo já compartilhado fica fora do controle do app; o guia não promete mais que isso.
 - Conferir se os rótulos da App Store e do Google Play declaram uso e falhas de forma coerente com este guia (pedido de consistência da AEPD).
 - Conferir os nomes localizados das seções das lojas ("Segurança dos dados", "Seguridad de los datos") antes de citá-los.
 - Decidir com o time se o guia fica separado ou vira a seção "como comparar com outros apps" do G04. Se for fundido, o total de guias cai para 14.

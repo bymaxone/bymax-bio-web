@@ -23,7 +23,10 @@ env:
 - takeScreenshot: "72-application-bodymap-front"
 - tapOn:
     id: 'bodymap-toggle-back'
-    optional: true
+- extendedWaitUntil:
+    visible:
+      id: 'bodymap-zone-flank_r'
+    timeout: 8000
 - runFlow: common/settle.yaml
 - takeScreenshot: "73-application-bodymap-back"
 - runFlow: common/scroll.yaml

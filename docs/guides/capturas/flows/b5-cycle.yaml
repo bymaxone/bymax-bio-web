@@ -20,6 +20,9 @@ env:
 - takeScreenshot: "95-metrics-cycle-3"
 - tapOn:
     id: 'cycle-day-today'
-    optional: true
+- extendedWaitUntil:
+    visible:
+      id: 'daylog-sheet'
+    timeout: 8000
 - runFlow: common/settle.yaml
 - takeScreenshot: "96-cycle-daylog"

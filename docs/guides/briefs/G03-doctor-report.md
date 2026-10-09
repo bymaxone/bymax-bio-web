@@ -23,7 +23,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 - Ciclo menstrual e bem-estar: hoje (`c60d228b`) fora da exportação; com o PR 2 do mobile entra como seção opcional, **desmarcada por padrão** — ao escrever, descrever o comportamento da versão publicada.
 - O PDF diz que não é um documento médico.
 - Nutrição no PDF: três médias (hidratação, calorias, proteína) calculadas só sobre os dias com registro daquele valor, e linha com a contagem de dias; sem as notas e sem gráfico. No CSV: uma linha por dia com registro (data, hidratação, calorias, proteína, nota), UTF-8 com BOM.
-- O arquivo é gerado no aparelho e vai para a folha de compartilhamento do sistema; o app apaga a cópia do seu cache depois de 1 hora. O que acontece depois depende do destino que você escolher.
+- O arquivo é gerado no aparelho e vai para a folha de compartilhamento do sistema; o app apaga a própria cópia do cache em 1 hora, ou na próxima abertura se tiver sido fechado antes. O que acontece depois depende do destino que você escolher.
 - O app não tem conta, nuvem, importação ou restauração: o relatório é uma saída, não um backup.
 - Gratuito.
 
@@ -39,7 +39,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 | `fictional-sample` | Um exemplo fictício | Página 1 de um PDF gerado com dados de seed, rotulada "Exemplo fictício" | — | página de exemplo (📷 #2) |
 | `what-the-report-does-not-show` | Seções vazias e o que o relatório não mostra | Só aparece o que foi registrado; período sem registro = seção vazia; médias de nutrição por dia com registro; atividade estimada só se ligada e rotulada como estimativa; ciclo e bem-estar só com a seção marcada (PR 2 do mobile; hoje ficam fora) | fatos do app | — |
 | `in-app-analyses` | Análises no app que ajudam a conversa | Análises avançadas (dose × efeitos) para mostrar na tela; não entram no arquivo (a confirmar) | — | `34-progress-advanced-1` |
-| `sharing` | Compartilhar: você decide, o destino passa a valer | Sai só quando você toca em compartilhar; o app apaga a cópia do cache em 1 hora; uma cópia salva em outro app ou enviada segue as regras de quem recebe; preferir canal combinado com a clínica e apagar cópias desnecessárias | [12] [15] [16] | — |
+| `sharing` | Compartilhar: você decide, o destino passa a valer | Sai só quando você toca em compartilhar; o app apaga a própria cópia do cache em 1 hora ou na próxima abertura; uma cópia salva em outro app ou enviada segue as regras de quem recebe; preferir canal combinado com a clínica e apagar cópias desnecessárias | [12] [15] [16] | — |
 | `logging-is-not-reporting` | Registrar um efeito não é notificar | O app não notifica ninguém; um registro é suspeita, não causa; canais do cidadão por país → G07 | [10] [11] | — |
 | `questions` | Perguntas práticas | FAQ visível | — | — |
 
@@ -98,7 +98,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 - **Que período devo escolher?** Em geral, o intervalo desde a última consulta. Use 30, 90 ou 180 dias ou o intervalo personalizado; o app não tem a opção "todo o histórico".
 - **PDF ou CSV?** PDF para ler na consulta: é resumido e segue a ordem das datas. O ZIP traz um CSV por seção, útil para quem quer abrir em planilha. Se os acentos aparecerem errados no Excel, importe pelo menu de dados escolhendo UTF-8.
 - **Por que uma seção veio vazia?** O relatório só mostra o que foi registrado no período. Uma seção sem registros fica vazia, e a atividade estimada só aparece se o recurso estiver ligado.
-- **O arquivo fica guardado no app?** Não. O app gera o arquivo, abre a folha de compartilhamento e apaga a própria cópia depois de 1 hora. Se você salvar o arquivo em outro lugar, essa cópia fica onde você salvou.
+- **O arquivo fica guardado no app?** Não. O app gera o arquivo, abre a folha de compartilhamento e apaga a própria cópia em 1 hora, ou na próxima abertura se tiver sido fechado antes. Se você salvar o arquivo em outro lugar, essa cópia fica onde você salvou.
 - **Meus registros de ciclo e bem-estar entram?** Só se você marcar as seções, que vêm desmarcadas (versão com o PR 2 do mobile); na versão atual não entram, e você pode mostrar as telas no próprio app.
 - **Registrar um efeito colateral já avisa a agência sanitária?** Não. Se quiser notificar uma suspeita, use o canal oficial do seu país (VigiMed, MedWatch ou notificaRAM).
 

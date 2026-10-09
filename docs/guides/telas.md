@@ -26,10 +26,12 @@
    discharging --batteryLevel 100`).
 6. **Recorte em vez de tela inteira** quando só uma parte importa (ex.: o campo de dose). O recorte
    é feito a partir da captura 1206×2622 original, não da versão reduzida.
-7. **Marcas e peptídeos.** O catálogo mostra marcas (Ozempic®, Mounjaro®, Wegovy® etc.) e peptídeos
-   sem aprovação (BPC-157, TB-500). Pela issue #77, marca só aparece quando necessária e com o aviso
-   de marcas de terceiros; para peptídeos, preferir recortes que mostrem a **classe** e o fluxo, não o
-   nome do composto como destaque.
+7. **Só Tirzepatida.** Toda captura publicada no site mostra **apenas a Tirzepatida** como
+   medicamento (decisão do usuário, 2026-10-09). O `featureRichUser` também cria BPC-157, então o
+   BPC-157 é apagado no app (Ajustes › Medicamentos) antes de capturar. As capturas desta pasta que
+   mostram BPC-157 ou outro medicamento (`10`–`12`, `40`–`42b`, `52`, `57`, `70`, `76`, `80`, `90`–`96`)
+   servem só de referência e são refeitas antes de publicar. Telas de catálogo, que listam todas as
+   classes e marcas, ficam fora do site ou entram recortadas na linha da Tirzepatida.
 8. **Estado padrão.** `featureRichUser` deixa a atividade estimada e o ciclo **ligados** (estado
    herdado das execuções). O texto do guia deve dizer que os dois vêm **desligados** na instalação.
 9. **Alt text** em `messages/{pt-BR,en,es}.json`, descrevendo o que a tela mostra (não "captura de tela").

@@ -51,6 +51,14 @@ env:
 - takeScreenshot: "38-export-2"
 - tapOn:
     text: 'Personalizado'
-    optional: true
+    # index 0 is the Progress filter chip behind the export sheet
+    index: 1
+# The range sheet is not exposed to the accessibility tree; the export chip
+# turning selected is the observable sign that its tap opened it.
+- extendedWaitUntil:
+    visible:
+      text: 'Personalizado'
+      selected: true
+    timeout: 8000
 - runFlow: common/settle.yaml
 - takeScreenshot: "39-export-custom-period"
