@@ -30,7 +30,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 - CSV: cabeçalhos fixos em inglês (por exemplo `date`, `medication`, `dose`, `site`, `lot`), vírgula como separador, UTF-8 com BOM em todos os arquivos. Dose, peso e medidas saem no formato do idioma e com a unidade; os números de nutrição saem crus, com ponto decimal; as datas misturam o formato do idioma (aplicações, peso, medidas, atividade estimada) e AAAA-MM-DD (nutrição, ciclo, bem-estar). O `medication-level.csv` não traz o aviso do PDF; tem as colunas `estimatedLevel` e `parameterBasis` (frase traduzida sobre a origem dos parâmetros, com aviso de incerteza maior quando não há bula aprovada).
 - O arquivo é gerado no aparelho e vai para a folha de compartilhamento do sistema; o app apaga a própria cópia do cache em 1 hora, ou na primeira abertura depois dela. O que acontece depois depende do destino que você escolher.
 - O app não tem conta, nuvem, importação ou restauração: o relatório é uma saída, não um backup.
-- Gratuito.
+- Hoje o app é gratuito (período de lançamento, situação em outubro de 2026); quando os planos pagos forem ativados, quem já instalou continua com acesso gratuito e novos usuários pagam (convenção 13 do plano).
 
 ## Estrutura do guia
 

@@ -26,7 +26,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 - Lembretes: liga/desliga e horário por medicamento (padrão 08:00), interruptor geral, check-in semanal de peso e medidas (segunda-feira). Só notificações locais; não há opção de adiar.
 - Efeitos colaterais: 15 do catálogo mais personalizados, intensidade 1–5, vínculo opcional com um medicamento e com a aplicação mais recente registrada — de qualquer medicamento, não necessariamente o escolhido.
 - Exportação em PDF ou ZIP de CSVs, com as aplicações de todos os medicamentos no período escolhido; cada aplicação traz o nome do medicamento, o local e o lote (detalhes no G03).
-- Sem conta, sem nuvem, sem backup; tudo gratuito. Telemetria pseudônima ligada por padrão e desligável (G04).
+- Sem conta, sem nuvem, sem backup. Hoje o app é gratuito (período de lançamento, situação em outubro de 2026); quando os planos pagos forem ativados, quem já instalou continua com acesso gratuito e novos usuários pagam (convenção 13 do plano). Telemetria pseudônima ligada por padrão e desligável (G04).
 
 ## Estrutura do guia
 

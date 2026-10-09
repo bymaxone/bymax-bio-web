@@ -152,6 +152,10 @@ GP3 (infra #77) ─────────────────────�
     notificação, linha de apoio, compra segura ou regra de descarte citados por idioma dizem de que país
     são e, quando o leitor precisa agir por eles, trazem a saída para quem está em outro país
     ("a autoridade sanitária / o número de emergência do seu país").
+13. **Preço é a oferta vigente, com data.** Nunca "grátis" ou "tudo gratuito" sem condição: a cópia do
+    site (`pricing`, `faq.items[0]`) diz que o app é gratuito no período de lançamento, que quem já
+    instalou continua com acesso gratuito quando os planos pagos forem ativados e que novos usuários
+    pagam. O guia repete essa condição com "situação em <mês/ano>" e entra no calendário de revisão (GP7).
 
 ### Referências
 

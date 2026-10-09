@@ -29,7 +29,7 @@ Usado só na última seção, como exemplo concreto:
 - A mesma tela traz a política, os termos, o aviso médico, as versões online e **"Apagar todos os dados"**, que pede para digitar uma palavra de confirmação. A ação apaga todas as tabelas de registros (os catálogos ficam), o MMKV (exceto o identificador local e a data de instalação), a fila de telemetria pendente e os lembretes agendados; os dois interruptores de telemetria voltam ligados; o identificador da telemetria é mantido (`resetAllDataService.ts`).
 - **Ciclo menstrual** (opcional, desligado por padrão): fica no aparelho; abrir a aba Ciclo gera o evento de uso `metrics_tab_viewed` com `tab: 'cycle'`, sem dados do ciclo.
 - **Exportação iniciada pelo usuário** pela folha de compartilhar do sistema. Depois disso, o arquivo segue as regras de quem o recebe.
-- Tudo é gratuito.
+- Hoje o app é gratuito (período de lançamento, situação em outubro de 2026); quando os planos pagos forem ativados, quem já instalou continua com acesso gratuito e novos usuários pagam (convenção 13 do plano).
 
 ## Estrutura do guia
 
