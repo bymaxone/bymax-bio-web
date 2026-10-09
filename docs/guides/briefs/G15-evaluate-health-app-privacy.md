@@ -17,13 +17,14 @@ Para avaliar a privacidade de um app de saúde, pergunte onde ficam os registros
 Usado só na última seção, como exemplo concreto:
 
 - **Sem conta.** Os registros de saúde ficam no aparelho (SQLite + MMKV), sem sincronização em nuvem e sem importação ou restauração.
-- **Backup desativado.** No Android, `allowBackup=false` e `dataExtractionRules` excluindo todos os domínios do backup em nuvem, da transferência entre aparelhos e da transferência entre plataformas (`plugins/dataExtractionRules.js`). No iOS, o banco é excluído do backup (ainda não verificado em aparelho). Não conte com recuperar os registros depois de apagar o app. O guia não propõe backup nem restauração.
+- **Backup desativado.** No Android, `allowBackup=false` e `dataExtractionRules` excluindo todos os domínios do backup em nuvem, da transferência entre aparelhos e da transferência entre plataformas para iOS (`plugins/dataExtractionRules.js`). No iOS, o banco é excluído do backup (ainda não verificado em aparelho). Não conte com recuperar os registros depois de apagar o app. O guia não propõe backup nem restauração.
 - **Criptografia:** só a do sistema operacional. Não há criptografia própria do app.
 - **Telemetria ligada por padrão:** PostHog para uso e Sentry para erros.
   - Dois interruptores em **Ajustes › Privacidade & dados**: "Dados de uso" (eventos pseudônimos) e "Relatórios de erro".
   - Identificador: hash SHA-256 (pseudônimo, não anônimo).
   - Os eventos de uso não levam valores de saúde; os relatórios de erro passam por um filtro de palavras-chave, ainda não conferido no tráfego de produção.
   - Base legal declarada: legítimo interesse.
+- **Compras (RevenueCat):** quando o build tem a chave de compras, o RevenueCat recebe o identificador local original, e os interruptores de telemetria não desligam isso (`boot.ts` → `initMonetization`, `monetization/client.ts`). O app também consulta atualizações (Expo Updates, `app.config.ts`).
   - Nunca escrever "anônimo", "só com opt-in", "sem rastreamento" nem "nada sai do aparelho".
 - A mesma tela traz a política, os termos, o aviso médico, as versões online e **"Apagar todos os dados"**, que pede para digitar uma palavra de confirmação. A ação apaga todas as tabelas de registros (os catálogos ficam), o MMKV (exceto o identificador local e a data de instalação), a fila de telemetria pendente e os lembretes agendados; os dois interruptores de telemetria voltam ligados; o identificador da telemetria é mantido (`resetAllDataService.ts`).
 - **Ciclo menstrual** (opcional, desligado por padrão): fica no aparelho; abrir a aba Ciclo gera o evento de uso `metrics_tab_viewed` com `tab: 'cycle'`, sem dados do ciclo.
@@ -105,7 +106,7 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 - **"O rótulo da loja diz que o app não coleta dados. Posso confiar?"** É uma declaração do próprio desenvolvedor. Estudos acharam divergências frequentes entre rótulo e política. Confira também os ajustes do app.
 - **"O app diz que os dados são anônimos. O que isso significa?"** Muitas vezes, quer dizer um identificador com hash. Pela lei europeia, isso é pseudônimo e continua sendo dado pessoal.
 - **"É melhor um app com backup ou sem backup?"** É uma troca. Com backup, você pode recuperar os registros, mas eles saem do aparelho. Sem backup, ficam no telefone e não conte com recuperá-los se você apagar o app ou perder o aparelho.
-- **"No Bymax Bio, o que sai do meu telefone?"** Os eventos de uso, sem valores de saúde, e os relatórios de erro, com um filtro de palavras-chave ainda não conferido em produção, ambos pseudônimos, a menos que você desligue os dois em Ajustes › Privacidade & dados. Também saem os arquivos que você mesmo exportar.
+- **"No Bymax Bio, o que sai do meu telefone?"** Os eventos de uso, sem valores de saúde, e os relatórios de erro, com um filtro de palavras-chave ainda não conferido em produção, ambos pseudônimos, a menos que você desligue os dois em Ajustes › Privacidade & dados. Também saem os arquivos que você mesmo exportar; a consulta de atualizações do app usa rede; e, quando o build tem a chave de compras, o RevenueCat recebe o identificador local original, e os interruptores de telemetria não desligam isso.
 - **"Como apago tudo no Bymax Bio?"** Em Ajustes › Privacidade & dados, use "Apagar todos os dados" e digite a palavra de confirmação. Saem os registros, as preferências, a fila de telemetria ainda não enviada e os lembretes agendados; os dois interruptores de telemetria voltam ligados, e o identificador da telemetria é mantido. A Bymax não tem cópia para recuperar.
 
 ## Links internos

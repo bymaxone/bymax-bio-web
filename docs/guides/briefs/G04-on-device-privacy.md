@@ -97,7 +97,7 @@ O Bymax Bio não tem conta: os registros de saúde que você digita ficam guarda
 
 ## Perguntas práticas
 
-- **A Bymax consegue ver meus registros?** Não. Não há conta nem servidor com os seus registros; eles ficam no aparelho. O que a Bymax recebe, se você não desligar, são dados de uso, sem valores de saúde, e relatórios de erro, com um filtro de palavras-chave ainda não conferido em produção.
+- **A Bymax consegue ver meus registros?** Não. Não há conta nem servidor com os seus registros; eles ficam no aparelho. O que a Bymax recebe, se você não desligar, são dados de uso, sem valores de saúde, e relatórios de erro, com um filtro de palavras-chave ainda não conferido em produção; além disso, quando o build tem a chave de compras, o RevenueCat recebe o identificador local original, e os interruptores de telemetria não desligam isso.
 - **Como desligo os dados de uso e os relatórios de erro?** Pelos dois interruptores, que aparecem no onboarding e em Ajustes › Privacidade & dados.
 - **Troquei de celular. Meus registros vêm junto?** Não conte com isso: o app não tem sincronização, backup nem restauração. Os registros ficam no aparelho onde foram feitos.
 - **Se eu apagar o app, perco tudo?** Sim, os registros no aparelho são removidos, e não conte com recuperá-los. Arquivos que você exportou e salvou em outro lugar continuam onde você os salvou.
