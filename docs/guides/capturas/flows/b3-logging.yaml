@@ -38,15 +38,15 @@ env:
     id: 'fab-node-effect'
 - extendedWaitUntil:
     visible:
-      text: 'Gastrointestinal'
+      text: '${T_GI}'
     timeout: 8000
 - runFlow: common/settle.yaml
 - takeScreenshot: "75-effect-catalog"
 - tapOn:
-    text: 'Náusea'
+    text: '${T_NAUSEA}'
 - extendedWaitUntil:
     visible:
-      text: 'Registrar efeito'
+      text: '${T_LOG_EFFECT}'
     timeout: 8000
 - tapOn:
     id: 'intensity-dot-3'
@@ -73,7 +73,7 @@ env:
     id: 'fab-node-wellbeing'
 - extendedWaitUntil:
     visible:
-      text: 'Muito bem'
+      text: '${T_VERY_GOOD}'
     timeout: 8000
 - runFlow: common/settle.yaml
 - takeScreenshot: "80-wellbeing-log"

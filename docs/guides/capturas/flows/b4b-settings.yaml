@@ -33,7 +33,7 @@ env:
 - tapOn:
     id: 'settings-medications-add-cta'
 - tapOn:
-    text: 'Adicionar personalizado'
+    text: '${T_ADD_CUSTOM}'
 - runFlow: common/settle.yaml
 - takeScreenshot: "47-medication-custom-1"
 - runFlow: common/scroll.yaml
@@ -42,41 +42,41 @@ env:
 - tapOn:
     id: 'tab-settings'
 - tapOn:
-    text: 'Notificações'
+    text: '${T_NOTIFICATIONS}'
 - runFlow: common/settle.yaml
 - takeScreenshot: "52-settings-notifications"
 - tapOn:
     id: 'settings-back-link'
 - tapOn:
-    text: 'Ferramentas'
+    text: '${T_TOOLS}'
 - runFlow: common/settle.yaml
 - takeScreenshot: "53-settings-tools"
 - tapOn:
     id: 'settings-back-link'
 - tapOn:
-    text: 'Saúde feminina'
+    text: '${T_HEALTH}'
 - runFlow: common/settle.yaml
 - takeScreenshot: "54-settings-health"
 - tapOn:
     id: 'settings-back-link'
 - tapOn:
-    text: 'Conta & perfil'
+    text: '${T_ACCOUNT}'
 - runFlow: common/settle.yaml
 - takeScreenshot: "58-settings-account"
 - tapOn:
     id: 'settings-back-link'
 - tapOn:
-    text: 'Aparência'
+    text: '${T_APPEARANCE}'
 - runFlow: common/settle.yaml
 - takeScreenshot: "59-settings-appearance"
 - tapOn:
     id: 'settings-back-link'
 - scrollUntilVisible:
     element:
-      text: 'Privacidade & dados'
+      text: '${T_PRIVACY}'
     direction: DOWN
 - tapOn:
-    text: 'Privacidade & dados'
+    text: '${T_PRIVACY}'
 - runFlow: common/settle.yaml
 - takeScreenshot: "55-settings-privacy-1"
 - runFlow: common/scroll.yaml
@@ -85,9 +85,9 @@ env:
     id: 'settings-back-link'
 - scrollUntilVisible:
     element:
-      text: 'Sobre & suporte'
+      text: '${T_ABOUT}'
     direction: DOWN
 - tapOn:
-    text: 'Sobre & suporte'
+    text: '${T_ABOUT}'
 - runFlow: common/settle.yaml
 - takeScreenshot: "60-settings-about"

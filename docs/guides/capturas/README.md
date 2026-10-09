@@ -33,11 +33,15 @@ no simulador do iPhone, com dados fictícios do seed de desenvolvimento do `byma
 ```bash
 export JAVA_HOME=$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home
 cd docs/guides/capturas/flows
-~/.maestro/bin/maestro --device <UDID> test \
-  -e SCENARIO=featureRichUser -e LOCALE=pt-BR -e NOW=1791382260000 \
+ARGS=(-e SCENARIO=featureRichUser -e LOCALE=pt-BR -e NOW=1791382260000)
+# rótulos do idioma (os roteiros tocam por texto onde o app não expõe testID)
+while IFS='=' read -r k v; do [[ -z "$k" || "$k" == \#* ]] || ARGS+=(-e "$k=$v"); done < ../locales/pt-BR.env
+~/.maestro/bin/maestro --device <UDID> test "${ARGS[@]}" \
   --test-output-dir <pasta-de-saida> b1-home-metrics.yaml
 ```
 
+Os rótulos de cada idioma (`T_*`) ficam em [`locales/`](locales/) (`pt-BR.env`, `en.env`, `es.env`),
+extraídos do bundle do app em `23c7b5e6`. Para en ou es, troque `LOCALE` e o arquivo `.env`.
 | Roteiro                 | Cenário           | Telas                                                    |
 | ----------------------- | ----------------- | -------------------------------------------------------- |
 | `b1-home-metrics.yaml`  | `featureRichUser` | 10–12, 20–23b                                            |
