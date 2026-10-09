@@ -34,6 +34,8 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 
 ## Estrutura do guia
 
+Setas "→ Gxx" para guias de ondas posteriores só viram link depois que o guia de destino for publicado (convenção 11 do plano).
+
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 |---|---|---|---|---|
 | `what-the-report-contains` | O que o relatório contém e quem decide o que vai | PGHD em linguagem simples; seções; você escolhe período, seções, formato e destinatário | [1] [2] | `30-progress-1` |

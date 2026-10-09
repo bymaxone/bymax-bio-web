@@ -138,6 +138,10 @@ GP3 (infra #77) ─────────────────────�
    locais quando o brief indicar (ANVISA/AEMPS/CIMA nas versões pt-BR/es).
 10. **Toda prosa, título, descrição, legenda, alt text e rótulo** nos catálogos
     `messages/{pt-BR,en,es}.json`, com paridade verificada por `check:i18n`.
+11. **Link para guia de onda posterior só depois que ele for publicado.** As setas "→ Gxx" das
+    tabelas de estrutura e a lista de links internos de cada brief indicam o destino final; enquanto
+    o guia de destino não estiver no ar, o trecho sai sem o link (sem link quebrado nem "em breve"),
+    e a publicação da onda seguinte (GP5, GP6) acrescenta os links nos guias já publicados.
 
 ### Referências
 

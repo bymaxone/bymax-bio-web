@@ -79,7 +79,7 @@ O quadro de apoio deve aparecer **no topo**, não no fim. Repetir uma versão cu
 | "GLP-1 causa depressão" ou "é comprovadamente seguro para a saúde mental" | Nenhuma das duas frases se sustenta [1] [15] | "A maioria das análises grandes não encontrou aumento de risco; a pesquisa continua" |
 | "Semaglutida melhora o humor" | RR abaixo de 1 não prova benefício [5] | Não incluir |
 | "Pare o remédio se se sentir mal" | A FDA orienta não parar sem falar com o profissional [1] | "Conte ao profissional que acompanha seu tratamento" |
-| "O app detecta, prevê ou alerta" | Ninguém acompanha o registro | "Ninguém vê o que você registra, e o app não reage a um dia 'Muito mal'" |
+| "O app detecta, prevê ou alerta" | Ninguém acompanha o registro | "O app não envia a nota a ninguém por conta própria nem reage a um dia 'Muito mal'" |
 | "O gráfico mostra que o remédio faz você se sentir pior" | Média descritiva, não causa | "Um padrão que vale mencionar" |
 | "Registrar o bem-estar melhora o humor" | Efeito nulo em ECRs [7] | "Ajuda a lembrar e a descrever" |
 | "Você vai se sentir melhor quando emagrecer" | Estigma [11] | Não incluir |

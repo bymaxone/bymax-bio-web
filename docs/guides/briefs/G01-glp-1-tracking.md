@@ -31,6 +31,8 @@ Um diário de GLP-1 é um histórico datado do que você aplicou, onde aplicou, 
 
 ## Estrutura do guia
 
+Setas "→ Gxx" para guias de ondas posteriores só viram link depois que o guia de destino for publicado (convenção 11 do plano).
+
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 |---|---|---|---|---|
 | `what-the-diary-records` | O que o diário de GLP-1 registra | Resposta curta: aplicação, local, peso, sintomas, nutrição; o app registra, não prescreve | fatos do app | `10-home-1` (recorte: próxima aplicação + resumo) |
@@ -125,7 +127,7 @@ Evitar "canetas emagrecedoras" (gíria de imprensa que embute promessa de eficá
 - `doctor-report` (G03) — seção `#take-it-to-your-appointment`
 - `on-device-privacy` (G04) — seção `#privacy`
 - `peptide-tracking` (G02) — pilar irmão; vários medicamentos
-- `dose-units-as-prescribed` (G05) — no passo da dose
+- `dose-units-as-prescribed` (G05) — no passo da dose (só depois de publicado; até lá, sem link)
 - `estimated-activity-explained` (G06) — seção `#estimated-activity` (só depois de publicado)
 - `log-and-report-side-effects` (G07), `injection-site-rotation` (G08), `medication-reminders` (G09), `consistent-weight-and-measurements` (G10) — só quando publicados; até lá, sem link
 - Legais: `/aviso-medico` (perto da resposta direta e do FAQ de dose), `/privacidade` (seção de privacidade), `/termos`

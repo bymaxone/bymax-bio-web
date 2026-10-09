@@ -30,6 +30,8 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 
 ## Estrutura do guia
 
+Setas "→ Gxx" para guias de ondas posteriores só viram link depois que o guia de destino for publicado (convenção 11 do plano).
+
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 |---|---|---|---|---|
 | `what-the-tracker-records` | O que um tracker de peptídeos registra | Resposta curta; diferença de uso em relação ao diário de GLP-1; "registra, não prescreve" | [1] [9] | `43-medication-new` |
@@ -111,7 +113,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 - `glp-1-tracking` (G01) — pilar irmão; reforçar "GLP-1 e peptídeos" na abertura
 - `doctor-report` (G03) — seção `#observations-and-export`
 - `on-device-privacy` (G04) — seção `#offline-and-privacy`
-- `dose-units-as-prescribed` (G05) — seção `#log-an-application`
+- `dose-units-as-prescribed` (G05) — seção `#log-an-application` (só depois de publicado; até lá, sem link)
 - `injection-site-rotation` (G08), `medication-reminders` (G09), `log-and-report-side-effects` (G07) — só quando publicados
 - Legais: `/aviso-medico` (perto do H2 de status regulatório), `/termos`, `/privacidade`
 
