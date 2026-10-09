@@ -4,13 +4,13 @@
 
 ## Intenção
 
-A pergunta típica é: "Onde apliquei da última vez, e em que local aplico agora?". O guia mostra como o mapa corporal registra o local, como ler o "Último local" e a sugestão de próximo local, e como ligar ou desligar o rodízio por medicamento. Ele explica, com a bula, por que trocar de local, e deixa claro o limite: o mapa ajuda a seguir uma instrução que **já está na bula**. Ele não ensina técnica de aplicação, não substitui as instruções de uso do produto e não previne nada por conta própria.
+A pergunta típica é: "Onde apliquei da última vez, e em que local aplico agora?". O guia mostra como o mapa corporal registra o local, como ler o "Último local" e a sugestão de próximo local, e como ligar ou desligar o rodízio por medicamento (só em medicamentos de aplicação subcutânea). Ele explica, com a bula, por que trocar de local, e deixa claro o limite: o mapa ajuda a seguir uma instrução que **já está na bula**. Ele não ensina técnica de aplicação, não substitui as instruções de uso do produto e não previne nada por conta própria.
 
 O mapa tem mais zonas do que as bulas de GLP-1 listam. O guia precisa dizer isso com clareza: "use os locais que a bula do seu produto lista; a sugestão é uma conveniência".
 
 ## Resposta direta
 
-Ao registrar uma aplicação no Bymax Bio, você marca o local num mapa do corpo com 12 zonas, ou escolhe "Não informar". O app mostra o último local usado e sugere um próximo local para ajudar no rodízio. Escolha sempre entre os locais que a bula do seu produto indica e siga a orientação de quem prescreveu. A sugestão é uma conveniência do app, não uma recomendação clínica.
+Ao registrar uma aplicação no Bymax Bio, você marca o local num mapa do corpo com 12 zonas, ou escolhe "Não informar". Nos medicamentos de aplicação subcutânea, o app mostra o último local usado e sugere um próximo local para ajudar no rodízio; nos de aplicação intramuscular, você só marca onde aplicou. Escolha sempre entre os locais que a bula do seu produto indica e siga a orientação de quem prescreveu. A sugestão é uma conveniência do app, não uma recomendação clínica.
 
 ## O que o app faz (fatos verificados)
 
@@ -19,9 +19,9 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 - **Mapa corporal com 12 zonas e "Não informar".**
   - Frente (`72-application-bodymap-front`): abdome esquerdo, abdome direito, abdome superior, abdome inferior, coxa esquerda e coxa direita.
   - Costas (`73-application-bodymap-back`): braço esquerdo e direito (tríceps), flanco esquerdo e direito, glúteo esquerdo e direito.
-- **"Último local"** aparece no mapa ao registrar uma aplicação.
-- **Sugestão de próximo local**, calculada por um algoritmo de rodízio.
-- **Rodízio por medicamento**: liga e desliga no detalhe do medicamento (`45-medication-detail-2`, recorte).
+- **"Último local"** aparece no mapa ao registrar uma aplicação (só em medicamentos de aplicação subcutânea).
+- **Sugestão de próximo local**, calculada por um algoritmo de rodízio (só em medicamentos de aplicação subcutânea).
+- **Rodízio por medicamento** (só em medicamentos de aplicação subcutânea): liga e desliga no detalhe do medicamento (`45-medication-detail-2`, recorte).
 - **Histórico de locais**: cada aplicação mostra dose e local no detalhe do medicamento (`44-medication-detail-1`).
 - **Zonas e via** — regra decidida pelo usuário em 2026-10-07: o mapa **não filtra zonas**. Medicamento SC mantém as 12 zonas, a sugestão de próximo local, o destaque do último local e a opção de rodízio, inclusive para GLP-1 (flanco e glúteo continuam disponíveis); medicamento só IM (testosterona, nandrolona) tem o mapa livre para marcar onde a aplicação foi feita, **sem** sugestão de próximo local, **sem** destaque do último local e **sem** a opção de rodízio. O guia **não** pode dizer que o app restringe GLP-1 a abdome/coxa/braço nem IM ao glúteo.
 - Não verificado: se uma aplicação aceita **mais de um local**. Ver Pendências.
@@ -113,9 +113,9 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 
 | Locale | Title (≤60) | Description (≤160) |
 |---|---|---|
-| pt-BR | Rodízio dos locais de aplicação com o mapa corporal | Registre onde aplicou, veja o último local e use a sugestão do mapa corporal, sempre entre os locais que a bula do seu produto lista. |
-| en | Rotating injection sites with the body map | Log where you injected, see your last site and use the body map's suggestion, always within the sites your product's label lists. |
-| es | Rotación de las zonas de inyección con el mapa corporal | Registra dónde te inyectaste, consulta la última zona y usa la sugerencia del mapa, siempre entre las zonas que indica tu prospecto. |
+| pt-BR | Rodízio dos locais de aplicação com o mapa corporal | Nas aplicações subcutâneas, registre o local, veja o último e use a sugestão do mapa, sempre entre os locais que a bula do seu produto lista. |
+| en | Rotating injection sites with the body map | For subcutaneous injections, log the site, see your last one and use the body map's suggestion, always within the sites your label lists. |
+| es | Rotación de las zonas de inyección con el mapa corporal | En inyecciones subcutáneas, registra la zona, consulta la última y usa la sugerencia del mapa, siempre entre las zonas de tu prospecto. |
 
 ## Referências
 

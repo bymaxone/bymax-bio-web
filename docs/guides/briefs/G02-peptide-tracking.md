@@ -12,17 +12,17 @@
 
 ## Resposta direta
 
-Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual produto, quanto (na unidade da receita), quando e onde. No Bymax Bio cada medicamento, do catálogo ou personalizado, tem seu próprio histórico, unidade, frequência, rodízio de locais e lembrete, e os registros ficam no aparelho. O app registra o que você informa; ele não recomenda produtos, doses ou esquemas, e estar no catálogo não significa que um produto seja aprovado.
+Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual produto, quanto (na unidade da receita), quando e onde. No Bymax Bio cada medicamento, do catálogo ou personalizado, tem seu próprio histórico, unidade, frequência, lembrete e, se for de aplicação subcutânea, rodízio de locais, e os registros ficam no aparelho. O app registra o que você informa; ele não recomenda produtos, doses ou esquemas, e estar no catálogo não significa que um produto seja aprovado.
 
 ## O que o app faz (fatos verificados)
 
 - Ao adicionar um medicamento, a tela oferece "Escolher do catálogo" ou "Adicionar personalizado", com o aviso de que o app registra e não prescreve.
 - Catálogo com 25 entradas em 6 classes: GLP-1 (semaglutida, tirzepatida, retatrutida, liraglutida, orforglipron); peptídeos de recuperação (BPC-157, TB-500); peptídeos de GH (CJC-1295, ipamorelina, hexarelin, GHK-Cu, epitalon); hormônios; metformina; vitaminas.
 - A unidade de um item do catálogo vem do catálogo e fica fixa no cadastro do medicamento; no registro de cada aplicação a unidade pode ser escolhida.
-- Medicamento personalizado: nome, classe (inclui "outro"), via (sc/im/oral/transdérmica/outra), unidade (mg/mcg/UI/mL), frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), interruptor de rodízio e notas.
+- Medicamento personalizado: nome, classe (inclui "outro"), via (sc/im/oral/transdérmica/outra), unidade (mg/mcg/UI/mL), frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), interruptor de rodízio (só em medicamentos de aplicação subcutânea) e notas.
 - O medicamento não guarda dose. No registro da aplicação a dose nunca vem preenchida ("Dose prescrita pelo seu médico"); "Usar última dose" copia valor e unidade.
 - Registro da aplicação: medicamento, data (Hoje / Ontem / Outro; até 365 dias para trás e 7 para frente, com confirmação acima de 30 dias para trás ou mais de 1 dia para frente), dose (maior que 0, até 10.000), local no mapa do corpo (12 zonas, frente e costas, com "Não informar"), nota até 500 caracteres. Editar e excluir depois.
-- O detalhe de cada medicamento mostra o histórico com dose e local por aplicação, a identidade (classe, via, unidade), o esquema, o rodízio, as notas e o lembrete.
+- O detalhe de cada medicamento mostra o histórico com dose e local por aplicação, a identidade (classe, via, unidade), o esquema, o rodízio (só em medicamentos de aplicação subcutânea), as notas e o lembrete.
 - Lembretes: liga/desliga e horário por medicamento (padrão 08:00), interruptor geral, check-in semanal de peso e medidas (segunda-feira). Só notificações locais.
 - Efeitos colaterais: 15 do catálogo mais personalizados, intensidade 1–5, vínculo opcional com o medicamento e a última aplicação.
 - Exportação em PDF ou ZIP de CSVs, com as aplicações de todos os medicamentos no período escolhido (detalhes no G03).
@@ -37,7 +37,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 | `choose-from-the-catalog` | Escolher do catálogo | Classes do catálogo; a unidade vem do catálogo e não muda | fatos do app | — (texto, regra 7) |
 | `add-a-custom-medication` | Adicionar um medicamento personalizado | Campos; use nome, via, unidade e frequência da receita ou do rótulo; classe "outro" | [8] | `47-medication-custom-1` |
 | `log-an-application` | Registrar uma aplicação sem confundir produtos | Escolher o medicamento primeiro; dose e unidade como prescritas, nunca preenchidas; "Usar última dose" só quando a receita não mudou → G05 | [6] [7] [8] | `71-application-form-1` |
-| `sites-and-rotation` | Locais de aplicação e rodízio | Mapa do corpo (frente e costas), "Não informar", interruptor de rodízio por medicamento; produtos sem bula não têm orientação de local; o apoio citável vem da insulina → G08 | [15] | `73-application-bodymap-back`, `45-medication-detail-2` |
+| `sites-and-rotation` | Locais de aplicação e rodízio | Mapa do corpo (frente e costas), "Não informar", interruptor de rodízio por medicamento (só em medicamentos de aplicação subcutânea); produtos sem bula não têm orientação de local; o apoio citável vem da insulina → G08 | [15] | `73-application-bodymap-back`, `45-medication-detail-2` |
 | `reminders` | Lembretes por medicamento | Ligar por medicamento, horário editável (08:00 é só padrão), interruptor geral; notificação local; depende de permissão e ajustes do aparelho → G09 | [10] [11] [12] [13] [14] | `52-settings-notifications`, `45-medication-detail-2` |
 | `observations-and-export` | Observações e exportação | Efeitos com intensidade 1–5 e vínculo com a aplicação; levar a lista à consulta → G03 | [9] | `76-effect-log` |
 | `several-medications` | Vários medicamentos ao mesmo tempo | Um histórico por medicamento; uma lista completa ajuda a conversa, sobretudo com produtos que não aparecem em registros de farmácia (inferência, não citável) | [9] | — |
@@ -99,7 +99,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 
 ## Perguntas práticas
 
-- **Posso registrar vários medicamentos ao mesmo tempo?** Sim. Cada aplicação é ligada a um medicamento, e cada um tem histórico, unidade, rodízio e lembrete próprios. No registro, escolha o medicamento antes de digitar a dose.
+- **Posso registrar vários medicamentos ao mesmo tempo?** Sim. Cada aplicação é ligada a um medicamento, e cada um tem histórico, unidade e lembrete próprios, e rodízio próprio quando é de aplicação subcutânea. No registro, escolha o medicamento antes de digitar a dose.
 - **O produto que uso não está no catálogo. E agora?** Adicione um medicamento personalizado com o nome, a via, a unidade e a frequência que constam na receita ou no rótulo. A classe "outro" existe para o que não se encaixa.
 - **A unidade do catálogo não é a da minha receita. E agora?** Fale com o prescritor ou farmacêutico antes de registrar; o guia de unidades explica o porquê.
 - **O app funciona sem internet?** Os registros, o histórico e os lembretes funcionam no aparelho, e não há conta. Veja no guia de privacidade o que sai do aparelho (telemetria desligável) e o que acontece se você trocar de celular.

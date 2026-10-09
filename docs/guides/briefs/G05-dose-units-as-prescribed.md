@@ -21,7 +21,7 @@ Registre a dose e a unidade exatamente como estão na sua receita ou no rótulo:
 - A dose é obrigatória, maior que 0 e no máximo 10.000.
 - "Usar última dose" copia o valor e a unidade da aplicação anterior daquele medicamento.
 - Item do catálogo: a unidade vem do catálogo e fica fixa no cadastro do medicamento (a tela de detalhe mostra "Unidade de dose" e que os dados "vêm do catálogo"); no registro de cada aplicação a unidade pode ser escolhida.
-- Medicamento personalizado: você escolhe a unidade (mg/mcg/UI/mL), além de nome, classe, via, frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), rodízio e notas.
+- Medicamento personalizado: você escolhe a unidade (mg/mcg/UI/mL), além de nome, classe, via, frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), rodízio (só em medicamentos de aplicação subcutânea) e notas.
 - Nota da aplicação de até 500 caracteres; registros podem ser editados e excluídos depois.
 - O registro de aplicação não faz conversão entre unidades. Os termos de uso dizem que o app "does not auto-fill dose values and does not validate incorrect entries".
 - Tudo é gratuito; registros no aparelho, sem conta.

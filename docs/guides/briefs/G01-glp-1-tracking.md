@@ -18,7 +18,7 @@ Um diário de GLP-1 é um histórico datado do que você aplicou, onde aplicou, 
 
 - Não tem conta nem login. Os registros ficam no aparelho (SQLite + MMKV), sem sincronização em nuvem e sem importação ou restauração.
 - Catálogo com 25 entradas em 6 classes. GLP-1 no catálogo: semaglutida, tirzepatida, retatrutida, liraglutida e orforglipron. A dulaglutida **não** está no catálogo; quem a usa cria um medicamento personalizado.
-- Medicamento personalizado: nome, classe (inclui "outro"), via (sc/im/oral/transdérmica/outra), unidade (mg/mcg/UI/mL), frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), interruptor de rodízio e notas.
+- Medicamento personalizado: nome, classe (inclui "outro"), via (sc/im/oral/transdérmica/outra), unidade (mg/mcg/UI/mL), frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), interruptor de rodízio (só em medicamentos de aplicação subcutânea) e notas.
 - O medicamento não guarda dose. No registro da aplicação a dose nunca vem preenchida (campo "Dose prescrita pelo seu médico"); "Usar última dose" copia valor e unidade da aplicação anterior. A unidade de um item do catálogo vem do catálogo.
 - Registro da aplicação: medicamento; data (Hoje / Ontem / Outro; até 365 dias para trás e 7 dias para frente; pede confirmação acima de 30 dias para trás ou mais de 1 dia para frente); dose (maior que 0, até 10.000); local no mapa do corpo (12 zonas, com "Não informar"); nota de até 500 caracteres. Dá para editar e excluir depois.
 - Efeitos colaterais: 15 do catálogo mais personalizados, intensidade de 1 a 5, vínculo opcional com o medicamento e com a última aplicação.
