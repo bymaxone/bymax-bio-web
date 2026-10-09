@@ -12,7 +12,7 @@
 
 ## Resposta direta
 
-O Bymax Bio não tem conta: os registros de saúde que você digita ficam guardados no próprio aparelho, sem sincronização em nuvem, e a Bymax não tem cópia deles. O que sai do aparelho são dados de uso e relatórios de erro, pseudônimos e sem valores de saúde, que vêm ligados e podem ser desligados, e os arquivos que você mesmo decide exportar. Como o backup dos registros está desativado, apagar o app ou perder o aparelho significa perder os registros.
+O Bymax Bio não tem conta: os registros de saúde que você digita ficam guardados no próprio aparelho, sem sincronização em nuvem, e a Bymax não tem cópia deles. O que sai do aparelho são dados de uso e relatórios de erro, pseudônimos e sem valores de saúde, que vêm ligados e podem ser desligados, e os arquivos que você mesmo decide exportar. O app desativa o backup dos registros (no Android, por configuração; no iOS, a pasta do banco e a dos ajustes ficam fora do backup, mas a exclusão no iOS ainda não foi conferida em aparelho físico), então não conte com recuperar os registros ao apagar o app ou perder o aparelho.
 
 ## O que o app faz (fatos verificados)
 
@@ -38,7 +38,7 @@ O Bymax Bio não tem conta: os registros de saúde que você digita ficam guarda
 | `encryption` | Criptografia: do sistema, não do app | O sistema criptografa o armazenamento quando há bloqueio de tela; definir código ou PIN é a proteção mais importante | [13] [14] | — |
 | `exporting-and-sharing` | Quando um arquivo sai do aparelho | Só quando você exporta e compartilha; o app apaga a própria cópia do cache em 1 hora ou na primeira abertura depois dela; cópias salvas em outro app ou enviadas seguem as regras do destino e podem sobreviver à desinstalação → G03 | [15] | `37-export-1` |
 | `delete-your-data` | Apagar todos os dados | Onde fica, a confirmação por palavra, o que remove (a confirmar); é irreversível | fatos do app | `56-settings-privacy-2`, confirmação (📷 #4) |
-| `uninstall-and-device-loss` | Desinstalar, trocar ou perder o aparelho | Sem backup e sem restauração: os registros não voltam; arquivos exportados e guardados em outro lugar continuam onde você os salvou | [9] [10] [15] | — |
+| `uninstall-and-device-loss` | Desinstalar, trocar ou perder o aparelho | O app desativa o backup e não tem restauração: não conte com os registros voltando (a exclusão no iOS ainda não foi conferida em aparelho físico); arquivos exportados e guardados em outro lugar continuam onde você os salvou | [9] [10] [15] | — |
 | `what-bymax-receives` | O que a Bymax recebe e os seus direitos | Dado de saúde é categoria sensível; direitos de eliminação e portabilidade valem perante o controlador sobre o que ele recebe (telemetria); sem alegação de conformidade ou certificação | [6] [7] [8] | — |
 | `store-labels` | Os rótulos de privacidade das lojas | "Coleta" significa sair do aparelho; rótulos são autodeclarações; confira também os controles dentro do app → G15 | [11] [12] | — (sem captura das lojas) |
 | `questions` | Perguntas práticas | FAQ visível | — | — |
@@ -85,13 +85,13 @@ O Bymax Bio não tem conta: os registros de saúde que você digita ficam guarda
 | "Sem rastreamento", "só com opt-in", "você escolhe ativar" | A telemetria vem ligada por padrão | "Vem ligada; você pode desligar os dois interruptores" |
 | "Nada sai do seu aparelho" | Telemetria, erros e exportações saem | "Seus registros de saúde ficam no aparelho; o que sai é X, e você controla" |
 | "Seus registros são criptografados pelo app" | Não há criptografia própria | "O sistema criptografa o armazenamento quando há bloqueio de tela" |
-| "Faça backup", "restaure ao trocar de celular", "recupere depois de desinstalar" | Backup desativado; sem restauração | "Sem backup: apagar o app apaga os registros" |
+| "Faça backup", "restaure ao trocar de celular", "recupere depois de desinstalar" | Backup desativado; sem restauração | "O app desativa o backup: não conte com recuperar os registros" |
 | "Seus registros nunca aparecem em backup" | Exclusão do iOS é dica; D2D no Android 12+ a confirmar | Descrever a configuração do app, sem garantia absoluta |
 | "Exporte para não perder seus dados" | O app não importa arquivos | Não sugerir |
 | "A Bymax pode apagar/recuperar seus registros a pedido" | Ela não tem cópia | "Você apaga no app; a Bymax não guarda seus registros" |
 | "Em conformidade com LGPD/RGPD/HIPAA", "certificado" | Nenhuma certificação; HIPAA não cobre | Descrever comportamentos verificáveis |
 | "Ao contrário de 92% dos apps…" | A Bymax não foi testada nesses estudos | Usar os estudos só como contexto |
-| "Os nomes dos seus medicamentos nunca saem" | Conteúdo dos eventos ainda a auditar (#17) | Só "valores de saúde não são enviados" até a auditoria |
+| "Nada sobre a sua saúde sai do aparelho" | A lista de eventos proíbe nomes de medicamentos, doses, valores e locais, mas abrir a aba Ciclo é registrado como evento de uso | "Nomes de medicamentos e valores de saúde não são enviados" |
 | "O rótulo da loja comprova" | Autodeclaração com erros frequentes | "Veja também nosso rótulo na loja" |
 
 ## Perguntas práticas
@@ -149,8 +149,8 @@ Opcionais: Alfawzan N, et al. JMIR Mhealth Uhealth. 2022;10(5):e33735. doi:10.21
 
 - **Backup no iOS**: a exclusão do banco ainda não foi verificada em aparelho físico. O texto descreve a configuração do app e nunca garante ausência em backup.
 - **Transferência entre aparelhos (Android 12+)**: confirmar `dataExtractionRules` (seção `<device-transfer>`) no manifest (#17). Até lá, não dizer nada sobre transferência além de "não conte com ela".
-- **MMKV**: confirmar se o armazenamento MMKV recebe a mesma exclusão de backup que o SQLite antes de falar em "registros" no plural de forma ampla.
-- **Conteúdo dos eventos de telemetria**: auditar que não levam nomes de medicamentos nem eventos que revelem uma condição (por exemplo, ligar o ciclo) (#17). Até lá, só "valores de saúde não são enviados".
+- **MMKV**: verificado em `plugins/injectBackupExclusion.js`: as pastas `SQLite` e `mmkv` recebem a mesma exclusão de backup no iOS.
+- **Conteúdo dos eventos de telemetria**: verificado em `src/shared/observability/events.ts` (lista de eventos permitidos): nenhum nome de medicamento, dose, valor, local de aplicação ou ID de medicamento. Ressalva: abrir a aba Ciclo gera `metrics_tab_viewed` com `tab: 'cycle'` (decisão do produto de manter).
 - **Relatórios de erro**: confirmar a sanitização do Sentry e se os dois interruptores são independentes (pendência #13 do relatório 1).
 - **Apagar todos os dados**: confirmar o que é removido (registros, preferências, identificador de telemetria?) e capturar a confirmação sem confirmar (#4).
 - **Offline**: testar cada fluxo em modo avião (registro, lembrete, exportação, abertura das políticas) antes de escrever `#offline`.

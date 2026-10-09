@@ -12,7 +12,7 @@
 
 ## Resposta direta
 
-O relatório é um arquivo que o próprio app gera a partir do que você registrou: você escolhe o período, as seções e o formato (PDF para ler na consulta, ou um ZIP com um CSV por seção para planilha) e decide se, como e com quem compartilhar. Ele mostra o que foi anotado entre as consultas, em ordem de data, e não é um documento médico. Combine com o seu profissional a melhor forma de receber o arquivo.
+O relatório é um arquivo que o próprio app gera a partir do que você registrou: você escolhe o período, as seções e o formato (PDF para ler na consulta, ou um ZIP com um CSV por seção para planilha) e decide se, como e com quem compartilhar. Ele mostra o que foi anotado entre as consultas, organizado por seção, e não é um documento médico. Combine com o seu profissional a melhor forma de receber o arquivo.
 
 ## O que o app faz (fatos verificados)
 
@@ -35,7 +35,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 | `before-you-export` | Antes de exportar: o que vale levar | Lista de tudo o que usa (inclusive vitaminas e suplementos) e perguntas por escrito; escolher só as seções úteis para aquela consulta | [6] [7] [8] [9] | — |
 | `export-step-by-step` | Passo a passo da exportação | Progresso › Exportar; formato; período; seções; Gerar; conferir na pré-visualização; compartilhar | fatos do app | `37-export-1`, pré-visualização (📷 #2) |
 | `choose-the-period` | Escolher o período | 30/90/180 dias ou intervalo personalizado; dica: desde a última consulta | fatos do app; [2] | `39-export-custom-period` |
-| `pdf-or-csv` | PDF ou CSV: qual levar | PDF resumido e em ordem de data para a consulta; ZIP com um CSV por seção para quem quer planilha; nota de abertura no Excel (BOM, importação) | [4] [5] [13] [14] | lista do ZIP (📷 #3, pode ser tabela HTML) |
+| `pdf-or-csv` | PDF ou CSV: qual levar | PDF resumido por seção para a consulta; ZIP com um CSV por seção para quem quer planilha; nota de abertura no Excel (BOM, importação) | [4] [5] [13] [14] | lista do ZIP (📷 #3, pode ser tabela HTML) |
 | `fictional-sample` | Um exemplo fictício | Página 1 de um PDF gerado com dados de seed, rotulada "Exemplo fictício" | — | página de exemplo (📷 #2) |
 | `what-the-report-does-not-show` | Seções vazias e o que o relatório não mostra | Só aparece o que foi registrado; período sem registro = seção vazia; médias de nutrição por dia com registro; atividade estimada só se ligada e rotulada como estimativa; ciclo e bem-estar só com a seção marcada (PR 2 do mobile; hoje ficam fora) | fatos do app | — |
 | `in-app-analyses` | Análises no app que ajudam a conversa | Análises avançadas (dose × efeitos) para mostrar na tela; não entram no arquivo (a confirmar) | — | `34-progress-advanced-1` |
@@ -80,7 +80,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 |---|---|---|
 | "O relatório melhora o tratamento / acelera o diagnóstico / reduz consultas" | Evidência de viabilidade e pilotos, sem GLP-1 nem peptídeos | "Ajuda a mostrar o que aconteceu entre as consultas" |
 | "Seu médico vai analisar" / "vai para o seu prontuário" | Integração "extremely limited"; o ONC cita sobrecarga | "Combine com seu profissional como ele prefere receber" |
-| "O formato que os médicos preferem" | O nível ideal de resumo é incerto | "Resumo por seção e em ordem de data" |
+| "O formato que os médicos preferem" | O nível ideal de resumo é incerto | "Resumo por seção" |
 | "O relatório é a sua reconciliação de medicamentos" | É processo profissional | "Uma lista datada para apoiar a conversa" |
 | "Exportar todo o histórico" / chip "Tudo" | O modal não tem esse chip | "30, 90, 180 dias ou intervalo personalizado" |
 | "Seu ciclo/bem-estar vão no PDF" (sem condição) | Hoje fora; com o PR 2 são seções opcionais desmarcadas | Conforme a versão publicada: "mostre as telas" ou "marque as seções ao exportar" |
@@ -153,5 +153,5 @@ Opcionais: Microsoft Support, "Import or export text (.txt or .csv) files" (com 
 - **Rótulo da média**: só citar o texto do PDF de nutrição depois da correção #13.
 - **Análises avançadas**: confirmar se alguma análise de Progresso entra no PDF; até lá, a seção diz que elas ficam no app.
 - **Atividade estimada no arquivo**: confirmar que o PDF e o CSV rotulam a seção como estimativa de modelo, não medição (pendência #3 do relatório 1).
-- **Ordem cronológica**: confirmar que o PDF ordena os registros por data antes de usar "em ordem de data" como argumento.
+- **Ordem cronológica**: aplicações, peso e nutrição saem em ordem crescente de data (consultas com `orderBy(asc(...))`); as demais seções não foram conferidas. O guia não usa "em ordem de data" como argumento.
 - **Keeling et al. 2025** (doi:10.2196/77359) aparece no texto do relatório 1, mas não na lista de referências e sem marca de verificação: não citar até verificar.

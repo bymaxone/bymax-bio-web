@@ -10,14 +10,14 @@ O G04 explica como o Bymax Bio guarda os registros. Este guia olha para fora. Re
 
 ## Resposta direta
 
-Para avaliar a privacidade de um app de saúde, pergunte onde ficam os registros, se há conta, quais serviços de terceiros recebem dados e com que conteúdo, o que vem ligado por padrão e o que acontece quando você apaga o app ou exporta um arquivo. Os rótulos das lojas ajudam pouco, porque são autodeclarações. No Bymax Bio, os registros ficam no aparelho, sem conta e sem backup. A telemetria de uso e de erros vem ligada, é pseudônima, não leva valores de saúde e pode ser desligada em Ajustes › Privacidade & dados.
+Para avaliar a privacidade de um app de saúde, pergunte onde ficam os registros, se há conta, quais serviços de terceiros recebem dados e com que conteúdo, o que vem ligado por padrão e o que acontece quando você apaga o app ou exporta um arquivo. Os rótulos das lojas ajudam pouco, porque são autodeclarações. No Bymax Bio, os registros ficam no aparelho, sem conta, e o app desativa o backup deles (a exclusão no iOS ainda não foi conferida em aparelho físico). A telemetria de uso e de erros vem ligada, é pseudônima, não leva nomes de medicamentos nem valores de saúde (abrir a aba Ciclo é registrado como uso) e pode ser desligada em Ajustes › Privacidade & dados.
 
 ## O que o app faz (fatos verificados)
 
 Usado só na última seção, como exemplo concreto:
 
 - **Sem conta.** Os registros de saúde ficam no aparelho (SQLite + MMKV), sem sincronização em nuvem e sem importação ou restauração.
-- **Backup desativado.** No Android, `allowBackup=false`. No iOS, o banco é excluído do backup (ainda não verificado em aparelho). Apagar o app apaga os registros, **sem recuperação**. O guia não propõe backup nem restauração.
+- **Backup desativado.** No Android, `allowBackup=false`. No iOS, o banco é excluído do backup (ainda não verificado em aparelho). Não conte com recuperar os registros depois de apagar o app. O guia não propõe backup nem restauração.
 - **Criptografia:** só a do sistema operacional. Não há criptografia própria do app.
 - **Telemetria ligada por padrão:** PostHog para uso e Sentry para erros.
   - Dois interruptores em **Ajustes › Privacidade & dados**: "Dados de uso" (eventos pseudônimos) e "Relatórios de erro".
@@ -89,7 +89,7 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 | "Sem rastreamento", "só com opt-in", "nada sai do aparelho" (sobre o Bymax Bio) | A telemetria vem ligada e sai do aparelho; exportações também saem | "A telemetria vem ligada; você pode desligá-la; valores de saúde não são enviados" |
 | "Anônimo" para a telemetria | Pseudonimizado é dado pessoal [11] | "Pseudônimo (hash), não anônimo" |
 | "Criptografado pelo app" | Não há criptografia própria | "O sistema criptografa o armazenamento quando há bloqueio de tela" [15] [16] |
-| Recuperação após desinstalar ou trocar de aparelho | O backup está desativado | "Sem backup: apagar o app apaga os registros" |
+| Recuperação após desinstalar ou trocar de aparelho | O backup está desativado | "O app desativa o backup: não conte com recuperar os registros" |
 | "É impossível transferir os dados para outro aparelho" | `dataExtractionRules` ainda não conferido [13] | Não afirmar nenhuma das duas coisas |
 | Conformidade ou certificação (HIPAA, LGPD, RGPD) | Não há certificação; a HIPAA não cobre apps de uso pessoal [12] | Descrever comportamentos verificáveis |
 | "Ao contrário de 92% dos apps" | Os estudos não avaliaram o Bymax Bio | Usar os estudos só como contexto |
@@ -103,7 +103,7 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 - **"A política de privacidade é longa demais. O que procuro primeiro?"** Quais serviços de terceiros recebem dados, o que vai nos eventos, se há conta e como apagar tudo.
 - **"O rótulo da loja diz que o app não coleta dados. Posso confiar?"** É uma declaração do próprio desenvolvedor. Estudos acharam divergências frequentes entre rótulo e política. Confira também os ajustes do app.
 - **"O app diz que os dados são anônimos. O que isso significa?"** Muitas vezes, quer dizer um identificador com hash. Pela lei europeia, isso é pseudônimo e continua sendo dado pessoal.
-- **"É melhor um app com backup ou sem backup?"** É uma troca. Com backup, você pode recuperar os registros, mas eles saem do aparelho. Sem backup, ficam só no telefone e se perdem se você apagar o app ou perder o aparelho.
+- **"É melhor um app com backup ou sem backup?"** É uma troca. Com backup, você pode recuperar os registros, mas eles saem do aparelho. Sem backup, ficam no telefone e não há como recuperá-los se você apagar o app ou perder o aparelho.
 - **"No Bymax Bio, o que sai do meu telefone?"** Os eventos de uso e os relatórios de erro, pseudônimos e sem valores de saúde, a menos que você desligue os dois em Ajustes › Privacidade & dados. Também saem os arquivos que você mesmo exportar.
 - **"Como apago tudo no Bymax Bio?"** Em Ajustes › Privacidade & dados, use "Apagar todos os dados" e digite a palavra de confirmação. Não há cópia para recuperar.
 
@@ -153,7 +153,7 @@ Não usar: o estudo CHI 2024 da Duke e o número de 84% da ORCHA (ambos **[não 
 
 ## Pendências antes de escrever
 
-- **Ponto #17 (bloqueante para `bymax-bio-answers`):** auditar a lista de eventos do PostHog e a sanitização do Sentry. A frase "os eventos não levam valores de saúde" só vale se também não houver nomes de medicamentos nem eventos que revelem uma condição (por exemplo, "ativou o ciclo menstrual").
+- **Ponto #17 (verificado):** a lista de eventos permitidos (`src/shared/observability/events.ts`) proíbe nomes de medicamentos, doses, valores e locais. Um evento revela uso de um recurso: abrir a aba Ciclo (`metrics_tab_viewed`, `tab: 'cycle'`), mantido por decisão do produto; o texto menciona essa ressalva.
 - **Android 12+:** conferir `dataExtractionRules` (seções `<cloud-backup>` e `<device-transfer>`). Até lá, o guia não afirma nem recuperação nem impossibilidade de transferência.
 - **iOS:** verificar em aparelho que o banco fica fora do Backup do iCloud. Até lá, escrever "o app desativa o backup dos registros" e não "os registros nunca aparecem num backup" (a exclusão no iOS é só uma dica ao sistema).
 - Verificado no código (`src/features/export/services/cleanup.ts`): o app apaga a própria cópia exportada do cache em 1 hora, se continuar aberto, ou na primeira abertura depois disso. O arquivo já compartilhado fica fora do controle do app; o guia não promete mais que isso.
