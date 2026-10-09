@@ -25,7 +25,7 @@
       "en": "English",
       "es": "Español"
     },
-    "cta": "Baixar grátis",
+    "cta": "Baixar",
     "stickyTagline": "Seu protocolo de biohacking, em tempo real.",
     "skipToContent": "Pular para o conteúdo"
   },
@@ -34,9 +34,9 @@
     "headlineLine1": "Seu protocolo de biohacking,",
     "headlineLine2": "em tempo real.",
     "subhead": "Bymax Bio é o tracker de GLP-1, peptídeos, TRT e vitaminas injetáveis: registre cada aplicação, veja a atividade estimada do medicamento e exporte um relatório pronto pro seu médico. Seus registros ficam no aparelho — sem cadastro.",
-    "ctaPrimary": "Baixar grátis",
+    "ctaPrimary": "Baixar",
     "ctaSecondary": "Ver o app",
-    "trustFree": "Grátis",
+    "trustFree": "Grátis no lançamento",
     "trustPlatforms": "iOS + Android",
     "trustNoLogin": "Sem login",
     "trustLanguages": "3 idiomas",
@@ -81,50 +81,50 @@
     "lead": "Caneta, peptídeo, hormônio ou vitamina — a parte difícil nunca é a aplicação. É tudo o que acontece em volta dela.",
     "cards": [
       {
-        "title": "O timing da dose",
-        "body": "Quando aplicar, o que muda se atrasar um dia, e quando o efeito começa a enfraquecer. Difícil de sentir, fácil de medir."
+        "title": "O histórico das doses",
+        "body": "Quando você aplicou, qual dose e onde. De memória, isso some em poucas semanas; registrado, vira histórico para a consulta."
       },
       {
         "title": "Efeitos que ninguém avisou",
-        "body": "Náusea, fadiga, constipação. Registrar a severidade ao longo das semanas mostra o padrão antes de virar problema."
+        "body": "Náusea, fadiga, constipação. Registrar a intensidade ao longo das semanas dá ao seu médico um histórico do que aconteceu e quando."
       },
       {
         "title": "Perder músculo junto com o peso",
-        "body": "A balança cai, mas nem todo quilo é gordura. Acompanhar medidas e bem-estar dá o quadro completo."
+        "body": "A balança cai, mas nem todo quilo é gordura. Registrar medidas e bem-estar junto com o peso ajuda na conversa com seu médico."
       },
       {
         "title": "A rotação do local de aplicação",
-        "body": "Aplicar sempre no mesmo lugar machuca. Um mapa 2D do corpo lembra onde foi a última — e sugere a próxima."
+        "body": "Bulas de medicamentos subcutâneos pedem trocar o local de aplicação. Um mapa 2D do corpo lembra onde foi a última aplicação subcutânea — e sugere a próxima."
       },
       {
         "title": "Dados espalhados",
-        "body": "Planilhas, prints, apps que vendem sua informação de saúde. Seu protocolo merece um lugar só — e privado."
+        "body": "Planilhas, prints, anotações soltas. Seu protocolo merece um lugar só — e privado."
       }
     ],
-    "bridge": "O Bymax Bio resolve cada um — no seu aparelho."
+    "bridge": "O Bymax Bio ajuda a registrar cada um — no seu aparelho."
   },
   "nivel": {
-    "eyebrow": "Inteligência farmacocinética",
+    "eyebrow": "Atividade estimada",
     "frames": [
       {
         "num": "01 / 03",
         "title": "Sobe, atinge o pico, decai.",
-        "body": "O Bymax Bio estima a atividade relativa do medicamento a partir das suas aplicações — e desenha a curva inteira, dose após dose."
+        "body": "Recurso opcional: a partir das suas aplicações e de médias do catálogo, o Bymax Bio desenha uma curva relativa de atividade estimada — dose após dose."
       },
       {
         "num": "02 / 03",
-        "title": "Saiba quando o efeito cai.",
-        "body": "A curva não para em hoje: ela segue até a próxima dose, mostrando o decaimento. Sem adivinhação — você vê exatamente onde está nela."
+        "title": "Um desenho, não uma medição.",
+        "body": "A curva segue até a próxima dose e mostra o decaimento estimado. 100% é o pico do seu próprio padrão, não um valor de exame nem de efeito."
       },
       {
         "num": "03 / 03",
-        "title": "Antecipe o melhor momento.",
-        "body": "Veja como o padrão do apetite acompanha a curva — e converse com seu médico sobre timing com dados, não palpites."
+        "title": "Para conversar com seu médico.",
+        "body": "Leve a curva e os registros à consulta. Ela não indica quando aplicar nem muda a dose — isso é com quem acompanha seu tratamento."
       }
     ],
     "gaugeLabel": "Atividade estimada · Tirzepatida",
     "gaugeValue": "94<small> %</small>",
-    "gaugeStatus": "No pico",
+    "gaugeStatus": "Alta",
     "chartAriaLabel": "Curva de atividade estimada do medicamento — sobe até o pico e decai até a próxima dose, com um ponto marcando o momento atual",
     "axisToday": "Hoje",
     "axisDose": "Dose",
@@ -134,10 +134,10 @@
     "eyebrow": "Registro sem fricção",
     "headlineLine1": "Registre uma aplicação",
     "headlineLine2": "em 4 toques.",
-    "subhead": "Medicamento, dose, data e hora, e o local de aplicação no corpo. Um boneco 2D mostra onde você aplicou da última vez e sugere a rotação inteligente — frente ou costas, braço ou coxa.",
+    "subhead": "Medicamento, dose, data e hora, e o local de aplicação no corpo. Nas aplicações subcutâneas, um boneco 2D mostra onde você aplicou da última vez e sugere o próximo local — frente ou costas, braço ou coxa.",
     "featureShortcuts": "Atalhos de data: <ink>Hoje · Ontem · Outro…</ink>",
     "featureReuse": "Reuse a última dose com um toque",
-    "featureSiteMap": "Mapa 2D do local de aplicação com rotação sugerida",
+    "featureSiteMap": "Mapa 2D do local de aplicação, com sugestão de rodízio nas subcutâneas",
     "phoneAlt": "Tela de registro de aplicação com o boneco 2D de local de aplicação",
     "reminderLabel": "Lembrete",
     "reminderDose": "Hora da aplicação",
@@ -160,11 +160,11 @@
   "pdf": {
     "eyebrow": "Pronto pra consulta",
     "headline": "Um relatório pronto pro seu médico.",
-    "lead": "Exporte tudo — aplicações, peso, medidas e efeitos — em um PDF limpo ou em CSV. Sem fricção, sem paywall escondendo seus próprios dados.",
+    "lead": "Escolha o período e as seções — aplicações, peso, medidas, efeitos e mais — e gere um PDF limpo ou CSVs para levar ao médico.",
     "features": [
-      "Exporte como PDF formatado, ou um CSV por seção (até 6)",
-      "Filtro por período: 30, 90, 180 dias, tudo ou personalizado",
-      "Compartilhe por WhatsApp, e-mail ou AirDrop"
+      "PDF formatado, ou um CSV por seção (até 8, num ZIP)",
+      "Filtro por período: 30, 90, 180 dias ou personalizado",
+      "Compartilhe pelo menu de compartilhar do celular"
     ],
     "disclaimer": "Bymax Bio registra, não prescreve.",
     "mock": {
@@ -215,7 +215,7 @@
         "tab": "Aplicação",
         "frameNum": "Aplicação",
         "title": "Registre a aplicação e o local.",
-        "body": "Quatro toques e um boneco 2D para rotacionar o local de injeção com inteligência.",
+        "body": "Quatro toques e, nas aplicações subcutâneas, um boneco 2D que sugere o próximo local.",
         "alt": "Aplicação"
       },
       {
@@ -236,15 +236,15 @@
         "tab": "Catálogo",
         "frameNum": "Catálogo",
         "title": "Não é só GLP-1.",
-        "body": "25 medicamentos curados em 6 classes — GLP-1, peptídeos, hormônios e injetáveis — além dos seus customizados.",
+        "body": "26 medicamentos curados em 6 classes — GLP-1, peptídeos, hormônios, metformina e vitaminas injetáveis — além dos seus customizados.",
         "alt": "Catálogo de medicamentos"
       }
     ]
   },
   "privacy": {
-    "eyebrow": "Privacidade por padrão",
-    "title": "Seus dados de saúde nunca saem do seu aparelho.",
-    "body": "Outros apps falam de privacidade. O Bymax Bio é o mais extremo da categoria: não existe conta pra criar.",
+    "eyebrow": "Sem conta",
+    "title": "Seus registros de saúde ficam no seu aparelho.",
+    "body": "Não existe conta pra criar. Os registros ficam num banco local e saem do aparelho quando você exporta e compartilha. Dados de uso e relatórios de erro vêm ligados, e você pode desligá-los.",
     "onboardingLabel": "Onboarding · sem tela de “criar conta”",
     "cards": [
       {
@@ -252,12 +252,12 @@
         "body": "Nenhum e-mail, nenhuma senha. Você abre o app e começa."
       },
       {
-        "title": "100% local",
-        "body": "Seus dados de saúde vivem num banco local e nunca saem do aparelho — mesmo offline."
+        "title": "Registros no aparelho",
+        "body": "Os registros de saúde ficam num banco local e funcionam offline. Usam a rede: as exportações que você compartilha, os dados de uso e os relatórios de erro (desligáveis; o filtro dos relatórios ainda não foi conferido em produção), o RevenueCat (assinaturas) e a verificação de atualizações."
       },
       {
-        "title": "Apague tudo quando quiser",
-        "body": "Seus dados são seus. Um toque limpa tudo no aparelho, sem pedir permissão a ninguém."
+        "title": "Apague seus registros quando quiser",
+        "body": "Um toque em Ajustes apaga seus registros do aparelho. O identificador local continua, e o que já foi enviado não é apagado por esse toque."
       }
     ],
     "steps": [
@@ -303,14 +303,14 @@
         "them": "Só GLP-1"
       },
       {
-        "label": "Atividade estimada do medicamento",
+        "label": "Atividade estimada do medicamento (opcional)",
         "them": "Às vezes (pago)"
       },
       {
         "label": "Sem cadastro · registros no aparelho"
       },
       {
-        "label": "PDF/CSV pronto pro médico, sem paywall",
+        "label": "PDF/CSV pronto pro médico",
         "them": "Geralmente pago"
       },
       {
@@ -331,13 +331,13 @@
   "pricing": {
     "eyebrow": "Preço transparente",
     "title": "Instale agora, ainda é grátis.",
-    "body": "A maioria esconde o preço — a gente mostra. Bymax Bio é gratuito agora. Novos usuários pagarão R$ 14,90/mês quando ativarmos os planos.",
+    "body": "A maioria esconde o preço — a gente mostra. Bymax Bio é gratuito no lançamento (situação em outubro de 2026). Quando ativarmos os planos, novos usuários pagarão R$ 14,90/mês.",
     "ribbon": "GRATUITO AGORA",
     "freeName": "Gratuito",
     "freePrice": "R$ 0",
     "freePriceStruck": "R$ 14,90",
     "pricePeriod": "/mês",
-    "freeNote": "Grátis durante o período de lançamento, antes dos planos pagos.",
+    "freeNote": "Grátis durante o período de lançamento. Quem já instalou mantém o acesso gratuito naquele aparelho.",
     "freeFeatures": [
       "Registro de aplicações e lembretes",
       "Atividade estimada do medicamento",
@@ -348,14 +348,14 @@
     "premiumName": "Premium",
     "premiumPrice": "R$ 14,90",
     "premiumPeriod": "/mês",
-    "premiumNote": "Para quem instalar após o lançamento dos planos. R$ 89,90 no plano anual.",
+    "premiumNote": "Para quem instalar após o lançamento dos planos, inclusive ao reinstalar ou trocar de aparelho. R$ 89,90 no plano anual.",
     "premiumFeatures": [
       "Acesso completo — os mesmos recursos",
       "Mensal ou anual, pela App Store ou Google Play",
       "Cancele quando quiser"
     ],
     "premiumCta": "Em breve",
-    "freeCta": "Baixar grátis"
+    "freeCta": "Baixar"
   },
   "faq": {
     "eyebrow": "Perguntas frequentes",
@@ -363,15 +363,15 @@
     "items": [
       {
         "q": "O Bymax Bio é grátis mesmo?",
-        "a": "Sim. O app é gratuito agora — registro de aplicações, lembretes, atividade estimada, heatmap de adesão, multi-protocolo e exportação completa. Quando ativarmos planos pagos, quem já instalou continua com acesso gratuito enquanto usar o app. Novos usuários pagarão R$ 14,90/mês."
+        "a": "Sim, durante o lançamento (situação em outubro de 2026): registro de aplicações, lembretes, atividade estimada, heatmap de adesão, multi-protocolo e exportação. Quando ativarmos planos pagos, quem já instalou continua com acesso gratuito naquele aparelho — como não há conta, reinstalar o app ou trocar de aparelho não preserva esse acesso. Novos usuários pagarão R$ 14,90/mês."
       },
       {
         "q": "Quais medicamentos ele acompanha?",
-        "a": "GLP-1 (semaglutida — Ozempic®, Wegovy®, Rybelsus®; tirzepatida — Mounjaro®, Zepbound®; liraglutida — Saxenda®, Victoza®; retatrutida e orforglipron), peptídeos de recuperação (BPC-157, TB-500), peptídeos de GH (CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon), hormônios (testosterona cipionato, enantato e propionato, nandrolona, HGH, estradiol oral e transdérmico, progesterona), metformina e vitaminas injetáveis (B12, D3, MIC). São 25 medicamentos curados em 6 classes, e você pode adicionar os seus."
+        "a": "GLP-1 (semaglutida — Ozempic®, Wegovy®, Rybelsus®; tirzepatida — Mounjaro®, Zepbound®; liraglutida — Saxenda®, Victoza®; retatrutida e orforglipron), peptídeos de recuperação (BPC-157, TB-500), peptídeos de GH (CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon), hormônios (testosterona cipionato, enantato e propionato, nandrolona, HGH, estradiol oral e transdérmico, progesterona), metformina e vitaminas injetáveis (B12, D3, MIC). São 26 medicamentos curados em 6 classes, e você pode adicionar os seus."
       },
       {
         "q": "Meus dados ficam em segurança?",
-        "a": "Seus registros de saúde ficam no aparelho e só saem quando você exporta e compartilha. Não há cadastro nem login, e o app funciona offline. Dados de uso e relatórios de erro ficam ativos por padrão, não incluem seus registros de saúde e usam um identificador pseudônimo por instalação. Você pode desligar cada opção em Ajustes › Privacidade. Apagar os dados locais não exclui a telemetria já enviada; consulte a Política de Privacidade para solicitar essa exclusão."
+        "a": "Seus registros de saúde ficam no aparelho e saem quando você exporta e compartilha um arquivo. Não há cadastro nem login, e o app funciona offline. Dados de uso e relatórios de erro ficam ativos por padrão e usam um identificador pseudônimo por instalação: os eventos de uso não levam valores de saúde, e os relatórios de erro passam por um filtro de palavras-chave ainda não conferido em produção. Você pode desligar cada opção em Ajustes › Privacidade. O RevenueCat (assinaturas) recebe o identificador local, o tipo de aparelho e o sistema e, se houver compra, o recibo e o histórico de compras; o app também verifica atualizações. Apagar os dados locais não exclui a telemetria já enviada; consulte a Política de Privacidade para solicitar essa exclusão."
       },
       {
         "q": "O Bymax Bio dá conselho médico?",
@@ -379,7 +379,7 @@
       },
       {
         "q": "Como funciona a atividade estimada do medicamento?",
-        "a": "A partir das suas aplicações e da meia-vida estimada de cada medicamento, o app calcula a atividade estimada e desenha uma curva única — do pico ao decaimento — com um ponto marcando o momento atual. É uma escala relativa: quanto você ainda tem a bordo, não um valor de exame. O recurso precisa de pelo menos 3 aplicações registradas e você o liga em Ajustes › Ferramentas."
+        "a": "É um recurso opcional que você liga em Ajustes › Ferramentas. A partir das suas aplicações e de médias do catálogo, o app desenha uma curva relativa — do pico ao decaimento — com um ponto no momento atual. 100% é o pico do seu próprio padrão: não é um valor de exame nem uma medida do que está no seu corpo, e não indica quando aplicar. Funciona para os medicamentos compatíveis do catálogo e precisa de pelo menos 3 aplicações registradas."
       },
       {
         "q": "Funciona em iPhone e Android?",
@@ -387,13 +387,13 @@
       },
       {
         "q": "Posso exportar para levar ao consultório?",
-        "a": "Sim. Exporte um relatório PDF formatado e arquivos CSV, filtrados por 30, 90 ou 180 dias, tudo ou um período personalizado, e compartilhe por WhatsApp, e-mail ou AirDrop em segundos."
+        "a": "Sim. Escolha 30, 90 ou 180 dias ou um período personalizado, marque as seções e gere um PDF formatado ou CSVs (um por seção, num ZIP); depois compartilhe pelo menu de compartilhar do celular."
       }
     ]
   },
   "cta": {
     "title": "Seu protocolo já começou. Comece a enxergá-lo.",
-    "cta": "Baixar grátis"
+    "cta": "Baixar"
   },
   "footer": {
     "brand": "Bymax Bio",
@@ -476,10 +476,10 @@
       "eyebrow": "Legal · Privacidade",
       "title": "Política de Privacidade",
       "metaTitle": "Política de Privacidade — Bymax Bio",
-      "metaDescription": "Bymax Bio é privacy-first: seus dados de saúde ficam no seu aparelho. Sem cadastro. Política alinhada à LGPD e ao GDPR.",
+      "metaDescription": "Como a Bymax Bio trata seus dados: registros de saúde guardados no aparelho, sem cadastro, e quais serviços usam a rede. LGPD e GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Última atualização: 22 de setembro de 2026",
-      "intro": "A Bymax Bio é um aplicativo de acompanhamento de saúde pessoal mantido pelo time Bymax. Esta política descreve como tratamos seus dados pessoais e está alinhada à Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018) do Brasil e ao Regulamento Geral de Proteção de Dados (GDPR) da União Europeia.",
+      "lastUpdated": "Última atualização: 9 de outubro de 2026",
+      "intro": "A Bymax Bio é um aplicativo de acompanhamento de saúde pessoal mantido pelo time Bymax. Esta política descreve como tratamos seus dados pessoais e está alinhada à Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018) do Brasil e ao Regulamento Geral de Proteção de Dados (GDPR) da União Europeia. Ela também lista cada serviço de rede que o aplicativo usa e o que cada um recebe.",
       "cards": [
         {
           "title": "Quem somos",
@@ -492,7 +492,7 @@
           "title": "Dados que coletamos",
           "paragraphs": [
             "<p><strong>Dados que você insere diretamente:</strong> peso, medidas corporais, medicamentos, doses, sintomas, registros de nutrição (hidratação, calorias, proteína), bem-estar diário, lembretes configurados, anotações e preferências do aplicativo.</p>",
-            "<p><strong>Dados técnicos coletados automaticamente:</strong> um identificador local pseudonimizado, modelo do dispositivo, sistema operacional, idioma e diagnósticos de erro. O identificador é gerado no seu próprio dispositivo e nunca está vinculado a nome ou e-mail. Para a telemetria e os relatórios de erro, enviamos apenas um hash unidirecional desse identificador. Para o gerenciamento de assinaturas, o identificador é compartilhado em sua forma original com o provedor (RevenueCat) apenas para vincular suas compras.</p>",
+            "<p><strong>Dados técnicos coletados automaticamente:</strong> um identificador local pseudonimizado, modelo do dispositivo, sistema operacional, idioma e diagnósticos de erro. O identificador é gerado no seu próprio dispositivo e nunca está vinculado a nome ou e-mail. Para os dados de uso e os relatórios de erro, enviamos apenas um hash unidirecional desse identificador. O gerenciamento de assinaturas (RevenueCat) recebe o identificador na forma original, junto com dados técnicos e de compra, e a verificação de atualizações envia dados técnicos à Expo. A lista completa do que cada provedor recebe está em Compartilhamento com terceiros.</p>",
             "<p>Não exigimos cadastro de nome, e-mail, telefone, CPF ou endereço para usar o aplicativo.</p>"
           ]
         },
@@ -508,32 +508,33 @@
           "title": "Base legal",
           "paragraphs": [
             "<p>Tratamos seus dados pessoais com base no legítimo interesse na operação e melhoria do produto (Art. 7º, IX da LGPD), no cumprimento de obrigações legais e, quando aplicável, no seu consentimento.</p>",
-            "<p>A telemetria de uso e os relatórios de erro são tratados com base em legítimo interesse, ficam ativos por padrão e podem ser desativados por você a qualquer momento em Ajustes › Privacidade.</p>",
-            "<p>Os dados de saúde sensíveis (incluindo registros de ciclo menstrual) ficam armazenados exclusivamente no seu dispositivo, não são enviados à telemetria nem a quaisquer terceiros, e podem ser apagados por você a qualquer momento.</p>"
+            "<p>Os dados de uso e os relatórios de erro são tratados com base no nosso legítimo interesse em manter o aplicativo funcionando e melhorá-lo (Art. 7º, IX da LGPD), não no seu consentimento: os dois serviços são iniciados na primeira abertura, antes de você ser perguntado. Desligar cada um, na tela que faz a pergunta ou em Ajustes › Privacidade, é a sua oposição a esse tratamento, e o envio para na hora.</p>",
+            "<p>Os dados de saúde sensíveis (incluindo registros de ciclo menstrual) ficam armazenados no seu aparelho e podem ser apagados por você a qualquer momento. Eles não entram nos eventos de uso e só saem do aparelho se você mesmo os exportar e compartilhar o arquivo gerado. Os relatórios de erro passam por um filtro que busca retirar informações de saúde antes do envio, mas esse filtro ainda não foi verificado contra o tráfego real de produção (veja Telemetria e relatórios de erro).</p>"
           ]
         },
         {
           "title": "Compartilhamento com terceiros",
           "paragraphs": [
-            "<p>Provedores que atuam por nossa conta sob acordos contratuais:</p>",
-            "<list><item><strong>Telemetria pseudonimizada (PostHog)</strong> — eventos de uso associados a um identificador pseudônimo, sem registros de saúde;</item><item><strong>Relatórios de erro (Sentry)</strong> — diagnósticos técnicos sanitizados associados a um identificador pseudônimo, sem registros de saúde;</item><item><strong>Gerenciamento de assinaturas (RevenueCat)</strong> — recebe apenas o identificador local do aplicativo para associar suas compras feitas via Apple App Store ou Google Play.</item></list>",
+            "<p>Provedores que atuam por nossa conta sob acordos contratuais. Como em qualquer conexão de rede, cada um deles também vê o endereço IP do aparelho.</p>",
+            "<list><item><strong>Dados de uso (PostHog)</strong> — eventos pseudonimizados de uso do aplicativo, associados ao hash do identificador local, sem valores de saúde. Deixa de receber qualquer coisa assim que você desliga essa opção;</item><item><strong>Relatórios de erro (Sentry)</strong> — diagnósticos técnicos da falha, associados ao mesmo hash. Pseudonimizados, não anônimos. A intenção é que não levem dados de saúde, dose, nome de medicamento nem anotações: um filtro por palavras-chave retira esses campos e trechos antes do envio, mas ainda não foi verificado contra o tráfego real de produção. Deixa de receber qualquer coisa assim que você desliga essa opção;</item><item><strong>Gerenciamento de assinaturas (RevenueCat)</strong> — recebe o identificador local na forma original, não o hash usado pelos outros serviços, e, pelo próprio SDK, o tipo de aparelho, o sistema operacional e o horário do último uso do aplicativo. Depois de uma compra ou restauração, recebe também o recibo ou token de compra da Apple App Store ou do Google Play e monta a partir dele o seu histórico de compras e assinaturas. É iniciado a cada abertura do aplicativo, sempre que a versão instalada tem a chave de compras configurada, e não é desligado pelas opções de dados de uso e de relatórios de erro;</item><item><strong>Verificação de atualizações (Expo, expo.dev)</strong> — ao abrir o aplicativo, e quando você toca em Verificar atualizações em Ajustes › Sobre, o aplicativo consulta o servidor de atualizações da Expo e envia dados técnicos do aparelho e da versão instalada (plataforma, versão de runtime e atualização em uso). Nenhum dado de saúde vai nessa consulta, e ela também não é desligada pelas opções de privacidade.</item></list>",
             "<p>Os pagamentos das assinaturas, quando aplicáveis, são processados diretamente pela Apple App Store ou Google Play; não coletamos nem armazenamos dados de cartão.</p>",
             "<p>Não vendemos seus dados pessoais.</p>",
-            "<p><strong>Escopo:</strong> estas integrações (PostHog, Sentry e RevenueCat) aplicam-se exclusivamente ao aplicativo Bymax Bio para dispositivos móveis. Este site de divulgação não realiza analytics de produto — no máximo, métricas de tráfego agregadas do provedor de hospedagem (Cloudflare).</p>"
+            "<p><strong>Escopo:</strong> estas integrações (PostHog, Sentry, RevenueCat e Expo) aplicam-se apenas ao aplicativo Bymax Bio para dispositivos móveis. Este site de divulgação não realiza analytics de produto — no máximo, métricas de tráfego agregadas do provedor de hospedagem (Cloudflare).</p>"
           ]
         },
         {
           "title": "Telemetria e relatórios de erro",
           "paragraphs": [
-            "<p>Por padrão, a telemetria de uso e os relatórios de falha estão ativos para nos ajudar a entender problemas e melhorar o produto. Você pode desativá-los a qualquer momento em Ajustes › Privacidade — a partir desse momento, nenhum novo evento ou relatório será enviado.</p>",
-            "<p>Os eventos enviados são limitados a uma lista pré-definida e nunca incluem dose, nome de medicamento, anotações pessoais, dados de ciclo menstrual ou outras informações sensíveis de saúde.</p>"
+            "<p>Os dados de uso e os relatórios de erro são duas opções separadas, e as duas começam ligadas: os serviços são iniciados na primeira abertura, antes da pergunta. Numa instalação nova essa pergunta mostra as duas ligadas e deixa desligar qualquer uma; se você já tiver desligado alguma, ela aparece desligada e pode ser ligada de novo ali. Você pode ligar ou desligar cada uma a qualquer momento em Ajustes › Privacidade; ao desligar, o envio para naquele momento e o que estiver pendente é descartado, não enviado.</p>",
+            "<p>Os eventos de uso seguem uma lista pré-definida e não carregam valores de saúde: nenhuma dose, nome de medicamento, anotação, valor de peso ou medida, intensidade de sintoma, local de aplicação ou dado de ciclo menstrual. Eles registram o uso dos recursos — por exemplo, que um peso ou uma aplicação foi registrado, sem o valor, ou que a aba Ciclo foi aberta em Métricas.</p>",
+            "<p>Os relatórios de erro descrevem a falha e o aparelho em que ela aconteceu. Antes do envio, um filtro por palavras-chave retira campos e trechos ligados a saúde, além de e-mails e identificadores. Esse filtro ainda não foi verificado contra o tráfego real de produção, por isso a ausência de informações de saúde nesses relatórios é o objetivo, não uma garantia.</p>"
           ]
         },
         {
           "title": "Dados de saúde reprodutiva",
           "paragraphs": [
             "<p>Os registros do rastreio de ciclo menstrual (datas de período, sintomas, fase prevista) são dados pessoais sensíveis pelo Art. 11 da LGPD.</p>",
-            "<p>Esses dados ficam armazenados exclusivamente no seu dispositivo e não são enviados para nossos servidores, telemetria ou qualquer terceiro.</p>",
+            "<p>Esses dados ficam armazenados no seu aparelho e não entram nos eventos de uso. Eles só saem do aparelho se você mesmo marcar a seção de ciclo numa exportação e compartilhar o arquivo gerado; a seção vem desmarcada. A ressalva sobre o filtro dos relatórios de erro, descrita acima, vale também aqui.</p>",
             "<p>O recurso é opt-in, exige aceite explícito do disclaimer e pode ser apagado em Ajustes › Saúde feminina › Limpar dados de ciclo.</p>"
           ]
         },
@@ -547,23 +548,25 @@
         {
           "title": "Seus direitos",
           "paragraphs": [
-            "<p>Acesso, correção, exclusão, anonimização, portabilidade e revogação de consentimento sobre seus dados pessoais.</p>",
+            "<p>Acesso, correção, exclusão, anonimização, portabilidade, oposição ao tratamento baseado em legítimo interesse e revogação de consentimento sobre seus dados pessoais.</p>",
             "<p>Para exercer esses direitos, escreva para <mail>support@bymax.one</mail>.</p>",
-            "<p>Você também pode apagar todos os dados do aplicativo em Ajustes › Apagar todos os dados.</p>"
+            "<p>Você também pode apagar seus registros do aparelho em Ajustes › Apagar todos os dados; o que essa ação preserva está descrito em Retenção de dados.</p>",
+            "<p>Se entender que seu pedido não foi atendido, você pode apresentar reclamação à ANPD, a Autoridade Nacional de Proteção de Dados do Brasil.</p>"
           ]
         },
         {
           "title": "Retenção de dados",
           "paragraphs": [
-            "<p>Mantemos seus dados pelo tempo necessário para fornecer o serviço e cumprir obrigações legais.</p>",
-            "<p>Desinstalar o aplicativo remove tudo o que está no seu aparelho. Não remove o que já tiver sido enviado a um provedor enquanto a opção estava ligada — para isso é preciso um pedido de exclusão, que atendemos pelo contato acima; peça antes de desinstalar ou apagar os dados locais, já que o identificador que nos permite localizar seus registros existe só no seu aparelho. Registros de compra são mantidos pelos prazos fiscais e contratuais aplicáveis.</p>"
+            "<p>Mantemos seus dados pelo tempo necessário para fornecer o serviço e cumprir obrigações legais. Registros de compra são mantidos pelos prazos fiscais e contratuais aplicáveis.</p>",
+            "<p>Apagar todos os dados em Ajustes remove seus registros de saúde do aparelho, mas preserva o identificador local e a data da primeira instalação, para que suas compras possam ser restauradas. As duas opções de privacidade voltam ao estado inicial, ligadas, como numa instalação nova — mesmo que você tivesse desligado alguma —, e o aplicativo volta a fazer a pergunta, onde você pode desligá-las de novo, ou em Ajustes › Privacidade.</p>",
+            "<p>Desinstalar o aplicativo remove tudo o que está no aparelho, inclusive o identificador. Nenhuma das duas ações remove o que já tiver sido enviado a um provedor enquanto a opção estava ligada — para isso é preciso um pedido de exclusão: toque em Suporte, em Ajustes › Sobre, e o e-mail já sai com o seu código para pedidos de privacidade, que não identifica você pelo nome. Faça o pedido antes de desinstalar: só a desinstalação apaga o identificador que nos permite localizar esses registros, e ele existe apenas no seu aparelho.</p>"
           ]
         },
         {
           "title": "Segurança",
           "paragraphs": [
             "<p>Adotamos medidas técnicas e organizacionais razoáveis: criptografia em trânsito, controles de acesso e revisão periódica.</p>",
-            "<p>Nenhum sistema é absolutamente seguro; em caso de incidente relevante, comunicaremos você e a ANPD conforme exigido por lei.</p>"
+            "<p>Nenhum sistema é absolutamente seguro; em caso de incidente relevante, comunicaremos você e a ANPD, a autoridade brasileira de proteção de dados, conforme exigido por lei.</p>"
           ]
         },
         {
@@ -592,8 +595,8 @@
       "eyebrow": "Legal · Termos",
       "title": "Termos de Uso",
       "metaTitle": "Termos de Uso — Bymax Bio",
-      "metaDescription": "Termos de uso do Bymax Bio — ferramenta informativa de autorregistro de protocolos. Não constitui orientação médica.",
-      "lastUpdated": "Última atualização: 22 de setembro de 2026",
+      "metaDescription": "Termos de uso do Bymax Bio — ferramenta informativa de autorregistro de protocolos, sem cadastro nem conta. Não constitui orientação médica.",
+      "lastUpdated": "Última atualização: 9 de outubro de 2026",
       "intro": "Estes Termos descrevem as regras de uso do aplicativo Bymax Bio. Ao instalar, acessar ou usar o aplicativo, você declara ter lido, entendido e aceito integralmente estes Termos e a <link>Política de Privacidade</link>. Se não concordar com qualquer cláusula, não utilize o aplicativo.",
       "cards": [
         {
@@ -608,14 +611,14 @@
           "title": "Elegibilidade",
           "paragraphs": [
             "<p>O aplicativo é destinado a pessoas com idade igual ou superior a 18 anos.</p>",
-            "<p>Ao usá-lo, você confirma ter a idade mínima exigida e plena capacidade civil.</p>",
-            "<p>O uso por menores de 18 anos não é permitido, mesmo sob supervisão dos pais ou responsáveis legais.</p>"
+            "<p>Ao usá-lo, você confirma ter a idade mínima exigida e plena capacidade civil.</p>"
           ]
         },
         {
-          "title": "Conta e acesso",
+          "title": "Acesso",
           "paragraphs": [
-            "<p>Você é responsável pelo uso do aplicativo a partir do seu dispositivo e, quando aplicável, pelas credenciais da sua conta.</p>",
+            "<p>O Bymax Bio não tem cadastro, login nem conta de usuário: seus registros ficam no aparelho e o acesso a eles é o acesso ao próprio aparelho.</p>",
+            "<p>Você é responsável pelo uso do aplicativo a partir do seu dispositivo.</p>",
             "<p>Mantenha o sistema operacional e o aplicativo atualizados; a Bymax não responde por dados acessados em dispositivos comprometidos por root, jailbreak ou malware.</p>",
             "<p>Você se compromete a não compartilhar acesso de forma que viole leis ou estes Termos.</p>"
           ]
@@ -641,14 +644,14 @@
         {
           "title": "Propriedade intelectual",
           "paragraphs": [
-            "<p>O aplicativo, incluindo código, design, conteúdo, identidade visual e as marcas \"Bymax\" e \"Bymax Bio\", pertence à Bymax e a seus licenciadores e é protegido pelas leis de propriedade intelectual aplicáveis.</p>",
-            "<p>Marcas como Ozempic®, Wegovy®, Rybelsus®, Mounjaro®, Zepbound®, Saxenda®, Victoza®, Depo-Testosterona®, Durateston®, Deca-Durabolin®, Saizen®, Genotropin® e Humatrope® são marcas registradas de seus respectivos titulares e são citadas apenas para fins informativos, sem qualquer afiliação, endosso ou patrocínio. Nomes genéricos de peptídeos e suplementos (BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon) são designações científicas de domínio público.</p>"
+            "<p>O aplicativo, incluindo código, design, conteúdo, identidade visual e a marca \"Bymax\", pertence à Bymax e a seus licenciadores e é protegido pelas leis de propriedade intelectual aplicáveis.</p>",
+            "<p>Marcas como Ozempic®, Wegovy®, Rybelsus®, Mounjaro®, Zepbound®, Saxenda®, Victoza®, Deposteron®, Depo-Testosterone®, Deca-Durabolin®, Saizen®, Genotropin®, Humatrope®, Natifa®, Utrogestan®, Progestan®, Estradot®, Rubranova® e Glifage® são marcas registradas de seus respectivos titulares e são citadas apenas para fins informativos, sem qualquer afiliação, endosso ou patrocínio. Nomes genéricos de peptídeos e suplementos (BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon) são designações científicas de domínio público.</p>"
           ]
         },
         {
           "title": "Conteúdo de terceiros",
           "paragraphs": [
-            "<p>O aplicativo pode exibir links, referências ou informações de terceiros.</p>",
+            "<p>O aplicativo pode exibir links, referências ou informações fornecidas por terceiros.</p>",
             "<p>A Bymax não controla nem se responsabiliza pela exatidão, disponibilidade ou conteúdo desses materiais; o uso ocorre por conta e risco do usuário.</p>"
           ]
         },
@@ -692,7 +695,7 @@
         {
           "title": "Rescisão",
           "paragraphs": [
-            "<p>Você pode encerrar o uso a qualquer momento desinstalando o aplicativo e, quando aplicável, encerrando sua conta.</p>",
+            "<p>Você pode encerrar o uso a qualquer momento desinstalando o aplicativo. Como não há conta, não há nada a encerrar do nosso lado; assinaturas ativas, quando houver, são canceladas na conta da loja correspondente.</p>",
             "<p>A Bymax pode suspender ou descontinuar o aplicativo, no todo ou em parte, mediante aviso razoável, ressalvada a continuidade de obrigações já vencidas.</p>"
           ]
         },
@@ -724,7 +727,7 @@
       "title": "Aviso médico",
       "metaTitle": "Aviso Médico — Bymax Bio",
       "metaDescription": "Bymax Bio é um diário pessoal de saúde com finalidade informativa e organizacional. Não constitui aconselhamento médico, diagnóstico ou tratamento.",
-      "lastUpdated": "Última atualização: 2 de outubro de 2026",
+      "lastUpdated": "Última atualização: 9 de outubro de 2026",
       "intro": "O Bymax Bio é um diário pessoal de saúde, criado para ajudar você a registrar e visualizar informações sobre o seu próprio tratamento. As informações exibidas no aplicativo têm finalidade exclusivamente informativa e organizacional, e não constituem aconselhamento médico, diagnóstico ou tratamento.",
       "cards": [
         {
@@ -745,7 +748,7 @@
           "title": "Em caso de emergência",
           "paragraphs": [
             "<p>O Bymax Bio não foi feito para situações de urgência e suas notificações e lembretes não são garantidos.</p>",
-            "<p>Diante de sintomas graves — dor abdominal intensa, falta de ar, hipoglicemia severa, sinais de reação alérgica ou pensamentos de autoagressão — ligue imediatamente para o SAMU 192 no Brasil ou para o serviço de emergência local do seu país.</p>"
+            "<p>Diante de sintomas graves — dor abdominal intensa, falta de ar, hipoglicemia severa, sinais de reação alérgica ou pensamentos de autoagressão — ligue imediatamente para o SAMU 192 no Brasil ou, se estiver fora do Brasil, para o número de emergência local.</p>"
           ]
         },
         {
@@ -765,24 +768,24 @@
         {
           "title": "Estimativa de atividade",
           "paragraphs": [
-            "<p>A Estimativa de Atividade do medicamento é uma ferramenta matemática e explica dentro do aplicativo como calcula e onde não é confiável.</p>",
-            "<p>A Estimativa de Atividade utiliza parâmetros farmacocinéticos médios extraídos da literatura e não considera variações individuais, função renal, alimentação ou interações medicamentosas.</p>",
-            "<p>Ela não mede a concentração no sangue, não indica dose nem horário de aplicação e não substitui a orientação de farmacêutico ou médico.</p>"
+            "<p>A Atividade estimada é um modelo matemático opcional: vem desligada e só passa a aparecer se você a ativar em Ajustes › Ferramentas. Ela funciona apenas para medicamentos do catálogo que o modelo consegue descrever, aplicados sob a pele ou no músculo, e explica dentro do aplicativo como calcula e onde não é confiável.</p>",
+            "<p>O cálculo usa meia-vida e velocidade de absorção médias da população, registradas no catálogo do app. Para cada medicamento, o catálogo informa se o composto tem bula aprovada ou se os valores vêm apenas da literatura; a maioria dos valores não foi conferida um a um. Por serem médias, não consideram seu peso, função renal ou hepática, alimentação, local de aplicação, rodízio nem interações medicamentosas.</p>",
+            "<p>O percentual exibido é relativo ao pico do seu próprio padrão de aplicação, calculado a partir dos seus registros. Não é uma medição da concentração no sangue, não indica dose nem horário de aplicação e não substitui a orientação de farmacêutico ou médico.</p>"
           ]
         },
         {
           "title": "Riscos dos medicamentos rastreados",
           "paragraphs": [
             "<p>O Bymax Bio acompanha medicamentos de classes diversas — agonistas GLP-1, hormônios, peptídeos de pesquisa, secretagogos de GH, vitaminas injetáveis e outros — e cada classe tem riscos, contraindicações e exigências regulatórias próprias. Sempre leia a bula, consulte um profissional de saúde habilitado antes de iniciar, alterar ou interromper qualquer protocolo, e nunca utilize medicamentos sem prescrição ou de origem desconhecida.</p>",
-            "<p>Peptídeos como BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu e Epithalon não possuem aprovação regulatória para uso humano em ANVISA, FDA ou EMA — seu uso é experimental e ocorre por sua conta e risco.</p>",
+            "<p>Situação em outubro de 2026: peptídeos como BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu e Epithalon não possuem aprovação regulatória para uso humano na ANVISA, na FDA ou na EMA — seu uso é experimental e ocorre por sua conta e risco.</p>",
             "<p>Versões manipuladas, importadas sem registro ou de origem desconhecida podem oferecer riscos adicionais à saúde, incluindo contaminação, dosagem incorreta e ausência de controle de qualidade.</p>"
           ]
         },
         {
           "title": "Saúde feminina e ciclo menstrual",
           "paragraphs": [
-            "<p>O rastreio de ciclo menstrual no Bymax Bio é uma ferramenta de autoconhecimento e correlação com o seu protocolo.</p>",
-            "<p>Não é um aplicativo de fertilidade, não detecta ovulação como meta de concepção e não deve ser usado como método de planejamento ou prevenção de gravidez.</p>",
+            "<p>O rastreio de ciclo menstrual no Bymax Bio é uma ferramenta de autoconhecimento e de correlação com o seu protocolo.</p>",
+            "<p>Não é um aplicativo de fertilidade, não detecta ovulação com finalidade de concepção e não deve ser usado como método de planejamento ou prevenção de gravidez.</p>",
             "<p>Para contracepção, planejamento familiar, investigação de infertilidade ou acompanhamento gestacional, consulte sempre um ginecologista ou serviço de saúde reprodutiva.</p>"
           ]
         },
@@ -803,7 +806,7 @@
         {
           "title": "Notificações e lembretes",
           "paragraphs": [
-            "<p>Os lembretes do Bymax Bio podem falhar por motivos fora do nosso controle, como bateria, permissões do sistema operacional, modo de economia ou ausência de conexão.</p>",
+            "<p>Os lembretes do Bymax Bio são notificações locais, agendadas no próprio aparelho, e podem falhar por motivos fora do nosso controle: permissões de notificação negadas, modos de economia de bateria e os limites de agendamento do sistema operacional. O iOS limita quantas notificações um app pode manter pendentes, por isso o aplicativo mantém no máximo 40 lembretes agendados ao mesmo tempo.</p>",
             "<p>Não trate as notificações do aplicativo como alertas críticos de saúde nem como substituto de despertador para medicamentos de uso obrigatório.</p>"
           ]
         },

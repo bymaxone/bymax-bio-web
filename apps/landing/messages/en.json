@@ -25,7 +25,7 @@
       "en": "English",
       "es": "Español"
     },
-    "cta": "Download free",
+    "cta": "Download",
     "stickyTagline": "Your biohacking protocol, live.",
     "skipToContent": "Skip to content"
   },
@@ -34,9 +34,9 @@
     "headlineLine1": "Your biohacking protocol,",
     "headlineLine2": "live.",
     "subhead": "Bymax Bio is the tracker for GLP-1, peptides, TRT and injectable vitamins: log every shot, see your medication's estimated activity, and export a report ready for your doctor. Your records stay on your device — no sign-up.",
-    "ctaPrimary": "Download free",
+    "ctaPrimary": "Download",
     "ctaSecondary": "See the app",
-    "trustFree": "Free",
+    "trustFree": "Free during launch",
     "trustPlatforms": "iOS + Android",
     "trustNoLogin": "No login",
     "trustLanguages": "3 languages",
@@ -81,50 +81,50 @@
     "lead": "Pen, peptide, hormone or vitamin — the hard part is never the shot. It's everything that happens around it.",
     "cards": [
       {
-        "title": "Dose timing",
-        "body": "When to inject, what changes if you're a day late, and when the effect starts to fade. Hard to feel, easy to measure."
+        "title": "Your dose history",
+        "body": "When you injected, which dose and where. From memory it fades within weeks; logged, it becomes a history for your appointment."
       },
       {
         "title": "Effects no one warned you about",
-        "body": "Nausea, fatigue, constipation. Logging severity over the weeks reveals the pattern before it becomes a problem."
+        "body": "Nausea, fatigue, constipation. Logging intensity over the weeks gives your doctor a record of what happened and when."
       },
       {
         "title": "Losing muscle along with the weight",
-        "body": "The scale drops, but not every pound is fat. Tracking measurements and wellbeing gives you the full picture."
+        "body": "The scale drops, but not every pound is fat. Logging measurements and wellbeing alongside weight helps the conversation with your doctor."
       },
       {
         "title": "Site rotation",
-        "body": "Always injecting in the same spot hurts. A 2D body map remembers where the last shot went — and suggests the next."
+        "body": "Labels for subcutaneous medications ask you to change the injection site. A 2D body map remembers where your last subcutaneous shot went — and suggests the next."
       },
       {
         "title": "Scattered data",
-        "body": "Spreadsheets, screenshots, apps that sell your health information. Your protocol deserves one place — and a private one."
+        "body": "Spreadsheets, screenshots, loose notes. Your protocol deserves one place — and a private one."
       }
     ],
-    "bridge": "Bymax Bio solves every one — on your device."
+    "bridge": "Bymax Bio helps you log every one — on your device."
   },
   "nivel": {
-    "eyebrow": "Pharmacokinetic intelligence",
+    "eyebrow": "Estimated activity",
     "frames": [
       {
         "num": "01 / 03",
         "title": "Rises, peaks, decays.",
-        "body": "Bymax Bio estimates your medication's relative activity from your shots — and draws the entire curve, dose after dose."
+        "body": "An optional feature: from your logged shots and catalog averages, Bymax Bio draws a relative curve of estimated activity — dose after dose."
       },
       {
         "num": "02 / 03",
-        "title": "Know when the effect drops.",
-        "body": "The curve doesn't stop at today: it runs on to your next dose, showing the decay. No guessing — you see exactly where you are on it."
+        "title": "A drawing, not a measurement.",
+        "body": "The curve runs on to your next dose and shows the estimated decay. 100% is the peak of your own pattern, not a lab value or an effect."
       },
       {
         "num": "03 / 03",
-        "title": "Anticipate the best moment.",
-        "body": "See how your appetite pattern tracks the curve — and talk timing with your doctor using data, not hunches."
+        "title": "Something to discuss with your doctor.",
+        "body": "Bring the curve and your records to your appointment. It doesn't tell you when to inject or change your dose — that's for whoever oversees your treatment."
       }
     ],
     "gaugeLabel": "Estimated activity · Tirzepatide",
     "gaugeValue": "94<small> %</small>",
-    "gaugeStatus": "At peak",
+    "gaugeStatus": "High",
     "chartAriaLabel": "Estimated medication activity curve — rises to the peak and decays towards the next dose, with a dot marking the current moment",
     "axisToday": "Today",
     "axisDose": "Dose",
@@ -134,10 +134,10 @@
     "eyebrow": "Frictionless logging",
     "headlineLine1": "Log a shot",
     "headlineLine2": "in 4 taps.",
-    "subhead": "Medication, dose, date and time, and the site on your body. A 2D figure shows where you injected last time and suggests smart rotation — front or back, arm or thigh.",
+    "subhead": "Medication, dose, date and time, and the site on your body. On subcutaneous shots, a 2D figure shows where you injected last time and suggests the next site — front or back, arm or thigh.",
     "featureShortcuts": "Date shortcuts: <ink>Now · Yesterday · Other…</ink>",
     "featureReuse": "Reuse your last dose with one tap",
-    "featureSiteMap": "2D site map with suggested rotation",
+    "featureSiteMap": "2D site map, with rotation suggestions for subcutaneous shots",
     "phoneAlt": "Application log screen with the 2D injection-site figure",
     "reminderLabel": "Reminder",
     "reminderDose": "Time for your shot",
@@ -160,11 +160,11 @@
   "pdf": {
     "eyebrow": "Ready for your appointment",
     "headline": "A report ready for your doctor.",
-    "lead": "Export everything — shots, weight, measurements and effects — as a clean PDF or CSV. No friction, no paywall hiding your own data.",
+    "lead": "Pick the period and the sections — shots, weight, measurements, effects and more — and generate a clean PDF or CSV files for your doctor.",
     "features": [
-      "Export as a formatted PDF, or one CSV per section (up to 6)",
-      "Filter by period: 30, 90, 180 days, all or custom",
-      "Share via WhatsApp, email or AirDrop"
+      "A formatted PDF, or one CSV per section (up to 8, in a ZIP)",
+      "Filter by period: 30, 90, 180 days or custom",
+      "Share through your phone's share menu"
     ],
     "disclaimer": "Bymax Bio logs, it doesn't prescribe.",
     "mock": {
@@ -215,7 +215,7 @@
         "tab": "Shot",
         "frameNum": "Shot",
         "title": "Log the shot and the site.",
-        "body": "Four taps and a 2D figure to rotate your injection site intelligently.",
+        "body": "Four taps and, for subcutaneous shots, a 2D figure that suggests the next site.",
         "alt": "Shot"
       },
       {
@@ -236,15 +236,15 @@
         "tab": "Catalog",
         "frameNum": "Catalog",
         "title": "It's not just GLP-1.",
-        "body": "25 curated medications across 6 classes — GLP-1, peptides, hormones and injectables — plus your own custom ones.",
+        "body": "26 curated medications across 6 classes — GLP-1, peptides, hormones, metformin and injectable vitamins — plus your own custom ones.",
         "alt": "Medication catalog"
       }
     ]
   },
   "privacy": {
-    "eyebrow": "Private by default",
-    "title": "Your health data never leaves your device.",
-    "body": "Other apps talk about privacy. Bymax Bio goes further than any of them: there's no account to create.",
+    "eyebrow": "No account",
+    "title": "Your health records stay on your device.",
+    "body": "There's no account to create. Records live in a local database and leave your device when you export and share them. Usage data and crash reports start on, and you can turn them off.",
     "onboardingLabel": "Onboarding · no “create account” screen",
     "cards": [
       {
@@ -252,12 +252,12 @@
         "body": "No email, no password. You open the app and start."
       },
       {
-        "title": "100% local",
-        "body": "Your health records live in a local database and never leave your device — even offline."
+        "title": "Records on your device",
+        "body": "Health records live in a local database and work offline. What uses the network: exports you share, usage data and crash reports (you can turn them off; the crash-report filter isn't yet verified in production), RevenueCat (subscriptions) and the update check."
       },
       {
-        "title": "Erase it all whenever you want",
-        "body": "Your data is yours. One tap wipes everything on your device. No permission needed."
+        "title": "Erase your records whenever you want",
+        "body": "One tap in Settings erases your records from the device. The local identifier stays, and that tap doesn't erase what was already sent."
       }
     ],
     "steps": [
@@ -303,14 +303,14 @@
         "them": "GLP-1 only"
       },
       {
-        "label": "Estimated medication activity",
+        "label": "Estimated medication activity (optional)",
         "them": "Sometimes (paid)"
       },
       {
         "label": "No sign-up · records stay on device"
       },
       {
-        "label": "Doctor-ready PDF/CSV, no paywall",
+        "label": "Doctor-ready PDF/CSV",
         "them": "Usually paid"
       },
       {
@@ -331,13 +331,13 @@
   "pricing": {
     "eyebrow": "Transparent pricing",
     "title": "Install now, it's still free.",
-    "body": "Most apps hide the price — we show it. Bymax Bio is free right now. New users will pay $3.99/month when we turn the plans on.",
+    "body": "Most apps hide the price — we show it. Bymax Bio is free during launch (as of October 2026). When we turn the plans on, new users will pay $3.99/month.",
     "ribbon": "FREE NOW",
     "freeName": "Free",
     "freePrice": "$0",
     "freePriceStruck": "$3.99",
     "pricePeriod": "/month",
-    "freeNote": "Free during the launch period, before paid plans.",
+    "freeNote": "Free during the launch period. Existing installs keep free access on that device.",
     "freeFeatures": [
       "Shot logging and reminders",
       "Estimated medication activity",
@@ -348,14 +348,14 @@
     "premiumName": "Premium",
     "premiumPrice": "$3.99",
     "premiumPeriod": "/month",
-    "premiumNote": "For users who install after the plans launch. $24.99 on the yearly plan.",
+    "premiumNote": "For anyone who installs after the plans launch, including after reinstalling or switching phones. $24.99 on the yearly plan.",
     "premiumFeatures": [
       "Full access — the same features",
       "Monthly or yearly, via the App Store or Google Play",
       "Cancel anytime"
     ],
     "premiumCta": "Coming soon",
-    "freeCta": "Download free"
+    "freeCta": "Download"
   },
   "faq": {
     "eyebrow": "Frequently asked questions",
@@ -363,15 +363,15 @@
     "items": [
       {
         "q": "Is Bymax Bio really free?",
-        "a": "Yes. The app is free right now — shot logging, reminders, estimated activity, adherence heatmap, multi-protocol and full export. When we turn on paid plans, anyone who already installed keeps free access for as long as they use the app. New users will pay $3.99/month."
+        "a": "Yes, during launch (as of October 2026): shot logging, reminders, estimated activity, adherence heatmap, multi-protocol and export. When we turn on paid plans, anyone who already installed keeps free access on that device — there's no account, so reinstalling the app or switching phones doesn't carry it over. New users will pay $3.99/month."
       },
       {
         "q": "Which medications does it track?",
-        "a": "GLP-1 (semaglutide — Ozempic®, Wegovy®, Rybelsus®; tirzepatide — Mounjaro®, Zepbound®; liraglutide — Saxenda®, Victoza®; retatrutide and orforglipron), recovery peptides (BPC-157, TB-500), GH peptides (CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon), hormones (testosterone cypionate, enanthate and propionate, nandrolone, HGH, oral and transdermal estradiol, progesterone), metformin and injectable vitamins (B12, D3, MIC). That's 25 curated medications across 6 classes, and you can add your own."
+        "a": "GLP-1 (semaglutide — Ozempic®, Wegovy®, Rybelsus®; tirzepatide — Mounjaro®, Zepbound®; liraglutide — Saxenda®, Victoza®; retatrutide and orforglipron), recovery peptides (BPC-157, TB-500), GH peptides (CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon), hormones (testosterone cypionate, enanthate and propionate, nandrolone, HGH, oral and transdermal estradiol, progesterone), metformin and injectable vitamins (B12, D3, MIC). That's 26 curated medications across 6 classes, and you can add your own."
       },
       {
         "q": "Is my data safe?",
-        "a": "Your health records stay on your device and only leave when you export and share them. No sign-up or login is required, and the app works offline. Usage data and crash reports are enabled by default, exclude your health records and use a pseudonymous identifier per installation. You can turn each option off in Settings › Privacy. Deleting local data does not erase telemetry already sent; see the Privacy Policy to request its deletion."
+        "a": "Your health records stay on your device and leave it when you export and share a file. No sign-up or login is required, and the app works offline. Usage data and crash reports are enabled by default and use a pseudonymous identifier per installation: usage events carry no health values, and crash reports pass a keyword filter not yet verified in production. You can turn each option off in Settings › Privacy. RevenueCat (subscriptions) receives the local identifier, the device type and OS and, after a purchase, the store receipt and purchase history; the app also checks for updates. Deleting local data does not erase telemetry already sent; see the Privacy Policy to request its deletion."
       },
       {
         "q": "Does Bymax Bio give medical advice?",
@@ -379,7 +379,7 @@
       },
       {
         "q": "How does the estimated medication activity work?",
-        "a": "From your logged shots and each medication's estimated half-life, the app works out your estimated activity and draws a single curve — peak to decay — with a dot marking the current moment. It's a relative scale: how much you still have on board, not a lab value. It needs at least 3 logged shots, and you turn it on in Settings › Tools."
+        "a": "It's an optional feature you turn on in Settings › Tools. From your logged shots and catalog averages, the app draws a relative curve — peak to decay — with a dot at the current moment. 100% is the peak of your own pattern: it isn't a lab value or a measure of what's in your body, and it doesn't tell you when to inject. It works for compatible catalog medications and needs at least 3 logged shots."
       },
       {
         "q": "Does it work on iPhone and Android?",
@@ -387,13 +387,13 @@
       },
       {
         "q": "Can I export to bring to my appointment?",
-        "a": "Yes. Export a formatted PDF report and CSV files, filtered by 30, 90 or 180 days, everything or a custom range, and share via WhatsApp, email or AirDrop in seconds."
+        "a": "Yes. Pick 30, 90 or 180 days or a custom range, choose the sections and generate a formatted PDF or CSV files (one per section, in a ZIP); then share through your phone's share menu."
       }
     ]
   },
   "cta": {
     "title": "Your protocol has already started. Start seeing it.",
-    "cta": "Download free"
+    "cta": "Download"
   },
   "footer": {
     "brand": "Bymax Bio",
@@ -476,10 +476,10 @@
       "eyebrow": "Legal · Privacy",
       "title": "Privacy Policy",
       "metaTitle": "Privacy Policy — Bymax Bio",
-      "metaDescription": "Bymax Bio is privacy-first: your health data stays on your device. No sign-up. A policy aligned with the LGPD and the GDPR.",
+      "metaDescription": "How Bymax Bio handles your data: health records stored on your device, no sign-up, and which services use the network. LGPD and GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Last updated: September 22, 2026",
-      "intro": "Bymax Bio is a personal health-tracking app maintained by the Bymax team. This policy explains how we handle your personal data and is aligned with Brazil's General Data Protection Law (LGPD, Law 13,709/2018) and the European Union's General Data Protection Regulation (GDPR).",
+      "lastUpdated": "Last updated: October 9, 2026",
+      "intro": "Bymax Bio is a personal health-tracking app maintained by the Bymax team. This policy explains how we handle your personal data and is aligned with Brazil's General Data Protection Law (LGPD, Law 13,709/2018) and the European Union's General Data Protection Regulation (GDPR). It also lists every network service the app uses and what each one receives.",
       "cards": [
         {
           "title": "Who we are",
@@ -492,7 +492,7 @@
           "title": "Data we collect",
           "paragraphs": [
             "<p><strong>Data you enter directly:</strong> weight, body measurements, medications, doses, symptoms, nutrition logs (hydration, calories, protein), daily wellbeing, configured reminders, notes and app preferences.</p>",
-            "<p><strong>Technical data collected automatically:</strong> a pseudonymous local identifier, device model, operating system, language and crash diagnostics. The identifier is generated on your own device and is never linked to your name or email. For telemetry and crash reports, we send only a one-way hash of this identifier. For subscription management, the identifier is shared in its original form with the provider (RevenueCat) only to associate your purchases.</p>",
+            "<p><strong>Technical data collected automatically:</strong> a pseudonymous local identifier, device model, operating system, language and crash diagnostics. The identifier is generated on your own device and is never linked to your name or email. For usage data and crash reports, we send only a one-way hash of this identifier. Subscription management (RevenueCat) receives the identifier in its original form, along with technical and purchase data, and the update check sends technical data to Expo. The full list of what each provider receives is under Sharing with third parties.</p>",
             "<p>We do not require you to register a name, email, phone, government ID or address to use the app.</p>"
           ]
         },
@@ -507,63 +507,66 @@
         {
           "title": "Legal basis",
           "paragraphs": [
-            "<p>We process your personal data on the basis of our legitimate interest in operating and improving the product (Art. 7, IX of the LGPD), our legal obligations and, where applicable, your consent.</p>",
-            "<p>Usage telemetry and crash reports are processed on the basis of legitimate interest, are enabled by default and can be disabled by you at any time in Settings › Privacy.</p>",
-            "<p>Sensitive health data (including menstrual cycle records) is stored exclusively on your device, is not sent to telemetry or any third party, and can be erased by you at any time.</p>"
+            "<p>We process your personal data on the basis of our legitimate interest in operating and improving the product (Art. 7, IX of the LGPD; Art. 6(1)(f) of the GDPR), our legal obligations and, where applicable, your consent.</p>",
+            "<p>Usage data and crash reports rest on our legitimate interest in keeping the app working and improving it (Art. 7, IX of the LGPD; Art. 6(1)(f) of the GDPR), not on your consent: both services start the first time you open the app, before you are asked. Turning either one off, on the screen that asks or in Settings › Privacy, is your objection to that processing, and sending stops immediately.</p>",
+            "<p>Sensitive health data (including menstrual cycle records) is stored on your device, and you can erase it at any time. It is not part of usage events, and it leaves the device only if you export it yourself and share the file. Crash reports go through a filter meant to strip health information before they are sent, but that filter has not yet been verified against real production traffic (see Telemetry and crash reports).</p>"
           ]
         },
         {
           "title": "Sharing with third parties",
           "paragraphs": [
-            "<p>Providers acting on our behalf under contractual agreements:</p>",
-            "<list><item><strong>Pseudonymized telemetry (PostHog)</strong> — usage events associated with a pseudonymous identifier, without health records;</item><item><strong>Crash reports (Sentry)</strong> — sanitized technical diagnostics associated with a pseudonymous identifier, without health records;</item><item><strong>Subscription management (RevenueCat)</strong> — receives only the app's local identifier to associate your purchases made via the Apple App Store or Google Play.</item></list>",
+            "<p>Providers acting on our behalf under contractual agreements. As with any network connection, each of them also sees your device's IP address.</p>",
+            "<list><item><strong>Usage data (PostHog)</strong> — pseudonymous app-usage events, tied to the hash of the local identifier, with no health values. Stops receiving anything as soon as you turn that option off;</item><item><strong>Crash reports (Sentry)</strong> — technical diagnostics about the failure, tied to the same hash. Pseudonymous, not anonymous. They are meant to carry no health data, dose, medication name or note: a keyword filter strips those fields and fragments before sending, but it has not yet been verified against real production traffic. Stops receiving anything as soon as you turn that option off;</item><item><strong>Subscription management (RevenueCat)</strong> — receives the local identifier in its original form, not the hash the other services get, and, through its own SDK, your device type, operating system and when you last used the app. After a purchase or a restore it also receives the Apple App Store receipt or Google Play purchase token, and builds your purchase and subscription history from it. It starts every time the app opens, whenever the installed build has a purchases key configured, and the usage-data and crash-report switches do not turn it off;</item><item><strong>Update check (Expo, expo.dev)</strong> — when the app opens, and when you tap Check for updates in Settings › About, the app contacts Expo's update server and sends technical data about the device and the installed version (platform, runtime version and current update). No health data goes with it, and the privacy switches do not turn it off either.</item></list>",
             "<p>Subscription payments, when applicable, are processed directly by the Apple App Store or Google Play; we do not collect or store card data.</p>",
             "<p>We do not sell your personal data.</p>",
-            "<p><strong>Scope:</strong> these integrations (PostHog, Sentry and RevenueCat) apply exclusively to the Bymax Bio mobile app. This marketing site does not run product analytics — at most, aggregated traffic metrics from the hosting provider (Cloudflare).</p>"
+            "<p><strong>Scope:</strong> these integrations (PostHog, Sentry, RevenueCat and Expo) apply only to the Bymax Bio mobile app. This marketing site does not run product analytics — at most, aggregated traffic metrics from the hosting provider (Cloudflare).</p>"
           ]
         },
         {
           "title": "Telemetry and crash reports",
           "paragraphs": [
-            "<p>By default, usage telemetry and crash reports are enabled to help us understand issues and improve the product. You can disable them at any time in Settings › Privacy — from that moment, no new event or report will be sent.</p>",
-            "<p>The events we send are limited to a predefined list and never include dose, medication name, personal notes, menstrual cycle data or other sensitive health information.</p>"
+            "<p>Usage data and crash reports are two separate options, and both start on: the services start the first time you open the app, before the question. On a new install that question shows both on and lets you turn either off; if you had already turned one off, it appears off and can be turned back on there. You can turn each on or off at any time in Settings › Privacy; turning one off stops it there and then, and anything still pending is discarded rather than sent.</p>",
+            "<p>Usage events follow a predefined list and carry no health values: no dose, medication name, note, weight or measurement value, symptom severity, injection site or menstrual cycle data. They record how features are used — for example, that a weight or an application was logged, without the value, or that the Cycle tab was opened in Metrics.</p>",
+            "<p>Crash reports describe the failure and the device it happened on. Before sending, a keyword filter strips fields and fragments related to health, along with email addresses and identifiers. That filter has not yet been verified against real production traffic, so keeping health information out of these reports is the goal, not a guarantee.</p>"
           ]
         },
         {
           "title": "Reproductive health data",
           "paragraphs": [
-            "<p>Menstrual cycle tracking records (period dates, symptoms, predicted phase) are sensitive personal data under Article 11 of the LGPD.</p>",
-            "<p>This data is stored exclusively on your device and is not sent to our servers, telemetry or any third party.</p>",
+            "<p>Menstrual cycle tracking records (period dates, symptoms, predicted phase) are sensitive personal data under Article 11 of the LGPD and special-category data under Article 9 of the GDPR.</p>",
+            "<p>This data is stored on your device and is not part of usage events. It leaves the device only if you tick the cycle section in an export yourself and share the file it creates; that section starts unticked. The caveat about the crash-report filter, described above, applies here too.</p>",
             "<p>The feature is opt-in, requires explicit acceptance of its disclaimer and can be deleted in Settings › Female health › Clear cycle data.</p>"
           ]
         },
         {
           "title": "International transfers",
           "paragraphs": [
-            "<p>Our service providers may process data in countries outside Brazil.</p>",
+            "<p>Our service providers may process data in countries outside Brazil and outside your own country.</p>",
             "<p>We adopt appropriate safeguards, such as standard contractual clauses, to ensure a level of protection compatible with the LGPD and the GDPR.</p>"
           ]
         },
         {
           "title": "Your rights",
           "paragraphs": [
-            "<p>Access, correction, deletion, anonymization, portability and withdrawal of consent regarding your personal data.</p>",
+            "<p>Access, correction, deletion, anonymization, portability, objection to processing based on legitimate interest and withdrawal of consent regarding your personal data.</p>",
             "<p>To exercise these rights, write to <mail>support@bymax.one</mail>.</p>",
-            "<p>You may also erase all app data in Settings › Erase all data.</p>"
+            "<p>You can also erase your records from the device in Settings › Delete all data; what that action keeps is described under Data retention.</p>",
+            "<p>If you believe your request was not handled properly, you can lodge a complaint with Brazil's National Data Protection Authority (ANPD) or with the data-protection authority where you live — in the European Union, your country's supervisory authority.</p>"
           ]
         },
         {
           "title": "Data retention",
           "paragraphs": [
-            "<p>We retain your data for as long as needed to provide the service and meet legal obligations.</p>",
-            "<p>Uninstalling the app removes everything held on your device. It does not remove anything already sent to a provider while an option was on — that takes a deletion request, which we handle through the contact above; ask before uninstalling or erasing local data, since the identifier that lets us locate your records exists only on your device. Purchase records are kept for the applicable tax and contractual periods.</p>"
+            "<p>We retain your data for as long as needed to provide the service and meet legal obligations. Purchase records are kept for the applicable tax and contractual periods.</p>",
+            "<p>Deleting all data in Settings removes your health records from the device but keeps the local identifier and the first-install date, so your purchases can be restored. Both privacy options return to their initial state, on, as on a new install — even if you had turned one off — and the app asks the question again; you can turn them off there or in Settings › Privacy.</p>",
+            "<p>Uninstalling the app removes everything held on the device, the identifier included. Neither action removes anything already sent to a provider while an option was on — that takes a deletion request: tap Support in Settings › About, and the email already carries your code for privacy requests, which does not identify you by name. Make the request before uninstalling: only uninstalling erases the identifier that lets us locate those records, and it exists only on your device.</p>"
           ]
         },
         {
           "title": "Security",
           "paragraphs": [
             "<p>We adopt reasonable technical and organizational measures: encryption in transit, access controls and periodic review.</p>",
-            "<p>No system is completely secure; in the event of a relevant incident, we will notify you and the ANPD as required by law.</p>"
+            "<p>No system is completely secure; in the event of a relevant incident, we will notify you, Brazil's data protection authority (ANPD) and any other authority the law requires, such as an EU supervisory authority.</p>"
           ]
         },
         {
@@ -592,30 +595,30 @@
       "eyebrow": "Legal · Terms",
       "title": "Terms of Use",
       "metaTitle": "Terms of Use — Bymax Bio",
-      "metaDescription": "Terms of use for Bymax Bio — an informational self-tracking tool for protocols. It does not constitute medical guidance.",
-      "lastUpdated": "Last updated: September 22, 2026",
+      "metaDescription": "Terms of use for Bymax Bio — an informational self-tracking tool for protocols, with no sign-up or account. It does not constitute medical advice.",
+      "lastUpdated": "Last updated: October 9, 2026",
       "intro": "These Terms describe the rules for using the Bymax Bio app. By installing, accessing or using the app, you confirm that you have read, understood and accepted these Terms and the <link>Privacy Policy</link> in full. If you disagree with any clause, do not use the app.",
       "cards": [
         {
           "title": "Nature of the service",
           "paragraphs": [
-            "<p>Bymax Bio is an informational self-tracking tool for monitoring health protocols, including GLP-1 agonists, recovery peptides and GH secretagogues, hormones, injectable vitamins and other prescribed medications or supplements, as well as weight, measurements, side effects, nutrition and menstrual cycle.</p>",
-            "<p>The app does not constitute medical guidance, diagnosis, prescription, treatment or a substitute for a healthcare professional.</p>",
-            "<p>Every clinical decision must be made exclusively together with a physician or qualified professional.</p>"
+            "<p>Bymax Bio is an informational self-tracking tool for personal health protocols, including GLP-1 agonists, recovery and GH-secretagogue peptides, hormones, injectable vitamins and other prescribed medications or supplements, as well as weight, body measures, side effects, nutrition and menstrual cycle.</p>",
+            "<p>The app does not constitute medical advice, diagnosis, prescription, treatment or a substitute for a healthcare professional.</p>",
+            "<p>Every clinical decision must be made jointly with a qualified physician.</p>"
           ]
         },
         {
           "title": "Eligibility",
           "paragraphs": [
             "<p>The app is intended for people aged 18 or older.</p>",
-            "<p>By using it, you confirm that you meet the minimum age and have full legal capacity.</p>",
-            "<p>Use by anyone under 18 is not permitted, even under the supervision of parents or legal guardians.</p>"
+            "<p>By using it, you confirm that you meet the minimum age and have full legal capacity.</p>"
           ]
         },
         {
-          "title": "Account and access",
+          "title": "Access",
           "paragraphs": [
-            "<p>You are responsible for using the app from your device and, where applicable, for your account credentials.</p>",
+            "<p>Bymax Bio has no sign-up, no login and no user account: your records stay on the device, and access to them is access to the device itself.</p>",
+            "<p>You are responsible for using the app from your device.</p>",
             "<p>Keep the operating system and the app up to date; Bymax is not responsible for data accessed on devices compromised by root, jailbreak or malware.</p>",
             "<p>You agree not to share access in ways that violate laws or these Terms.</p>"
           ]
@@ -623,16 +626,16 @@
         {
           "title": "User responsibility",
           "paragraphs": [
-            "<p>You are solely responsible for the data you record, the decisions you make based on the app and the correct use of prescribed medications.</p>",
-            "<p>Bymax Bio does not auto-fill dose values and does not lend safety to incorrect entries: the accuracy of the information depends entirely on you.</p>",
+            "<p>You are solely responsible for the data you record, the decisions you make based on the app and the correct use of medications prescribed to you.</p>",
+            "<p>Bymax Bio does not auto-fill dose values and does not validate incorrect entries: accuracy depends entirely on you.</p>",
             "<p>If in doubt or facing an adverse event, seek a healthcare professional immediately.</p>"
           ]
         },
         {
           "title": "Prohibited conduct",
           "paragraphs": [
-            "<p>Using the app for unlawful purposes or in violation of third-party rights is prohibited.</p>",
-            "<p>Reverse engineering, decompilation, scraping or the creation of unauthorized derivative works is not permitted.</p>",
+            "<p>Do not use the app for unlawful purposes or in violation of third-party rights.</p>",
+            "<p>Do not reverse engineer, decompile, scrape or create unauthorized derivative works.</p>",
             "<p>Do not resell, sublicense or commercially exploit the app.</p>",
             "<p>Do not use app data to train artificial intelligence models.</p>",
             "<p>Do not attempt to circumvent security, authentication or billing mechanisms.</p>"
@@ -641,30 +644,30 @@
         {
           "title": "Intellectual property",
           "paragraphs": [
-            "<p>The app, including its code, design, content, visual identity and the \"Bymax\" and \"Bymax Bio\" marks, belongs to Bymax and its licensors and is protected by applicable intellectual property laws.</p>",
-            "<p>Brands such as Ozempic®, Wegovy®, Rybelsus®, Mounjaro®, Zepbound®, Saxenda®, Victoza®, Depo-Testosterone®, Durateston®, Deca-Durabolin®, Saizen®, Genotropin® and Humatrope® are registered trademarks of their respective owners and are cited solely for informational purposes, without any affiliation, endorsement or sponsorship. Generic names of peptides and supplements (BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon) are scientific designations in the public domain.</p>"
+            "<p>The app, including its code, design, content, visual identity and the \"Bymax\" mark, belongs to Bymax and its licensors and is protected by applicable intellectual property laws.</p>",
+            "<p>Brand names such as Ozempic®, Wegovy®, Rybelsus®, Mounjaro®, Zepbound®, Saxenda®, Victoza®, Deposteron®, Depo-Testosterone®, Deca-Durabolin®, Saizen®, Genotropin®, Humatrope®, Natifa®, Utrogestan®, Progestan®, Estradot®, Rubranova® and Glifage® are registered trademarks of their respective owners and are cited solely for informational purposes, without any affiliation, endorsement or sponsorship. Generic names of peptides and supplements (BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu, Epithalon) are scientific designations in the public domain.</p>"
           ]
         },
         {
           "title": "Third-party content",
           "paragraphs": [
-            "<p>The app may display links, references or information from third parties.</p>",
-            "<p>Bymax does not control nor is it responsible for the accuracy, availability or content of those materials; use occurs at the user's own risk.</p>"
+            "<p>The app may display links, references or information provided by third parties.</p>",
+            "<p>Bymax does not control and is not responsible for the accuracy, availability or content of those materials; use occurs at the user's own risk.</p>"
           ]
         },
         {
           "title": "Subscriptions",
           "paragraphs": [
             "<p>Any premium features are offered as subscriptions processed and billed by the Apple App Store or Google Play.</p>",
-            "<p>Subscriptions auto-renew at the end of each cycle unless canceled in advance directly through the corresponding store account.</p>",
+            "<p>Subscriptions auto-renew at the end of each cycle unless canceled in advance through the corresponding store account.</p>",
             "<p>Refunds, plan changes and taxes follow Apple's and Google's policies.</p>",
-            "<p>Under article 49 of the Consumer Defense Code, consumers in Brazil may exercise the right of withdrawal within 7 days of the initial purchase.</p>"
+            "<p>Brazilian consumers may exercise the right of withdrawal within 7 days of the initial purchase under article 49 of the Consumer Defense Code.</p>"
           ]
         },
         {
           "title": "Modifications",
           "paragraphs": [
-            "<p>Bymax may update the app, add, modify or remove features, and revise these Terms at any time.</p>",
+            "<p>Bymax may update the app, add, modify or remove features and revise these Terms at any time.</p>",
             "<p>Material changes will be communicated within the app or via the App Store / Google Play.</p>",
             "<p>Continued use after the new version takes effect means acceptance of the changes.</p>"
           ]
@@ -673,48 +676,48 @@
           "title": "Warranty disclaimers",
           "paragraphs": [
             "<p>The app is provided \"as is\" and \"as available\", without express or implied warranties of fitness for a particular purpose, uninterrupted operation or absence of errors.</p>",
-            "<p>Nothing in these Terms restricts inalienable legal rights granted by the Consumer Defense Code.</p>"
+            "<p>Nothing in these Terms restricts inalienable consumer rights granted by applicable law.</p>"
           ]
         },
         {
           "title": "Limitation of liability",
           "paragraphs": [
-            "<p>To the maximum extent permitted by law, Bymax is not liable for indirect damages, lost profits, loss of data or consequences arising from clinical decisions made based on the app.</p>",
-            "<p>Bymax's total liability is limited to the amount you paid in the 12 months preceding the event, except in cases where Brazilian law does not allow such a limitation.</p>"
+            "<p>To the maximum extent permitted by law, Bymax is not liable for indirect damages, lost profits, loss of data or consequences arising from clinical decisions based on the app.</p>",
+            "<p>Bymax's total liability is limited to the amount paid by you in the 12 months preceding the event, except where local law does not allow such limitation.</p>"
           ]
         },
         {
           "title": "Indemnification",
           "paragraphs": [
-            "<p>You agree to hold harmless and indemnify Bymax, its affiliates and contributors from any claims, losses or expenses arising from use of the app in breach of these Terms, violation of laws or third-party rights, or the content you record.</p>"
+            "<p>You agree to defend and hold Bymax, its affiliates and contributors harmless from any claims, losses or expenses arising from use of the app in breach of these Terms, violation of laws or third-party rights, or content you record.</p>"
           ]
         },
         {
           "title": "Termination",
           "paragraphs": [
-            "<p>You may stop using the app at any time by uninstalling it and, where applicable, closing your account.</p>",
+            "<p>You may stop using the app at any time by uninstalling it. There is no account, so there is nothing to close on our side; an active subscription, if any, is cancelled through the corresponding store account.</p>",
             "<p>Bymax may suspend or discontinue the app, in whole or in part, with reasonable notice, without affecting obligations already due.</p>"
           ]
         },
         {
           "title": "Governing law and venue",
           "paragraphs": [
-            "<p>These Terms are governed by the laws of the Federative Republic of Brazil, in particular the Consumer Defense Code (Law 8,078/1990), the Internet Civil Framework (Law 12,965/2014) and the LGPD (Law 13,709/2018).</p>",
-            "<p>The District of São José, Santa Catarina, is elected as the venue to settle disputes, without prejudice to the consumer's prerogative to file suit in their own jurisdiction.</p>"
+            "<p>These Terms are governed by the laws of the Federative Republic of Brazil, including the Consumer Defense Code (Law 8,078/1990), the Internet Civil Framework (Law 12,965/2014) and the LGPD (Law 13,709/2018).</p>",
+            "<p>The District of São José, Santa Catarina, is elected as the venue for disputes, without prejudice to the consumer's right to file in their own jurisdiction.</p>"
           ]
         },
         {
           "title": "General provisions",
           "paragraphs": [
-            "<p>The invalidity of any clause will not affect the others.</p>",
-            "<p>Tolerance of breaches does not constitute a waiver of rights.</p>",
-            "<p>These Terms represent the entire agreement between you and Bymax on the subject matter addressed here.</p>"
+            "<p>Invalidity of any clause does not affect the others.</p>",
+            "<p>Tolerance of breaches does not constitute waiver of rights.</p>",
+            "<p>These Terms represent the entire agreement between you and Bymax on the subject matter.</p>"
           ]
         },
         {
           "title": "Contact",
           "paragraphs": [
-            "<p>Questions, requests or notices related to these Terms: <mail>support@bymax.one</mail>.</p>"
+            "<p>Questions or notices regarding these Terms: <mail>support@bymax.one</mail>.</p>"
           ]
         }
       ]
@@ -724,13 +727,13 @@
       "title": "Medical disclaimer",
       "metaTitle": "Medical Disclaimer — Bymax Bio",
       "metaDescription": "Bymax Bio is a personal health journal with an informational and organizational purpose. It does not constitute medical advice, diagnosis or treatment.",
-      "lastUpdated": "Last updated: October 2, 2026",
-      "intro": "Bymax Bio is a personal health journal, created to help you record and visualize information about your own treatment. The information shown in the app is for informational and organizational purposes only, and does not constitute medical advice, diagnosis or treatment.",
+      "lastUpdated": "Last updated: October 9, 2026",
+      "intro": "Bymax Bio is a personal health journal designed to help you record and visualize information about your own treatment. The information shown in the app is for informational and organizational purposes only and does not constitute medical advice, diagnosis or treatment.",
       "cards": [
         {
           "title": "What the app does",
           "paragraphs": [
-            "<p>Bymax Bio records shots, doses, weight, measurements, side effects, nutrition, menstrual cycle and other data you choose to enter, and organizes those records into charts and reports.</p>",
+            "<p>Bymax Bio records applications, doses, weight, body measurements, side effects, nutrition, menstrual cycle and other data you choose to enter, and organizes those records into charts and reports.</p>",
             "<p>The app does not prescribe medications, does not connect you to healthcare professionals, does not recommend doses, does not interpret lab results and does not replace any clinical evaluation.</p>"
           ]
         },
@@ -745,7 +748,7 @@
           "title": "In an emergency",
           "paragraphs": [
             "<p>Bymax Bio is not designed for urgent situations and its notifications and reminders are not guaranteed.</p>",
-            "<p>If you experience severe symptoms — intense abdominal pain, shortness of breath, severe hypoglycemia, signs of an allergic reaction or thoughts of self-harm — call SAMU 192 immediately in Brazil, or your country's local emergency service.</p>"
+            "<p>If you experience severe symptoms — intense abdominal pain, shortness of breath, severe hypoglycemia, signs of an allergic reaction or thoughts of self-harm — call emergency services immediately: 192 (SAMU) in Brazil, 911 in the United States, 112 in the European Union, or your local emergency number anywhere else.</p>"
           ]
         },
         {
@@ -758,31 +761,31 @@
         {
           "title": "Dose and prescription",
           "paragraphs": [
-            "<p>Bymax Bio never auto-fills dose values and does not suggest dosage adjustments under any circumstances.</p>",
-            "<p>The dose, the frequency of applications and the route of administration must follow only your doctor's guidance and the medication's package insert.</p>"
+            "<p>Bymax Bio never auto-fills dose values and never suggests dosage adjustments.</p>",
+            "<p>The dose, the frequency of applications and the route of administration must follow only your doctor's instructions and the medication's package insert.</p>"
           ]
         },
         {
           "title": "Activity estimate",
           "paragraphs": [
-            "<p>The medication Activity Estimate is a mathematical tool and explains inside the app how it calculates and where it is not reliable.</p>",
-            "<p>The Activity Estimate uses average pharmacokinetic parameters drawn from the literature and does not account for individual variation, renal function, food or drug interactions.</p>",
-            "<p>It does not measure blood concentration, does not indicate a dose or an application time, and does not replace guidance from a pharmacist or physician.</p>"
+            "<p>Estimated activity is an optional mathematical model: it is off by default and only appears if you turn it on under Settings › Tools. It works only for catalog medications the model can describe, given under the skin or into muscle, and explains inside the app how it calculates and where it is not reliable.</p>",
+            "<p>The calculation uses population-average half-life and absorption rate recorded in the app's catalog. For each medication, the catalog notes whether the compound has an approved product label or whether the values come from the literature alone; most values have not been checked one by one. Because they are averages, they do not account for your weight, kidney or liver function, food, injection site, rotation or drug interactions.</p>",
+            "<p>The percentage shown is relative to the peak of your own dosing pattern, worked out from your records. It is not a measurement of blood concentration, does not indicate a dose or when to inject, and does not replace guidance from a pharmacist or physician.</p>"
           ]
         },
         {
           "title": "Risks of tracked medications",
           "paragraphs": [
             "<p>Bymax Bio tracks medications across multiple classes — GLP-1 agonists, hormones, research peptides, GH secretagogues, injectable vitamins and others — and each class has its own risks, contraindications and regulatory requirements. Always read the package insert, consult a qualified healthcare professional before starting, changing or stopping any protocol, and never use medications without a prescription or of unknown origin.</p>",
-            "<p>Peptides such as BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu and Epithalon do not have regulatory approval for human use from ANVISA, the FDA or the EMA — their use is experimental and at your own risk.</p>",
-            "<p>Compounded versions, imported without registration or of unknown origin can pose additional health risks, including contamination, incorrect dosage and lack of quality control.</p>"
+            "<p>As of October 2026, peptides such as BPC-157, TB-500, CJC-1295, Ipamorelin, Hexarelin, GHK-Cu and Epithalon are not approved for human use by the FDA, the EMA or ANVISA — their use is experimental and at your own risk.</p>",
+            "<p>Compounded versions, products imported without registration or of unknown origin can pose additional health risks, including contamination, incorrect dosage and lack of quality control.</p>"
           ]
         },
         {
           "title": "Female health and menstrual cycle",
           "paragraphs": [
-            "<p>The menstrual cycle tracker in Bymax Bio is a self-knowledge tool for correlation with your protocol.</p>",
-            "<p>It is not a fertility app, does not detect ovulation as a goal of conception and must not be used as a method of family planning or pregnancy prevention.</p>",
+            "<p>The menstrual cycle tracker in Bymax Bio is a tool for self-knowledge and for correlating your cycle with your protocol.</p>",
+            "<p>It is not a fertility app, does not detect ovulation for conception purposes and must not be used as a method of family planning or pregnancy prevention.</p>",
             "<p>For contraception, family planning, infertility investigation or pregnancy follow-up, always consult a gynecologist or reproductive health service.</p>"
           ]
         },
@@ -803,7 +806,7 @@
         {
           "title": "Notifications and reminders",
           "paragraphs": [
-            "<p>Bymax Bio reminders may fail for reasons outside our control, such as battery, operating-system permissions, low-power mode or lack of connectivity.</p>",
+            "<p>Bymax Bio reminders are local notifications scheduled on your device, and they may fail for reasons outside our control: denied notification permissions, battery-saving modes and the operating system's scheduling limits. iOS caps how many notifications an app can keep pending, so the app keeps at most 40 reminders scheduled at any one time.</p>",
             "<p>Do not treat the app's notifications as critical health alerts or as a substitute for an alarm for medications that must be taken on schedule.</p>"
           ]
         },
