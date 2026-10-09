@@ -22,7 +22,7 @@ O Bymax Bio não tem conta: os registros de saúde que você digita ficam guarda
 - Telemetria: PostHog (dados de uso) e Sentry (relatórios de erro) vêm **ligados por padrão**, com dois interruptores para desligar. Os interruptores aparecem no onboarding, na tela de consentimento (`/consent`) e em Ajustes › Privacidade & dados.
 - O identificador da telemetria é um hash SHA-256 (pseudônimo, não anônimo). Valores de saúde não são enviados.
 - Lembretes são notificações locais, criadas no aparelho.
-- Exportação: PDF ou ZIP de CSVs, gerados no aparelho, entregues à folha de compartilhamento do sistema. O app apaga a própria cópia do cache 1 hora depois, se continuar aberto, ou na próxima vez que abrir, se tiver sido fechado antes (`src/features/export/services/cleanup.ts`: timer de 1 h e varredura na abertura). O arquivo já compartilhado fica fora do controle do app.
+- Exportação: PDF ou ZIP de CSVs, gerados no aparelho, entregues à folha de compartilhamento do sistema. O app apaga a própria cópia do cache 1 hora depois, se continuar aberto, ou na primeira abertura depois disso (`src/features/export/services/cleanup.ts`: timer de 1 h e varredura na abertura). O arquivo já compartilhado fica fora do controle do app.
 - Ajustes › Privacidade & dados tem "Apagar todos os dados", com confirmação por digitação de uma palavra, além de links para as políticas e versões online.
 - O registro diário do ciclo informa na tela que os dados "ficam somente neste dispositivo".
 - Tudo é gratuito.
@@ -36,7 +36,7 @@ O Bymax Bio não tem conta: os registros de saúde que você digita ficam guarda
 | `offline` | O que funciona sem internet | Registro, histórico, lembretes locais e geração do relatório acontecem no aparelho; o que usa rede: envio de telemetria e relatórios de erro quando ligados, abrir versões online das políticas, compartilhar um arquivo | fatos do app (a confirmar fluxo a fluxo) | — |
 | `records-vs-telemetry` | Registros de saúde × dados de uso e relatórios de erro | O que a telemetria é, que vem ligada, o que não leva (valores de saúde), identificador pseudônimo (hash), onde desligar os dois interruptores | [6] [7] | `55-settings-privacy-1` |
 | `encryption` | Criptografia: do sistema, não do app | O sistema criptografa o armazenamento quando há bloqueio de tela; definir código ou PIN é a proteção mais importante | [13] [14] | — |
-| `exporting-and-sharing` | Quando um arquivo sai do aparelho | Só quando você exporta e compartilha; o app apaga a própria cópia do cache em 1 hora ou na próxima abertura; cópias salvas em outro app ou enviadas seguem as regras do destino e podem sobreviver à desinstalação → G03 | [15] | `37-export-1` |
+| `exporting-and-sharing` | Quando um arquivo sai do aparelho | Só quando você exporta e compartilha; o app apaga a própria cópia do cache em 1 hora ou na primeira abertura depois dela; cópias salvas em outro app ou enviadas seguem as regras do destino e podem sobreviver à desinstalação → G03 | [15] | `37-export-1` |
 | `delete-your-data` | Apagar todos os dados | Onde fica, a confirmação por palavra, o que remove (a confirmar); é irreversível | fatos do app | `56-settings-privacy-2`, confirmação (📷 #4) |
 | `uninstall-and-device-loss` | Desinstalar, trocar ou perder o aparelho | Sem backup e sem restauração: os registros não voltam; arquivos exportados e guardados em outro lugar continuam onde você os salvou | [9] [10] [15] | — |
 | `what-bymax-receives` | O que a Bymax recebe e os seus direitos | Dado de saúde é categoria sensível; direitos de eliminação e portabilidade valem perante o controlador sobre o que ele recebe (telemetria); sem alegação de conformidade ou certificação | [6] [7] [8] | — |
@@ -100,7 +100,7 @@ O Bymax Bio não tem conta: os registros de saúde que você digita ficam guarda
 - **Como desligo os dados de uso e os relatórios de erro?** Pelos dois interruptores, que aparecem no onboarding e em Ajustes › Privacidade & dados.
 - **Troquei de celular. Meus registros vêm junto?** Não conte com isso: o app não tem sincronização, backup nem restauração. Os registros ficam no aparelho onde foram feitos.
 - **Se eu apagar o app, perco tudo?** Sim, os registros no aparelho são removidos e não há como recuperá-los. Arquivos que você exportou e salvou em outro lugar continuam onde você os salvou.
-- **O relatório que eu exportei fica guardado no app?** Não. O app apaga a própria cópia em 1 hora, ou na próxima vez que abrir se tiver sido fechado antes. Depois de compartilhado, o arquivo segue as regras de quem o recebeu.
+- **O relatório que eu exportei fica guardado no app?** Não. O app apaga a própria cópia em 1 hora, ou na primeira abertura depois dela. Depois de compartilhado, o arquivo segue as regras de quem o recebeu.
 - **O que mais protege meus registros no aparelho?** Um bloqueio de tela (código, PIN ou biometria), que ativa a criptografia do sistema.
 
 ## Links internos
