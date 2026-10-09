@@ -278,8 +278,8 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | 4 | Confirmação de apagar dados | G04 | Ajustes › Privacidade › Apagar todos os dados (não confirmar) |
 | 5 | Estado "registre pelo menos 3 aplicações" | G06 | cenário com < 3 aplicações (`twoApplications`) |
 | 6 | Folha de nova medida com instruções | G10 | Métricas › Medidas › card › "Novo registro" |
-| 7 | Bem-estar após aplicação com dados | G11 | cenário `effectsByMedication` (≥3 semanas de bem-estar) |
-| 10 | Gráficos por fase do ciclo | G14 | `cycleEnabled` + Progresso › Análises avançadas |
+| 7 | Bem-estar após aplicação com dados | G11 | GP1.1: `effectsByMedication` tem bem-estar, mas traz semaglutida |
+| 10 | Gráficos por fase do ciclo | G14 | GP1.1: `cycleEnabled` traz semaglutida; Progresso › Análises avançadas |
 | 11 | Permissão e notificação do iOS | G09 | instalação nova; aceitar permissão; disparar lembrete com relógio próximo |
 
 ## Recapturas depois das correções no mobile
