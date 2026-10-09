@@ -20,7 +20,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 - **Interruptor geral** "Lembretes ativos" (en "Reminders enabled"; es "Recordatorios activos") e **horário padrão** "Horário padrão" (en "Default time"; es "Hora predeterminada"), em Ajustes › Notificações (`52-settings-notifications`). Desligar o interruptor geral cancela todos os avisos, inclusive o check-in semanal, e mantém a configuração de cada medicamento.
 - **Check-in semanal de peso e medidas**, "Pesagem semanal" (en "Weekly check-in"; es "Pesaje semanal"), com segunda-feira como dia padrão (`52-settings-notifications`).
 - **Permissão.** O app pede a permissão de notificação só em dois momentos: ao salvar um medicamento do catálogo com o lembrete ligado e ao ligar "Lembretes ativos". Não pede no onboarding, ao criar medicamento personalizado nem no detalhe do medicamento. Com a permissão negada, Ajustes › Notificações mostra "Permissão não concedida" e o botão "Abrir ajustes do sistema".
-- **Agendamento.** Diária, semanal e dias da semana fixos usam aviso repetitivo; as demais, avisos avulsos datados; máximo de 40 pendentes. O app não usa alarme exato no Android nem o nível "Time Sensitive" no iOS.
+- **Agendamento.** Diária, semanal e dias da semana fixos usam aviso repetitivo; as demais, avisos avulsos datados; máximo de 40 pendentes. O app não pede permissão de alarme exato no Android (do 12 em diante os lembretes não são exatos; no 11 e anteriores a biblioteca de notificações usa alarme exato) nem usa o nível "Time Sensitive" no iOS.
 - **Fuso e horário de verão.** O lembrete segue o horário local de parede, e a mudança de horário de verão é tratada. Uma troca de fuso só é aplicada na próxima abertura do app, no próximo registro ou na próxima edição.
 - **Só notificações locais.** Não há servidor, push remoto nem e-mail.
 - **Tocar na notificação abre a tela relacionada**: o lembrete de medicamento abre o formulário de nova aplicação com aquele medicamento; o de peso abre Métricas › Peso.
@@ -45,7 +45,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 ## Fatos-chave com fonte
 
 - **Android 13+**: as notificações ficam **desligadas por padrão** até o usuário conceder a permissão [1].
-- **Android 14**: o alarme exato fica **negado por padrão** na maioria das instalações novas [2]. O Bymax Bio não usa alarme exato, então esse ajuste não entra no guia.
+- **Android 14**: o alarme exato fica **negado por padrão** na maioria das instalações novas [2]. O Bymax Bio não pede permissão de alarme exato, então esse ajuste não entra no guia.
 - **Modo Doze**: adia alarmes comuns para a próxima janela de manutenção [3]. Bateria e otimização podem atrasar o aviso.
 - **iOS**: "People can change your app's authorization settings at any time" [4]. O Foco e o Resumo Programado podem segurar avisos que não sejam "Time Sensitive" [5]. O Bymax Bio não usa esse nível, então o passo do roteiro é conferir se o Foco ou o Resumo permitem o app.
 - **iOS, avisos pendentes**: o sistema mantém só 64 notificações locais pendentes por app, segundo um engenheiro da Apple no fórum [6]. O app limita os próprios avisos pendentes a 40, então esse teto não entra no roteiro.
@@ -79,7 +79,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 | Frase proibida | Por quê | Alternativa segura |
 |---|---|---|
 | "Adiar", "soneca", "snooze", "lembrar em 10 minutos" | O app não tem esse recurso | Não mencionar |
-| "Libere os alarmes exatos" ou "marque o app como Sensível ao Tempo" | O app não usa alarme exato nem o nível Time Sensitive | Descrever permissão, bateria e Foco |
+| "Libere os alarmes exatos" ou "marque o app como Sensível ao Tempo" | O app não pede permissão de alarme exato nem usa o nível Time Sensitive | Descrever permissão, bateria e Foco |
 | "O lembrete sempre toca na hora", "garantido" | Depende de permissões e ajustes do sistema [1] [2] [3] [4] [5] | "Depende das permissões e dos ajustes do aparelho" |
 | "Lembretes dobram a adesão" ou "ajudam a emagrecer" | OR ajustado de 1,68, medidas autorrelatadas, sem estudo com GLP-1 [7] [10] | "Ajudam a lembrar do seu esquema; o efeito em estudos é modesto" |
 | "08:00 é o melhor horário" ou "aplique na frequência do catálogo" | São pontos de partida editáveis | "Ajuste conforme a sua prescrição" |
@@ -133,11 +133,11 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 - en e es: a ref. 11 (FDA) basta. A ref. 12 sai da versão en; na es, decidir entre manter a FDA e citar só o comportamento.
 - Os nomes de menu do sistema em pt-BR e es ("Foco", "Concentración", "Resumo Programado", "Resumen programado") **não foram verificados**. Conferir no aparelho antes de citar.
 
-**Não usar:** o comportamento de fabricantes específicos (Samsung, Xiaomi) para matar apps em segundo plano, porque não há fonte oficial. Também não usar a política do Google Play para `USE_EXACT_ALARM`: o app não usa alarme exato.
+**Não usar:** o comportamento de fabricantes específicos (Samsung, Xiaomi) para matar apps em segundo plano, porque não há fonte oficial. Também não usar a política do Google Play para `USE_EXACT_ALARM`: o app não pede permissão de alarme exato.
 
 ## Pendências antes de escrever
 
-1. **Permissões e agendamento no código** — verificado (`src/features/reminders/`, `src/features/settings/sections/NotificationsSection.tsx`): o app pede a permissão só ao salvar um medicamento do catálogo com lembrete ligado ou ao ligar "Lembretes ativos" e, se negada, mostra "Permissão não concedida" com "Abrir ajustes do sistema"; não usa alarme exato nem "Time Sensitive"; diária, semanal e dias da semana fixos repetem, as demais usam avisos avulsos datados; máximo de 40 pendentes. O roteiro ficou só com permissão, bateria/Doze, Foco/Resumo e aparelho desligado.
+1. **Permissões e agendamento no código** — verificado (`src/features/reminders/`, `src/features/settings/sections/NotificationsSection.tsx`): o app pede a permissão só ao salvar um medicamento do catálogo com lembrete ligado ou ao ligar "Lembretes ativos" e, se negada, mostra "Permissão não concedida" com "Abrir ajustes do sistema"; não pede permissão de alarme exato nem usa "Time Sensitive"; diária, semanal e dias da semana fixos repetem, as demais usam avisos avulsos datados; máximo de 40 pendentes. O roteiro ficou só com permissão, bateria/Doze, Foco/Resumo e aparelho desligado.
 2. **"Adiar"** — verificado: o recurso foi removido do app. Nenhum texto do guia o menciona.
 3. **Captura pendente nº 11** (`telas.md`): pedido de permissão do iOS e notificação na tela de bloqueio, numa instalação nova, salvando um medicamento do catálogo com lembrete ligado para disparar o pedido. Captura Android equivalente: não está no plano de capturas; decidir se o guia usa só texto para o Android.
 4. **Comportamentos no código** — verificado: o lembrete de medicamento abre o formulário de nova aplicação com aquele medicamento e o de peso abre Métricas › Peso; o interruptor geral cancela tudo, inclusive a pesagem semanal, e preserva a configuração por medicamento; horário local com horário de verão tratado, e troca de fuso aplicada só na próxima abertura, registro ou edição.

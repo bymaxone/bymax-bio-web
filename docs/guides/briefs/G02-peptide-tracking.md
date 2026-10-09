@@ -59,7 +59,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 - ISMP: "U", "IU" e "µg" são abreviações perigosas; escrever "unit(s)", usar "mcg" e manter o zero à esquerda — [8]
 - OMS: manter "a complete, up-to-date list of all medications, in paper or electronic form"; discrepâncias "impact almost every patient that moves across transitions of care" — [9]
 - Lembretes por SMS: OR 2,11, caindo para 1,68 após ajuste por viés de publicação — [10]; intervenções de adesão são "mostly complex and not very effective" — [11]
-- Android 13+: notificações desligadas até a permissão — [12]; o app não usa alarme exato, então a regra do Android 14 sobre alarmes exatos [13] não se aplica (não citar no guia); iOS: o usuário pode mudar a autorização a qualquer momento — [14]
+- Android 13+: notificações desligadas até a permissão — [12]; o app não pede permissão de alarme exato, então a regra do Android 14 sobre alarmes exatos [13] não se aplica (não citar no guia); iOS: o usuário pode mudar a autorização a qualquer momento — [14]
 - O consenso FITTER liga o rodízio correto à prevenção de lipo-hipertrofia, com evidência de insulina — [15]
 
 ## Terminologia pt-BR / en / es
