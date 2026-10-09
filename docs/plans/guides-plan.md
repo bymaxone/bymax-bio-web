@@ -239,10 +239,11 @@ es (naturais, com as substituições de fonte do brief) → revisão final nos t
 | 2.2 | G02 `peptide-tracking` (quadro regulatório datado)                 | 📋 |
 | 2.3 | G03 `doctor-report` (exemplo fictício do PDF; PDF × CSV)            | 📋 |
 | 2.4 | G04 `on-device-privacy` (sem backup; telemetria pseudônima)         | 📋 |
-| 2.5 | Cópia do site: `/privacidade` e a seção de privacidade da landing nos três idiomas com "ligado por padrão", "pseudônimo", a ressalva dos relatórios de erro e o RevenueCat, sem "nunca saem do aparelho"; pré-requisito para publicar G04 (e, depois, G14 e G15) | 📋 |
+| 2.5 | Cópia do site nos três idiomas (`messages/*.json`, que também alimentam o JSON-LD do FAQ e o `llms.txt`): tirar as promessas absolutas de `privacy.title` e `privacy.cards[1].body` ("nunca saem do aparelho"), `faq.items[2].a` ("só saem quando você exporta"; relatórios de erro "não incluem seus registros"), `legal.privacy.cards[3].paragraphs[2]` e `cards[6].paragraphs[1]` ("não são enviados à telemetria nem a terceiros") e `legal.privacy.cards[4].paragraphs[1]` (Sentry "sem registros de saúde"), pondo a ressalva dos relatórios de erro (filtro ainda não conferido em produção) e, onde a frase lista destinatários, o RevenueCat; aceite: a varredura da convenção 7 sobre os catálogos não acha promessa sem a ressalva. Pré-requisito para publicar G04 (e, depois, G14 e G15) | 📋 |
 
 **Aceite**: 12 versões completas e distintas; cada afirmação rastreável a uma fonte do brief ou ao
-código; notas de fonte prontas para o PR (a #77 pede notas que tornem os fatos revisáveis).
+código; notas de fonte prontas para o PR (a #77 pede notas que tornem os fatos revisáveis); a cópia do
+site cumpre o aceite da tarefa 2.5 antes de G04 ir ao ar.
 
 ### GP3 — Infraestrutura (issue #77)
 
