@@ -8,10 +8,8 @@ env:
 - takeScreenshot: "11-home-2"
 - runFlow: common/scroll.yaml
 - takeScreenshot: "12-home-3"
-- runFlow: common/settle.yaml
 - tapOn:
     id: 'tab-metrics'
-- runFlow: common/settle.yaml
 - tapOn:
     id: 'metrics-tab-weight'
 - extendedWaitUntil:

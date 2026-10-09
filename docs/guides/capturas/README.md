@@ -59,7 +59,9 @@ e um intervalo curto (`common/settle.yaml`), porque a troca de rota é assíncro
 
 ## Limites
 
-- Os toques por **texto** estão em pt-BR (`'Análises avançadas'`, `'Exportar relatório'`, `'Náusea'`,
-  rótulos dos Ajustes…). Para en/es, trocar por `testID` ou passar os rótulos por `-e` (fase GP1.1).
+- Os toques por **texto** usam as variáveis `T_*` (`locales/<idioma>.env`), com os rótulos de cada idioma
+  no app `23c7b5e6`; se o app mudar um rótulo, o `.env` precisa acompanhar.
+- Os roteiros refazem o seed, e o cenário `featureRichUser` traz outro medicamento (regra 7 de `telas.md`);
+  a preparação só com Tirzepatida ainda não faz parte destes roteiros (fase GP1.1).
 - No Maestro 2.10, `takeScreenshot` só grava dentro de `--test-output-dir`; use nomes relativos.
 - O Maestro grava imagens de depuração (`step-*.png`) junto das capturas; apague antes de usar.
