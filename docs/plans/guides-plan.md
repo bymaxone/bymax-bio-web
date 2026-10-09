@@ -147,6 +147,11 @@ GP3 (infra #77) ─────────────────────�
     sem o link (sem link quebrado nem "em breve"). Os guias da onda 1 vão ao ar no mesmo deploy
     (GP4); nas ondas 2 e 3, cada publicação acrescenta os links que os guias já publicados guardavam
     para ela (GP5, GP6).
+12. **Recurso de um país sai com o país nomeado.** Cada página de idioma atende a família toda
+    (não há página regional: en-GB lê a en, pt-PT a pt-BR, a América Latina a es), então canal de
+    notificação, linha de apoio, compra segura ou regra de descarte citados por idioma dizem de que país
+    são e, quando o leitor precisa agir por eles, trazem a saída para quem está em outro país
+    ("a autoridade sanitária / o número de emergência do seu país").
 
 ### Referências
 

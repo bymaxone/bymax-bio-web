@@ -147,6 +147,8 @@ Opcionais: Mendias CL, Awan TM. Sports Med. 2026;56(8):1921-1935. doi:10.1007/s4
 
 ### Substituições por locale
 
+Cada versão diz de que país é o órgão citado (convenção 12 do plano): o BeSafeRx vale para farmácias online nos EUA; o conselho de procurar médico ou farmacêutico vale em qualquer país.
+
 - **pt-BR**: encaminhamento profissional — ANVISA, "Manipulação caseira de tirzepatida não é segura", 23/09/2026 ("o mais seguro é procurar orientação de um médico ou de um farmacêutico antes de qualquer aplicação"). https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/manipulacao-caseira-de-tirzepatida-nao-e-segura [verificado nas notas].
 - **en**: compra segura — FDA BeSafeRx. https://www.fda.gov/drugs/buying-using-medicine-safely/besaferx-your-source-online-pharmacy-information [verificado nas notas]; FDA's Concerns with Unapproved GLP-1 Drugs Used for Weight Loss (content current as of 01/10/2026). https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss [verificado].
 - **es**: a ref. [5] (AEMPS) já cobre o encaminhamento: "deben consultarlo con un médico y no comprarlos sin receta ni en fuentes que no sean oficinas de farmacia".
