@@ -19,7 +19,8 @@ Tudo que foi levantado para escrever os guias da seção **Guias / Guides / Guí
 2. Escreva a partir do brief; quando precisar da evidência completa de uma afirmação, siga o número da
    referência até a nota da rodada correspondente.
 3. Confira cada fato de produto no código atual do `bymax-bio-mobile` — os briefs refletem o commit
-   `c60d228b` (2026-10-07) e as 20 correções enviadas ao mobile nesse dia podem mudar telas e textos.
+   `23c7b5e6`, que já inclui as correções enviadas ao mobile em 2026-10-07; `c60d228b` é só o commit
+   das capturas de referência (ver `telas.md`).
 4. Use só as telas listadas em `telas.md`, na versão do idioma da página.
 
 ## Limites conhecidos

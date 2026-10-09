@@ -96,7 +96,7 @@ Setas "→ Gxx" para guias ainda não publicados só viram link depois que o gui
 | Peptídeo como suplemento ou cosmético | ANVISA: não há suplemento nem cosmético injetável | — |
 | "Indetectável", "permitido no esporte" | WADA proíbe em qualquer momento | Citar a WADA |
 | "Lembretes dobram a adesão", "lembrete garantido", "adiar" | Efeito modesto; o sistema pode atrasar; o app não tem opção de adiar | "Dependem das permissões e ajustes do aparelho" |
-| "Faça backup da sua lista", "sincronize entre aparelhos" | Sem backup nem nuvem | "Os registros ficam só neste aparelho" |
+| "Faça backup da sua lista", "sincronize entre aparelhos" | Sem backup nem nuvem | "Os registros ficam guardados neste aparelho, sem backup nem nuvem" |
 | Estudos de pureza específicos de BPC-157/TB-500 | Nenhum estudo encontrado | Não afirmar |
 
 ## Perguntas práticas

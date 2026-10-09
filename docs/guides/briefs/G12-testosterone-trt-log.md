@@ -10,7 +10,7 @@ Não é guia de tratamento. Não traz dose, intervalo, ciclo, combinação, téc
 
 ## Resposta direta
 
-No Bymax Bio, você registra cada aplicação de testosterona com o produto, a dose em mg como está na receita, a data, a hora, o local, o lote (opcional) e uma nota. O app traz cipionato, enantato e propionato de testosterona no catálogo, e outros produtos entram como medicamento personalizado. O app não sugere dose nem intervalo: ele guarda o histórico que você leva às consultas de acompanhamento.
+No Bymax Bio, você registra cada aplicação de testosterona com o produto, a dose em mg como está na receita, a data, a hora, o local, o lote (opcional) e uma nota. O app traz cipionato, enantato e propionato de testosterona no catálogo, e outros produtos entram como medicamento personalizado. O app não sugere dose; nos produtos do catálogo, preenche uma frequência inicial editável, que não é recomendação e deve ser ajustada à sua receita. Ele guarda o histórico que você leva às consultas de acompanhamento.
 
 ## O que o app faz (fatos verificados)
 

@@ -110,7 +110,7 @@ os roteiros em [`capturas/flows/`](capturas/flows/) recriam todas menos a `43`.
 | `93-metrics-cycle-1` | Métricas › Ciclo | calendário mensal |
 | `94-metrics-cycle-2` | Métricas › Ciclo | mês atual com fases e legenda (menstrual, folicular, ovulatória, lútea, previsão) |
 | `95-metrics-cycle-3` | idem | igual a `94` — descartável |
-| `96-cycle-daylog` | Registro do dia | início/fim do período, sintoma, "ficam somente neste dispositivo" |
+| `96-cycle-daylog` | Registro do dia | início/fim do período, sintoma, "ficam somente neste dispositivo" (a legenda leva a ressalva dos relatórios de erro) |
 
 ---
 
@@ -255,7 +255,7 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | Ordem | Tela | Seção | Estado |
 | --- | --- | --- | --- |
 | 1 | `54-settings-health` | ligar o rastreio (vem desligado) | ✅ |
-| 2 | `96-cycle-daylog` | registrar início/fim e sintomas; "ficam somente neste dispositivo" | ✅ |
+| 2 | `96-cycle-daylog` | registrar início/fim e sintomas; "ficam somente neste dispositivo", com a ressalva dos relatórios de erro na legenda | ✅ |
 | 3 | `94-metrics-cycle-2` | calendário, fases estimadas, previsão | ✅ / 🔧 (fase "(estimada)" e legenda) |
 | 4 | `91-home-cycle-2` (recorte do card) | card no Início | ✅ |
 | 5 | Gráficos "Peso por fase" e "Bem-estar por fase" | cruzar com peso e bem-estar | 📷 |

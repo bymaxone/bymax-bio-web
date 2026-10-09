@@ -108,7 +108,7 @@ Evitar "canetas emagrecedoras" (gíria de imprensa que embute promessa de eficá
 | Metas de água, proteína, calorias ou fibra; "2 L por dia"; "1,2–1,6 g/kg" | Orientação clínica com exceções (insuficiência cardíaca, doença renal) | "Metas são definidas com seu médico ou nutricionista" |
 | "O app evita desidratação / perda muscular / cálculo biliar" | Sem evidência; o app só registra | "O registro ajuda a descrever o que aconteceu" |
 | "Registre suas refeições / fibras", "lembrete para beber água" | Recursos inexistentes | Descrever só os quatro campos |
-| "Faça backup", "recupere seus dados ao trocar de celular" | Backup desativado; sem restauração | "Os registros ficam só neste aparelho" (→ G04) |
+| "Faça backup", "recupere seus dados ao trocar de celular" | Backup desativado; sem restauração | "Os registros ficam guardados neste aparelho, sem backup nem nuvem" (→ G04) |
 | "Lembretes garantidos", "adiar lembrete" | Dependem do sistema; o app não tem opção de adiar | "Dependem das permissões e ajustes do aparelho" |
 | Semaglutida ou tirzepatida manipuladas como alternativa | A FDA diz que não são revisadas | Não mencionar |
 | Status regulatório da retatrutida ou do orforglipron | Os relatórios não trazem fonte sobre eles | Citar só como entradas do catálogo |

@@ -10,7 +10,7 @@ Quem tem uma vitamina injetável **prescrita**, quase sempre B12, e quer registr
 
 ## Resposta direta
 
-No Bymax Bio, você registra cada aplicação de vitamina injetável como qualquer outro medicamento: produto, dose e unidade da receita, data, hora, local, lote (opcional) e uma nota. O catálogo traz B12 (metilcobalamina, cianocobalamina e hidroxocobalamina), vitamina D3 injetável e MIC, e outros produtos entram como medicamento personalizado. A frequência é a da sua prescrição: o app lembra e guarda o histórico, sem sugerir vitamina, dose ou intervalo.
+No Bymax Bio, você registra cada aplicação de vitamina injetável como qualquer outro medicamento: produto, dose e unidade da receita, data, hora, local, lote (opcional) e uma nota. O catálogo traz B12 (metilcobalamina, cianocobalamina e hidroxocobalamina), vitamina D3 injetável e MIC, e outros produtos entram como medicamento personalizado. A frequência é a da sua prescrição: nos produtos do catálogo, o app preenche uma frequência inicial editável, que não é recomendação e deve ser ajustada à receita; ele lembra e guarda o histórico, sem sugerir vitamina nem dose.
 
 ## O que o app faz (fatos verificados)
 
@@ -84,7 +84,7 @@ No Bymax Bio, você registra cada aplicação de vitamina injetável como qualqu
 | "B12 dá energia, acelera o metabolismo, ajuda a emagrecer, melhora pele e imunidade"; MIC "para metabolismo lipídico" | Sem evidência em pessoas saudáveis [11]; o app descreve o MIC só pela composição | Nenhum benefício. "O app registra o que foi prescrito" |
 | "GLP-1 causa deficiência de B12 ou D; quem usa GLP-1 deve tomar" | Causalidade não estabelecida [8] | "Seu profissional pode acompanhar; registre o que foi prescrito" |
 | "Injeção funciona melhor que comprimido" | Cochrane e NICE [6] [4] | Não comparar |
-| Dose, intervalo ou "protocolo" (ex.: mcg por semana, UI por mês); a frequência do catálogo como referência | Conselho de tratamento | "A frequência é a da sua prescrição" |
+| Dose, intervalo ou "protocolo" (ex.: mcg por semana, UI por mês); a frequência do catálogo como referência | Conselho de tratamento | "A frequência é a da sua prescrição; ajuste a que o app preenche" |
 | Indicações antigas de bula (neuralgia, urticária) como benefício | Indicações legadas em bulas antigas | Não citar |
 | "Metilcobalamina ou D3 injetáveis são aprovadas"; "a forma ativa" | Nenhuma bula aprovada encontrada nos EUA nem na Espanha; a única bula lida da metilcobalamina é japonesa | Não incluir |
 | "O app previne sobredose" ou "monitora seus níveis" | O app registra | "Registrar a frequência como prescrita ajuda a conversa" |
