@@ -1,6 +1,6 @@
 # G03 — Como preparar seu relatório para a consulta
 
-> **Slug**: `doctor-report` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como preparar seu relatório para a consulta" / en "How to prepare your report for an appointment" / es "Cómo preparar tu informe para la consulta" · **Depende de**: capturas pendentes #1 (en/es), #2 (pré-visualização e página de exemplo fictício do PDF) e #3 (lista de CSVs do ZIP) de telas.md; PR 2 do mobile (ciclo e bem-estar como seções opcionais, desmarcadas por padrão), #13 (rótulo "média por dia com registro") e #16 (preset "all" sem chip) do relatório da rodada 2; pendência #4 do relatório 1 (separador e decimal do CSV em pt-BR/es)
+> **Slug**: `doctor-report` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como preparar seu relatório para a consulta" / en "How to prepare your report for an appointment" / es "Cómo preparar tu informe para la consulta" · **Depende de**: capturas pendentes #1 (en/es), #2 (folha de compartilhamento e página de exemplo fictício do PDF) e #3 (lista de CSVs do ZIP) de telas.md
 
 ## Intenção
 
@@ -8,7 +8,7 @@
 
 **Para quem:** quem já registra aplicações, peso, efeitos ou nutrição no app (pilar GLP-1 ou peptídeos) e quer entregar um arquivo ao profissional de saúde.
 
-**O que distingue este guia:** é o único que percorre a exportação de ponta a ponta (período, seções, formato, gerar, conferir, compartilhar) e explica o que o arquivo contém e o que fica de fora. Os guias de registro (G01, G02) só apontam para cá. Não promete que o profissional vai usar o relatório nem que ele substitui uma avaliação clínica.
+**O que distingue este guia:** é o único que percorre a exportação de ponta a ponta (formato, período, seções, gerar, compartilhar) e explica o que o arquivo contém e o que fica de fora. Os guias de registro (G01, G02) só apontam para cá. Não promete que o profissional vai usar o relatório nem que ele substitui uma avaliação clínica.
 
 ## Resposta direta
 
@@ -17,12 +17,17 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 ## O que o app faz (fatos verificados)
 
 - O botão de exportar fica em Progresso (tela `32-progress-3`); o histórico que alimenta o relatório aparece em Progresso (`30-progress-1`).
+- Ordem do modal: Formato (PDF ou ZIP CSV) → Período → Incluir (seções) → "Gerar". "Gerar" abre direto a folha de compartilhamento do sistema; não há etapa para visualizar o arquivo dentro do app.
 - Formatos: PDF ou ZIP de CSVs, com um CSV por seção.
 - Período: chips de 30, 90 e 180 dias e intervalo personalizado (seletor de datas). Não há chip "tudo" no modal de exportação.
 - Seções: aplicações, peso, medidas, efeitos, nutrição e atividade estimada. A seção de atividade estimada só aparece quando o recurso está ligado (vem desligado; Ajustes › Ferramentas).
-- Ciclo menstrual e bem-estar: hoje (`c60d228b`) fora da exportação; com o PR 2 do mobile entra como seção opcional, **desmarcada por padrão** — ao escrever, descrever o comportamento da versão publicada.
+- Ciclo menstrual e bem-estar: seções opcionais, **desmarcadas por padrão**; cada linha só aparece no modal enquanto o recurso correspondente está ligado. A linha do ciclo traz o aviso "Dado sensível. Sai deste aparelho só no arquivo que você compartilhar." O ciclo exporta só os eventos registrados, nunca as fases estimadas.
+- PDF: cada aplicação traz o nome do medicamento, o local (coluna "Local") e o lote (coluna "Lote"). A atividade estimada sai sob o título "Atividade estimada do medicamento", com o aviso "Estimativa baseada em parâmetros médios. Consulte seu médico."
+- As análises avançadas de Progresso não entram no PDF nem no CSV; ficam no app.
+- Ordem no arquivo: aplicações, peso, nutrição e bem-estar em ordem crescente de data; ciclo ordenado; medidas sem ordem garantida; efeitos agrupados por medicamento e ordenados pela intensidade média (a maior primeiro), com a contagem de cada um e sem data.
 - O PDF diz que não é um documento médico.
-- Nutrição no PDF: três médias (hidratação, calorias, proteína) calculadas só sobre os dias com registro daquele valor, e linha com a contagem de dias; sem as notas e sem gráfico. No CSV: uma linha por dia com registro (data, hidratação, calorias, proteína, nota), UTF-8 com BOM.
+- Nutrição no PDF: três médias ("Hidratação média: … ml por dia com registro", idem calorias e proteína) calculadas só sobre os dias com registro daquele valor, e linha com a contagem de dias; sem as notas e sem gráfico. No CSV: uma linha por dia com registro (data, hidratação, calorias, proteína, nota).
+- CSV: cabeçalhos fixos em inglês (por exemplo `date`, `medication`, `dose`, `site`, `lot`), vírgula como separador, UTF-8 com BOM em todos os arquivos. Dose, peso e medidas saem no formato do idioma, entre aspas e com a unidade; os números de nutrição saem crus, com ponto decimal; as datas misturam o formato do idioma (aplicações, peso, medidas, atividade estimada) e AAAA-MM-DD (nutrição, ciclo, bem-estar). O `medication-level.csv` tem a coluna `estimatedLevel` e não traz aviso.
 - O arquivo é gerado no aparelho e vai para a folha de compartilhamento do sistema; o app apaga a própria cópia do cache em 1 hora, ou na primeira abertura depois dela. O que acontece depois depende do destino que você escolher.
 - O app não tem conta, nuvem, importação ou restauração: o relatório é uma saída, não um backup.
 - Gratuito.
@@ -33,12 +38,12 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 |---|---|---|---|---|
 | `what-the-report-contains` | O que o relatório contém e quem decide o que vai | PGHD em linguagem simples; seções; você escolhe período, seções, formato e destinatário | [1] [2] | `30-progress-1` |
 | `before-you-export` | Antes de exportar: o que vale levar | Lista de tudo o que usa (inclusive vitaminas e suplementos) e perguntas por escrito; escolher só as seções úteis para aquela consulta | [6] [7] [8] [9] | — |
-| `export-step-by-step` | Passo a passo da exportação | Progresso › Exportar; formato; período; seções; Gerar; conferir na pré-visualização; compartilhar | fatos do app | `37-export-1`, pré-visualização (📷 #2) |
+| `export-step-by-step` | Passo a passo da exportação | Progresso › Exportar; formato; período; seções; Gerar; a folha de compartilhamento abre direto (não há etapa de conferência no app); compartilhar | fatos do app | `37-export-1`, folha de compartilhamento (📷 #2) |
 | `choose-the-period` | Escolher o período | 30/90/180 dias ou intervalo personalizado; dica: desde a última consulta | fatos do app; [2] | `39-export-custom-period` |
-| `pdf-or-csv` | PDF ou CSV: qual levar | PDF resumido por seção para a consulta; ZIP com um CSV por seção para quem quer planilha; nota de abertura no Excel (BOM, importação) | [4] [5] [13] [14] | lista do ZIP (📷 #3, pode ser tabela HTML) |
+| `pdf-or-csv` | PDF ou CSV: qual levar | PDF resumido por seção para a consulta; ZIP com um CSV por seção para quem quer planilha; cabeçalhos em inglês, vírgula como separador, BOM; nota de abertura no Excel (importação) | [4] [5] [13] [14] | lista do ZIP (📷 #3, pode ser tabela HTML) |
 | `fictional-sample` | Um exemplo fictício | Página 1 de um PDF gerado com dados de seed, rotulada "Exemplo fictício" | — | página de exemplo (📷 #2) |
-| `what-the-report-does-not-show` | Seções vazias e o que o relatório não mostra | Só aparece o que foi registrado; período sem registro = seção vazia; médias de nutrição por dia com registro; atividade estimada só se ligada e rotulada como estimativa; ciclo e bem-estar só com a seção marcada (PR 2 do mobile; hoje ficam fora) | fatos do app | — |
-| `in-app-analyses` | Análises no app que ajudam a conversa | Análises avançadas (dose × efeitos) para mostrar na tela; não entram no arquivo (a confirmar) | — | `34-progress-advanced-1` |
+| `what-the-report-does-not-show` | Seções vazias e o que o relatório não mostra | Só aparece o que foi registrado; período sem registro = seção vazia; médias de nutrição por dia com registro; atividade estimada só se ligada (o PDF traz o aviso de estimativa; o CSV não); ciclo e bem-estar só com a seção marcada, e o ciclo sem fases estimadas; análises avançadas ficam fora | fatos do app | — |
+| `in-app-analyses` | Análises no app que ajudam a conversa | Análises avançadas (dose × efeitos) para mostrar na tela; não entram no arquivo | — | `34-progress-advanced-1` |
 | `sharing` | Compartilhar: você decide, o destino passa a valer | Sai só quando você toca em compartilhar; o app apaga a própria cópia do cache em 1 hora ou na primeira abertura depois dela; uma cópia salva em outro app ou enviada segue as regras de quem recebe; preferir canal combinado com a clínica e apagar cópias desnecessárias | [12] [15] [16] | — |
 | `logging-is-not-reporting` | Registrar um efeito não é notificar | O app não notifica ninguém; um registro é suspeita, não causa; canais do cidadão por país → G07 | [10] [11] | — |
 | `questions` | Perguntas práticas | FAQ visível | — | — |
@@ -83,7 +88,9 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 | "O formato que os médicos preferem" | O nível ideal de resumo é incerto | "Resumo por seção" |
 | "O relatório é a sua reconciliação de medicamentos" | É processo profissional | "Uma lista datada para apoiar a conversa" |
 | "Exportar todo o histórico" / chip "Tudo" | O modal não tem esse chip | "30, 90, 180 dias ou intervalo personalizado" |
-| "Seu ciclo/bem-estar vão no PDF" (sem condição) | Hoje fora; com o PR 2 são seções opcionais desmarcadas | Conforme a versão publicada: "mostre as telas" ou "marque as seções ao exportar" |
+| "Seu ciclo/bem-estar vão no PDF" (sem condição) | São seções opcionais, desmarcadas por padrão e visíveis só com o recurso ligado | "Marque as seções ao exportar, se quiser incluí-las" |
+| "Confira o PDF no app antes de enviar" | "Gerar" abre direto a folha de compartilhamento | "Abra o arquivo no app de destino para conferir" |
+| "O CSV avisa que a atividade é estimada" | Só o PDF traz o aviso; o CSV tem a coluna `estimatedLevel` | "No PDF, a seção vem com o aviso de estimativa" |
 | "Média diária de hidratação" sem ressalva | A média é por dia com registro | "Média dos dias em que você registrou" |
 | "O relatório é um documento médico / laudo" | O próprio PDF diz que não é | "Um resumo do que você registrou" |
 | "O app notifica a ANVISA/FDA/AEMPS" ou "o sintoma foi causado pelo remédio" | O app não notifica; registro é suspeita | Apontar VigiMed, MedWatch, notificaRAM |
@@ -96,10 +103,10 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 ## Perguntas práticas
 
 - **Que período devo escolher?** Em geral, o intervalo desde a última consulta. Use 30, 90 ou 180 dias ou o intervalo personalizado; o app não tem a opção "todo o histórico".
-- **PDF ou CSV?** PDF para ler na consulta: é resumido e segue a ordem das datas. O ZIP traz um CSV por seção, útil para quem quer abrir em planilha. Se os acentos aparecerem errados no Excel, importe pelo menu de dados escolhendo UTF-8.
+- **PDF ou CSV?** PDF para ler na consulta: é resumido por seção. O ZIP traz um CSV por seção, com cabeçalhos em inglês e vírgula como separador, útil para quem quer abrir em planilha. Se os acentos aparecerem errados ou tudo cair numa coluna no Excel, importe pelo menu de dados escolhendo UTF-8 e vírgula como delimitador.
 - **Por que uma seção veio vazia?** O relatório só mostra o que foi registrado no período. Uma seção sem registros fica vazia, e a atividade estimada só aparece se o recurso estiver ligado.
 - **O arquivo fica guardado no app?** Não. O app gera o arquivo, abre a folha de compartilhamento e apaga a própria cópia em 1 hora, ou na primeira abertura depois dela. Se você salvar o arquivo em outro lugar, essa cópia fica onde você salvou.
-- **Meus registros de ciclo e bem-estar entram?** Só se você marcar as seções, que vêm desmarcadas (versão com o PR 2 do mobile); na versão atual não entram, e você pode mostrar as telas no próprio app.
+- **Meus registros de ciclo e bem-estar entram?** Só se você marcar as seções, que vêm desmarcadas e só aparecem com o recurso ligado. Do ciclo saem os eventos que você registrou, nunca as fases estimadas.
 - **Registrar um efeito colateral já avisa a agência sanitária?** Não. Se quiser notificar uma suspeita, use o canal oficial do seu país (VigiMed, MedWatch ou notificaRAM).
 
 ## Links internos
@@ -136,7 +143,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 15. U.S. Department of Health and Human Services, Office for Civil Rights. The access right, health apps, & APIs. https://web.archive.org/web/20251122092709/https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/access-right-health-apps-apis/index.html [verificado pela cópia arquivada; o site bloqueou o acesso automático]
 16. Brasil. Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais), art. 5º II. https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm [verificado]
 
-Opcionais: Microsoft Support, "Import or export text (.txt or .csv) files" (com decimal vírgula, o Excel passa a usar ponto e vírgula como separador de lista). https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba [verificado] — só depois de resolver a pendência do separador. WHO, Waist Circumference and Waist–Hip Ratio: Report of a WHO Expert Consultation, 2011, ISBN 9789241501491 [verificado], se o guia falar de medidas. Não usar as meta-análises de listas de perguntas de 2024–2025 (Wang 2024; Han 2025; Ting 2022), que estão **[só metadados]**, nem Shafei 2023.
+Opcionais: Microsoft Support, "Import or export text (.txt or .csv) files" (com decimal vírgula, o Excel passa a usar ponto e vírgula como separador de lista). https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba [verificado] — o CSV usa vírgula como separador, então serve para explicar por que o Excel em pt-BR/es pode abrir tudo numa coluna. WHO, Waist Circumference and Waist–Hip Ratio: Report of a WHO Expert Consultation, 2011, ISBN 9789241501491 [verificado], se o guia falar de medidas. Não usar as meta-análises de listas de perguntas de 2024–2025 (Wang 2024; Han 2025; Ting 2022), que estão **[só metadados]**, nem Shafei 2023.
 
 ### Substituições por locale
 
@@ -146,12 +153,11 @@ Opcionais: Microsoft Support, "Import or export text (.txt or .csv) files" (com 
 
 ## Pendências antes de escrever
 
-- **Fluxo real**: refazer o passo a passo no app atual (`src/features/export/`), conferindo nomes de botões, a ordem formato → período → seções e o que a pré-visualização mostra antes da folha de compartilhamento.
-- **Capturas**: pré-visualização e página 1 do PDF fictício (#2), lista de arquivos do ZIP (#3), todas em en/es (#1). A amostra pública precisa do selo "Exemplo fictício" e de dados de seed.
-- **CSV**: confirmar nomes dos arquivos e cabeçalhos por locale, separador de campo, separador decimal e BOM em todas as seções (o BOM só está confirmado para nutrição). Sem isso, a dica de abertura no Excel fica genérica.
-- **Ciclo e bem-estar**: com o PR 2 do mobile entram como seções desmarcadas por padrão; recapturar `37`/`38` e reescrever o passo das seções.
-- **Rótulo da média**: só citar o texto do PDF de nutrição depois da correção #13.
-- **Análises avançadas**: confirmar se alguma análise de Progresso entra no PDF; até lá, a seção diz que elas ficam no app.
-- **Atividade estimada no arquivo**: confirmar que o PDF e o CSV rotulam a seção como estimativa de modelo, não medição (pendência #3 do relatório 1).
-- **Ordem cronológica**: aplicações, peso e nutrição saem em ordem crescente de data (consultas com `orderBy(asc(...))`); as demais seções não foram conferidas. O guia não usa "em ordem de data" como argumento.
+- **Fluxo real** — verificado (`src/features/export/components/ExportModal.tsx`, `shareExportedFile.ts`): Formato → Período → Incluir → "Gerar", que abre direto a folha de compartilhamento, sem etapa de conferência no app.
+- **Capturas**: folha de compartilhamento e página 1 do PDF fictício (#2), lista de arquivos do ZIP (#3), todas em en/es (#1). A amostra pública precisa do selo "Exemplo fictício" e de dados de seed.
+- **CSV** — verificado (`csvBuilders.ts`, `toCsv.ts`): cabeçalhos fixos em inglês em todos os idiomas, vírgula como separador, BOM em todos os arquivos, dose/peso/medidas localizados e entre aspas com a unidade, nutrição com decimal cru, datas em formato misto. Falta só a lista de nomes de arquivo do ZIP na captura #3.
+- **Ciclo e bem-estar** — verificado (`SectionToggles.tsx`, `cycleAndWellbeingRows.ts`): seções opcionais, desmarcadas por padrão, visíveis só com o recurso ligado. Recapturar `37`/`38` com as duas linhas.
+- **Análises avançadas** — verificado: nenhuma entra no PDF (os espaços de gráfico do relatório ficam nulos); a seção diz que elas ficam no app.
+- **Atividade estimada no arquivo** — verificado: só sai com o recurso ligado; o PDF usa o título "Atividade estimada do medicamento" e o aviso "Estimativa baseada em parâmetros médios. Consulte seu médico."; o `medication-level.csv` não traz aviso (coluna `estimatedLevel`). O guia não promete rótulo de estimativa no CSV.
+- **Ordem cronológica** — verificado: aplicações, peso, nutrição e bem-estar em ordem crescente de data; ciclo ordenado; medidas sem ordem garantida; efeitos agrupados por medicamento, sem data. O guia não usa "em ordem de data" como argumento.
 - **Keeling et al. 2025** (doi:10.2196/77359) aparece no texto do relatório 1, mas não na lista de referências e sem marca de verificação: não citar até verificar.

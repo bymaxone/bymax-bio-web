@@ -1,6 +1,6 @@
 # G05 — mg, mcg, UI ou mL: registre a dose exatamente como prescrita
 
-> **Slug**: `dose-units-as-prescribed` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "mg, mcg, UI ou mL: registre a dose exatamente como prescrita" / en "mg, mcg, IU or mL: log your dose exactly as prescribed" / es "mg, mcg, UI o mL: registra la dosis tal como está prescrita" · **Depende de**: correção/verificação mobile #12 do relatório da rodada 2 (como a unidade `iu` aparece na tela; recaptura de `47` se a grafia mudar) e #1 (via da metilcobalamina, se o guia usar vitamina como exemplo); capturas en/es (telas.md, pendente #1); decisão sobre o caso das "unidades de seringa" (bloqueio de publicação listado no relatório da rodada 2)
+> **Slug**: `dose-units-as-prescribed` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "mg, mcg, UI ou mL: registre a dose exatamente como prescrita" / en "mg, mcg, IU or mL: log your dose exactly as prescribed" / es "mg, mcg, UI o mL: registra la dosis tal como está prescrita" · **Depende de**: capturas en/es (telas.md, pendente #1); decisão sobre o caso das "unidades de seringa" (bloqueio de publicação listado no relatório da rodada 2)
 
 ## Intenção
 
@@ -16,14 +16,14 @@ Registre a dose e a unidade exatamente como estão na sua receita ou no rótulo:
 
 ## O que o app faz (fatos verificados)
 
-- Quatro unidades: mg, mcg, UI (internamente `iu`) e mL.
+- Quatro unidades: mg, mcg, UI (internamente `iu`; a tela mostra "UI" em pt-BR e es e "IU" em en) e mL.
 - O medicamento não guarda dose. No registro da aplicação, o campo de dose vem vazio, com a indicação "Dose prescrita pelo seu médico".
 - A dose é obrigatória, maior que 0 e no máximo 10.000.
 - "Usar última dose" copia o valor e a unidade da aplicação anterior daquele medicamento.
-- Item do catálogo: a unidade vem do catálogo e fica fixa no cadastro do medicamento (a tela de detalhe mostra "Unidade de dose" e que os dados "vêm do catálogo"); no registro de cada aplicação a unidade pode ser escolhida.
+- Item do catálogo: a unidade (como a classe e a via) vem do catálogo e fica fixa no cadastro do medicamento; a frequência é editável (a tela de detalhe mostra "Unidade de dose" e que os dados "vêm do catálogo"); no registro de cada aplicação a unidade pode ser escolhida.
 - Medicamento personalizado: você escolhe a unidade (mg/mcg/UI/mL), além de nome, classe, via, frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), rodízio (só em medicamentos de aplicação subcutânea) e notas.
 - Nota da aplicação de até 500 caracteres; registros podem ser editados e excluídos depois.
-- O registro de aplicação não faz conversão entre unidades. Os termos de uso dizem que o app "does not auto-fill dose values and does not validate incorrect entries".
+- O registro de aplicação não faz conversão entre unidades. Os termos de uso dizem, em pt-BR: "O Bymax Bio não autopreenche valores de dose e não confere segurança a registros incorretos: a precisão das informações depende exclusivamente de você."; em en: "does not auto-fill dose values and does not validate incorrect entries"; em es: "no autocompleta valores de dosis y no valida registros incorrectos".
 - Tudo é gratuito; registros no aparelho, sem conta.
 
 ## Estrutura do guia
@@ -76,7 +76,7 @@ Usar vírgula decimal e zero à esquerda em pt-BR e es (0,25 mg) e ponto em en (
 | "Registre unidades de seringa como UI" | São grandezas diferentes | Instrução de `#syringe-units-are-not-iu` |
 | Doses típicas, faixas de bula, frequência do catálogo como recomendação | É prescrição | "A frequência e a dose vêm da sua prescrição" |
 | Como ler marcas de seringa, como medir, como preparar | Técnica e preparo ficam com o profissional | Não incluir |
-| "O app valida se a dose está certa" | Os termos dizem que não valida | "O app aceita o que você digitar entre 0 e 10.000" |
+| "O app valida se a dose está certa" | Os termos dizem que a precisão depende de você (en/es: que não valida) | "O app aceita o que você digitar entre 0 e 10.000" |
 | "Use 'Usar última dose' sempre" | A prescrição pode mudar | "Confira com a receita antes de registrar" |
 | "IU" solto no texto em inglês | ISMP desaconselha | "international units" por extenso |
 
@@ -95,7 +95,7 @@ Usar vírgula decimal e zero à esquerda em pt-BR e es (0,25 mg) e ponto em en (
 - `peptide-tracking` (G02) — seções `#add-a-custom-medication` e `#log-an-application`
 - `doctor-report` (G03) — a lista de doses vai para o relatório
 - `injectable-vitamins-log` (G13), `testosterone-trt-log` (G12) — só quando publicados
-- Legais: `/aviso-medico` (perto da resposta direta), `/termos` (cláusula "does not auto-fill dose values and does not validate incorrect entries")
+- Legais: `/aviso-medico` (perto da resposta direta), `/termos` (cláusula da dose, citada no idioma de cada versão: pt-BR "não autopreenche valores de dose", en "does not auto-fill dose values", es "no autocompleta valores de dosis")
 
 ## Metadados (rascunho)
 
@@ -124,11 +124,11 @@ Usar vírgula decimal e zero à esquerda em pt-BR e es (0,25 mg) e ponto em en (
 
 ## Pendências antes de escrever
 
-- **Grafia de `iu` na tela**: conferir em pt-BR, en e es se aparece "UI", "IU" ou "unidades" (#12). Se a versão en mostrar "IU", alinhar o título de trabalho en (que usa "IU") com a recomendação do ISMP; o título de metadados en já usa "units".
+- **Grafia de `iu` na tela** — verificado (`src/shared/utils/format.ts`): "UI" em pt-BR e es, "IU" em en. Como a versão en mostra "IU", decidir se o título de trabalho en (que usa "IU") fica igual à tela ou segue o ISMP; o título de metadados en já usa "units".
 - **Decisão sobre "unidades de seringa"**: confirmar com produto que a orientação do guia é "peça a dose em mg/mcg/UI/mL e anote a redação original na nota", sem ajuda contextual no app ou com ela (a correção #12 sugere ajuda contextual).
 - **Calculadora Android**: revisar o texto final para que nenhuma frase diga que "o app não calcula nada"; o escopo é o registro de aplicação.
-- **Termos de uso**: conferir a redação atual da cláusula "does not auto-fill dose values and does not validate incorrect entries" nas três línguas antes de citá-la.
+- **Termos de uso** — verificado (`settings.privacy.terms.body` nos três bundles): citar em cada versão a frase do próprio idioma, nunca a en traduzida.
 - **URL de [4]**: o relatório 2 usa `/drugs/postmarket-drug-safety-information-patients-and-providers/…` e as notas da rodada 1 usam `/drugs/drug-alerts-and-statements/…` para a mesma página da FDA. Abrir as duas e manter uma.
-- **Exemplo de vitamina**: se o guia usar B12 ou vitamina D como exemplo, esperar a correção #1 (metilcobalamina descrita como subcutânea, seed diz `im`).
+- **Exemplo de vitamina** — verificado: a metilcobalamina aparece como intramuscular na descrição e no seed; o MIC é descrito como "Combinação de metionina, inositol e colina." Pode servir de exemplo.
 - **Escopo do site**: a issue #77 prevê 4 guias e 27 URLs no sitemap; G05 amplia o escopo e precisa de entrada no registro de guias, no hub e no sitemap quando for publicado.
 - **Onda**: classificada como 2 por ser o primeiro da ordem de publicação dos guias novos no relatório da rodada 2; confirmar no plano.

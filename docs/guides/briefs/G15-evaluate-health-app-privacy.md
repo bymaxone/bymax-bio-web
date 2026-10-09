@@ -1,6 +1,6 @@
 # G15 — Como avaliar a privacidade de um app de saúde
 
-> **Slug**: `evaluate-health-app-privacy` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como avaliar a privacidade de um app de saúde" / en "How to evaluate a health app's privacy" / es "Cómo evaluar la privacidad de una app de salud" · **Depende de**: ponto #17 do relatório R2 (eventos de uso verificados; falta conferir os relatórios de erro em produção; no Android 12+, conferir `dataExtractionRules` e a transferência entre aparelhos), item 16 do relatório R1 (coerência entre o guia e os rótulos da App Store e do Google Play), verificação em aparelho da exclusão do banco do backup do iOS; decisão editorial sobre manter este guia ou fundi-lo como seção do G04 (o relatório R2 admite as duas opções); captura #1 (en/es) de `telas.md`
+> **Slug**: `evaluate-health-app-privacy` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como avaliar a privacidade de um app de saúde" / en "How to evaluate a health app's privacy" / es "Cómo evaluar la privacidad de una app de salud" · **Depende de**: ponto #17 do relatório R2 (eventos de uso e `dataExtractionRules` verificados; falta conferir os relatórios de erro em produção), item 16 do relatório R1 (coerência entre o guia e os rótulos da App Store e do Google Play), verificação em aparelho da exclusão do banco do backup do iOS; decisão editorial sobre manter este guia ou fundi-lo como seção do G04 (o relatório R2 admite as duas opções); captura #1 (en/es) de `telas.md`
 
 ## Intenção
 
@@ -17,7 +17,7 @@ Para avaliar a privacidade de um app de saúde, pergunte onde ficam os registros
 Usado só na última seção, como exemplo concreto:
 
 - **Sem conta.** Os registros de saúde ficam no aparelho (SQLite + MMKV), sem sincronização em nuvem e sem importação ou restauração.
-- **Backup desativado.** No Android, `allowBackup=false`. No iOS, o banco é excluído do backup (ainda não verificado em aparelho). Não conte com recuperar os registros depois de apagar o app. O guia não propõe backup nem restauração.
+- **Backup desativado.** No Android, `allowBackup=false` e `dataExtractionRules` excluindo todos os domínios do backup em nuvem, da transferência entre aparelhos e da transferência entre plataformas (`plugins/dataExtractionRules.js`). No iOS, o banco é excluído do backup (ainda não verificado em aparelho). Não conte com recuperar os registros depois de apagar o app. O guia não propõe backup nem restauração.
 - **Criptografia:** só a do sistema operacional. Não há criptografia própria do app.
 - **Telemetria ligada por padrão:** PostHog para uso e Sentry para erros.
   - Dois interruptores em **Ajustes › Privacidade & dados**: "Dados de uso" (eventos pseudônimos) e "Relatórios de erro".
@@ -25,7 +25,8 @@ Usado só na última seção, como exemplo concreto:
   - Os eventos de uso não levam valores de saúde; os relatórios de erro passam por um filtro de palavras-chave, ainda não conferido no tráfego de produção.
   - Base legal declarada: legítimo interesse.
   - Nunca escrever "anônimo", "só com opt-in", "sem rastreamento" nem "nada sai do aparelho".
-- A mesma tela traz a política, os termos, o aviso médico, as versões online e **"Apagar todos os dados"**, que pede para digitar uma palavra de confirmação.
+- A mesma tela traz a política, os termos, o aviso médico, as versões online e **"Apagar todos os dados"**, que pede para digitar uma palavra de confirmação. A ação apaga todas as tabelas de registros (os catálogos ficam), o MMKV (exceto o identificador local e a data de instalação), a fila de telemetria pendente e os lembretes agendados; os dois interruptores de telemetria voltam ligados; o identificador da telemetria é mantido (`resetAllDataService.ts`).
+- **Ciclo menstrual** (opcional, desligado por padrão): fica no aparelho; abrir a aba Ciclo gera o evento de uso `metrics_tab_viewed` com `tab: 'cycle'`, sem dados do ciclo.
 - **Exportação iniciada pelo usuário** pela folha de compartilhar do sistema. Depois disso, o arquivo segue as regras de quem o recebe.
 - Tudo é gratuito.
 
@@ -62,7 +63,7 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 6. **Dado de saúde é categoria sensível.** A LGPD classifica "dado referente à saúde" como dado pessoal sensível e limita as bases legais para tratá-lo (arts. 5º II e 11) [10].
 7. **Pseudônimo não é anônimo.** Pelo RGPD, dado pseudonimizado "should be considered to be information on an identifiable natural person" (Considerando 26) [11]. Um hash SHA-256 é, portanto, pseudônimo.
 8. **HIPAA.** O HHS diz que a HIPAA geralmente não protege dados que a pessoa insere em apps para uso pessoal [12]. Ninguém deve presumir proteção da HIPAA num app de consumo.
-9. **Backup é uma troca.** O backup do sistema pode trazer dados de volta e também os leva para fora do aparelho. No Android 12 ou superior, `allowBackup="false"` pode não impedir a transferência direta entre aparelhos [13]. No iOS, o Backup do iCloud "includes app data" dos apps baixados [14].
+9. **Backup é uma troca.** O backup do sistema pode trazer dados de volta e também os leva para fora do aparelho. No Android 12 ou superior, `allowBackup="false"` sozinho pode não impedir a transferência direta entre aparelhos [13]; o Bymax Bio também define `dataExtractionRules` para excluí-la, mas o comportamento final é do aparelho. No iOS, o Backup do iCloud "includes app data" dos apps baixados [14].
 10. **A criptografia em repouso é do sistema.**
     - No iOS, a classe padrão para dados de apps de terceiros é "Protected Until First User Authentication" [15].
     - No Android, "All devices launching with Android 10 and higher are required to use file-based encryption" [16].
@@ -90,7 +91,7 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 | "Anônimo" para a telemetria | Pseudonimizado é dado pessoal [11] | "Pseudônimo (hash), não anônimo" |
 | "Criptografado pelo app" | Não há criptografia própria | "O sistema criptografa o armazenamento quando há bloqueio de tela" [15] [16] |
 | Recuperação após desinstalar ou trocar de aparelho | O backup está desativado | "O app desativa o backup: não conte com recuperar os registros" |
-| "É impossível transferir os dados para outro aparelho" | `dataExtractionRules` ainda não conferido [13] | Não afirmar nenhuma das duas coisas |
+| "É impossível transferir os dados para outro aparelho" | A configuração exclui a transferência, mas o comportamento final é do sistema do aparelho [13] | "O app foi configurado para não incluir os registros no backup nem na transferência; não conte com ela" |
 | Conformidade ou certificação (HIPAA, LGPD, RGPD) | Não há certificação; a HIPAA não cobre apps de uso pessoal [12] | Descrever comportamentos verificáveis |
 | "Ao contrário de 92% dos apps" | Os estudos não avaliaram o Bymax Bio | Usar os estudos só como contexto |
 | Nomes de concorrentes, ou de empresas punidas na prosa | Regra deste guia | "Um app de fertilidade", "uma plataforma de descontos em medicamentos" |
@@ -105,7 +106,7 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 - **"O app diz que os dados são anônimos. O que isso significa?"** Muitas vezes, quer dizer um identificador com hash. Pela lei europeia, isso é pseudônimo e continua sendo dado pessoal.
 - **"É melhor um app com backup ou sem backup?"** É uma troca. Com backup, você pode recuperar os registros, mas eles saem do aparelho. Sem backup, ficam no telefone e não conte com recuperá-los se você apagar o app ou perder o aparelho.
 - **"No Bymax Bio, o que sai do meu telefone?"** Os eventos de uso, sem valores de saúde, e os relatórios de erro, com um filtro de palavras-chave ainda não conferido em produção, ambos pseudônimos, a menos que você desligue os dois em Ajustes › Privacidade & dados. Também saem os arquivos que você mesmo exportar.
-- **"Como apago tudo no Bymax Bio?"** Em Ajustes › Privacidade & dados, use "Apagar todos os dados" e digite a palavra de confirmação. A Bymax não tem cópia para recuperar.
+- **"Como apago tudo no Bymax Bio?"** Em Ajustes › Privacidade & dados, use "Apagar todos os dados" e digite a palavra de confirmação. Saem os registros, as preferências, a fila de telemetria ainda não enviada e os lembretes agendados; os dois interruptores de telemetria voltam ligados, e o identificador da telemetria é mantido. A Bymax não tem cópia para recuperar.
 
 ## Links internos
 
@@ -154,7 +155,7 @@ Não usar: o estudo CHI 2024 da Duke e o número de 84% da ORCHA (ambos **[não 
 ## Pendências antes de escrever
 
 - **Ponto #17 (eventos de uso verificados; relatórios de erro pendentes):** a lista de eventos permitidos (`src/shared/observability/events.ts`) proíbe nomes de medicamentos, doses, valores e locais. Ressalva: abrir a aba Ciclo (`metrics_tab_viewed`, `tab: 'cycle'`), mantido por decisão do produto; o texto menciona essa ressalva. Relatórios de erro (Sentry): o filtro `sanitize.ts` remove dados por palavra-chave e não é lista de campos permitidos; a conferência do tráfego de produção ainda não foi feita (inventário de telemetria do app, seções 6 e 7). Até lá, nada de "não leva" para os relatórios de erro.
-- **Android 12+:** conferir `dataExtractionRules` (seções `<cloud-backup>` e `<device-transfer>`). Até lá, o guia não afirma nem recuperação nem impossibilidade de transferência.
+- **Android 12+** — configuração verificada (`plugins/dataExtractionRules.js`, `app.config.ts`): todos os domínios excluídos de `<cloud-backup>`, `<device-transfer>` e `<cross-platform-transfer>`; `allowBackup=false`. Como o comportamento final é do aparelho, o guia descreve a configuração e mantém "não conte com", sem afirmar impossibilidade de transferência.
 - **iOS:** verificar em aparelho que o banco fica fora do Backup do iCloud. Até lá, escrever "o app desativa o backup dos registros" e não "os registros nunca aparecem num backup" (a exclusão no iOS é só uma dica ao sistema).
 - Verificado no código (`src/features/export/services/cleanup.ts`): o app apaga a própria cópia exportada do cache em 1 hora, se continuar aberto, ou na primeira abertura depois disso. O arquivo já compartilhado fica fora do controle do app; o guia não promete mais que isso.
 - Conferir se os rótulos da App Store e do Google Play declaram uso e falhas de forma coerente com este guia (pedido de consistência da AEPD).

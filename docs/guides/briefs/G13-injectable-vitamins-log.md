@@ -1,6 +1,6 @@
 # G13 — Vitaminas injetáveis: como registrar aplicações de B12 e outras
 
-> **Slug**: `injectable-vitamins-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar aplicações de vitaminas injetáveis (B12 e outras)" / en "How to log injectable vitamin applications" / es "Cómo registrar aplicaciones de vitaminas inyectables" · **Depende de**: ponto #1 do relatório R2 (texto da metilcobalamina diz "via subcutânea" e o seed diz IM; **correção pedida ao mobile**), ponto #2 (MIC descrito "para metabolismo lipídico", alegação de benefício; **correção pedida**), ponto #3 (`parameterBasis: 'label'` da metilcobalamina sem bula injetável aprovada encontrada), sugestão de catálogo (hidroxocobalamina ausente); sem capturas de vitaminas (regra 7 de `telas.md`: só Tirzepatida)
+> **Slug**: `injectable-vitamins-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar aplicações de vitaminas injetáveis (B12 e outras)" / en "How to log injectable vitamin applications" / es "Cómo registrar aplicaciones de vitaminas inyectables" · **Depende de**: sem capturas de vitaminas (regra 7 de `telas.md`: só Tirzepatida)
 
 ## Intenção
 
@@ -10,22 +10,20 @@ Quem tem uma vitamina injetável **prescrita**, quase sempre B12, e quer registr
 
 ## Resposta direta
 
-No Bymax Bio, você registra cada aplicação de vitamina injetável como qualquer outro medicamento: produto, dose e unidade da receita, data, hora, local e uma nota. O catálogo traz B12 (metilcobalamina e cianocobalamina), vitamina D3 injetável e MIC, e outros produtos entram como medicamento personalizado. A frequência é a da sua prescrição: o app lembra e guarda o histórico, sem sugerir vitamina, dose ou intervalo.
+No Bymax Bio, você registra cada aplicação de vitamina injetável como qualquer outro medicamento: produto, dose e unidade da receita, data, hora, local, lote (opcional) e uma nota. O catálogo traz B12 (metilcobalamina, cianocobalamina e hidroxocobalamina), vitamina D3 injetável e MIC, e outros produtos entram como medicamento personalizado. A frequência é a da sua prescrição: o app lembra e guarda o histórico, sem sugerir vitamina, dose ou intervalo.
 
 ## O que o app faz (fatos verificados)
 
-- **Quatro entradas no catálogo**, na classe de vitaminas injetáveis:
-  - B12 metilcobalamina: IM, mcg.
+- **Cinco entradas no catálogo**, na classe de vitaminas injetáveis, todas intramusculares:
+  - B12 metilcobalamina: IM, mcg. Descrição: "Vitamina B12 em forma de metilcobalamina, via intramuscular."
   - B12 cianocobalamina: IM, mcg.
+  - B12 hidroxocobalamina: IM, mcg, marca Rubranova® no catálogo; sem atividade estimada (sem parâmetros lidos de fonte).
   - Vitamina D3 injetável (colecalciferol): IM, UI.
-  - MIC lipotrópico: IM, mL.
+  - MIC lipotrópico: IM, mL. Descrição: "Combinação de metionina, inositol e colina." (en "Blend of methionine, inositol and choline."; es "Mezcla de metionina, inositol y colina."), sem alegação de benefício.
+- Como são só IM, o mapa corporal dessas entradas registra o local sem sugestão, sem "Último local" e sem rodízio.
 - O catálogo guarda uma frequência sugerida por entrada (ponto de partida editável). **Não citar os valores no guia**, nem como exemplo.
-- **Correções pendentes no app** (pedidas ao mobile):
-  - O texto da metilcobalamina diz "via subcutânea" / "subcutaneous" / "subcutánea", e o seed diz IM (ponto #1).
-  - O MIC é descrito "para metabolismo lipídico" / "for lipid metabolism", uma alegação de benefício (ponto #2).
-  - A **hidroxocobalamina**, forma rotulada nos EUA, na Espanha e no Reino Unido, não está no catálogo. Hoje entra como personalizada.
-- **Medicamento personalizado:** nome, classe, via, unidade (mg, mcg, UI, mL), primeira aplicação, frequência e rodízio (só em medicamentos de aplicação subcutânea; não aparece para via intramuscular). Serve para hidroxocobalamina, para produtos manipulados e para um GLP-1 manipulado com B12, registrado como um único item.
-- **Dose:** obrigatória e positiva, nunca preenchida pelo app. Sem conversão de unidades. Nota de até 500 caracteres, útil para produto, concentração e farmácia.
+- **Medicamento personalizado:** nome, classe, via, unidade (mg, mcg, UI, mL), primeira aplicação, frequência e rodízio (só em medicamentos de aplicação subcutânea; não aparece para via intramuscular). Serve para produtos manipulados, para outras vitaminas e para um GLP-1 manipulado com B12, registrado como um único item.
+- **Dose:** obrigatória e positiva, nunca preenchida pelo app. Sem conversão de unidades. Campo "Lote (opcional)", até 40 caracteres. Nota de até 500 caracteres, útil para produto, concentração e farmácia.
 - **Lembrete por medicamento** (local, horário padrão 08:00), **histórico por medicamento** e **exportação** iniciada pelo usuário (PDF ou ZIP de CSV; 30/90/180 dias ou personalizado).
 - O app **não tem** registro de soro intravenoso nem de "soroterapia".
 - Contexto geral: sem conta; registros locais; **backup desativado**; telemetria ligada por padrão, com dois interruptores; eventos de uso sem valores de saúde (relatórios de erro: ver G04). Ver G04.
@@ -35,9 +33,9 @@ No Bymax Bio, você registra cada aplicação de vitamina injetável como qualqu
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 | --- | --- | --- | --- | --- |
 | `what-you-can-log` | O que dá para registrar | Entradas do catálogo e o medicamento personalizado; o app registra, não prescreve | Fatos do app | — (texto, regra 7) |
-| `b12-as-prescribed` | B12 injetável: registre como foi prescrita | Medicamento de prescrição para deficiência diagnosticada; a bula define a via; registre a via da receita; hidroxocobalamina como personalizada | [1] [2] [3] | — (texto, regra 7) |
+| `b12-as-prescribed` | B12 injetável: registre como foi prescrita | Medicamento de prescrição para deficiência diagnosticada; a bula define a via; as três cobalaminas do catálogo (metil, ciano e hidroxo) vêm como IM; se a sua receita indicar outra via, crie um personalizado | [1] [2] [3] | — (texto, regra 7) |
 | `frequency-and-reminders` | A frequência da receita e os lembretes | Algumas causas pedem aplicação por toda a vida; troca de frequência já causou dano; registrar a frequência exatamente como prescrita | [4] [9] | — (texto, regra 7) |
-| `note-product-and-source` | Anote produto, concentração e farmácia | Campo de nota; produtos manipulados já tiveram recall por potência incorreta | [10] [13] | `74-application-form-end` (recorte: nota), opcional |
+| `note-product-and-source` | Anote produto, concentração e farmácia | Campo "Lote (opcional)" e nota; produtos manipulados já tiveram recall por potência incorreta; o lote ajuda a cruzar com alertas, mas não autentica o produto | [10] [13] | `74-application-form-end` (recorte: nota), opcional |
 | `alongside-other-treatments` | Junto com o GLP-1, a metformina ou depois da bariátrica | Um único histórico para o profissional; contexto da metformina e da bariátrica; causalidade com GLP-1 não estabelecida; oral e IM com efeito semelhante | [4] [6] [7] [8] [13] | — |
 | `d3-mic-and-custom` | D3, MIC e outras entradas | Seção curta: nenhuma bula aprovada encontrada para D3 injetável nem para MIC; sem benefício; unidades em G05 | Fatos do app | — |
 | `not-iv-therapy` | (quadro) O app não registra soroterapia | Quadro: a ANVISA diz que não há evidência de benefício em pessoas saudáveis; as bulas de B12 dizem para evitar a via intravenosa | [11] [12] [1] [2] | — |
@@ -50,7 +48,7 @@ No Bymax Bio, você registra cada aplicação de vitamina injetável como qualqu
    - A cianocobalamina é indicada para deficiência "due to malabsorption" e aplicada "by intramuscular or deep subcutaneous injection". A bula manda "Avoid using the intravenous route" [1].
    - A hidroxocobalamina "should be given only intramuscularly" [2] [3].
    - As bulas alertam para anafilaxia e dizem que "Indiscriminate administration may mask the true diagnosis" [1]. Isso explica por que o app registra e não aconselha.
-2. **Nenhuma metilcobalamina injetável aprovada foi encontrada** nos EUA nem na Espanha. O Brasil não pôde ser checado, porque o Bulário bloqueou o acesso. O guia não diz que a metilcobalamina é "aprovada" nem "a forma ativa".
+2. **Nenhuma metilcobalamina injetável aprovada foi encontrada** nos EUA nem na Espanha. O Brasil não pôde ser checado, porque o Bulário bloqueou o acesso. O seed do app cita a bula japonesa do METHYCOBAL injetável (Eisai; PMDA) como base dos parâmetros da estimativa. O guia não diz que a metilcobalamina é "aprovada" nem "a forma ativa".
 3. **Algumas causas exigem aplicação para a vida toda, o que justifica histórico longo e lembrete.** O NICE NG239 recomenda "lifelong intramuscular vitamin B12 replacement" na gastrite autoimune, na gastrectomia total e na ressecção ileal completa, "even if their symptoms have improved" [4]. A lista de risco do NICE inclui a metformina e "many bariatric operations" [4].
 4. **Metformina** (em 07/10/2026; revisar a cada edição anual). A ADA 2026 recomenda considerar dosagem periódica de B12 em quem usa metformina por muito tempo (rec. 3.10) [7]. É contexto, não conselho para dosar nem para aplicar.
 5. **GLP-1 e deficiência: causalidade não estabelecida.** A revisão de 2026 diz que a "causality… cannot be definitively established" [8]. O guia não diz que GLP-1 causa deficiência de B12.
@@ -83,23 +81,23 @@ No Bymax Bio, você registra cada aplicação de vitamina injetável como qualqu
 
 | Frase proibida | Por quê | Alternativa segura |
 | --- | --- | --- |
-| "B12 dá energia, acelera o metabolismo, ajuda a emagrecer, melhora pele e imunidade"; MIC "para metabolismo lipídico" | Sem evidência em pessoas saudáveis [11]; o texto do MIC é o ponto #2 | Nenhum benefício. "O app registra o que foi prescrito" |
+| "B12 dá energia, acelera o metabolismo, ajuda a emagrecer, melhora pele e imunidade"; MIC "para metabolismo lipídico" | Sem evidência em pessoas saudáveis [11]; o app descreve o MIC só pela composição | Nenhum benefício. "O app registra o que foi prescrito" |
 | "GLP-1 causa deficiência de B12 ou D; quem usa GLP-1 deve tomar" | Causalidade não estabelecida [8] | "Seu profissional pode acompanhar; registre o que foi prescrito" |
 | "Injeção funciona melhor que comprimido" | Cochrane e NICE [6] [4] | Não comparar |
 | Dose, intervalo ou "protocolo" (ex.: mcg por semana, UI por mês); a frequência do catálogo como referência | Conselho de tratamento | "A frequência é a da sua prescrição" |
 | Indicações antigas de bula (neuralgia, urticária) como benefício | Indicações legadas em bulas antigas | Não citar |
-| "Metilcobalamina ou D3 injetáveis são aprovadas"; "a forma ativa" | Nenhuma bula aprovada encontrada | Não incluir |
+| "Metilcobalamina ou D3 injetáveis são aprovadas"; "a forma ativa" | Nenhuma bula aprovada encontrada nos EUA nem na Espanha; a única bula lida da metilcobalamina é japonesa | Não incluir |
 | "O app previne sobredose" ou "monitora seus níveis" | O app registra | "Registrar a frequência como prescrita ajuda a conversa" |
 | Soroterapia, "soro da imunidade", detox, modulação hormonal como algo que o app apoia | Fora do produto; alerta da ANVISA [11] | Quadro `not-iv-therapy` |
 | Técnica de autoaplicação (local, profundidade, agulha) | O NICE só tem recomendação de pesquisa sobre autoaplicação | Não incluir |
-| "A via da metilcobalamina é subcutânea" (texto atual do app) | Contradiz o seed; correção pendente (ponto #1) | "Registre a via que a sua receita indica" |
+| "A via da metilcobalamina é subcutânea" | O app a descreve como intramuscular | "Registre a via que a sua receita indica" |
 | Nomes de clínicas ou marcas em contexto negativo; detalhes de recall além do que a FDA publicou | Risco jurídico; fonte limitada | Citar só o que a página da FDA diz |
 
 ## Perguntas práticas
 
-- **"Uso hidroxocobalamina e ela não está no catálogo. Como registro?"** Crie um medicamento personalizado com o nome, a via e a unidade da sua receita.
+- **"Uso hidroxocobalamina. Ela está no catálogo?"** Sim, como "B12 Hidroxocobalamina", intramuscular, em mcg. Ajuste a frequência à sua receita. Se o seu produto tiver outra via ou unidade, crie um medicamento personalizado com o que a receita diz.
 - **"Com que frequência devo aplicar a B12?"** A que estiver na sua prescrição. Ajuste a frequência e o lembrete do medicamento para ela.
-- **"Minha receita é manipulada. O que anoto?"** Use o campo de nota para o nome do produto, a concentração e a farmácia. Isso ajuda a conversa se algo mudar.
+- **"Minha receita é manipulada. O que anoto?"** Use o campo "Lote (opcional)" para o lote e a nota para o nome do produto, a concentração e a farmácia. Isso ajuda a conversa se algo mudar.
 - **"Uso um GLP-1 manipulado que já vem com B12. Registro duas vezes?"** Registre como um único medicamento personalizado, com o nome que está no rótulo.
 - **"Posso registrar soro de vitaminas na veia?"** Não. O app não tem esse registro. A ANVISA diz que não há evidência de benefício da soroterapia em pessoas saudáveis.
 - **"Como mostro o histórico ao médico?"** Exporte o período em PDF ou CSV e compartilhe pelo seu telefone (G03).
@@ -146,13 +144,13 @@ A ref. 5 fica como apoio interno (diagnóstico clínico e via oral). Não é pre
 - es: a ref. 3 (CIMA) é a bula principal. A ref. 9 (AEMPS) já é espanhola.
 - en: refs. 1, 2 e 10.
 
-Não usar: a bula do Rubranova (só transcrição secundária, **[não verificado]** na ANVISA); os recalls de produtos IV "wellness" de 2026 (**[não verificado]**); Butsch 2025, sem antes checar financiamento e afiliações dos autores; a nota do CFM de 2023 sobre biomédicos e soroterapia (**[não verificado]**); os relatos de caso de toxicidade por vitamina D (Marins 2014, Khan 2022 e outros), que são de nível de relato de caso e não acrescentam nada a um guia de uso do app.
+Não usar: a bula do Rubranova (só transcrição secundária, **[não verificado]** na ANVISA; a marca aparece no catálogo, e se o guia a nomear, usar ® e o rodapé de marcas sem atribuir fabricante); os recalls de produtos IV "wellness" de 2026 (**[não verificado]**); Butsch 2025, sem antes checar financiamento e afiliações dos autores; a nota do CFM de 2023 sobre biomédicos e soroterapia (**[não verificado]**); os relatos de caso de toxicidade por vitamina D (Marins 2014, Khan 2022 e outros), que são de nível de relato de caso e não acrescentam nada a um guia de uso do app.
 
 ## Pendências antes de escrever
 
-- **Pontos #1 e #2 (bloqueantes):** corrigir no mobile a via da metilcobalamina e o texto do MIC. O guia descreve o fluxo em texto, sem captura.
-- **Ponto #3:** decidir se a metilcobalamina fica com `parameterBasis: 'label'` ou passa a `'literature'`. Isso afeta o G06 se a atividade estimada valer para B12.
-- Decisão de produto: incluir a hidroxocobalamina no catálogo. Se entrar, reescrever `b12-as-prescribed` e a primeira pergunta prática.
+- **Pontos #1 e #2** — verificado: a metilcobalamina é IM no seed e na descrição; o MIC é "Combinação de metionina, inositol e colina." O guia descreve o fluxo em texto, sem captura.
+- **Ponto #3** — verificado: a metilcobalamina fica com `parameterBasis: 'label'`, citando o METHYCOBAL (Eisai/PMDA); registrado no G06.
+- **Hidroxocobalamina** — verificado: está no catálogo (IM, mensal, mcg, Rubranova®, sem estimativa); `b12-as-prescribed` e a primeira pergunta prática já a tratam como entrada do catálogo.
 - Confirmar no Bulário Eletrônico, manualmente, se há metilcobalamina ou colecalciferol injetáveis registrados no Brasil antes de qualquer frase pt-BR sobre registro.
 - Revisar a cada 6 meses o quadro de soroterapia (ANVISA, CFM) e, a cada edição anual, a ADA.
 - Confirmar o termo preferido da ANVISA em bula de B12 ("ampola", "intramuscular").

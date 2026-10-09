@@ -2,7 +2,8 @@
 
 > Especificação de **quais telas do Bymax Bio aparecem em cada guia**, de onde vêm e o que falta
 > capturar. Fonte das capturas: iPhone 17 (iOS 26.5), build de desenvolvimento do
-> `bymax-bio-mobile` @ `c60d228b`, coletadas em 2026-10-07 com dados **fictícios**.
+> `bymax-bio-mobile` @ `c60d228b`, coletadas em 2026-10-07 com dados **fictícios**. Os briefs descrevem o app em
+> `23c7b5e6`; as telas que mudaram entre os dois commits estão em [Recapturas](#recapturas-depois-das-correções-no-mobile).
 >
 > **Plano**: [`docs/plans/guides-plan.md`](../plans/guides-plan.md) · **Briefs**: [`briefs/`](briefs/)
 > · **Roteiros de captura**: [`capturas/`](capturas/)
@@ -65,7 +66,7 @@ os roteiros em [`capturas/flows/`](capturas/flows/) recriam todas menos a `43`.
 | `32-progress-3` | Progresso | medidas 2×2, análises avançadas, botão exportar |
 | `33-progress-4` | Progresso | igual a `32` — descartável |
 | `34-progress-advanced-1` | Análises avançadas | aberto: dose × efeitos |
-| `35-progress-advanced-2` | Análises avançadas | efeitos por medicamento, bem-estar após aplicação (vazio) |
+| `35-progress-advanced-2` | Análises avançadas | "Efeitos" (agrupado por medicamento), bem-estar após aplicação (vazio) |
 | `36-progress-advanced-3` | Análises avançadas | igual a `35` — descartável |
 | `37-export-1` | Exportar | formato PDF/ZIP CSV, período 30/90/180/personalizado, seções |
 | `38-export-2` | Exportar | idem, botão Gerar |
@@ -122,7 +123,7 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | Ordem | Tela | Seção do guia | Estado |
 | --- | --- | --- | --- |
 | 1 | `10-home-1` (recorte: próxima aplicação + resumo) | o que o diário registra | ✅ |
-| 2 | `71-application-form-1` | como registrar uma aplicação | ✅ |
+| 2 | `71-application-form-1` | como registrar uma aplicação | ✅ / 🔧 (campo "Lote (opcional)") |
 | 3 | `72-application-bodymap-front` | local de aplicação | ✅ |
 | 4 | `44-medication-detail-1` | histórico | ✅ |
 | 5 | `20-metrics-weight` | peso | ✅ |
@@ -138,7 +139,7 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | 1 | `43-medication-new` | catálogo × personalizado | ✅ |
 | 2 | — (texto; o catálogo não é publicado, regra 7) | escolher do catálogo | — |
 | 3 | `47-medication-custom-1` | entrada personalizada (classe, via, unidade, frequência) | ✅ |
-| 4 | `71-application-form-1` | registrar aplicação | ✅ |
+| 4 | `71-application-form-1` | registrar aplicação | ✅ / 🔧 (campo "Lote (opcional)") |
 | 5 | `73-application-bodymap-back` | locais e rodízio → link G08 | ✅ |
 | 6 | `45-medication-detail-2` | esquema, rodízio, lembrete | ✅ |
 | 7 | `52-settings-notifications` | lembretes por medicamento → link G09 | ✅ |
@@ -149,9 +150,9 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | Ordem | Tela | Seção | Estado |
 | --- | --- | --- | --- |
 | 1 | `30-progress-1` | onde fica o histórico | ✅ |
-| 2 | `37-export-1` | escolher formato, período e seções | ✅ |
+| 2 | `37-export-1` | escolher formato, período e seções | ✅ / 🔧 (seções de ciclo e bem-estar) |
 | 3 | `39-export-custom-period` | período personalizado | ✅ |
-| 4 | Pré-visualização do PDF gerado (folha de compartilhar) | gerar e conferir | 📷 |
+| 4 | Folha de compartilhar com o PDF gerado (o app não tem etapa de conferência) | gerar e compartilhar | 📷 |
 | 5 | Página de **exemplo fictício** do PDF (render do arquivo) | o que o relatório contém | 📷 |
 | 6 | Conteúdo do ZIP (lista de CSVs) | PDF × CSV | 📷 |
 | 7 | `34-progress-advanced-1` | análises que ajudam a conversa | ✅ |
@@ -172,7 +173,7 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | --- | --- | --- | --- |
 | 1 | `71-application-form-1` (recorte: campo de dose + unidade + "Usar última dose") | registrar como prescrito | ✅ |
 | 2 | `45-medication-detail-2` (recorte: "Unidade de dose", "vêm do catálogo") | de onde vem a unidade | ✅ |
-| 3 | `47-medication-custom-1` (recorte: seletor de unidade mg/mcg/UI/mL) | medicamento personalizado | ✅ / 🔧 se a grafia de UI mudar |
+| 3 | `47-medication-custom-1` (recorte: seletor de unidade mg/mcg/UI/mL) | medicamento personalizado | ✅ |
 
 ### G06 — `estimated-activity-explained` · Atividade estimada
 
@@ -193,7 +194,7 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | 2 | `76-effect-log` | intensidade 1–5 e vínculo com a aplicação | ✅ |
 | 3 | `22b-metrics-effects-2` | histórico | ✅ |
 | 4 | `34-progress-advanced-1` | dose × efeitos | ✅ |
-| 5 | `35-progress-advanced-2` | efeitos por medicamento | ✅ |
+| 5 | `35-progress-advanced-2` | "Efeitos" agrupado por medicamento | ✅ |
 
 ### G08 — `injection-site-rotation` · Rodízio de locais
 
@@ -232,7 +233,7 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | --- | --- | --- | --- |
 | 1 | `80-wellbeing-log` | "Como foi hoje?" | ✅ |
 | 2 | `11-home-2` (recorte do card) | card no Início | ✅ |
-| 3 | Gráfico "Bem-estar após aplicação" **com dados** (≥3 semanas) | ler o gráfico | 📷 🔧 (título "injection" → "application" em en/es) |
+| 3 | Gráfico "Bem-estar após aplicação" **com dados** (≥3 semanas) | ler o gráfico | 📷 (títulos en/es já dizem "application"/"aplicación") |
 
 ### G12 — `testosterone-trt-log` · Diário de TRT
 
@@ -255,7 +256,7 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | --- | --- | --- | --- |
 | 1 | `54-settings-health` | ligar o rastreio (vem desligado) | ✅ |
 | 2 | `96-cycle-daylog` | registrar início/fim e sintomas; "ficam somente neste dispositivo" | ✅ |
-| 3 | `94-metrics-cycle-2` | calendário, fases estimadas, previsão | ✅ / 🔧 se "estimada" for adicionado |
+| 3 | `94-metrics-cycle-2` | calendário, fases estimadas, previsão | ✅ / 🔧 (fase "(estimada)" e legenda) |
 | 4 | `91-home-cycle-2` (recorte do card) | card no Início | ✅ |
 | 5 | Gráficos "Peso por fase" e "Bem-estar por fase" | cruzar com peso e bem-estar | 📷 |
 
@@ -273,18 +274,19 @@ Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da
 | # | Captura | Guia | Como obter |
 | --- | --- | --- | --- |
 | 1 | Todas as telas usadas, em **en** e **es** | todos | rodar os roteiros com `LOCALE=en` / `LOCALE=es`; trocar os toques por texto pelos rótulos do idioma (ou por `testID`) |
-| 2 | Pré-visualização do PDF e página de exemplo | G03 | Exportar › Gerar no simulador; a folha de compartilhar mostra o PDF; salvar o arquivo e renderizar a página 1 |
+| 2 | Folha de compartilhar com o PDF e página de exemplo | G03 | Exportar › Gerar no simulador; a folha de compartilhar abre direto com o PDF; salvar o arquivo e renderizar a página 1 |
 | 3 | Lista de CSVs do ZIP | G03 | gerar ZIP e listar o conteúdo (pode ser tabela em HTML em vez de captura) |
 | 4 | Confirmação de apagar dados | G04 | Ajustes › Privacidade › Apagar todos os dados (não confirmar) |
 | 5 | Estado "registre pelo menos 3 aplicações" | G06 | cenário com < 3 aplicações (`twoApplications`) |
 | 6 | Folha de nova medida com instruções | G10 | Métricas › Medidas › card › "Novo registro" |
 | 7 | Bem-estar após aplicação com dados | G11 | GP1.1: `effectsByMedication` tem bem-estar, mas traz semaglutida |
 | 10 | Gráficos por fase do ciclo | G14 | GP1.1: `cycleEnabled` traz semaglutida; Progresso › Análises avançadas |
-| 11 | Permissão e notificação do iOS | G09 | instalação nova; aceitar permissão; disparar lembrete com relógio próximo |
+| 11 | Permissão e notificação do iOS | G09 | instalação nova; salvar um medicamento do catálogo com lembrete ligado (é quando o app pede a permissão); aceitar; disparar lembrete com relógio próximo |
 
 ## Recapturas depois das correções no mobile
 
-As correções enviadas à sessão do mobile (20 itens, 2026-10-07) mudam telas usadas aqui. Recapturar
-**depois** do merge delas: `71` (campo de lote), `37`/`38` (seções novas de ciclo e bem-estar; sem preset "tudo"), `35` com dados
-(título do gráfico de bem-estar em en/es), `94` (fase "estimada"), `47` (grafia de UI, se mudar),
-`23b` (placeholder da nota de nutrição).
+As correções enviadas à sessão do mobile (20 itens, 2026-10-07) já estão no app em `23c7b5e6` e mudam
+telas usadas aqui. Recapturar: `71` (campo "Lote (opcional)"), `37`/`38` (seções opcionais de ciclo e
+bem-estar; sem preset "tudo"), `35` com dados (título do gráfico de bem-estar em en/es), `94` (fase
+"(estimada)" e legenda), `23b` (placeholder "Observação do dia"). `47` não muda: a unidade já aparece
+como "UI" em pt-BR.

@@ -1,6 +1,6 @@
 # G12 — Diário de TRT: como registrar a reposição de testosterona prescrita
 
-> **Slug**: `testosterone-trt-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar a reposição de testosterona prescrita (TRT)" / en "How to log prescribed testosterone replacement therapy (TRT)" / es "Cómo registrar la terapia de sustitución de testosterona prescrita" · **Depende de**: PR 1 do mobile (regra IM: mapa livre, sem sugestão de próximo local, sem último local e sem rodízio — o mapa não filtra zonas), ponto #8 (termos de uso ainda citam Durateston® e "Depo-Testosterona®"), ponto #9 (comentário no seed atribui o Deposteron® à Eurofarma; não nomear fabricante); sem capturas de testosterona (regra 7 de `telas.md`: só Tirzepatida) e captura #1 (en/es); revisão regulatória brasileira (CFM/ANVISA, publicidade de medicamentos)
+> **Slug**: `testosterone-trt-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar a reposição de testosterona prescrita (TRT)" / en "How to log prescribed testosterone replacement therapy (TRT)" / es "Cómo registrar la terapia de sustitución de testosterona prescrita" · **Depende de**: sem capturas de testosterona (regra 7 de `telas.md`: só Tirzepatida) e captura #1 (en/es); revisão regulatória brasileira (CFM/ANVISA, publicidade de medicamentos)
 
 ## Intenção
 
@@ -10,7 +10,7 @@ Não é guia de tratamento. Não traz dose, intervalo, ciclo, combinação, téc
 
 ## Resposta direta
 
-No Bymax Bio, você registra cada aplicação de testosterona com o produto, a dose em mg como está na receita, a data, a hora, o local e uma nota. O app traz cipionato, enantato e propionato de testosterona no catálogo, e outros produtos entram como medicamento personalizado. O app não sugere dose nem intervalo: ele guarda o histórico que você leva às consultas de acompanhamento.
+No Bymax Bio, você registra cada aplicação de testosterona com o produto, a dose em mg como está na receita, a data, a hora, o local, o lote (opcional) e uma nota. O app traz cipionato, enantato e propionato de testosterona no catálogo, e outros produtos entram como medicamento personalizado. O app não sugere dose nem intervalo: ele guarda o histórico que você leva às consultas de acompanhamento.
 
 ## O que o app faz (fatos verificados)
 
@@ -18,13 +18,13 @@ No Bymax Bio, você registra cada aplicação de testosterona com o produto, a d
 - **Não estão no catálogo:** undecilato/undecanoato de testosterona e testosterona **subcutânea**. Esses produtos entram como **medicamento personalizado**. O mesmo vale para a combinação de quatro ésteres (o Durateston® foi retirado do catálogo justamente por não ser "enantato").
 - Rótulos da interface: "Testosterona Cipionato / Enantato / Propionato" (pt-BR, es) e "Testosterone Cypionate / Enanthate / Propionate" (en). A forma regulatória em pt-BR e es é "cipionato de testosterona". Na prosa, preferir a forma regulatória.
 - **Medicamento personalizado:** nome, classe, via (subcutânea, intramuscular, oral, transdérmica, outra), unidade (mg, mcg, UI, mL), primeira aplicação, frequência e rodízio (só em medicamentos de aplicação subcutânea; não aparece para via intramuscular).
-- **Dose:** valor obrigatório e positivo, **nunca preenchido** pelo app. Há "Usar última dose". O app não converte unidades. Nota de até 500 caracteres.
+- **Dose:** valor obrigatório e positivo, **nunca preenchido** pelo app. Há "Usar última dose". O app não converte unidades. Campo "Lote (opcional)", até 40 caracteres, que sai no PDF (coluna "Lote") e no CSV (`lot`). Nota de até 500 caracteres.
 - **Frequência:** o catálogo traz uma frequência sugerida como ponto de partida editável. O usuário define a frequência da receita. **Não citar os valores do catálogo no guia.**
-- **Mapa corporal:** hoje oferece **as mesmas 12 zonas** para aplicações IM e SC (abdome esquerdo, direito, superior e inferior; coxa esquerda e direita; braço, flanco e glúteo, cada um com lado esquerdo e direito), e hoje a sugestão de próximo local pode cair em abdome ou flanco. Com o PR 1 do mobile entra a regra decidida pelo usuário em 2026-10-07: o mapa **não filtra zonas**. Medicamento SC mantém as 12 zonas, a sugestão de próximo local, o destaque do último local e a opção de rodízio, inclusive para GLP-1 (flanco e glúteo continuam disponíveis); medicamento só IM (testosterona, nandrolona) tem o mapa livre para marcar onde a aplicação foi feita, **sem** sugestão de próximo local, **sem** destaque do último local e **sem** a opção de rodízio. O guia **não** pode dizer que o app restringe IM ao glúteo; orienta marcar o local onde a aplicação foi feita, conforme o prescritor. **O conteúdo sobre o mapa espera esse PR.**
+- **Mapa corporal:** o mapa tem 12 zonas (abdome esquerdo, direito, superior e inferior; coxa esquerda e direita; braço, flanco e glúteo, cada um com lado esquerdo e direito) e **não filtra zonas** por via (decisão de 2026-10-07). Medicamento SC mantém a sugestão de próximo local, o destaque do último local e a opção de rodízio; medicamento só IM (testosterona, nandrolona) tem o mapa livre para marcar onde a aplicação foi feita, **sem** sugestão de próximo local, **sem** destaque do último local e **sem** a opção de rodízio. Uma aplicação tem um único local. O guia **não** pode dizer que o app restringe IM ao glúteo; orienta marcar o local onde a aplicação foi feita, conforme o prescritor.
 - **Lembrete por medicamento**, com liga/desliga e horário (padrão 08:00). Notificações apenas locais. Ver G09.
 - **Exportação** iniciada pelo usuário pela folha de compartilhar do sistema: PDF ou ZIP de CSV, períodos 30/90/180 dias ou personalizado. Ver G03.
-- **Atividade estimada** (desligada por padrão): o relatório R2 indica que vale para o cipionato. Conferir para enantato e propionato. É um desenho a partir do registro, não o nível de testosterona. Ver G06.
-- Os termos de uso do app já dizem que o Bymax Bio "does not auto-fill dose values and does not validate incorrect entries" e "does not constitute medical advice, diagnosis, prescription, treatment".
+- **Atividade estimada** (desligada por padrão): vale para cipionato, enantato e propionato de testosterona (e para o decanoato de nandrolona). É um desenho a partir do registro, não o nível de testosterona. Ver G06.
+- Os termos de uso do app dizem, em pt-BR, que o Bymax Bio "não autopreenche valores de dose" e que "não constitui orientação médica, diagnóstico, prescrição, tratamento ou substituição de profissional de saúde" (en: "does not auto-fill dose values and does not validate incorrect entries", "does not constitute medical advice, diagnosis, prescription, treatment"; es: "no autocompleta valores de dosis y no valida registros incorrectos", "no constituye asesoramiento médico, diagnóstico, prescripción, tratamiento"). A lista de marcas dos termos cita Deposteron® e Depo-Testosterone®, sem Durateston® e sem atribuir fabricante.
 - Contexto geral: sem conta; registros locais; **backup desativado**; telemetria ligada por padrão, com dois interruptores; eventos de uso sem valores de saúde (relatórios de erro: ver G04). Ver G04.
 
 ## Estrutura do guia
@@ -35,7 +35,7 @@ No Bymax Bio, você registra cada aplicação de testosterona com o produto, a d
 | `prescription-only` | Para quem o app foi feito | Testosterona é medicamento controlado nos três mercados; o app é para tratamento já prescrito; uso estético ou de desempenho fica fora | [8] [9] [12] [13] [14] | — |
 | `choose-from-catalog` | Escolher o éster no catálogo | Cipionato, enantato e propionato, todos IM; a combinação de quatro ésteres não é "enantato" | [1] [10] | — (texto, regra 7) |
 | `products-not-in-catalog` | Se o seu produto não está no catálogo | Undecilato, combinação de quatro ésteres e autoinjetor subcutâneo entram como personalizados; produto de aplicação só em serviço de saúde: registre a data depois da consulta | [2] [11] [10] | `47-medication-custom-1` (recorte: via e unidade) |
-| `log-an-application` | Registrar uma aplicação | Dose da receita, sem preenchimento automático; o local onde a aplicação foi feita, conforme o prescritor; as bulas IM citam o glúteo; nota com lote ou observações | [1] [2] [10] | — (texto, regra 7) |
+| `log-an-application` | Registrar uma aplicação | Dose da receita, sem preenchimento automático; o local onde a aplicação foi feita, conforme o prescritor (o app não sugere local para IM); as bulas IM citam o glúteo; lote no campo "Lote (opcional)" (não autentica o produto); nota com observações | [1] [2] [10] | — (texto, regra 7) |
 | `schedule-and-reminders` | A frequência da sua receita e os lembretes | Ajustar a frequência à receita; lembrete local; link G09 | Fatos do app | — (texto, regra 7) |
 | `appointments-and-monitoring` | Levar o histórico às consultas de acompanhamento | Diretrizes preveem um plano de acompanhamento que inclui adesão; bulas pedem checagens periódicas; o histórico datado ajuda a responder | [4] [5] [6] [7] [3] | `37-export-1` |
 | `what-the-app-does-not-show` | O que o app não mostra | Atividade estimada não é o nível de testosterona; nenhum número do app serve para mudar dose | Fatos do app | — |
@@ -82,7 +82,7 @@ Evitar gíria de academia nos três idiomas: ciclo, blast/cruise, TPC/PCT, stack
 | "Mais energia, libido, músculo, antienvelhecimento" | Alegação de benefício; vedada pelo CFM em contexto estético [8] | Não incluir |
 | "TRAVERSE provou que é seguro para o coração" / "a FDA tirou a advertência" | TRAVERSE usou gel; a bula ganhou advertência de pressão [3] | Não incluir |
 | Abdome ou flanco para produto intramuscular; técnica de aplicação; autoaplicação de produto de clínica | As bulas IM citam glúteo [1] [10]; o Aveed só é aplicado em serviço de saúde [11] | "Registre o local usado, conforme o prescritor" |
-| "Siga a sugestão de próximo local do app" | Para medicamento só IM o app deixa de sugerir local (PR 1 do mobile); antes disso, a sugestão pode cair em zona SC | "Escolha o local onde a aplicação foi feita" |
+| "Siga a sugestão de próximo local do app" | Para medicamento só IM o app não sugere local | "Escolha o local onde a aplicação foi feita" |
 | Atividade estimada como "seu nível de testosterona" | É desenho do registro, não exame | "Um desenho do seu registro; não serve para mudar dose" (G06) |
 | Nandrolona ou outros anabolizantes | Fora do guia | Não incluir |
 | Durateston® como "enantato"; nomear o fabricante do Deposteron® | Combinação de quatro ésteres; atribuição não verificada | "Combinação de quatro ésteres"; não nomear |
@@ -94,14 +94,14 @@ Evitar gíria de academia nos três idiomas: ciclo, blast/cruise, TPC/PCT, stack
 - **"Meu produto não aparece no catálogo. E agora?"** Crie um medicamento personalizado com o nome, a via e a unidade da sua receita.
 - **"Uso a combinação de quatro ésteres. Escolho 'enantato'?"** Não. Ela não é enantato. Registre-a como medicamento personalizado.
 - **"A aplicação é feita na clínica, a cada poucos meses. Faz sentido registrar?"** Sim. Registre a data depois da consulta para ter o histórico completo, e anote o que quiser lembrar.
-- **"O app sugeriu abdome para a minha injeção intramuscular."** Registre o local onde a aplicação foi feita, conforme orientação do prescritor. Correção pendente no app: até lá, não siga a sugestão.
+- **"O app não sugere um local para a minha injeção intramuscular. Está certo?"** Sim. Para medicamentos só intramusculares, o mapa só registra o local: sem sugestão, sem destaque do último local e sem rodízio. Marque o local onde a aplicação foi feita, conforme orientação do prescritor.
 - **"O gráfico de atividade estimada mostra meu nível de testosterona?"** Não. É um desenho feito a partir do seu registro e de médias publicadas. Exames de sangue são pedidos pelo seu médico.
 - **"Compito em esporte com controle antidoping. A receita basta?"** A WADA proíbe a testosterona e seus ésteres. Converse com a sua federação sobre autorização de uso terapêutico.
 
 ## Links internos
 
 - `/guides/doctor-report` (G03): exportar o histórico para a consulta.
-- `/guides/injection-site-rotation` (G08): mapa corporal; para IM o mapa só registra o local (depois do PR 1 do mobile).
+- `/guides/injection-site-rotation` (G08): mapa corporal; para IM o mapa só registra o local.
 - `/guides/medication-reminders` (G09).
 - `/guides/dose-units-as-prescribed` (G05): registrar a dose em mg como prescrita.
 - `/guides/estimated-activity-explained` (G06): o que o gráfico mostra e o que não mostra.
@@ -144,10 +144,9 @@ Não usar: a bula do Deposteron® ("profundamente no músculo glúteo"), **[secu
 
 ## Pendências antes de escrever
 
-- **PR 1 do mobile (bloqueante):** regra IM — mapa livre, sem sugestão de próximo local, sem destaque do último local, sem rodízio (sem filtro de zonas). Depois, revisão de `log-an-application` (em texto, sem captura).
-- **Ponto #8:** atualizar a lista de marcas citadas nos termos de uso do app (Durateston®, "Depo-Testosterona®") antes de linkar `/termos`.
-- **Ponto #9:** remover ou verificar no Bulário a atribuição do Deposteron® no seed. O guia não nomeia fabricantes.
-- Confirmar em quais ésteres a atividade estimada está disponível (o relatório R2 cita só o cipionato).
+- **Regra IM** — verificado: mapa livre, sem sugestão de próximo local, sem destaque do último local, sem rodízio (sem filtro de zonas). `log-an-application` fica em texto, sem captura.
+- **Termos de uso e seed** — verificado: a lista de marcas dos termos não cita Durateston® e não atribui fabricante; o seed não nomeia fabricante do Deposteron®. O guia não nomeia fabricantes.
+- **Atividade estimada** — verificado: cipionato, enantato, propionato e nandrolona têm estimativa (`src/shared/db/seeds/medications.ts`).
 - Revisão regulatória brasileira do texto final (CFM 2.333/2023; RDC 96/2008 sobre publicidade de medicamentos, não pesquisada). Conferir a RDC mais recente da Lista C5 no DOU.
 - Revisar anualmente as frases datadas: classe de bulas da FDA (2025), EAU (edição anual), Lista Proibida da WADA (anual), posicionamento SBEM/SBU/ABEMSS e incorporação ao SUS (2026).
 - Revisão de es por pessoa nativa (Espanha vs América Latina: "ampolla" vs "ampolleta").

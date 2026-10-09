@@ -34,9 +34,9 @@
 ## Progresso
 
 **Geral**: 📋 0 / 8 fases · briefs dos 15 guias prontos (material), nenhum guia escrito.
-**Próximo passo**: GP2 (redação da onda 1) e GP3 (infra da #77) em paralelo; a sessão do
-`bymax-bio-mobile` aplica as correções e as decisões de produto enviadas em 2026-10-07 (GP0).
-**Bloqueado**: capturas finais e guias que dependem de correções no app (ver GP0).
+**Próximo passo**: GP2 (redação da onda 1) e GP3 (infra da #77) em paralelo; as correções e as
+decisões de produto enviadas ao `bymax-bio-mobile` em 2026-10-07 já estão no app em `23c7b5e6` (GP0.1).
+**Bloqueado**: capturas finais, até as recapturas listadas em `telas.md` (GP1).
 
 ---
 
@@ -44,7 +44,7 @@
 
 | ID  | Fase                                                          | Status  | Progresso | Tamanho | Atualizado |
 | --- | ------------------------------------------------------------- | ------- | --------- | ------- | ---------- |
-| GP0 | Pré-requisitos: correções no app, decisões, checagens manuais | 🔄 Em andamento | 1/5 | M       | 2026-10-07 |
+| GP0 | Pré-requisitos: correções no app, decisões, checagens manuais | 🔄 Em andamento | 2/5 | M       | 2026-10-09 |
 | GP1 | Capturas finais pt-BR/en/es e preparo dos assets              | 📋 A fazer | 0/4    | M       | 2026-10-07 |
 | GP2 | Redação da onda 1 (G01–G04) nos três idiomas                  | 📋 A fazer | 0/4    | L       | 2026-10-07 |
 | GP3 | Infraestrutura dos guias (issue #77)                          | 📋 A fazer | 0/7    | L       | 2026-10-07 |
@@ -80,7 +80,7 @@ Slugs estáveis em inglês, iguais nos três idiomas (`/guides/<slug>`, `/en/gui
 
 **Seções, não guias**: nutrição e hidratação (dentro de G01, âncora `nutrition-and-hydration`);
 atividade estimada resumida em G01 com link para G06; abrir o CSV no Excel/Sheets (dentro de G03);
-lote da caneta (dentro de G01, via campo de nota); descarte de agulhas (dentro de G08).
+lote da caneta (dentro de G01, via campo "Lote (opcional)" da aplicação, sem dizer que o lote autentica a caneta); descarte de agulhas (dentro de G08).
 
 **Fora de escopo, por decisão**: guia de backup/troca de aparelho (o app desativa backup — não há o
 que restaurar); calculadora de reconstituição (só Android, rejeitada pela Apple na 1.4.2, e a #77
@@ -197,7 +197,7 @@ marcas e nomes de peptídeos.
 
 | #   | Tarefa                                                                                                                   | Dono               | Status |
 | --- | ------------------------------------------------------------------------------------------------------------------------ | ------------------ | ------ |
-| 0.1 | Aplicar as 20 correções enviadas à sessão do mobile (via, descrições de vitaminas, regra IM do mapa, títulos do bem-estar, fase "estimada", cards vazios, telemetria/`dataExtractionRules` etc.) | sessão mobile      | 📋     |
+| 0.1 | Aplicar as 20 correções enviadas à sessão do mobile (via, descrições de vitaminas, regra IM do mapa, títulos do bem-estar, fase "estimada", cards vazios, telemetria/`dataExtractionRules` etc.); incluídas em `23c7b5e6` | sessão mobile      | ✅     |
 | 0.2 | Decisões de produto: ciclo e bem-estar na exportação; link de apoio em crise na tela de bem-estar; "adiar" e período "tudo"; hidroxocobalamina no catálogo; múltiplos locais por aplicação | usuário            | ✅     |
 | 0.3 | Abrir manualmente as bulas que o Bulário da ANVISA bloqueou (Mounjaro, Victoza, Saxenda, Trulicity, Deposteron, Durateston, Rubranova) e a RDC 970/2025 | editorial          | 📋     |
 | 0.4 | Escolher um setid da DailyMed por produto (Ozempic e Mounjaro têm dois nas notas; usar o do fabricante)                  | editorial          | 📋     |
@@ -264,14 +264,14 @@ idioma quebra o teste; guia sem `published` não aparece em navegação, hub, si
 
 Ordem de publicação recomendada pela pesquisa: G05 → G06 → G07 → G08 → G09 → G10. Cada guia segue o
 fluxo de GP2 e entra no registro com `published` só quando os três idiomas estiverem prontos. G08
-depende da regra IM do mapa (PR 1 do mobile) para a parte de IM; G09 depende das capturas de
+descreve a regra IM do mapa, já no app (`23c7b5e6`); G09 depende das capturas de
 permissão (GP1.2).
 
 ### GP6 — Onda 3 (G11–G15)
 
 Ordem: G11 → G12 → G13 → G14 → G15. G11 leva o quadro de apoio em crise (CVV 188 / 988 / 024);
-G12 e G13 dependem das correções de catálogo e zonas; G14 depende da decisão sobre exportação do
-ciclo; G15 é checklist genérico, sem concorrentes nem capturas de loja.
+as correções de catálogo e zonas (G12, G13) e a exportação opcional do ciclo (G14) já estão no app
+em `23c7b5e6`; G15 é checklist genérico, sem concorrentes nem capturas de loja.
 
 ### GP7 — Manutenção contínua
 
@@ -306,10 +306,10 @@ ciclo; G15 é checklist genérico, sem concorrentes nem capturas de loja.
 | 2026-10-07 | Hub agrupado por necessidade (registrar · acompanhar · levar à consulta · privacidade) em vez da lista simples de 4 da #77 | ✅ Decidido (usuário) |
 | 2026-10-07 | Referências num registro tipado (`guideSources.ts`), com `citation` no JSON-LD                            | ✅ Decidido (usuário) |
 | 2026-10-07 | Início: GP2 (redação onda 1) e GP3 (infra #77) em paralelo                                                 | ✅ Decidido (usuário) |
-| 2026-10-07 | App: ciclo e bem-estar entram na exportação como seções **desmarcadas por padrão**                         | ✅ Decidido (usuário) → mobile (PR 2) |
-| 2026-10-07 | App: remover o "adiar" (não ligado) e o preset "tudo" da exportação (sem chip)                             | ✅ Decidido (usuário) → mobile |
-| 2026-10-07 | App: incluir hidroxocobalamina; campo de lote na aplicação                                                | ✅ Decidido (usuário) → mobile (PR 2) |
-| 2026-10-07 | App: o mapa **não filtra zonas**. SC mantém as 12 zonas, sugestão, último local e rodízio (inclusive GLP-1); medicamento só IM fica com mapa livre, sem sugestão, sem último local e sem rodízio. Guias não dizem que o app restringe locais | ✅ Decidido (usuário, na sessão do mobile) → PR 1 |
+| 2026-10-07 | App: ciclo e bem-estar entram na exportação como seções **desmarcadas por padrão**                         | ✅ Decidido (usuário) → mobile (PR 2); no app em `23c7b5e6` |
+| 2026-10-07 | App: remover o "adiar" (não ligado) e o preset "tudo" da exportação (sem chip)                             | ✅ Decidido (usuário) → mobile; no app em `23c7b5e6` |
+| 2026-10-07 | App: incluir hidroxocobalamina; campo de lote na aplicação                                                | ✅ Decidido (usuário) → mobile (PR 2); no app em `23c7b5e6` |
+| 2026-10-07 | App: o mapa **não filtra zonas**. SC mantém as 12 zonas, sugestão, último local e rodízio (inclusive GLP-1); medicamento só IM fica com mapa livre, sem sugestão, sem último local e sem rodízio. Guias não dizem que o app restringe locais | ✅ Decidido (usuário, na sessão do mobile) → PR 1; no app em `23c7b5e6` |
 | 2026-10-07 | App: telemetria `metrics_tab_viewed{tab:'cycle'}` mantida; banco/MMKV excluídos da transferência direta entre aparelhos no Android; `parameterBasis: 'label'` só com bula citável | ✅ Decidido (usuário, na sessão do mobile) |
 | 2026-10-07 | App: vários locais por aplicação (Wegovy 7,2 mg no Brasil)                                                 | ❌ Não aprovado — guia orienta usar a nota |
 | 2026-10-07 | App: link de apoio em crise na tela de bem-estar                                                           | ⏸ Não agora (usuário) — o quadro de apoio fica só no guia G11 |

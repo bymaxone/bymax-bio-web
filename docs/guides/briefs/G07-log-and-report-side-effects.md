@@ -1,6 +1,6 @@
 # G07 — Como registrar efeitos colaterais e notificar uma suspeita
 
-> **Slug**: `log-and-report-side-effects` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar efeitos colaterais e notificar uma suspeita (VigiMed)" / en "How to log side effects and report a suspected reaction (MedWatch)" / es "Cómo registrar efectos adversos y notificar una sospecha (notificaRAM)" · **Depende de**: captura pendente nº 1 de `telas.md` (telas en/es); strings pt-BR/es da escala de intensidade (ver Pendências)
+> **Slug**: `log-and-report-side-effects` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar efeitos colaterais e notificar uma suspeita (VigiMed)" / en "How to log side effects and report a suspected reaction (MedWatch)" / es "Cómo registrar efectos adversos y notificar una sospecha (notificaRAM)" · **Depende de**: captura pendente nº 1 de `telas.md` (telas en/es)
 
 ## Intenção
 
@@ -10,28 +10,28 @@ Este guia não faz triagem de sintomas ("é normal", "passa em X dias"), não re
 
 ## Resposta direta
 
-No Bymax Bio, você registra um efeito pelo botão + › Efeito. Escolhe um dos 15 efeitos do catálogo ou cria um personalizado, marca a intensidade de 1 a 5 e, se quiser, vincula o registro ao medicamento e à última aplicação. O histórico e as análises em Progresso ajudam a descrever ao seu profissional o que aconteceu e quando. Se você suspeitar de uma reação a um medicamento, pode também notificá-la você mesmo à autoridade sanitária (VigiMed no Brasil). O app guarda o registro, mas não envia nada a ninguém.
+No Bymax Bio, você registra um efeito pelo botão + › Efeito. Escolhe um dos 15 efeitos do catálogo ou cria um personalizado, marca a intensidade de 1 a 5 e, se quiser, vincula o registro a um medicamento e à aplicação mais recente que você registrou. O histórico e as análises em Progresso ajudam a descrever ao seu profissional o que aconteceu e quando. Se você suspeitar de uma reação a um medicamento, pode também notificá-la você mesmo à autoridade sanitária (VigiMed no Brasil). O app guarda o registro, mas não envia nada a ninguém.
 
 ## O que o app faz (fatos verificados)
 
 Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas.md`.
 
 - **Catálogo de 15 efeitos em grupos** (`75-effect-catalog`):
-  - gastrointestinal: náusea, vômito, constipação, diarreia, refluxo e inchaço (en: nausea, vomiting, constipation, diarrhea, reflux, bloating);
-  - apetite: "food noise" e perda de apetite (food noise, appetite loss);
-  - neurológico: dor de cabeça (headache);
-  - energia: cansaço e mais energia (tiredness, higher energy);
-  - humor: humor baixo e bom humor (low mood, good mood);
-  - sono: insônia e sono melhor (insomnia, better sleep).
+  - Gastrointestinal: Náusea, Vômito, Constipação, Diarreia, Refluxo e Inchaço (en: Nausea, Vomiting, Constipation, Diarrhea, Reflux, Bloating; es: Náusea, Vómito, Estreñimiento, Diarrea, Reflujo, Hinchazón);
+  - Apetite: Ruído alimentar e Perda de apetite (en: Food noise, Appetite loss; es: Ruido alimentario, Pérdida de apetito);
+  - Neurológico: Dor de cabeça (en: Headache; es: Dolor de cabeza);
+  - Energia: Cansaço e Mais energia (en: Tiredness, Higher energy; es: Cansancio, Más energía);
+  - Psicológico (en: Psychological; es: Psicológico): Humor baixo e Humor bom (en: Low mood, Good mood; es: Ánimo bajo, Buen ánimo);
+  - Sono: Insônia e Sono melhor (en: Insomnia, Better sleep; es: Insomnio, Mejor sueño).
 
-  Os nomes em pt-BR e es devem ser copiados do bundle, não destes rascunhos.
+  Nomes copiados de `src/shared/i18n/bundles/*.json`.
 - **Efeito personalizado** com nome de 2 a 60 caracteres.
-- **Intensidade de 1 a 5, sem valor padrão.** Os rótulos em inglês são Mild, Light, Moderate, Strong e Severe. Em pt-BR, a tela `76-effect-log` mostra "Moderado".
-- **Vínculos opcionais**: com um medicamento e com a última aplicação (`76-effect-log`).
+- **Intensidade de 1 a 5, sem valor padrão.** Rótulos: pt-BR Leve, Suave, Moderado, Forte, Severo; en Mild, Light, Moderate, Strong, Severe; es Leve, Suave, Moderado, Fuerte, Severo.
+- **Vínculos opcionais**: com um medicamento e, pelo botão "Vincular à última aplicação", com a aplicação mais recente registrada — de qualquer medicamento, não necessariamente o escolhido; não dá para escolher outra aplicação (`76-effect-log`, `SideEffectLogModal.tsx`).
 - **Nota** de até 500 caracteres.
 - **Histórico** em Métricas › Efeitos, com contagem por efeito e intensidade por registro (`22-metrics-effects`, `22b-metrics-effects-2`).
-- **Progresso › Análises avançadas**: "dose × efeitos" (`34-progress-advanced-1`) e "efeitos por medicamento" (`35-progress-advanced-2`).
-- **Exportação**: a seção "efeitos" entra no PDF e no ZIP de CSVs, com período de 30, 90 ou 180 dias ou personalizado (`37-export-1`).
+- **Progresso › Análises avançadas**: "Dose × efeitos" (en "Dose × effects"; es "Dosis × efectos"; `34-progress-advanced-1`) e "Efeitos" (en "Side effects"; es "Efectos"), agrupado por medicamento (`35-progress-advanced-2`).
+- **Exportação**: a seção "efeitos" entra no PDF e no ZIP de CSVs, com período de 30, 90 ou 180 dias ou personalizado (`37-export-1`). No arquivo, os efeitos saem agrupados por medicamento, com a contagem e a intensidade média de cada um, sem a data de cada registro.
 - **O app não notifica nenhuma autoridade** (ANVISA, FDA ou AEMPS).
 - Registros ficam no aparelho, sem conta e sem backup. Não prometer recuperação.
 
@@ -41,9 +41,9 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 |---|---|---|---|---|
 | `why-date-and-intensity` | Por que anotar a data e a intensidade | Bulas e ensaios: efeitos gastrointestinais predominam e se concentram no aumento de dose. Cansaço no início. Reações no local da aplicação | [1] [2] [3] [4] [5] | — |
 | `effect-catalog` | Os efeitos do catálogo e os personalizados | Os 6 grupos e os 15 efeitos, inclusive os "positivos" (mais energia, humor bom, sono melhor). Quando criar um efeito personalizado | app | `75-effect-catalog` |
-| `log-an-effect` | Como registrar um efeito | Botão + › Efeito, escolha, intensidade, medicamento, "vincular à última aplicação", nota | app | `70-fab-menu`, `76-effect-log` |
+| `log-an-effect` | Como registrar um efeito | Botão + › Efeito, escolha, intensidade, medicamento, "Vincular à última aplicação" (a mais recente de qualquer medicamento), nota | app | `70-fab-menu`, `76-effect-log` |
 | `intensity-scale` | O que a intensidade de 1 a 5 quer dizer | Uma nota pessoal para comparar dias, não uma graduação clínica | inferência do relatório | `76-effect-log` (recorte) |
-| `history-and-patterns` | Histórico e análises | Histórico por efeito. "Dose × efeitos" e "efeitos por medicamento" mostram coincidências no tempo, não causa | app | `22b-metrics-effects-2`, `34-progress-advanced-1`, `35-progress-advanced-2` |
+| `history-and-patterns` | Histórico e análises | Histórico por efeito. "Dose × efeitos" e "Efeitos" (agrupado por medicamento) mostram coincidências no tempo, não causa | app | `22b-metrics-effects-2`, `34-progress-advanced-1`, `35-progress-advanced-2` |
 | `when-to-tell-your-clinician` | O que as bulas pedem para comunicar | Náusea, vômito e diarreia persistentes, pelo risco de desidratação. Em sintomas graves, atendimento urgente. Sem triagem | [1] [7] [8] | — |
 | `report-a-suspected-reaction` | Notificar uma suspeita à autoridade sanitária | Registrar não é notificar. Canal do cidadão por locale. "Suspeita", não causa. Sem canal para peptídeo sem registro | [6] [9] | — |
 | `take-it-to-your-appointment` | Levar o histórico à consulta | Seção "efeitos" no PDF e no CSV. Link para o G03 | [7] | `37-export-1` |
@@ -98,10 +98,10 @@ Em es, reservar "notificar/notificación" para o regulador e usar "informe" para
 
 1. **O efeito que eu sinto não está no catálogo (por exemplo, dor abdominal ou vermelhidão no local). E agora?** Crie um efeito personalizado, com nome de 2 a 60 caracteres, e use a nota para o detalhe. No caso do local, anote onde aplicou e veja o guia de rodízio.
 2. **Preciso marcar a intensidade?** Sim, de 1 a 5, e não há valor pré-selecionado. Escolha o número que você usaria para comparar com outro dia. Não existe resposta "certa".
-3. **Vale a pena vincular o efeito à última aplicação?** O vínculo é opcional. Ele ajuda a ver, no histórico e em "dose × efeitos", quanto tempo depois da aplicação o efeito apareceu. É essa a informação que o profissional costuma perguntar.
+3. **Vale a pena vincular o efeito à última aplicação?** O vínculo é opcional e liga o efeito à aplicação mais recente que você registrou, de qualquer medicamento. Se você usa mais de um, confira qual foi a última antes de vincular. Ele ajuda a ver, no histórico e em "Dose × efeitos", quanto tempo depois da aplicação o efeito apareceu. É essa a informação que o profissional costuma perguntar.
 4. **Notificar ao VigiMed (ou MedWatch, ou notificaRAM) substitui falar com o médico?** Não. São caminhos diferentes. Em sintomas graves, procure atendimento urgente.
 5. **Posso registrar um dia bom?** Sim. O catálogo inclui "mais energia", "humor bom" e "sono melhor". Para uma nota do dia como um todo, veja o guia de bem-estar.
-6. **Os efeitos entram no relatório?** Sim. A seção "efeitos" sai no PDF e no ZIP de CSVs, para o período escolhido.
+6. **Os efeitos entram no relatório?** Sim. A seção "efeitos" sai no PDF e no ZIP de CSVs, para o período escolhido, agrupada por medicamento, com a contagem e a intensidade média de cada efeito. As datas de cada registro ficam no histórico do app.
 
 ## Links internos
 
@@ -143,9 +143,9 @@ Em es, reservar "notificar/notificación" para o regulador e usar "informe" para
 
 ## Pendências antes de escrever
 
-1. **Strings pt-BR e es** dos 15 efeitos, dos 6 grupos e dos 5 níveis de intensidade. Só "Moderado" foi visto em captura. Copiar do bundle `src/shared/i18n/bundles/*.json`, porque os nomes deste brief são rascunho.
+1. **Strings pt-BR e es** — verificado: 15 efeitos, 6 grupos e 5 níveis copiados do bundle `src/shared/i18n/bundles/*.json` (ver fatos acima).
 2. **Captura pendente nº 1** (`telas.md`): todas as telas em en e es.
-3. **Rótulos das análises.** Confirmar os títulos exatos de "dose × efeitos" e "efeitos por medicamento" nos três idiomas. Conferir se `35-progress-advanced-2` mostra o gráfico de bem-estar vazio, com o título "injection" ainda não corrigido (ponto nº 6 da rodada 2). Se mostrar, recortar ou recapturar depois da correção.
-4. **Vínculo com a aplicação.** Confirmar se o vínculo é sempre com a **última** aplicação do medicamento escolhido ou se dá para escolher outra. O texto do guia segue o que a tela permitir.
+3. **Rótulos das análises** — verificado: "Dose × efeitos" / "Dose × effects" / "Dosis × efectos" e "Efeitos" / "Side effects" / "Efectos" (agrupado por medicamento; não existe título "efeitos por medicamento"). O título en do gráfico de bem-estar já diz "Wellbeing after an application"; se `35-progress-advanced-2` mostrar o título antigo ("injection"), recapturar.
+4. **Vínculo com a aplicação** — verificado (`SideEffectLogModal.tsx`): o vínculo é sempre com a aplicação mais recente registrada, de qualquer medicamento, não com a do medicamento escolhido, e não dá para escolher outra.
 5. **Setid único do Ozempic** (citado na frase sobre desidratação): alinhar com G06 e G08.
 6. **Revisão por locale** dos nomes de menu dos canais (Formulário 3500B, notificaRAM por comunidade autônoma) na data da publicação.

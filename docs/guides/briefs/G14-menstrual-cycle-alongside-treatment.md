@@ -1,29 +1,30 @@
 # G14 — Ciclo menstrual junto com o tratamento: o que o app registra e o que ele não prevê
 
-> **Slug**: `menstrual-cycle-alongside-treatment` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Ciclo menstrual junto com o tratamento: o que o app registra e o que ele não prevê" / en "Your menstrual cycle alongside treatment: what the app logs and what it doesn't predict" / es "El ciclo menstrual junto al tratamiento: qué registra la app y qué no predice" · **Depende de**: ponto #10 do relatório R2 (rotular as fases como estimadas; fase ovulatória fixa em D13–15; **correção pedida ao mobile**; a descrição "Correlate your cycle with your medication protocol" usa "protocol"), ponto #7 (comentário "1–2 kg na fase lútea" em `classifyWeightByPhase.ts`), PR 2 do mobile (ciclo como seção opcional da exportação, desmarcada por padrão), ponto #17 (confirmar que nenhum evento de telemetria revela a ativação do ciclo); captura #10 (gráficos por fase), recaptura de `94` e captura #1 (en/es) de `telas.md`
+> **Slug**: `menstrual-cycle-alongside-treatment` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Ciclo menstrual junto com o tratamento: o que o app registra e o que ele não prevê" / en "Your menstrual cycle alongside treatment: what the app logs and what it doesn't predict" / es "El ciclo menstrual junto al tratamiento: qué registra la app y qué no predice" · **Depende de**: captura #10 (gráficos por fase), recaptura de `94` e captura #1 (en/es) de `telas.md`
 
 ## Intenção
 
-Quem usa um tratamento injetável (na maioria das vezes, GLP-1) e quer registrar o ciclo menstrual no mesmo lugar, para mostrar à ginecologista ou ao prescritor. A pergunta típica é: "meu ciclo mudou desde que comecei o tratamento. Como registro isso para mostrar na consulta?". O guia explica como ligar o recurso, registrar início, fim e sintomas, ler o calendário como estimativa e cruzar peso e bem-estar por fase. Também deixa claro o que o recurso não é: não é rastreador de fertilidade, não prevê ovulação e não entra no PDF por padrão.
+Quem usa um tratamento injetável (na maioria das vezes, GLP-1) e quer registrar o ciclo menstrual no mesmo lugar, para mostrar à ginecologista ou ao prescritor. A pergunta típica é: "meu ciclo mudou desde que comecei o tratamento. Como registro isso para mostrar na consulta?". O guia explica como ligar o recurso, registrar início, fim e sintomas, ler o calendário como estimativa e cruzar peso e bem-estar por fase. Também deixa claro o que o recurso não é: não é rastreador de fertilidade, não prevê ovulação e não entra na exportação por padrão.
 
 Guia curto (M, risco **alto**: contracepção e gravidez). Não traz conselho sobre contracepção, fertilidade, gravidez ou amamentação. Não haverá página por marca (por exemplo, "Mounjaro e anticoncepcional").
 
 ## Resposta direta
 
-No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saúde feminina. Com ele, você marca o início e o fim da menstruação e seis sintomas com intensidade de 1 a 5, e compara peso e bem-estar por fase. As fases e a previsão da próxima menstruação são estimativas de calendário: o app não é um rastreador de fertilidade, e os dados do ciclo ficam no aparelho e, por padrão, fora da exportação.
+No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saúde feminina. Com ele, você marca o início e o fim da menstruação e seis sintomas com intensidade de 1 a 5, e compara peso e bem-estar por fase. As fases e a previsão da próxima menstruação são estimativas de calendário: o app não é um rastreador de fertilidade, e os dados do ciclo ficam no aparelho e só entram num arquivo exportado se você marcar a seção Ciclo, que vem desmarcada.
 
 ## O que o app faz (fatos verificados)
 
-- **Opt-in:** desligado por padrão. É ativado em **Ajustes › Saúde feminina**, depois de um aviso.
+- **Opt-in:** desligado por padrão. É ativado em **Ajustes › Saúde feminina** pelo interruptor "Rastreio de ciclo menstrual" (en "Menstrual cycle tracking"; es "Seguimiento del ciclo menstrual"), com a descrição "Acompanhe seu ciclo junto com seus medicamentos.", depois de um aviso que diz que a ferramenta "não é um rastreador de fertilidade".
 - **Durações típicas** ajustáveis: ciclo de 21 a 45 dias (padrão 28) e menstruação de 2 a 10 dias (padrão 5).
 - **Registro do dia:** início do período, fim do período e seis sintomas com intensidade de 1 a 5: cólica, inchaço, alteração de humor, cansaço, dor de cabeça e sensibilidade mamária.
 - **Não há campo de fluxo.** Também não há temperatura basal, teste de LH nem lembrete de pílula.
 - **Previsão da próxima menstruação:** média dos intervalos registrados entre inícios. Sem registros suficientes, usa a duração típica configurada. A interface mostra "Próximo período em ~N dias".
-- **Fases** (menstrual, folicular, ovulatória, lútea) são **estimativas de calendário com dias fixos**. A fase ovulatória é fixa em D13–15. Foi pedido ao mobile que ela seja rotulada como estimativa (ponto #10).
-- **Gráficos** (últimos 90 dias): "peso por fase do ciclo" e "bem-estar por fase do ciclo". O de bem-estar precisa de cerca de 3 semanas de notas (ver G11).
-- **Textos do app:** "Seus dados de ciclo ficam somente neste dispositivo", e o aviso de Ajustes diz que a ferramenta "não é um rastreador de fertilidade".
-- **"Limpar dados de ciclo"** em Ajustes, com confirmação.
-- **Exportação do ciclo:** hoje (`c60d228b`) fora da exportação; com o PR 2 do mobile entra como seção opcional, **desmarcada por padrão** — ao escrever, descrever o comportamento da versão publicada.
+- **Fases** (menstrual, folicular, ovulatória, lútea) são **estimativas de calendário com dias fixos**. A fase ovulatória é fixa em D13–15. A interface mostra a fase como "{{phase}} (estimada)" (en "(estimated)"; es "(estimada)") e a legenda "As fases são estimadas pelas datas do calendário, não medidas."
+- **Gráficos** em Progresso › Análises avançadas, só com o ciclo ligado: "Peso por fase do ciclo (últimos 90 dias)" e "Bem-estar por fase do ciclo (últimos 90 dias)". O de bem-estar precisa de cerca de 3 semanas de notas (ver G11).
+- **Textos do app:** no registro do dia, "Seus dados de ciclo ficam somente neste dispositivo, a menos que você os exporte e compartilhe."; o aviso de Ajustes diz que a ferramenta "não é um rastreador de fertilidade".
+- **Telemetria:** nenhum evento leva datas, sintomas ou fases; abrir a aba Ciclo gera o evento de uso `metrics_tab_viewed` com `tab: 'cycle'` (decisão do produto), então o uso da aba não é invisível à telemetria. O guia não repete "nunca são enviados a terceiros".
+- **"Limpar dados de ciclo"** (en "Clear cycle data"; es "Borrar datos del ciclo") em Ajustes, com o diálogo de confirmação "Apagar todos os registros de ciclo? Esta ação não pode ser desfeita."
+- **Exportação do ciclo:** seção opcional "Ciclo menstrual", **desmarcada por padrão**, que só aparece no modal com o ciclo ligado e traz o aviso "Dado sensível. Sai deste aparelho só no arquivo que você compartilhar." Sai só o que foi registrado (início, fim e sintomas, com data, intensidade e nota), nunca as fases estimadas.
 - Contexto geral: sem conta; registros locais (SQLite + MMKV); **backup desativado** (Android `allowBackup=false`; no iOS o banco fica excluído do backup, ainda não verificado em aparelho); sem criptografia própria do app. Telemetria (PostHog + Sentry) ligada por padrão, com dois interruptores; eventos de uso sem valores de saúde (relatórios de erro: ver G04). Ver G04.
 
 ## Estrutura do guia
@@ -31,12 +32,12 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 | --- | --- | --- | --- | --- |
 | `turn-it-on` | Ligar o registro do ciclo (vem desligado) | Ajustes › Saúde feminina; o aviso; durações típicas e para que servem | Fatos do app | `54-settings-health` |
-| `log-period-and-symptoms` | Registrar início, fim e sintomas | Início e fim da menstruação; seis sintomas com intensidade 1–5; sem campo de fluxo; "ficam somente neste dispositivo" | Fatos do app | `96-cycle-daylog` |
-| `calendar-and-estimates` | Calendário, fases e previsão: tudo estimado | Fases por calendário; a faixa "ovulatória" é fixa; a previsão melhora com mais ciclos, mas continua estimativa; não é rastreador de fertilidade; ressalva para contracepção hormonal | [1] [2] [3] | `94-metrics-cycle-2` (🔧 se "estimada" for adicionado), `91-home-cycle-2` (recorte do card) |
+| `log-period-and-symptoms` | Registrar início, fim e sintomas | Início e fim da menstruação; seis sintomas com intensidade 1–5; sem campo de fluxo; "ficam somente neste dispositivo, a menos que você os exporte e compartilhe" | Fatos do app | `96-cycle-daylog` |
+| `calendar-and-estimates` | Calendário, fases e previsão: tudo estimado | Fases por calendário; a faixa "ovulatória" é fixa; a previsão melhora com mais ciclos, mas continua estimativa; não é rastreador de fertilidade; ressalva para contracepção hormonal | [1] [2] [3] | `94-metrics-cycle-2` (🔧 recapturar com "(estimada)" e a legenda), `91-home-cycle-2` (recorte do card) |
 | `weight-and-wellbeing-by-phase` | Peso e bem-estar por fase | Gráficos descritivos; variação média pequena em torno da menstruação; comparar dias parecidos do ciclo | [4] [5] | Captura #10 (📷) |
 | `dose-dates-in-your-history` | As datas de início e de aumento de dose no seu histórico | As bulas divergem sobre anticoncepcional oral; pergunte ao prescritor ou ao farmacêutico; o histórico mostra as datas a que elas se referem | [6] [7] [8] [9] | `44-medication-detail-1` (recorte: histórico com dose) |
-| `bring-it-to-your-appointment` | Levar o ciclo para a consulta | Hoje o ciclo não entra no PDF (mostre a tela ou anote as datas); com o PR 2 do mobile, marcar a seção Ciclo, que vem desmarcada; o resto do histórico vai pelo G03 | Fatos do app | `93-metrics-cycle-1` |
-| `privacy-and-clearing` | Privacidade e como apagar os dados do ciclo | Opt-in, no aparelho, sem backup, só sai num arquivo se você marcar a seção (PR 2); "Limpar dados de ciclo" com confirmação; por que dado de ciclo é sensível | [10] [11] [12] | `54-settings-health` |
+| `bring-it-to-your-appointment` | Levar o ciclo para a consulta | Marcar a seção Ciclo menstrual, que vem desmarcada e sai sem as fases estimadas; ou mostrar a tela; o resto do histórico vai pelo G03 | Fatos do app | `93-metrics-cycle-1` |
+| `privacy-and-clearing` | Privacidade e como apagar os dados do ciclo | Opt-in, no aparelho, sem backup, só sai num arquivo se você marcar a seção; o evento de uso ao abrir a aba Ciclo; "Limpar dados de ciclo" com confirmação; por que dado de ciclo é sensível | [10] [11] [12] | `54-settings-health` |
 | `practical-questions` | Perguntas práticas | 4–6 perguntas abaixo | — | — |
 
 ## Fatos-chave com fonte
@@ -47,7 +48,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
    - Entre 1,58 milhão de usuárias, só 16,32% tinham mediana de 28 dias [3].
    - A faixa "ovulatória" fixa do app é exatamente o método de calendário que esses estudos descrevem. O guia chama as fases de "estimadas a partir das datas registradas" e repete o aviso do app.
 2. **Contracepção hormonal** (ressalva por inferência da nota de pesquisa). Para quem usa contracepção hormonal, o sangramento é de privação, e as "fases" do calendário perdem sentido.
-3. **O peso oscila pouco em torno da menstruação.** Num estudo, o peso ficou cerca de 0,45 kg mais alto na menstruação do que na primeira semana do ciclo, quase tudo água extracelular [4]. Outro estudo, com e sem contraceptivo hormonal, achou só variações "small intraindividual" [5]. Isso sustenta o gráfico "peso por fase" como recurso descritivo. **Não** sustenta o "1–2 kg de retenção na fase lútea" do comentário no código (ponto #7).
+3. **O peso oscila pouco em torno da menstruação.** Num estudo, o peso ficou cerca de 0,45 kg mais alto na menstruação do que na primeira semana do ciclo, quase tudo água extracelular [4]. Outro estudo, com e sem contraceptivo hormonal, achou só variações "small intraindividual" [5]. Isso sustenta o gráfico "peso por fase" como recurso descritivo. **Não** sustenta "1–2 kg de retenção na fase lútea" (frase que o app não usa).
 4. **As bulas divergem sobre anticoncepcional oral** (em 07/10/2026; revisar a cada 6 meses). O guia aponta a divergência sem resolvê-la.
    - EUA: a bula da tirzepatida orienta trocar para método não oral ou acrescentar método de barreira "for 4 weeks after initiation and for 4 weeks after each dose escalation" [6].
    - UE: a mesma redução de exposição é "not considered clinically relevant" [7].
@@ -59,13 +60,14 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
    - A FTC fechou acordo com um app de fertilidade que compartilhou dados de saúde com Facebook e Google [10].
    - Em apps de saúde da mulher, 87% compartilhavam dados com terceiros [11].
    - Os dados reprodutivos eram, "in most cases, completely disregarded" nas políticas de privacidade [12].
-   - No Bymax Bio, o ciclo vem desligado, fica no aparelho, sem backup e só sai num arquivo exportado se você marcar a seção (desmarcada por padrão, PR 2 do mobile), e pode ser apagado em Ajustes. O guia descreve esse comportamento sem prometer proteção jurídica.
+   - No Bymax Bio, o ciclo vem desligado, fica no aparelho, sem backup e só sai num arquivo exportado se você marcar a seção (desmarcada por padrão), e pode ser apagado em Ajustes. A telemetria registra a abertura da aba Ciclo, sem dados do ciclo. O guia descreve esse comportamento sem prometer proteção jurídica.
 
 ## Terminologia pt-BR / en / es
 
 | Conceito | pt-BR | en | es |
 | --- | --- | --- | --- |
-| Recurso | registro do ciclo menstrual (Ajustes: "Rastreio de ciclo menstrual") | menstrual cycle tracking | (a string es existe no app, mas não foi registrada na nota; conferir) |
+| Recurso | registro do ciclo menstrual (Ajustes: "Rastreio de ciclo menstrual") | menstrual cycle tracking (Ajustes: "Menstrual cycle tracking") | seguimiento del ciclo (Ajustes: "Seguimiento del ciclo menstrual") |
+| Limpar dados | "Limpar dados de ciclo" | "Clear cycle data" | "Borrar datos del ciclo" |
 | Início / fim | Início do período / Fim do período; na prosa, "menstruação" ("Período" também é intervalo de datas na exportação) | Period start / Period end | Inicio del período / Fin del período |
 | Fases | Menstrual / Folicular / Ovulatória / Lútea (estimadas) | Menstrual / Follicular / Ovulatory / Luteal (estimated) | Menstrual / Folicular / Ovulatoria / Lútea (estimadas) |
 | Sintomas | Cólica, Inchaço, Alteração de humor, Cansaço, Dor de cabeça, Sensibilidade mamária | Cramp, Bloating, Mood changes, Tiredness, Headache, Breast tenderness | Cólico, Hinchazón, Cambios de humor, Cansancio, Dolor de cabeza, Sensibilidad mamaria |
@@ -86,9 +88,10 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 | "Usar GLP-1 no início da gravidez é seguro" | Os próprios autores dos estudos negam prova de segurança | Não incluir |
 | "A fase lútea causa 1–2 kg de retenção" | Sem respaldo; a média medida é de cerca de meio quilo, em torno da menstruação [4] | "Em estudos, a variação média em torno da menstruação é de cerca de meio quilo" |
 | "Ciclo fora de X–Y dias é anormal"; "28 dias é o normal" | Diagnóstico; só 15–16% têm 28 dias [1] [3] | Não incluir. As durações do app são só ajustes |
-| "O ciclo vai no PDF" (sem condição) | Hoje não vai; com o PR 2 é seção opcional desmarcada | Conforme a versão publicada: "mostre a tela" ou "marque a seção Ciclo ao exportar" |
+| "O ciclo vai no PDF" (sem condição); "as fases saem no relatório" | É seção opcional, desmarcada por padrão, e sai sem as fases estimadas | "Marque a seção Ciclo menstrual ao exportar, se quiser incluí-la" |
+| "Seus dados de ciclo nunca são enviados a ninguém" | A abertura da aba Ciclo gera um evento de uso | "Datas, sintomas e fases ficam no aparelho; a telemetria só registra que a aba foi aberta" |
 | "Protegido por lei", "100% privado", "não pode ser intimado", "nunca sai do aparelho" | Sem fonte para proteção jurídica; a exportação de outros dados e a telemetria existem | "Fica no aparelho, sem backup, por padrão fora da exportação, e você pode apagar" |
-| "Correlacione o ciclo com o seu protocolo" | "Protocolo" é termo evitado pela issue #77 (ponto #10) | "Veja o ciclo ao lado das suas aplicações" |
+| "Correlacione o ciclo com o seu protocolo" | "Protocolo" é termo evitado pela issue #77; o app já diz "junto com seus medicamentos" | "Veja o ciclo ao lado das suas aplicações" |
 | Conselho sobre amamentação | As bulas conflitam | Não incluir |
 
 ## Perguntas práticas
@@ -97,7 +100,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 - **"O app avisa se a menstruação atrasar?"** Não. Ele estima a próxima data. Se o seu ciclo mudar, converse com um profissional de saúde.
 - **"Uso pílula. Faz sentido ligar o recurso?"** Você pode registrar o sangramento e os sintomas. As fases do calendário, porém, não descrevem um ciclo com contracepção hormonal.
 - **"Comecei a tirzepatida e uso pílula. O que faço?"** O guia não responde a isso. As bulas divergem entre países: pergunte ao prescritor ou ao farmacêutico. O histórico do app mostra as datas de início e de cada aumento de dose.
-- **"Como mostro o ciclo à ginecologista?"** Abra o calendário na consulta ou anote as datas; na versão com o PR 2 do mobile, marque a seção Ciclo ao exportar.
+- **"Como mostro o ciclo à ginecologista?"** Abra o calendário na consulta, ou marque a seção Ciclo menstrual ao exportar (ela vem desmarcada e leva só o que você registrou, sem as fases estimadas).
 - **"Quero apagar só os dados do ciclo."** Em Ajustes › Saúde feminina, use "Limpar dados de ciclo" e confirme. A ação não pode ser desfeita.
 
 ## Links internos
@@ -105,7 +108,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 - `/guides/consistent-weight-and-measurements` (G10): peso por fase e comparação de dias parecidos.
 - `/guides/daily-wellbeing-check-in` (G11): bem-estar por fase.
 - `/guides/glp-1-tracking` (G01): datas de início e de aumento de dose.
-- `/guides/doctor-report` (G03): o que entra no relatório (o ciclo não entra por padrão).
+- `/guides/doctor-report` (G03): o que entra no relatório (o ciclo é seção opcional, desmarcada por padrão).
 - `/guides/on-device-privacy` (G04) e `/guides/evaluate-health-app-privacy` (G15).
 - Páginas legais: `/privacidade`, `/aviso-medico`.
 
@@ -145,11 +148,10 @@ Não usar: o ACOG CO 651 (texto completo e reafirmação **[não verificado]**; 
 
 ## Pendências antes de escrever
 
-- **Ponto #10 (bloqueante para `calendar-and-estimates`):** rotular as fases como "estimada" ou "pelo calendário" no mobile e trocar "protocol" na descrição de Ajustes. Recapturar `94`.
-- **Ponto #7:** remover ou corrigir o comentário "1–2 kg" em `classifyWeightByPhase.ts` e conferir que ele não vaza para a interface.
-- **Ponto #17:** confirmar que nenhum evento de telemetria revela a ativação do ciclo. O texto do app diz que os dados do ciclo "never sent to third parties"; o guia só repete isso depois da confirmação.
+- **Ponto #10** — verificado: as fases aparecem como "{{phase}} (estimada)" com a legenda "As fases são estimadas pelas datas do calendário, não medidas."; a descrição de Ajustes é "Acompanhe seu ciclo junto com seus medicamentos." Recapturar `94`.
+- **Ponto #7** — verificado: o comentário "1–2 kg" saiu de `classifyWeightByPhase.ts` e não há string visível com ele.
+- **Ponto #17** — verificado (`src/shared/observability/events.ts`): abrir a aba Ciclo gera `metrics_tab_viewed` com `tab: 'cycle'`; nenhum evento leva dados do ciclo. O aviso de Ajustes ainda diz "nunca são enviados a terceiros"; o guia não repete a frase e descreve o evento.
 - **Captura #10:** gráficos "peso por fase" e "bem-estar por fase" com o cenário `cycleEnabled` (Progresso › Análises avançadas), em pt-BR, en e es.
-- Confirmar o nome exato da ação em pt-BR, en e es ("Limpar dados de ciclo") e o texto do aviso exibido ao ligar o recurso.
-- Confirmar a string es do interruptor em Ajustes.
+- **Strings de Ajustes** — verificado: "Limpar dados de ciclo" / "Clear cycle data" / "Borrar datos del ciclo", com diálogo de confirmação; interruptor es "Seguimiento del ciclo menstrual"; o aviso ao ligar diz que a ferramenta "não é um rastreador de fertilidade".
 - Revisar a cada 6 meses a seção `dose-dates-in-your-history`: as bulas de tirzepatida e o MHRA mudaram em 2025–2026, e a bula brasileira não foi lida.
 - Lembrar que o estado das capturas (`cycleEnabled`) deixa o ciclo **ligado**. O texto deve dizer que ele vem **desligado** na instalação.

@@ -1,6 +1,6 @@
 # G10 — Peso e medidas: como medir sempre do mesmo jeito
 
-> **Slug**: `consistent-weight-and-measurements` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Peso e medidas: como medir sempre do mesmo jeito" / en "Weight and body measurements: measuring the same way every time" / es "Peso y medidas: cómo medir siempre de la misma forma" · **Depende de**: captura pendente nº 6 de `telas.md` (folha de nova medida com as instruções `measures.protocol.*`) e nº 1 (en/es); ponto nº 7 do relatório da rodada 2 (comentário "1–2 kg" na fase lútea em `classifyWeightByPhase.ts`)
+> **Slug**: `consistent-weight-and-measurements` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Peso e medidas: como medir sempre do mesmo jeito" / en "Weight and body measurements: measuring the same way every time" / es "Peso y medidas: cómo medir siempre de la misma forma" · **Depende de**: captura pendente nº 6 de `telas.md` (folha de nova medida com as instruções `measures.protocol.*`) e nº 1 (en/es)
 
 ## Intenção
 
@@ -17,18 +17,18 @@ No Bymax Bio, você registra o peso em kg ou lb e quatro medidas (cintura, quadr
 Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas.md`.
 
 - **Registrar peso** pelo botão + › Peso (`70-fab-menu`, `77-weight-log`):
-  - unidade kg ou lb;
-  - faixa aceita de 10 a 600 kg, com aviso fora de 20 a 500 kg;
+  - unidade kg ou lb, conforme o ajuste único de unidades (Ajustes › Conta & perfil › Unidades: "Métrico (kg, cm)" ou "Imperial (lb, in)"); o app guarda tudo em kg e cm e converte na exibição;
+  - faixa aceita de 10 a 600 kg ("Valor fora do intervalo permitido (10–600 kg)."), com o aviso "Valor fora do intervalo esperado (20–500 kg). Confirma?" fora de 20 a 500 kg; os dois textos citam kg mesmo no sistema imperial;
   - nota opcional.
-- **Gráfico de peso** com períodos 30d, 90d, 180d e Tudo, e histórico (`20-metrics-weight`).
-- **Medidas**: cintura, quadril, peito e braço, em cm ou polegadas (`21-metrics-measures`):
+- **Gráfico de peso** com períodos 30d, 90d, 180d e "Tudo" (en "All"; es "Todo"), e histórico (`20-metrics-weight`).
+- **Medidas**: "Cintura", "Quadril", "Peito" e "Braço" (en Waist, Hip, Chest, Arm; es Cintura, Cadera, Pecho, Brazo), em cm ou polegadas pelo mesmo ajuste de unidades (`21-metrics-measures`):
   - nota de até 280 caracteres;
-  - histórico por medida (`79-measure-waist-log`).
-- **Instruções de medição por tipo de medida** (`measures.protocol.*`) na folha de novo registro. A captura ainda falta (pendente nº 6).
+  - histórico por medida, com "Novo registro" (en "New entry"; es "Nuevo registro") (`79-measure-waist-log`).
+- **Instruções de medição por tipo de medida** (`measures.protocol.*`) na folha de novo registro. Cintura: "A meia distância entre a última costela e o osso do quadril, em pé, após expirar normalmente." (o método do ponto médio da OMS); quadril: "Na parte mais larga dos glúteos, com os pés juntos."; peito: "Na altura dos mamilos, com a fita paralela ao chão, após expirar normalmente."; braço: "Braço direito relaxado ao lado do corpo, a meia distância entre o ombro e o cotovelo." A captura ainda falta (pendente nº 6).
 - **Progresso**: grade 2×2 das medidas com a variação no período (`32-progress-3`, recorte).
 - **Lembrete semanal** de peso e medidas, com segunda-feira como padrão (`52-settings-notifications`).
 - **Exportação**: as seções "peso" e "medidas" entram no PDF e no ZIP de CSVs, com período de 30, 90 ou 180 dias ou personalizado (`37-export-1`).
-- Não está nos fatos verificados, mas o relatório da rodada 2 descreve, com o ciclo ligado, o cartão "peso por fase do ciclo (últimos 90 dias)". Ver Pendências.
+- **Peso por fase do ciclo**: com o acompanhamento do ciclo ligado, Progresso › Análises avançadas mostra o gráfico "Peso por fase do ciclo (últimos 90 dias)"; com o ciclo desligado, ele não aparece.
 - Registros ficam no aparelho, sem conta e sem backup.
 
 ## Estrutura do guia
@@ -36,10 +36,10 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 |---|---|---|---|---|
 | `why-the-same-way` | Por que medir sempre do mesmo jeito | Oscilações curtas são esperadas. Protocolos diferentes usam marcos diferentes, então o que importa é escolher um e mantê-lo | [1] [2] [6] [7] | — |
-| `log-weight` | Registrar o peso | Botão + › Peso. kg ou lb. Faixa aceita e aviso. Nota (por exemplo, "depois do café", "balança nova") | app | `70-fab-menu`, `77-weight-log` |
+| `log-weight` | Registrar o peso | Botão + › Peso. kg ou lb (ajuste de unidades). Faixa aceita e aviso de digitação. Nota (por exemplo, "depois do café", "balança nova") | app | `70-fab-menu`, `77-weight-log` |
 | `weight-chart` | Gráfico e histórico do peso | 30d, 90d, 180d e Tudo. Ler a tendência, não o ponto | app | `20-metrics-weight` |
 | `four-measurements` | As quatro medidas | Cintura, quadril, peito e braço. cm ou polegadas. Nota de até 280 caracteres | app | `21-metrics-measures` |
-| `measuring-instructions` | As instruções de medição no app | O texto de cada medida (`measures.protocol.*`). Na cintura, OMS e NHLBI usam marcos diferentes, e por isso vale seguir sempre o mesmo | app; [1] [2] | 📷 folha de nova medida (pendente nº 6) |
+| `measuring-instructions` | As instruções de medição no app | O texto de cada medida (`measures.protocol.*`). Na cintura, o app usa o ponto médio da OMS; o NHLBI usa outro marco, e por isso vale seguir sempre o mesmo | app; [1] [2] | 📷 folha de nova medida (pendente nº 6) |
 | `measurement-history` | Histórico de cada medida | Lista com datas e "Novo registro" | app | `79-measure-waist-log` |
 | `change-over-time` | A variação no período, em Progresso | Grade 2×2. O que a variação mostra e o que não mostra | app | `32-progress-3` (recorte) |
 | `reading-the-trend` | Como ler a tendência sem julgar o número | Oscilação em torno da menstruação. A balança não separa gordura de massa magra. Tom sem estigma | [6] [7] [8] [9] [10] | — |
@@ -49,7 +49,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 
 ## Fatos-chave com fonte
 
-- **Os protocolos de cintura diferem, então o método precisa ser o mesmo.** O protocolo STEPS da OMS mede a cintura "at the approximate midpoint between the lower margin of the last palpable rib and the top of the iliac crest… at the end of a normal expiration". A própria OMS nota que NIH e NHANES usam outro marco [1]. O NHLBI manda medir "just above your hipbones… just after you breathe out" [2]. Para o guia, a conclusão é escolher um marco e mantê-lo, com a mesma hora, a mesma balança e a mesma fita. As instruções do app devem ser conferidas contra essas duas fontes antes da redação.
+- **Os protocolos de cintura diferem, então o método precisa ser o mesmo.** O protocolo STEPS da OMS mede a cintura "at the approximate midpoint between the lower margin of the last palpable rib and the top of the iliac crest… at the end of a normal expiration". A própria OMS nota que NIH e NHANES usam outro marco [1]. O NHLBI manda medir "just above your hipbones… just after you breathe out" [2]. A instrução de cintura do app segue o ponto médio da OMS. Para o guia, a conclusão é escolher um marco e mantê-lo, com a mesma hora, a mesma balança e a mesma fita.
 - **Oscilações curtas e pequenas são esperadas, inclusive no ciclo.** Num estudo, o peso ficou **0,45 kg** mais alto na menstruação do que na primeira semana do ciclo, quase tudo água extracelular [6]. Outro estudo, com ou sem contraceptivo hormonal, achou só "small intraindividual" variações [7]. O guia pode sugerir olhar a tendência de semanas e comparar dias parecidos do ciclo.
 - **A balança não separa gordura de massa magra.** Nos estudos com DXA, quem usou tirzepatida perdeu 21,3% do peso, com **33,9% de queda na massa gorda e 10,9% na massa magra** [8]. A massa magra "may not always reflect changes in muscle mass", porque inclui órgãos e água [9]. O guia diz que o profissional pode avaliar a composição corporal. Não diz que o paciente "perde músculo".
 - **Registrar o peso tem associação com perda de peso, mas a evidência é observacional e não vem de GLP-1.**
@@ -66,14 +66,15 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 | Conceito | pt-BR | en | es |
 |---|---|---|---|
 | Peso corporal | peso corporal | body weight | peso corporal |
-| Circunferência da cintura | circunferência da cintura (na interface: "Cintura") | waist circumference (UI: conferir) | circunferencia de la cintura (UI: conferir) |
-| Quadril / peito / braço | quadril / peito / braço (strings em `21`) | hip / chest / arm (conferir) | cadera / pecho / brazo (conferir) |
+| Circunferência da cintura | circunferência da cintura (na interface: "Cintura") | waist circumference (UI: "Waist") | circunferencia de la cintura (UI: "Cintura") |
+| Quadril / peito / braço | "Quadril" / "Peito" / "Braço" | "Hip" / "Chest" / "Arm" | "Cadera" / "Pecho" / "Brazo" |
+| Ajuste de unidades | "Unidades": "Métrico (kg, cm)" / "Imperial (lb, in)" | "Units": "Metric (kg, cm)" / "Imperial (lb, in)" | "Unidades": "Métrico (kg, cm)" / "Imperial (lb, in)" |
 | Fita métrica | fita métrica | tape measure | cinta métrica (conferir uso regional) |
 | Tendência | tendência | trend | tendencia |
 | Massa magra / massa gorda | massa magra / massa gorda | lean mass / fat mass | masa magra / masa grasa |
 | Pessoas com obesidade | pessoas com obesidade (não "obesos") | people living with obesity | personas con obesidad |
-| Períodos do gráfico | 30d / 90d / 180d / Tudo | conferir strings | conferir strings |
-| Registro novo | "Novo registro" (string em `79`) | conferir | conferir |
+| Períodos do gráfico | 30d / 90d / 180d / "Tudo" | "All" | "Todo" |
+| Registro novo | "Novo registro" (string em `79`) | "New entry" | "Nuevo registro" |
 
 ## O que não afirmar
 
@@ -87,14 +88,14 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 | "O app avisa quando seu peso está fora do normal" | O aviso é só de faixa de digitação (fora de 20–500 kg) | "O app avisa valores fora de uma faixa de digitação plausível" |
 | "Ganhou peso? Algo está errado com o tratamento" | Leitura moral e clínica | "Uma oscilação de dias pode ser água; converse com o profissional sobre a tendência" |
 | "Obesos", "excesso", "lute contra a balança" | Estigma [10] | Linguagem que põe a pessoa primeiro |
-| "Leve o ciclo/bem-estar no PDF" | Hoje não entram; com o PR 2 do mobile são seções opcionais desmarcadas, assunto do G03 | Não mencionar aqui; o G03 trata da exportação |
+| "Leve o ciclo/bem-estar no PDF" | São seções opcionais, desmarcadas por padrão e visíveis só com o recurso ligado; assunto do G03 | Não mencionar aqui; o G03 trata da exportação |
 
 ## Perguntas práticas
 
 1. **Meu peso subiu 1 kg de um dia para o outro. É gordura?** Dificilmente se sabe por um dia. Água, horário e refeição mudam a balança. Compare dias parecidos, no mesmo horário, e olhe a tendência de semanas no gráfico de 90 ou 180 dias.
 2. **Troquei de balança. E agora?** Anote na nota do registro ("balança nova") para explicar um degrau no gráfico. Se puder, pese-se nas duas no mesmo dia uma vez.
 3. **Onde exatamente meço a cintura?** Siga a instrução que o app mostra ao registrar e mantenha sempre o mesmo ponto. Protocolos oficiais usam marcos diferentes, e misturá-los produz uma variação que não existe.
-4. **O app aceita libras e polegadas?** Sim, peso em kg ou lb e medidas em cm ou polegadas. Confirmar onde se troca a unidade (Ajustes › Conta & perfil, tela `58-settings-account`).
+4. **O app aceita libras e polegadas?** Sim. Um único ajuste vale para peso e medidas: Ajustes › Conta & perfil › Unidades, "Métrico (kg, cm)" ou "Imperial (lb, in)". O app guarda os registros em kg e cm e converte na tela, então trocar o ajuste muda a exibição de todo o histórico.
 5. **Posso mudar o dia do lembrete semanal?** Sim. Segunda-feira é o padrão, não uma recomendação. Ver o guia de lembretes.
 6. **As medidas entram no relatório?** Sim, as seções "peso" e "medidas" saem no PDF e no ZIP de CSVs, para o período escolhido.
 
@@ -103,7 +104,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 - `/guides/glp-1-tracking`: o peso como parte do diário.
 - `/guides/medication-reminders`: o check-in semanal.
 - `/guides/doctor-report`: exportar peso e medidas.
-- `/guides/menstrual-cycle-alongside-treatment`: peso por fase. Linkar só quando o G14 estiver publicado e se o cartão "peso por fase" for confirmado.
+- `/guides/menstrual-cycle-alongside-treatment`: peso por fase. Linkar só quando o G14 estiver publicado; o gráfico "Peso por fase do ciclo (últimos 90 dias)" só aparece com o ciclo ligado.
 - `/guides/on-device-privacy`: os registros ficam no aparelho.
 
 ## Metadados (rascunho)
@@ -135,9 +136,9 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 ## Pendências antes de escrever
 
 1. **Captura pendente nº 6** (`telas.md`): folha de nova medida com as instruções. Caminho: Métricas › Medidas › card › "Novo registro".
-2. **Ler o texto de `measures.protocol.*`** nos três idiomas e conferir se a instrução da cintura segue um marco (OMS ou NHLBI) e se as instruções de quadril, peito e braço são coerentes. Se alguma instrução contradisser as fontes, abrir um item para o time mobile antes de publicar.
-3. **Ponto nº 7 da rodada 2.** Confirmar que o comentário "luteal phase causes 1-2kg fluid retention" em `classifyWeightByPhase.ts` não vaza para nenhuma string visível. Ele não pode aparecer em captura.
-4. **Cartão "peso por fase".** O relatório da rodada 2 o descreve no contexto do peso, mas ele não consta nos fatos verificados. Confirmar no código e nas capturas antes de mencioná-lo. Se não for confirmado, o link para G14 sai.
-5. **Unidades.** Confirmar onde se troca kg/lb e cm/in (provavelmente `58-settings-account`) e se o histórico converte os registros antigos ou guarda a unidade de cada um. A faixa aceita só foi verificada em kg e cm; não citar o equivalente em lb ou polegadas.
-6. **Aviso fora de 20–500 kg.** Capturar ou transcrever o texto exato do aviso, para descrevê-lo como checagem de digitação.
-7. **Captura pendente nº 1** (en/es) e strings en/es de "Tudo", "Novo registro" e dos nomes das quatro medidas.
+2. **Texto de `measures.protocol.*`** — verificado: a cintura segue o ponto médio da OMS ("A meia distância entre a última costela e o osso do quadril…"); quadril, peito e braço são coerentes entre si (ver fatos).
+3. **Comentário "1–2 kg"** — verificado: o comentário foi removido de `classifyWeightByPhase.ts` e não há string visível com ele.
+4. **Gráfico "peso por fase"** — verificado: "Peso por fase do ciclo (últimos 90 dias)" fica em Progresso › Análises avançadas, só com o ciclo ligado.
+5. **Unidades** — verificado: um ajuste único em Ajustes › Conta & perfil › Unidades (`58-settings-account`); registros guardados em kg e cm e convertidos na exibição. A faixa e os avisos citam kg mesmo no sistema imperial; o guia não converte para lb.
+6. **Aviso fora de 20–500 kg** — verificado: "Valor fora do intervalo esperado (20–500 kg). Confirma?"; limite rígido "Valor fora do intervalo permitido (10–600 kg).".
+7. **Captura pendente nº 1** (en/es). Strings en/es de "Tudo", "Novo registro" e das quatro medidas verificadas (ver terminologia).

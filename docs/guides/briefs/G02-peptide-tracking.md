@@ -1,6 +1,6 @@
 # G02 — Tracker de peptídeos: registros e lembretes
 
-> **Slug**: `peptide-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Tracker de peptídeos: registros e lembretes" / en "Peptide tracker: records and reminders" / es "Tracker de péptidos: registros y recordatorios" · **Depende de**: capturas en/es (telas.md, pendente #1); PR 1 do mobile (regra IM: sem sugestão, sem último local e sem rodízio para medicamento só IM; o mapa não filtra zonas); #12 (como a unidade `iu` aparece na tela); sem captura do catálogo (regra 7 de telas.md: só Tirzepatida)
+> **Slug**: `peptide-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Tracker de peptídeos: registros e lembretes" / en "Peptide tracker: records and reminders" / es "Tracker de péptidos: registros y recordatorios" · **Depende de**: capturas en/es (telas.md, pendente #1); sem captura do catálogo (regra 7 de telas.md: só Tirzepatida)
 
 ## Intenção
 
@@ -17,15 +17,15 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 ## O que o app faz (fatos verificados)
 
 - Ao adicionar um medicamento, a tela oferece "Escolher do catálogo" ou "Adicionar personalizado", com o aviso de que o app registra e não prescreve.
-- Catálogo com 25 entradas em 6 classes: GLP-1 (semaglutida, tirzepatida, retatrutida, liraglutida, orforglipron); peptídeos de recuperação (BPC-157, TB-500); peptídeos de GH (CJC-1295, ipamorelina, hexarelin, GHK-Cu, epitalon); hormônios; metformina; vitaminas.
-- A unidade de um item do catálogo vem do catálogo e fica fixa no cadastro do medicamento; no registro de cada aplicação a unidade pode ser escolhida.
+- Catálogo com 26 entradas em 6 classes: GLP-1 (semaglutida, tirzepatida, retatrutida, liraglutida, orforglipron); peptídeos de recuperação (BPC-157, TB-500); peptídeos de GH (CJC-1295, ipamorelina, hexarelin, GHK-Cu, epitalon); hormônios; metformina; vitaminas injetáveis (B12 metilcobalamina, cianocobalamina e hidroxocobalamina, vitamina D3, MIC).
+- Classe, via e unidade de um item do catálogo vêm do catálogo e ficam fixas no cadastro do medicamento; a frequência é editável; no registro de cada aplicação a unidade pode ser escolhida.
 - Medicamento personalizado: nome, classe (inclui "outro"), via (sc/im/oral/transdérmica/outra), unidade (mg/mcg/UI/mL), frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), interruptor de rodízio (só em medicamentos de aplicação subcutânea) e notas.
 - O medicamento não guarda dose. No registro da aplicação a dose nunca vem preenchida ("Dose prescrita pelo seu médico"); "Usar última dose" copia valor e unidade.
-- Registro da aplicação: medicamento, data (Hoje / Ontem / Outro; até 365 dias para trás e 7 para frente, com confirmação acima de 30 dias para trás ou mais de 1 dia para frente), dose (maior que 0, até 10.000), local no mapa do corpo (12 zonas, frente e costas, com "Não informar"), nota até 500 caracteres. Editar e excluir depois.
-- O detalhe de cada medicamento mostra o histórico com dose e local por aplicação, a identidade (classe, via, unidade), o esquema, o rodízio (só em medicamentos de aplicação subcutânea), as notas e o lembrete.
-- Lembretes: liga/desliga e horário por medicamento (padrão 08:00), interruptor geral, check-in semanal de peso e medidas (segunda-feira). Só notificações locais.
-- Efeitos colaterais: 15 do catálogo mais personalizados, intensidade 1–5, vínculo opcional com o medicamento e a última aplicação.
-- Exportação em PDF ou ZIP de CSVs, com as aplicações de todos os medicamentos no período escolhido (detalhes no G03).
+- Registro da aplicação: medicamento, data (Hoje / Ontem / Outro; até 365 dias para trás e 7 para frente, com confirmação acima de 30 dias para trás ou mais de 1 dia para frente), dose (maior que 0, até 10.000), local no mapa do corpo (12 zonas, frente e costas, com "Não informar"; um local por aplicação), "Lote (opcional)" até 40 caracteres, nota até 500 caracteres. Editar e excluir depois.
+- O detalhe de cada medicamento mostra o histórico com dose e local por aplicação, a identidade (classe, via, unidade), o esquema, o rodízio (em medicamentos de aplicação subcutânea, inclusive os do catálogo com via SC ou IM; medicamentos só IM não têm), as notas e o lembrete.
+- Lembretes: liga/desliga e horário por medicamento (padrão 08:00), interruptor geral, check-in semanal de peso e medidas (segunda-feira). Só notificações locais; não há opção de adiar.
+- Efeitos colaterais: 15 do catálogo mais personalizados, intensidade 1–5, vínculo opcional com um medicamento e com a aplicação mais recente registrada — de qualquer medicamento, não necessariamente o escolhido.
+- Exportação em PDF ou ZIP de CSVs, com as aplicações de todos os medicamentos no período escolhido; cada aplicação traz o nome do medicamento, o local e o lote (detalhes no G03).
 - Sem conta, sem nuvem, sem backup; tudo gratuito. Telemetria pseudônima ligada por padrão e desligável (G04).
 
 ## Estrutura do guia
@@ -37,9 +37,9 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 | `choose-from-the-catalog` | Escolher do catálogo | Classes do catálogo; a unidade vem do catálogo e não muda | fatos do app | — (texto, regra 7) |
 | `add-a-custom-medication` | Adicionar um medicamento personalizado | Campos; use nome, via, unidade e frequência da receita ou do rótulo; classe "outro" | [8] | `47-medication-custom-1` |
 | `log-an-application` | Registrar uma aplicação sem confundir produtos | Escolher o medicamento primeiro; dose e unidade como prescritas, nunca preenchidas; "Usar última dose" só quando a receita não mudou → G05 | [6] [7] [8] | `71-application-form-1` |
-| `sites-and-rotation` | Locais de aplicação e rodízio | Mapa do corpo (frente e costas), "Não informar", interruptor de rodízio por medicamento (só em medicamentos de aplicação subcutânea); produtos sem bula não têm orientação de local; o apoio citável vem da insulina → G08 | [15] | `73-application-bodymap-back`, `45-medication-detail-2` |
+| `sites-and-rotation` | Locais de aplicação e rodízio | Mapa do corpo (frente e costas), "Não informar", interruptor de rodízio por medicamento (só em medicamentos de aplicação subcutânea; os só IM ficam com o mapa livre, sem sugestão nem "Último local"); a sugestão considera as aplicações de todos os medicamentos; produtos sem bula não têm orientação de local; o apoio citável vem da insulina → G08 | [15] | `73-application-bodymap-back`, `45-medication-detail-2` |
 | `reminders` | Lembretes por medicamento | Ligar por medicamento, horário editável (08:00 é só padrão), interruptor geral; notificação local; depende de permissão e ajustes do aparelho → G09 | [10] [11] [12] [13] [14] | `52-settings-notifications`, `45-medication-detail-2` |
-| `observations-and-export` | Observações e exportação | Efeitos com intensidade 1–5 e vínculo com a aplicação; levar a lista à consulta → G03 | [9] | `76-effect-log` |
+| `observations-and-export` | Observações e exportação | Efeitos com intensidade 1–5 e vínculo com a aplicação mais recente (de qualquer medicamento); levar a lista à consulta → G03 | [9] | `76-effect-log` |
 | `several-medications` | Vários medicamentos ao mesmo tempo | Um histórico por medicamento; uma lista completa ajuda a conversa, sobretudo com produtos que não aparecem em registros de farmácia (inferência, não citável) | [9] | — |
 | `offline-and-privacy` | Sem internet e sem conta | Registros no aparelho, sem nuvem e sem backup → G04 | fatos do app | — |
 | `questions` | Perguntas práticas | FAQ visível | — | — |
@@ -59,7 +59,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 - ISMP: "U", "IU" e "µg" são abreviações perigosas; escrever "unit(s)", usar "mcg" e manter o zero à esquerda — [8]
 - OMS: manter "a complete, up-to-date list of all medications, in paper or electronic form"; discrepâncias "impact almost every patient that moves across transitions of care" — [9]
 - Lembretes por SMS: OR 2,11, caindo para 1,68 após ajuste por viés de publicação — [10]; intervenções de adesão são "mostly complex and not very effective" — [11]
-- Android 13+: notificações desligadas até a permissão — [12]; Android 14: alarme exato negado por padrão na maioria das instalações novas — [13]; iOS: o usuário pode mudar a autorização a qualquer momento — [14]
+- Android 13+: notificações desligadas até a permissão — [12]; o app não usa alarme exato, então a regra do Android 14 sobre alarmes exatos [13] não se aplica (não citar no guia); iOS: o usuário pode mudar a autorização a qualquer momento — [14]
 - O consenso FITTER liga o rodízio correto à prevenção de lipo-hipertrofia, com evidência de insulina — [15]
 
 ## Terminologia pt-BR / en / es
@@ -93,13 +93,13 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 | "O app evita erros de dose" | Sem evidência | "Registrar dose e unidade como prescritas ajuda a notar discrepâncias" |
 | Peptídeo como suplemento ou cosmético | ANVISA: não há suplemento nem cosmético injetável | — |
 | "Indetectável", "permitido no esporte" | WADA proíbe em qualquer momento | Citar a WADA |
-| "Lembretes dobram a adesão", "lembrete garantido", "adiar" | Efeito modesto; o sistema pode atrasar; adiar não está ligado | "Dependem das permissões e ajustes do aparelho" |
+| "Lembretes dobram a adesão", "lembrete garantido", "adiar" | Efeito modesto; o sistema pode atrasar; o app não tem opção de adiar | "Dependem das permissões e ajustes do aparelho" |
 | "Faça backup da sua lista", "sincronize entre aparelhos" | Sem backup nem nuvem | "Os registros ficam só neste aparelho" |
 | Estudos de pureza específicos de BPC-157/TB-500 | Nenhum estudo encontrado | Não afirmar |
 
 ## Perguntas práticas
 
-- **Posso registrar vários medicamentos ao mesmo tempo?** Sim. Cada aplicação é ligada a um medicamento, e cada um tem histórico, unidade e lembrete próprios, e rodízio próprio quando é de aplicação subcutânea. No registro, escolha o medicamento antes de digitar a dose.
+- **Posso registrar vários medicamentos ao mesmo tempo?** Sim. Cada aplicação é ligada a um medicamento, e cada um tem histórico, unidade e lembrete próprios. O interruptor de rodízio também é por medicamento (nos de aplicação subcutânea), mas a sugestão de próximo local e o "Último local" consideram as aplicações de todos os medicamentos. No registro, escolha o medicamento antes de digitar a dose.
 - **O produto que uso não está no catálogo. E agora?** Adicione um medicamento personalizado com o nome, a via, a unidade e a frequência que constam na receita ou no rótulo. A classe "outro" existe para o que não se encaixa.
 - **A unidade do catálogo não é a da minha receita. E agora?** Fale com o prescritor ou farmacêutico antes de registrar; o guia de unidades explica o porquê.
 - **O app funciona sem internet?** Os registros, o histórico e os lembretes funcionam no aparelho, e não há conta. Veja no guia de privacidade o que sai do aparelho (telemetria desligável) e o que acontece se você trocar de celular.
@@ -154,9 +154,9 @@ Opcionais: Mendias CL, Awan TM. Sports Med. 2026;56(8):1921-1935. doi:10.1007/s4
 - **Data dos status regulatórios**: revalidar ANVISA, FDA Categoria 2 e WADA na data de publicação e manter o carimbo "em outubro de 2026" (ou a data nova). A situação nos EUA depois do voto do PCAC (jul/2026) muda rápido; a Lista Proibida 2027 entra em vigor em 01/01/2027.
 - **Link da WADA**: confirmar a URL oficial (o acesso automático foi bloqueado).
 - **URL da página da FDA sobre GLP-1 sem aprovação**: o relatório 2 usa `/drugs/postmarket-drug-safety-information-patients-and-providers/…` e as notas da rodada 1 usam `/drugs/drug-alerts-and-statements/…`. Abrir as duas e manter uma.
-- **Zonas e via**: o mapa não filtra zonas (decisão de 2026-10-07). Medicamentos SC mantêm as 12 zonas, a sugestão de próximo local e o rodízio; medicamentos só IM ficam sem sugestão, sem último local e sem rodízio (PR 1 do mobile). Não dizer que o app restringe locais por produto. `73` não precisa de recaptura.
-- **Unidade `iu` na tela**: conferir se aparece "UI", "IU" ou "unidades" (correção #12) antes de escrever a frase sobre unidades.
-- **Exportação**: confirmar que o PDF identifica cada aplicação pelo nome do medicamento (necessário para a promessa "sem misturar produtos").
-- **Permissões de notificação**: verificar como o app pede a permissão e conferir no aparelho os nomes de menu em pt-BR/es (pendência #9 do relatório 1).
+- **Zonas e via** — verificado: o mapa não filtra zonas (decisão de 2026-10-07). Medicamentos SC e os do catálogo com via SC ou IM mantêm as 12 zonas, a sugestão de próximo local e o rodízio; medicamentos só IM ficam com o mapa livre, sem sugestão, sem "Último local" e sem interruptor de rodízio. Não dizer que o app restringe locais por produto. `73` não precisa de recaptura.
+- **Unidade `iu` na tela** — verificado: aparece "UI" em pt-BR e es e "IU" em en (`src/shared/i18n/bundles/`).
+- **Exportação** — verificado: o PDF identifica cada aplicação pelo nome do medicamento (`src/features/export/`).
+- **Permissões de notificação** — verificado no código: o app pede a permissão só ao salvar um medicamento do catálogo com lembrete ligado ou ao ligar "Lembretes ativos". Falta conferir no aparelho os nomes de menu do sistema em pt-BR/es (pendência #9 do relatório 1).
 - **Capturas**: só telas com a Tirzepatida (regra 7 de `telas.md`); o catálogo de peptídeos fica em texto; alt text em `messages/*.json`.
 - **Decisão editorial**: o guia cita produtos sem aprovação só no H2 de status e no catálogo; nenhum outro trecho deve nomeá-los como exemplo de uso.

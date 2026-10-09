@@ -1,6 +1,6 @@
 # G01 — Diário de GLP-1: aplicações, peso e sintomas
 
-> **Slug**: `glp-1-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Diário de GLP-1: aplicações, peso e sintomas" / en "GLP-1 diary: injections, weight and symptoms" / es "Diario de GLP-1: aplicaciones, peso y síntomas" · **Depende de**: capturas en/es (telas.md, pendente #1); correções mobile #13 (rótulo "média por dia com registro" no PDF de nutrição) e #14 (placeholder da nota de nutrição) do relatório da rodada 2; publicação de G06 `estimated-activity-explained` antes da seção `#estimated-activity` ir ao ar
+> **Slug**: `glp-1-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Diário de GLP-1: aplicações, peso e sintomas" / en "GLP-1 diary: injections, weight and symptoms" / es "Diario de GLP-1: aplicaciones, peso y síntomas" · **Depende de**: capturas en/es (telas.md, pendente #1); publicação de G06 `estimated-activity-explained` antes da seção `#estimated-activity` ir ao ar
 
 ## Intenção
 
@@ -17,15 +17,15 @@ Um diário de GLP-1 é um histórico datado do que você aplicou, onde aplicou, 
 ## O que o app faz (fatos verificados)
 
 - Não tem conta nem login. Os registros ficam no aparelho (SQLite + MMKV), sem sincronização em nuvem e sem importação ou restauração.
-- Catálogo com 25 entradas em 6 classes. GLP-1 no catálogo: semaglutida, tirzepatida, retatrutida, liraglutida e orforglipron. A dulaglutida **não** está no catálogo; quem a usa cria um medicamento personalizado.
+- Catálogo com 26 entradas em 6 classes. GLP-1 no catálogo: semaglutida (Ozempic®, Wegovy®, Rybelsus®), tirzepatida (Mounjaro®, Zepbound®), retatrutida, liraglutida (Saxenda®, Victoza®) e orforglipron; retatrutida e orforglipron não mostram marca. A dulaglutida **não** está no catálogo; quem a usa cria um medicamento personalizado.
 - Medicamento personalizado: nome, classe (inclui "outro"), via (sc/im/oral/transdérmica/outra), unidade (mg/mcg/UI/mL), frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), interruptor de rodízio (só em medicamentos de aplicação subcutânea) e notas.
-- O medicamento não guarda dose. No registro da aplicação a dose nunca vem preenchida (campo "Dose prescrita pelo seu médico"); "Usar última dose" copia valor e unidade da aplicação anterior. A unidade de um item do catálogo vem do catálogo.
-- Registro da aplicação: medicamento; data (Hoje / Ontem / Outro; até 365 dias para trás e 7 dias para frente; pede confirmação acima de 30 dias para trás ou mais de 1 dia para frente); dose (maior que 0, até 10.000); local no mapa do corpo (12 zonas, com "Não informar"); nota de até 500 caracteres. Dá para editar e excluir depois.
-- Efeitos colaterais: 15 do catálogo mais personalizados, intensidade de 1 a 5, vínculo opcional com o medicamento e com a última aplicação.
+- O medicamento não guarda dose. No registro da aplicação a dose nunca vem preenchida (campo "Dose prescrita pelo seu médico"); "Usar última dose" copia valor e unidade da aplicação anterior. Num item do catálogo, classe, via e unidade vêm do catálogo e ficam bloqueadas; a frequência é editável.
+- Registro da aplicação: medicamento; data (Hoje / Ontem / Outro; até 365 dias para trás e 7 dias para frente; pede confirmação acima de 30 dias para trás ou mais de 1 dia para frente); dose (maior que 0, até 10.000); local no mapa do corpo (12 zonas, com "Não informar"; um local por aplicação); "Lote (opcional)", até 40 caracteres; nota de até 500 caracteres. Dá para editar e excluir depois.
+- Efeitos colaterais: 15 do catálogo mais personalizados, intensidade de 1 a 5, vínculo opcional com um medicamento e com a aplicação mais recente registrada — de qualquer medicamento, não necessariamente o escolhido.
 - Peso em kg ou lb; medidas de cintura, quadril, peito e braço em cm ou in.
 - Nutrição: uma linha por dia com hidratação (ml), calorias (kcal), proteína (g) e nota. Botões +250/+500/+1000 ml somam ao total do dia (são incrementos, não meta). Gráfico de 7 dias. Não há refeições, fibras, metas nem lembrete para beber água.
-- Lembretes: por medicamento (liga/desliga e horário, padrão 08:00), interruptor geral e check-in semanal de peso e medidas (segunda-feira). Só notificações locais.
-- Exportação em PDF ou ZIP de CSVs, com as seções aplicações, peso, medidas, efeitos, nutrição e atividade estimada (esta só quando o recurso está ligado). Detalhes no G03.
+- Lembretes: por medicamento (liga/desliga e horário, padrão 08:00), interruptor geral e check-in semanal de peso e medidas (segunda-feira). Só notificações locais; não há opção de adiar.
+- Exportação em PDF ou ZIP de CSVs, com as seções aplicações, peso, medidas, efeitos, nutrição e atividade estimada (esta só quando o recurso está ligado); ciclo e bem-estar são seções opcionais, desmarcadas por padrão e visíveis só com o recurso correspondente ligado. Detalhes no G03.
 - Atividade estimada: desligada por padrão (Ajustes › Ferramentas, com aviso), exige pelo menos 3 aplicações, vale só para entradas do catálogo SC/IM; medidor Alta/Média/Baixa; nunca mostra o próximo vale.
 - Telemetria (PostHog para uso, Sentry para falhas) vem ligada, com interruptores para desligar; identificador pseudônimo (hash SHA-256); os eventos de uso não levam nomes de medicamentos nem valores de saúde, e os relatórios de erro passam por um filtro de palavras-chave, ainda não conferido no tráfego de produção. Tudo é gratuito.
 
@@ -35,12 +35,12 @@ Um diário de GLP-1 é um histórico datado do que você aplicou, onde aplicou, 
 |---|---|---|---|---|
 | `what-the-diary-records` | O que o diário de GLP-1 registra | Resposta curta: aplicação, local, peso, sintomas, nutrição; o app registra, não prescreve | fatos do app | `10-home-1` (recorte: próxima aplicação + resumo) |
 | `catalog-or-custom` | Seu medicamento no catálogo ou como personalizado | Princípios ativos do catálogo; marcas só como contexto, com rodapé; dulaglutida e outros via personalizado | [3] [4] [22] (marcas) | — (texto) |
-| `log-an-application` | Como registrar uma aplicação | Passo a passo: botão +, medicamento, data, dose da receita, "Usar última dose", nota, Registrar; limites de data | fatos do app; [5] (lote, se a decisão for registrar na nota) | `71-application-form-1`, `74-application-form-end` |
+| `log-an-application` | Como registrar uma aplicação | Passo a passo: botão +, medicamento, data, dose da receita, "Usar última dose", lote (opcional), nota, Registrar; limites de data; o lote ajuda a cruzar com alertas oficiais, mas não autentica a caneta | fatos do app; [5] (lote) | `71-application-form-1`, `74-application-form-end` |
 | `injection-site` | O local de aplicação no mapa do corpo | Marcar o local, "Não informar"; as bulas listam abdome, coxa e parte superior do braço e pedem troca de local; siga a bula do seu produto → G08 | [1] [2] [6] [9] | `72-application-bodymap-front` |
 | `history` | Seu histórico de aplicações | Detalhe do medicamento com dose e local por aplicação; editar e excluir; pausas e retomadas aparecem no histórico | [10] | `44-medication-detail-1` |
 | `reminders` | Lembretes para o esquema que você já tem | Lembrete por medicamento, horário padrão editável, interruptor geral, check-in de segunda; dependem de permissão e ajustes do aparelho → G09 | [15] [16] [17] [18] | — (ver G09) |
 | `weight-and-measurements` | Peso e medidas | Registrar peso e medidas; gráfico 30d/90d/180d/Tudo; tom neutro, sem leitura moral do número → G10 | [11] [12] | `20-metrics-weight` |
-| `side-effects` | Sintomas e efeitos colaterais | Registrar com data e intensidade 1–5, vincular à última aplicação; efeitos GI predominam e se concentram no escalonamento; a escala é pessoal; registrar não é notificar → G07 | [1] [7] [8] [13] | `76-effect-log` |
+| `side-effects` | Sintomas e efeitos colaterais | Registrar com data e intensidade 1–5, vincular à aplicação mais recente (de qualquer medicamento); efeitos GI predominam e se concentram no escalonamento; a escala é pessoal; registrar não é notificar → G07 | [1] [7] [8] [13] | `76-effect-log` |
 | `nutrition-and-hydration` | Hidratação, calorias e proteína: o registro diário | O que os quatro campos registram; o app não dá metas; as bulas pedem evitar perda de líquidos e relatar náusea, vômito ou diarreia persistentes; sociedades recomendam nutricionista e citam o registro como apoio | [1] [19] [20] [11]; substituição por locale | `23-metrics-nutrition` |
 | `estimated-activity` | Atividade estimada: um desenho, não uma medição | 2–3 parágrafos (ver abaixo) → link G06 | [3] [21] | `31-progress-2` (recorte do medidor) |
 | `take-it-to-your-appointment` | Levar o histórico à consulta | Exportar PDF ou CSV, escolher período e seções; a decisão de compartilhar é sua → G03 | [13] | `37-export-1` |
@@ -67,7 +67,7 @@ Um diário de GLP-1 é um histórico datado do que você aplicou, onde aplicou, 
 - Devolver medidas relatadas pelo paciente "probably produces moderate improvements in communication" (Cochrane, 116 ECRs; não específico de GLP-1) — [13]
 - A OMS recomenda condicionalmente os GLP-1 "for the long-term treatment of obesity" — [14] (usar só para enquadrar o tratamento como cuidado supervisionado)
 - Lembretes por SMS: OR 2,11 sobre adesão, 1,68 após ajuste por viés de publicação, medidas autorrelatadas — [15]
-- Android 13+: notificações desligadas até o usuário conceder a permissão — [16]; Android 14: alarme exato negado por padrão na maioria das instalações novas — [17]; iOS: o usuário pode mudar a autorização a qualquer momento — [18]
+- Android 13+: notificações desligadas até o usuário conceder a permissão — [16]; o app não usa alarme exato, então a regra do Android 14 sobre alarmes exatos [17] não se aplica (não citar no guia); iOS: o usuário pode mudar a autorização a qualquer momento — [18]
 - Bulas: "Advise patients to take precautions to avoid fluid depletion" e "promptly report… persistent (or extended) nausea, vomiting, and diarrhea"; nenhuma dá meta em ml — [1]
 - O Advisory conjunto de 2025 cita "dietary tracking" e plataformas digitais como apoio e recomenda nutricionista — [19]; o consenso Delphi de 2026 pede monitorar "adequate hydration… during the dose titration phase" — [20]
 - Semaglutida: concentração máxima "1 to 3 days post dose" (para dizer que o modelo de atividade estimada é coerente com a bula, sem transformar isso em horário) — [3]
@@ -107,7 +107,7 @@ Evitar "canetas emagrecedoras" (gíria de imprensa que embute promessa de eficá
 | "O app evita desidratação / perda muscular / cálculo biliar" | Sem evidência; o app só registra | "O registro ajuda a descrever o que aconteceu" |
 | "Registre suas refeições / fibras", "lembrete para beber água" | Recursos inexistentes | Descrever só os quatro campos |
 | "Faça backup", "recupere seus dados ao trocar de celular" | Backup desativado; sem restauração | "Os registros ficam só neste aparelho" (→ G04) |
-| "Lembretes garantidos", "adiar lembrete" | Dependem do sistema; adiar não está ligado à interface | "Dependem das permissões e ajustes do aparelho" |
+| "Lembretes garantidos", "adiar lembrete" | Dependem do sistema; o app não tem opção de adiar | "Dependem das permissões e ajustes do aparelho" |
 | Semaglutida ou tirzepatida manipuladas como alternativa | A FDA diz que não são revisadas | Não mencionar |
 | Status regulatório da retatrutida ou do orforglipron | Os relatórios não trazem fonte sobre eles | Citar só como entradas do catálogo |
 
@@ -163,7 +163,7 @@ Evitar "canetas emagrecedoras" (gíria de imprensa que embute promessa de eficá
 21. Agência Nacional de Vigilância Sanitária. Perguntas & Respostas – RDC nº 657/2022 (v1, 01/09/2022), perguntas 11, 16 e 66. https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2022/software-como-dispositivo-medico-perguntas-e-respostas/perguntas-respostas-rdc-657-de-2022-v1-01-09-2022.pdf/@@download/file [verificado]
 22. U.S. Food and Drug Administration. SAXENDA (liraglutide) prescribing information. DailyMed, setid 3946d389-0926-4f77-a708-0acb8153b143. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3946d389-0926-4f77-a708-0acb8153b143 [verificado]
 
-**Rodapé de marcas (texto, não referência).** Ozempic®, Wegovy®, Victoza® e Saxenda® são marcas registradas da Novo Nordisk A/S; Mounjaro® e Zepbound® são marcas registradas da Eli Lilly and Company (declarações nas bulas [1] [3] [4] [22] e nas bulas brasileiras [6]). "A Bymax Bio não tem vínculo com essas empresas nem é endossada por elas." Zepbound é marca só dos EUA.
+**Rodapé de marcas (texto, não referência).** Ozempic®, Wegovy®, Rybelsus®, Victoza® e Saxenda® são marcas registradas da Novo Nordisk A/S; Mounjaro® e Zepbound® são marcas registradas da Eli Lilly and Company (declarações nas bulas [1] [3] [4] [22] e nas bulas brasileiras [6]; a do Rybelsus® ainda sem bula lida, ver pendências). "A Bymax Bio não tem vínculo com essas empresas nem é endossada por elas." Zepbound é marca só dos EUA.
 
 ### Substituições por locale
 
@@ -174,13 +174,13 @@ Evitar "canetas emagrecedoras" (gíria de imprensa que embute promessa de eficá
 ## Pendências antes de escrever
 
 - **Setids da DailyMed**: escolher um único link por produto (Ozempic `adec4fd2…` × `42bdd912…`; Mounjaro `d2d7da5d…` × `0818426a…`; Wegovy `ee06186f…` confirmar). Uma delas pode ser de reembalador.
-- **Marcas no catálogo**: confirmar quais nomes comerciais cada entrada GLP-1 mostra na tela (`40-catalog-1` mostra marcas) e alinhar o rodapé só a elas. Trulicity® fica fora: a dulaglutida não está no catálogo.
-- **Lote**: o formulário de aplicação não tem campo de lote. Decidir se o guia sugere anotá-lo na nota (até 500 caracteres) com a ressalva de que não autentica a caneta, ou se omite o tema.
-- **Vários locais por aplicação**: o registro tem um local. A bula brasileira do Wegovy 7,2 mg pede três aplicações de 2,4 mg a pelo menos 5 cm uma da outra. Decidir com produto se o guia orienta algo (e o efeito disso na atividade estimada) ou se não toca no assunto.
-- **Frequência de itens do catálogo**: confirmar se é editável na tela `45-medication-detail-2` antes de dizer "ponto de partida editável".
-- **Sugestão de próximo local**: o mapa não filtra zonas (decisão de 2026-10-07), então a sugestão pode apontar flanco ou glúteo, que as bulas de GLP-1 não listam. O texto descreve a sugestão como conveniência e diz "escolha entre os locais da bula do seu produto".
-- **Permissões de notificação**: verificar como o app pede a permissão (Android 13+, alarme exato) e conferir no aparelho os nomes de menu em pt-BR/es (pendência #9 do relatório 1).
-- **Nutrição no PDF**: confirmar que a correção #13 trocou o rótulo para "média por dia com registro" antes de citar o texto do PDF; recapturar `23b` se o placeholder mudar (#14).
+- **Marcas no catálogo** — verificado (`src/shared/db/seeds/medications.ts`): semaglutida Ozempic®, Wegovy®, Rybelsus®; tirzepatida Mounjaro®, Zepbound®; liraglutida Saxenda®, Victoza®; retatrutida e orforglipron sem marca. Falta só ler a declaração de marca na bula do Rybelsus® para citá-la no rodapé. Trulicity® fica fora: a dulaglutida não está no catálogo.
+- **Lote** — verificado: o formulário tem "Lote (opcional)", até 40 caracteres, exportado como coluna "Lote" no PDF e `lot` no CSV (`ApplicationForm.tsx`, `csvBuilders.ts`). O guia cita o campo com a ressalva de que o lote não autentica a caneta.
+- **Vários locais por aplicação** — verificado: o registro tem um local. A bula brasileira do Wegovy 7,2 mg pede três aplicações de 2,4 mg a pelo menos 5 cm uma da outra; pela decisão de 2026-10-07 (plano, "Decisões"), o guia orienta marcar um local e anotar os outros na nota. Falta decidir se o guia comenta o efeito disso na atividade estimada.
+- **Frequência de itens do catálogo** — verificado: editável (`MedicationSheet.tsx`, `MedicationScheduleCard.tsx`, `editMedication.ts`); classe, via e unidade ficam bloqueadas.
+- **Sugestão de próximo local**: o mapa não filtra zonas (decisão de 2026-10-07), então a sugestão pode apontar flanco ou glúteo, que as bulas de GLP-1 não listam. A sugestão e o "Último local" consideram as aplicações de todos os medicamentos. O texto descreve a sugestão como conveniência e diz "escolha entre os locais da bula do seu produto".
+- **Permissões de notificação** — verificado no código: o app pede a permissão só ao salvar um medicamento do catálogo com lembrete ligado ou ao ligar "Lembretes ativos"; não usa alarme exato. Falta conferir no aparelho os nomes de menu do sistema em pt-BR/es (pendência #9 do relatório 1).
+- **Nutrição no PDF** — verificado: o PDF diz "Hidratação média: … ml por dia com registro" (idem calorias e proteína) e o placeholder da nota é "Observação do dia"; recapturar `23b` se a captura atual mostrar outro placeholder.
 - **Atividade estimada**: a seção só vai ao ar depois de G06; o estado padrão das capturas (`featureRichUser`) deixa o recurso ligado, então a legenda precisa dizer que vem desligado.
 - **Dados americanos** (Rodriguez 2025) sinalizados como dos EUA nas versões pt-BR e es.
 - **Corrigenda 2026 do Advisory** [19] não lidas: não citar números dele.
