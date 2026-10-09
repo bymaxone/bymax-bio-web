@@ -24,7 +24,7 @@ Registre a dose e a unidade exatamente como estão na sua receita ou no rótulo:
 - Medicamento personalizado: você escolhe a unidade (mg/mcg/UI/mL), além de nome, classe, via, frequência (diária, duas vezes por semana, semanal, quinzenal, mensal, personalizada), rodízio (só em medicamentos de aplicação subcutânea) e notas.
 - Nota da aplicação de até 500 caracteres; registros podem ser editados e excluídos depois.
 - O registro de aplicação não faz conversão entre unidades. Os termos de uso dizem, em pt-BR: "O Bymax Bio não autopreenche valores de dose e não confere segurança a registros incorretos: a precisão das informações depende exclusivamente de você."; em en: "does not auto-fill dose values and does not validate incorrect entries"; em es: "no autocompleta valores de dosis y no valida registros incorrectos".
-- Registros no aparelho, sem conta. Hoje o app é gratuito (período de lançamento, situação em outubro de 2026); quando os planos pagos forem ativados, quem já instalou continua com acesso gratuito e novos usuários pagam (convenção 13 do plano).
+- Registros no aparelho, sem conta. Hoje o app é gratuito (período de lançamento, situação em outubro de 2026); quando os planos pagos forem ativados, quem já instalou continua com acesso gratuito naquele aparelho (sem conta, reinstalar o app ou trocar de aparelho não preserva esse acesso) e novos usuários pagam (convenção 13 do plano).
 
 ## Estrutura do guia
 

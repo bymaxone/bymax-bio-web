@@ -155,7 +155,9 @@ GP3 (infra #77) ─────────────────────�
 13. **Preço é a oferta vigente, com data.** Nunca "grátis" ou "tudo gratuito" sem condição: a cópia do
     site (`pricing`, `faq.items[0]`) diz que o app é gratuito no período de lançamento, que quem já
     instalou continua com acesso gratuito quando os planos pagos forem ativados e que novos usuários
-    pagam. O guia repete essa condição com "situação em <mês/ano>" e entra no calendário de revisão (GP7).
+    pagam. No app, esse acesso fica no aparelho (`earlyAdopter.ts`: sem conta, reinstalar ou trocar de
+    aparelho não o preserva), e o guia diz isso. O guia repete a condição com "situação em <mês/ano>" e
+    é revisto quando os planos pagos forem ativados (GP7).
 
 ### Referências
 
@@ -302,6 +304,7 @@ acrescentar os links para ele nos guias já publicados (convenção 11).
   jan–fev/2026; mudanças de classe da testosterona em 2025), orientação sobre anticoncepcional oral com
   tirzepatida (difere entre EUA, UE e Reino Unido).
 - **A cada release do mobile**: rodar os roteiros de captura e comparar; recapturar o que mudou.
+- **Na ativação dos planos pagos**: revisar a frase de preço de todos os guias (convenção 13).
 - **Monitorar** descoberta, impressões e cliques; nenhuma meta de ranking é critério de release.
 
 ---
