@@ -281,7 +281,7 @@ permissão (GP1.2). Ao publicar cada guia, acrescentar os links para ele nos gui
 
 ### GP6 — Onda 3 (G11–G15)
 
-Ordem: G11 → G12 → G13 → G14 → G15. G11 leva o quadro de apoio em crise (CVV 188 / 988 / 024);
+Ordem: G11 → G12 → G13 → G14 → G15. G11 leva o quadro de apoio em crise (CVV 188 / 988 / 024, cada um com a linha genérica para quem está fora do país);
 as correções de catálogo e zonas (G12, G13) e a exportação opcional do ciclo (G14) já estão no app
 em `23c7b5e6`; G15 é checklist genérico, sem concorrentes nem capturas de loja. Ao publicar cada guia,
 acrescentar os links para ele nos guias já publicados (convenção 11).

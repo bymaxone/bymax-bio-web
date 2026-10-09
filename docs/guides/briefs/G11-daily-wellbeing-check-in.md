@@ -132,8 +132,8 @@ O quadro de apoio deve aparecer **no topo**, não no fim. Repetir uma versão cu
 
 **Substituições por locale (ref. 12).**
 
-- pt-BR: Centro de Valorização da Vida (CVV), telefone 188, gratuito, 24 h; chat no site. https://www.cvv.org.br/ [verificado]. SAMU 192, https://www.gov.br/saude/pt-br/composicao/saes/samu-192 [verificado]. Não citar horário do chat (não extraído).
-- en: 988 Suicide & Crisis Lifeline, ligação ou mensagem para 988; chat em chat.988lifeline.org; texto e chat também em espanhol. https://988lifeline.org/ [verificado]
+- pt-BR: no Brasil, Centro de Valorização da Vida (CVV), telefone 188, gratuito, 24 h; chat no site. https://www.cvv.org.br/ [verificado]. SAMU 192, https://www.gov.br/saude/pt-br/composicao/saes/samu-192 [verificado]. Não citar horário do chat (não extraído). A página pt-BR também atende leitores de Portugal e de outros países lusófonos (o site serve uma página por família de idioma), então o quadro diz que esses números valem no Brasil e acrescenta a linha genérica: "fora do Brasil, ligue para o número de emergência ou a linha de apoio do seu país".
+- en: nos Estados Unidos, 988 Suicide & Crisis Lifeline, ligação ou mensagem para 988; chat em chat.988lifeline.org; texto e chat também em espanhol. https://988lifeline.org/ [verificado]. A página en atende toda a família do inglês (en-US, en-GB e outras), então o quadro diz que o 988 vale nos EUA e acrescenta a linha genérica: "outside the United States, contact your local emergency number or crisis line".
 - es: Ministerio de Sanidad, Línea 024 (gratuita, confidencial, 24 h); 112 em emergência vital iminente. https://www.sanidad.gob.es/linea024/home.htm [verificado]. Para leitores fora da Espanha, linha genérica: "contacta con el número de emergencias o la línea de ayuda de tu país". Para leitores nos EUA, o 988 tem texto e chat em espanhol.
 
 Não usar: os estudos de farmacovigilância (Tobaiqy 2024; Wang 2025), cujos resumos não foram lidos e que não estimam risco. Não usar Wang 2024 (Nat Med) nem Ueda 2024 no texto de consumo: são observacionais e só serviriam para uma moldura que o guia já cobre com [1] e [5].
@@ -146,5 +146,5 @@ Não usar: os estudos de farmacovigilância (Tobaiqy 2024; Wang 2025), cujos res
 - **Ponto #15** — decidido em 2026-10-07 (plano, "Decisões"): sem link de apoio na tela de bem-estar por enquanto; o quadro do guia é a única fonte.
 - **Estado vazio do gráfico** — verificado nos três idiomas (ver fatos).
 - Revisar a seção `what-regulators-say` **a cada 6 meses**: o quadro mudou duas vezes desde 2024. As bulas da ANVISA e da AEMPS não foram checadas quanto à redação psiquiátrica. A ausência de advertência na UE é inferida da decisão do PRAC ("no update… is warranted").
-- Linhas de apoio de outros países hispanofalantes e de Portugal não foram pesquisadas. Revalidar CVV, 988 e 024 na data de publicação.
+- Linhas de apoio de outros países hispanofalantes, anglófonos e lusófonos não foram pesquisadas; até lá, o quadro de cada idioma usa a linha genérica de fora do país principal. Revalidar CVV, 988 e 024 na data de publicação.
 - Revisão por pessoa nativa do quadro de crise em es (Espanha e América Latina).
