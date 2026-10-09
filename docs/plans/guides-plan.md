@@ -211,7 +211,7 @@ marcas e nomes de peptídeos.
 | #   | Tarefa                                                                                                                         | Status |
 | --- | ------------------------------------------------------------------------------------------------------------------------------ | ------ |
 | 1.1 | Generalizar os roteiros de [`capturas/flows/`](../guides/capturas/flows/) para en/es (toques por `testID` ou rótulos por idioma via `-e`) e garantir só Tirzepatida nas capturas publicadas (regra 7 de `telas.md`) | 📋 |
-| 1.2 | Capturar o que está 📷 em `telas.md` (PDF de exemplo, permissão do iOS, medida com instruções, bem-estar com dados, TRT, B12, ciclo por fase, apagar dados) | 📋 |
+| 1.2 | Capturar o que está 📷 em `telas.md` | 📋 |
 | 1.3 | Recapturar o que está 🔧 depois de GP0.1, nos três idiomas                                                                     | 📋     |
 | 1.4 | Preparar os PNG publicados (804×1748, paleta, pílula quando sem moldura) em `public/assets/guides/<locale>/` e escrever o alt text | 📋 |
 

@@ -35,8 +35,8 @@ No Bymax Bio, você registra cada aplicação de testosterona com o produto, a d
 | `prescription-only` | Para quem o app foi feito | Testosterona é medicamento controlado nos três mercados; o app é para tratamento já prescrito; uso estético ou de desempenho fica fora | [8] [9] [12] [13] [14] | — |
 | `choose-from-catalog` | Escolher o éster no catálogo | Cipionato, enantato e propionato, todos IM; a combinação de quatro ésteres não é "enantato" | [1] [10] | — (texto, regra 7) |
 | `products-not-in-catalog` | Se o seu produto não está no catálogo | Undecilato, combinação de quatro ésteres e autoinjetor subcutâneo entram como personalizados; produto de aplicação só em serviço de saúde: registre a data depois da consulta | [2] [11] [10] | `47-medication-custom-1` (recorte: via e unidade) |
-| `log-an-application` | Registrar uma aplicação | Dose da receita, sem preenchimento automático; o local onde a aplicação foi feita, conforme o prescritor; as bulas IM citam o glúteo; nota com lote ou observações | [1] [2] [10] | Captura #8 (📷 🔧) |
-| `schedule-and-reminders` | A frequência da sua receita e os lembretes | Ajustar a frequência à receita; lembrete local; link G09 | Fatos do app | Detalhe do medicamento (📷) |
+| `log-an-application` | Registrar uma aplicação | Dose da receita, sem preenchimento automático; o local onde a aplicação foi feita, conforme o prescritor; as bulas IM citam o glúteo; nota com lote ou observações | [1] [2] [10] | — (texto, regra 7) |
+| `schedule-and-reminders` | A frequência da sua receita e os lembretes | Ajustar a frequência à receita; lembrete local; link G09 | Fatos do app | — (texto, regra 7) |
 | `appointments-and-monitoring` | Levar o histórico às consultas de acompanhamento | Diretrizes preveem um plano de acompanhamento que inclui adesão; bulas pedem checagens periódicas; o histórico datado ajuda a responder | [4] [5] [6] [7] [3] | `37-export-1` |
 | `what-the-app-does-not-show` | O que o app não mostra | Atividade estimada não é o nível de testosterona; nenhum número do app serve para mudar dose | Fatos do app | — |
 | `practical-questions` | Perguntas práticas | 4–6 perguntas abaixo | — | — |
