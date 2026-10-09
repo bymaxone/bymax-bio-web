@@ -1,6 +1,6 @@
 # G07 — Como registrar efeitos colaterais e notificar uma suspeita
 
-> **Slug**: `log-and-report-side-effects` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar efeitos colaterais e notificar uma suspeita (VigiMed)" / en "How to log side effects and report a suspected reaction (MedWatch)" / es "Cómo registrar efectos adversos y notificar una sospecha (notificaRAM)" · **Depende de**: captura pendente nº 1 de `telas.md` (telas en/es)
+> **Slug**: `log-and-report-side-effects` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar efeitos colaterais e notificar uma suspeita" / en "How to log side effects and report a suspected reaction" / es "Cómo registrar efectos adversos y notificar una sospecha" (sem nome de canal no título: cada página de idioma atende vários países, convenção 12) · **Depende de**: captura pendente nº 1 de `telas.md` (telas en/es)
 
 ## Intenção
 
@@ -99,7 +99,7 @@ Em es, reservar "notificar/notificación" para o regulador e usar "informe" para
 1. **O efeito que eu sinto não está no catálogo (por exemplo, dor abdominal ou vermelhidão no local). E agora?** Crie um efeito personalizado, com nome de 2 a 60 caracteres, e use a nota para o detalhe. No caso do local, anote onde aplicou e veja o guia de rodízio.
 2. **Preciso marcar a intensidade?** Sim, de 1 a 5, e não há valor pré-selecionado. Escolha o número que você usaria para comparar com outro dia. Não existe resposta "certa".
 3. **Vale a pena vincular o efeito à última aplicação?** O vínculo é opcional e liga o efeito à aplicação mais recente que você registrou, de qualquer medicamento. Se você usa mais de um, confira qual foi a última antes de vincular. Ele ajuda a ver, no histórico e em "Dose × efeitos", quanto tempo depois da aplicação o efeito apareceu. É essa a informação que o profissional costuma perguntar.
-4. **Notificar ao VigiMed (ou MedWatch, ou notificaRAM) substitui falar com o médico?** Não. São caminhos diferentes. Em sintomas graves, procure atendimento urgente.
+4. **Notificar à autoridade sanitária (VigiMed, MedWatch, notificaRAM ou a do seu país) substitui falar com o médico?** Não. São caminhos diferentes. Em sintomas graves, procure atendimento urgente.
 5. **Posso registrar um dia bom?** Sim. O catálogo inclui "mais energia", "humor bom" e "sono melhor". Para uma nota do dia como um todo, veja o guia de bem-estar.
 6. **Os efeitos entram no relatório?** Sim. A seção "efeitos" sai no PDF e no ZIP de CSVs, para o período escolhido, agrupada por medicamento, com a contagem e a intensidade média de cada efeito. As datas de cada registro ficam no histórico do app.
 
@@ -116,9 +116,9 @@ Em es, reservar "notificar/notificación" para o regulador e usar "informe" para
 
 | Locale | Title (≤60) | Description (≤160) |
 |---|---|---|
-| pt-BR | Efeitos colaterais: como registrar e notificar | Registre efeitos com data, intensidade de 1 a 5 e vínculo com a aplicação, e saiba como notificar uma suspeita ao VigiMed. |
-| en | Side effects: how to log them and report a reaction | Log side effects with date, 1–5 intensity and a link to the application, and learn how to report a suspected reaction to FDA. |
-| es | Efectos adversos: cómo registrarlos y notificarlos | Registra efectos con fecha, intensidad de 1 a 5 y vínculo con la aplicación, y aprende a notificar una sospecha en notificaRAM. |
+| pt-BR | Efeitos colaterais: como registrar e notificar | Registre efeitos com data, intensidade de 1 a 5 e vínculo com a aplicação, e saiba notificar uma suspeita à autoridade do seu país (VigiMed no Brasil). |
+| en | Side effects: how to log them and report a reaction | Log side effects with date, 1–5 intensity and a link to the application, and learn to report a suspected reaction to your regulator (FDA in the US). |
+| es | Efectos adversos: cómo registrarlos y notificarlos | Registra efectos con fecha, intensidad de 1 a 5 y vínculo con la aplicación, y aprende a notificar una sospecha a tu autoridad (notificaRAM en España). |
 
 ## Referências
 
