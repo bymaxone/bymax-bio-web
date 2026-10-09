@@ -1,6 +1,6 @@
 # G13 — Vitaminas injetáveis: como registrar aplicações de B12 e outras
 
-> **Slug**: `injectable-vitamins-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar aplicações de vitaminas injetáveis (B12 e outras)" / en "How to log injectable vitamin applications" / es "Cómo registrar aplicaciones de vitaminas inyectables" · **Depende de**: ponto #1 do relatório R2 (texto da metilcobalamina diz "via subcutânea" e o seed diz IM; **correção pedida ao mobile**), ponto #2 (MIC descrito "para metabolismo lipídico", alegação de benefício; **correção pedida**), ponto #3 (`parameterBasis: 'label'` da metilcobalamina sem bula injetável aprovada encontrada), sugestão de catálogo (hidroxocobalamina ausente); captura #9 (fluxo de B12), recaptura de `42` e captura #1 (en/es) de `telas.md`
+> **Slug**: `injectable-vitamins-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar aplicações de vitaminas injetáveis (B12 e outras)" / en "How to log injectable vitamin applications" / es "Cómo registrar aplicaciones de vitaminas inyectables" · **Depende de**: ponto #1 do relatório R2 (texto da metilcobalamina diz "via subcutânea" e o seed diz IM; **correção pedida ao mobile**), ponto #2 (MIC descrito "para metabolismo lipídico", alegação de benefício; **correção pedida**), ponto #3 (`parameterBasis: 'label'` da metilcobalamina sem bula injetável aprovada encontrada), sugestão de catálogo (hidroxocobalamina ausente); sem capturas de vitaminas (regra 7 de `telas.md`: só Tirzepatida)
 
 ## Intenção
 
@@ -34,8 +34,8 @@ No Bymax Bio, você registra cada aplicação de vitamina injetável como qualqu
 
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 | --- | --- | --- | --- | --- |
-| `what-you-can-log` | O que dá para registrar | Quatro entradas do catálogo e o medicamento personalizado; o app registra, não prescreve | Fatos do app | `42-catalog-3` (recorte: vitaminas injetáveis; 🔧 depois dos pontos #1 e #2) |
-| `b12-as-prescribed` | B12 injetável: registre como foi prescrita | Medicamento de prescrição para deficiência diagnosticada; a bula define a via; registre a via da receita; hidroxocobalamina como personalizada | [1] [2] [3] | Registro de aplicação de B12 (📷, captura #9) |
+| `what-you-can-log` | O que dá para registrar | Quatro entradas do catálogo e o medicamento personalizado; o app registra, não prescreve | Fatos do app | — (texto, regra 7) |
+| `b12-as-prescribed` | B12 injetável: registre como foi prescrita | Medicamento de prescrição para deficiência diagnosticada; a bula define a via; registre a via da receita; hidroxocobalamina como personalizada | [1] [2] [3] | — (texto, regra 7) |
 | `frequency-and-reminders` | A frequência da receita e os lembretes | Algumas causas pedem aplicação por toda a vida; troca de frequência já causou dano; registrar a frequência exatamente como prescrita | [4] [9] | Detalhe de B12 com frequência (📷) |
 | `note-product-and-source` | Anote produto, concentração e farmácia | Campo de nota; produtos manipulados já tiveram recall por potência incorreta | [10] [13] | `74-application-form-end` (recorte: nota), opcional |
 | `alongside-other-treatments` | Junto com o GLP-1, a metformina ou depois da bariátrica | Um único histórico para o profissional; contexto da metformina e da bariátrica; causalidade com GLP-1 não estabelecida; oral e IM com efeito semelhante | [4] [6] [7] [8] [13] | — |
@@ -150,7 +150,7 @@ Não usar: a bula do Rubranova (só transcrição secundária, **[não verificad
 
 ## Pendências antes de escrever
 
-- **Pontos #1 e #2 (bloqueantes):** corrigir no mobile a via da metilcobalamina e o texto do MIC. Depois, recapturar `42` e fazer a captura #9 (detalhe de B12 com frequência e registro de aplicação) em pt-BR, en e es.
+- **Pontos #1 e #2 (bloqueantes):** corrigir no mobile a via da metilcobalamina e o texto do MIC. O guia descreve o fluxo em texto, sem captura.
 - **Ponto #3:** decidir se a metilcobalamina fica com `parameterBasis: 'label'` ou passa a `'literature'`. Isso afeta o G06 se a atividade estimada valer para B12.
 - Decisão de produto: incluir a hidroxocobalamina no catálogo. Se entrar, reescrever `b12-as-prescribed` e a primeira pergunta prática.
 - Confirmar no Bulário Eletrônico, manualmente, se há metilcobalamina ou colecalciferol injetáveis registrados no Brasil antes de qualquer frase pt-BR sobre registro.

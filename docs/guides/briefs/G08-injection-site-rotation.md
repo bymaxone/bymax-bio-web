@@ -1,6 +1,6 @@
 # G08 — Rodízio dos locais de aplicação com o mapa corporal
 
-> **Slug**: `injection-site-rotation` · **Onda**: 2 (a seção IM espera o PR 1 do mobile) · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Rodízio dos locais de aplicação com o mapa corporal" / en "Rotating injection sites with the body map" / es "Rotación de las zonas de inyección con el mapa corporal" · **Depende de**: PR 1 do mobile (regra IM: mapa livre, sem sugestão, sem último local, sem rodízio); captura 📷🔧 da linha 5 do G08 em `telas.md` (mapa para medicamento IM); captura pendente nº 1 (en/es); confirmação de vários locais por aplicação (pendência nº 5 da rodada 1)
+> **Slug**: `injection-site-rotation` · **Onda**: 2 (a seção IM espera o PR 1 do mobile) · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Rodízio dos locais de aplicação com o mapa corporal" / en "Rotating injection sites with the body map" / es "Rotación de las zonas de inyección con el mapa corporal" · **Depende de**: PR 1 do mobile (regra IM: mapa livre, sem sugestão, sem último local, sem rodízio); captura pendente nº 1 (en/es); confirmação de vários locais por aplicação (pendência nº 5 da rodada 1)
 
 ## Intenção
 
@@ -144,7 +144,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 
 ## Pendências antes de escrever
 
-1. **PR 1 do mobile (regra IM)**. A seção `intramuscular` e a pergunta 6 ficam em rascunho até o merge; depois, fazer a captura IM da linha 5 do G08 em `telas.md`. `72` e `73` (SC) não mudam. Se o PR não sair a tempo, publicar sem a seção IM, com a frase "registre o local onde a aplicação foi feita, conforme o prescritor".
+1. **PR 1 do mobile (regra IM)**. A seção `intramuscular` e a pergunta 6 ficam em rascunho até o merge; a regra IM fica em texto, sem captura (regra 7 de `telas.md`: só Tirzepatida). `72` e `73` (SC) não mudam. Se o PR não sair a tempo, publicar sem a seção IM, com a frase "registre o local onde a aplicação foi feita, conforme o prescritor".
 2. **Algoritmo de sugestão.** Confirmar no código o que entra no cálculo: só o medicamento atual ou todos; se "Não informar" conta; e se a sugestão respeita o lado (esquerdo/direito). O texto de `suggested-next-site` depende disso.
 3. **Vários locais por aplicação** (pendência nº 5 da rodada 1, ainda aberta). Se o app aceitar, incluir um parágrafo sobre doses em várias aplicações no mesmo momento, citando a bula BR do Wegovy ("três doses de 2,4 mg… pelo menos a 5 cm de distância uma da outra"). Se não aceitar, omitir o assunto.
 4. **Local na exportação.** Confirmar se o local de cada aplicação sai no PDF e no CSV antes de linkar o G03 com essa promessa.

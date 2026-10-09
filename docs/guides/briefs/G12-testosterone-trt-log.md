@@ -1,6 +1,6 @@
 # G12 — Diário de TRT: como registrar a reposição de testosterona prescrita
 
-> **Slug**: `testosterone-trt-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar a reposição de testosterona prescrita (TRT)" / en "How to log prescribed testosterone replacement therapy (TRT)" / es "Cómo registrar la terapia de sustitución de testosterona prescrita" · **Depende de**: PR 1 do mobile (regra IM: mapa livre, sem sugestão de próximo local, sem último local e sem rodízio — o mapa não filtra zonas), ponto #8 (termos de uso ainda citam Durateston® e "Depo-Testosterona®"), ponto #9 (comentário no seed atribui o Deposteron® à Eurofarma; não nomear fabricante); captura #8 de `telas.md` (fluxo de testosterona IM depois do PR 1 do mobile), cenário de seed com testosterona (não existe em `e2e-fixtures.ts`) e captura #1 (en/es); revisão regulatória brasileira (CFM/ANVISA, publicidade de medicamentos)
+> **Slug**: `testosterone-trt-log` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como registrar a reposição de testosterona prescrita (TRT)" / en "How to log prescribed testosterone replacement therapy (TRT)" / es "Cómo registrar la terapia de sustitución de testosterona prescrita" · **Depende de**: PR 1 do mobile (regra IM: mapa livre, sem sugestão de próximo local, sem último local e sem rodízio — o mapa não filtra zonas), ponto #8 (termos de uso ainda citam Durateston® e "Depo-Testosterona®"), ponto #9 (comentário no seed atribui o Deposteron® à Eurofarma; não nomear fabricante); sem capturas de testosterona (regra 7 de `telas.md`: só Tirzepatida) e captura #1 (en/es); revisão regulatória brasileira (CFM/ANVISA, publicidade de medicamentos)
 
 ## Intenção
 
@@ -31,9 +31,9 @@ No Bymax Bio, você registra cada aplicação de testosterona com o produto, a d
 
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 | --- | --- | --- | --- | --- |
-| `what-the-log-records` | O que o diário de TRT registra | Produto, dose em mg como prescrita, data, hora, local, nota; o app registra e não prescreve | Fatos do app | `42-catalog-3` (recorte: hormônios) |
+| `what-the-log-records` | O que o diário de TRT registra | Produto, dose em mg como prescrita, data, hora, local, nota; o app registra e não prescreve | Fatos do app | — (texto, regra 7) |
 | `prescription-only` | Para quem o app foi feito | Testosterona é medicamento controlado nos três mercados; o app é para tratamento já prescrito; uso estético ou de desempenho fica fora | [8] [9] [12] [13] [14] | — |
-| `choose-from-catalog` | Escolher o éster no catálogo | Cipionato, enantato e propionato, todos IM; a combinação de quatro ésteres não é "enantato" | [1] [10] | `42-catalog-3` |
+| `choose-from-catalog` | Escolher o éster no catálogo | Cipionato, enantato e propionato, todos IM; a combinação de quatro ésteres não é "enantato" | [1] [10] | — (texto, regra 7) |
 | `products-not-in-catalog` | Se o seu produto não está no catálogo | Undecilato, combinação de quatro ésteres e autoinjetor subcutâneo entram como personalizados; produto de aplicação só em serviço de saúde: registre a data depois da consulta | [2] [11] [10] | `47-medication-custom-1` (recorte: via e unidade) |
 | `log-an-application` | Registrar uma aplicação | Dose da receita, sem preenchimento automático; o local onde a aplicação foi feita, conforme o prescritor; as bulas IM citam o glúteo; nota com lote ou observações | [1] [2] [10] | Captura #8 (📷 🔧) |
 | `schedule-and-reminders` | A frequência da sua receita e os lembretes | Ajustar a frequência à receita; lembrete local; link G09 | Fatos do app | Detalhe do medicamento (📷) |
@@ -144,10 +144,9 @@ Não usar: a bula do Deposteron® ("profundamente no músculo glúteo"), **[secu
 
 ## Pendências antes de escrever
 
-- **PR 1 do mobile (bloqueante):** regra IM — mapa livre, sem sugestão de próximo local, sem destaque do último local, sem rodízio (sem filtro de zonas). Depois, captura #8 e revisão de `log-an-application`.
+- **PR 1 do mobile (bloqueante):** regra IM — mapa livre, sem sugestão de próximo local, sem destaque do último local, sem rodízio (sem filtro de zonas). Depois, revisão de `log-an-application` (em texto, sem captura).
 - **Ponto #8:** atualizar a lista de marcas citadas nos termos de uso do app (Durateston®, "Depo-Testosterona®") antes de linkar `/termos`.
 - **Ponto #9:** remover ou verificar no Bulário a atribuição do Deposteron® no seed. O guia não nomeia fabricantes.
-- Criar no mobile um cenário de seed com testosterona e capturar o detalhe do medicamento (via intramuscular, frequência) e o registro de aplicação, em pt-BR, en e es.
 - Confirmar em quais ésteres a atividade estimada está disponível (o relatório R2 cita só o cipionato).
 - Revisão regulatória brasileira do texto final (CFM 2.333/2023; RDC 96/2008 sobre publicidade de medicamentos, não pesquisada). Conferir a RDC mais recente da Lista C5 no DOU.
 - Revisar anualmente as frases datadas: classe de bulas da FDA (2025), EAU (edição anual), Lista Proibida da WADA (anual), posicionamento SBEM/SBU/ABEMSS e incorporação ao SUS (2026).

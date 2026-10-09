@@ -1,6 +1,6 @@
 # G02 — Tracker de peptídeos: registros e lembretes
 
-> **Slug**: `peptide-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Tracker de peptídeos: registros e lembretes" / en "Peptide tracker: records and reminders" / es "Tracker de péptidos: registros y recordatorios" · **Depende de**: capturas en/es (telas.md, pendente #1); PR 1 do mobile (regra IM: sem sugestão, sem último local e sem rodízio para medicamento só IM; o mapa não filtra zonas); #12 (como a unidade `iu` aparece na tela); recorte de `40-catalog-1` nas classes, sem destacar nomes de compostos (regra 7 de telas.md)
+> **Slug**: `peptide-tracking` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Tracker de peptídeos: registros e lembretes" / en "Peptide tracker: records and reminders" / es "Tracker de péptidos: registros y recordatorios" · **Depende de**: capturas en/es (telas.md, pendente #1); PR 1 do mobile (regra IM: sem sugestão, sem último local e sem rodízio para medicamento só IM; o mapa não filtra zonas); #12 (como a unidade `iu` aparece na tela); sem captura do catálogo (regra 7 de telas.md: só Tirzepatida)
 
 ## Intenção
 
@@ -34,7 +34,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 |---|---|---|---|---|
 | `what-the-tracker-records` | O que um tracker de peptídeos registra | Resposta curta; diferença de uso em relação ao diário de GLP-1; "registra, não prescreve" | [1] [9] | `43-medication-new` |
 | `peptides-and-glp-1` | Peptídeos e GLP-1: dois pilares, status diferentes | "Peptídeo" é classe química; mais de 80 medicamentos peptídicos (até 2021); GLP-1 regularizados × peptídeos de "pesquisa" sem aprovação, com data (outubro de 2026); estar no catálogo não é aprovação | [1] [2] [3] [4] [5] | — |
-| `choose-from-the-catalog` | Escolher do catálogo | Classes do catálogo; a unidade vem do catálogo e não muda | fatos do app | `40-catalog-1` (recorte nas classes) |
+| `choose-from-the-catalog` | Escolher do catálogo | Classes do catálogo; a unidade vem do catálogo e não muda | fatos do app | — (texto, regra 7) |
 | `add-a-custom-medication` | Adicionar um medicamento personalizado | Campos; use nome, via, unidade e frequência da receita ou do rótulo; classe "outro" | [8] | `47-medication-custom-1` |
 | `log-an-application` | Registrar uma aplicação sem confundir produtos | Escolher o medicamento primeiro; dose e unidade como prescritas, nunca preenchidas; "Usar última dose" só quando a receita não mudou → G05 | [6] [7] [8] | `71-application-form-1` |
 | `sites-and-rotation` | Locais de aplicação e rodízio | Mapa do corpo (frente e costas), "Não informar", interruptor de rodízio por medicamento; produtos sem bula não têm orientação de local; o apoio citável vem da insulina → G08 | [15] | `73-application-bodymap-back`, `45-medication-detail-2` |
@@ -158,5 +158,5 @@ Opcionais: Mendias CL, Awan TM. Sports Med. 2026;56(8):1921-1935. doi:10.1007/s4
 - **Unidade `iu` na tela**: conferir se aparece "UI", "IU" ou "unidades" (correção #12) antes de escrever a frase sobre unidades.
 - **Exportação**: confirmar que o PDF identifica cada aplicação pelo nome do medicamento (necessário para a promessa "sem misturar produtos").
 - **Permissões de notificação**: verificar como o app pede a permissão e conferir no aparelho os nomes de menu em pt-BR/es (pendência #9 do relatório 1).
-- **Capturas**: no recorte de `40-catalog-1`, mostrar as classes e o fluxo, sem destacar nomes de compostos; alt text em `messages/*.json`.
+- **Capturas**: só telas com a Tirzepatida (regra 7 de `telas.md`); o catálogo de peptídeos fica em texto; alt text em `messages/*.json`.
 - **Decisão editorial**: o guia cita produtos sem aprovação só no H2 de status e no catálogo; nenhum outro trecho deve nomeá-los como exemplo de uso.

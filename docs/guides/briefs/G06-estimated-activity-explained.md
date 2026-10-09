@@ -93,7 +93,7 @@ Evite "vale/trough/valle" como termo da interface: o app não o mostra. "Vale" c
 2. **Por que a estimativa não aparece para o meu medicamento?** Faltam três aplicações registradas, o medicamento é personalizado ou tem via oral ou transdérmica, ou o item do catálogo não tem parâmetros. O guia lista os casos, sem nomear produto como "não suportado" de forma depreciativa.
 3. **Posso usar o gráfico para decidir quando aplicar?** Não. O trecho futuro supõe que você não fará nova aplicação, e o app não mostra o "vale" justamente para não sugerir horário. Horário e dose vêm da sua prescrição.
 4. **Registrei uma dose errada. A curva muda?** Muda, e muda duas vezes: na aplicação e na referência de 100%, que usa a sua dose média. Corrigir o registro corrige a curva.
-5. **Por que o meu medicamento mostra um aviso de incerteza maior?** Porque não existe bula aprovada para conferir os parâmetros. Explique sem nomear compostos sem registro como destaque (regra 7 de `telas.md`).
+5. **Por que o meu medicamento mostra um aviso de incerteza maior?** Porque não existe bula aprovada para conferir os parâmetros. Explique sem nomear compostos sem registro como destaque.
 6. **Posso desligar depois?** Sim, no mesmo lugar em Ajustes › Ferramentas. Confirmar no app se desligar remove a seção da exportação (ver Pendências).
 
 ## Links internos

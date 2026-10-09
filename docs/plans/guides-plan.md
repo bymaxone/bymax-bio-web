@@ -210,7 +210,7 @@ marcas e nomes de peptídeos.
 
 | #   | Tarefa                                                                                                                         | Status |
 | --- | ------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| 1.1 | Generalizar os roteiros de [`capturas/flows/`](../guides/capturas/flows/) para en/es (toques por `testID` ou rótulos por idioma via `-e`) | 📋 |
+| 1.1 | Generalizar os roteiros de [`capturas/flows/`](../guides/capturas/flows/) para en/es (toques por `testID` ou rótulos por idioma via `-e`) e garantir só Tirzepatida nas capturas publicadas (regra 7 de `telas.md`) | 📋 |
 | 1.2 | Capturar o que está 📷 em `telas.md` (PDF de exemplo, permissão do iOS, medida com instruções, bem-estar com dados, TRT, B12, ciclo por fase, apagar dados) | 📋 |
 | 1.3 | Recapturar o que está 🔧 depois de GP0.1, nos três idiomas                                                                     | 📋     |
 | 1.4 | Preparar os PNG publicados (804×1748, paleta, pílula quando sem moldura) em `public/assets/guides/<locale>/` e escrever o alt text | 📋 |
@@ -290,7 +290,7 @@ ciclo; G15 é checklist genérico, sem concorrentes nem capturas de loja.
 | ----- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | ALTO  | Texto do site muda o enquadramento regulatório do app (ANVISA/MDCG julgam o uso pretendido também pelo que o fabricante publica) | G05/G06 sem conversão, sem "nível no sangue", sem "quando reaplicar"; checklist "não afirmar" obrigatório |
 | ALTO  | Afirmação de saúde desatualizada (bulas e reguladores mudaram várias vezes em 2025–2026)                 | "situação em <data>", revisão trimestral (GP7), só fontes verificadas                       |
-| MÉDIO | Telas com nomes de peptídeos sem aprovação ou marcas em destaque                                         | recortes por classe; aviso de marcas; regra 7 de `telas.md`                                 |
+| MÉDIO | Telas com nomes de peptídeos sem aprovação ou marcas em destaque                                         | só Tirzepatida nas capturas (regra 7 de `telas.md`); o resto em texto; aviso de marcas       |
 | MÉDIO | Guias publicados antes das correções do app mostram comportamento que vai mudar                          | dependências explícitas por guia; `published` só com telas finais                           |
 | MÉDIO | Volume editorial (15 guias × 3 idiomas = 45 textos)                                                      | ondas; infra uma vez; briefs fecham a pesquisa antes da escrita                             |
 | BAIXO | Simulador desta máquina (Xcode 27 sem Simulator.app)                                                     | build manual + Maestro documentados no vault (`bymax-bio-mobile/Learnings`, 2026-10-07)     |

@@ -27,11 +27,14 @@
 6. **Recorte em vez de tela inteira** quando só uma parte importa (ex.: o campo de dose). O recorte
    é feito a partir da captura 1206×2622 original, não da versão reduzida.
 7. **Só Tirzepatida.** Toda captura publicada no site mostra **apenas a Tirzepatida** como
-   medicamento (decisão do usuário, 2026-10-09). O `featureRichUser` também cria BPC-157, então o
-   BPC-157 é apagado no app (Ajustes › Medicamentos) antes de capturar. As capturas do inventário que
-   mostram BPC-157 ou outro medicamento servem só de referência e são refeitas antes de publicar.
-   Telas de catálogo, que listam todas as classes e marcas, ficam fora do site ou entram recortadas
-   na linha da Tirzepatida.
+   medicamento (decisão do usuário, 2026-10-09). Telas de outro medicamento (catálogo de peptídeos,
+   hormônios e vitaminas; mapa de aplicação intramuscular) não são publicadas: esses trechos dos guias
+   ficam em texto. Os roteiros ainda não garantem a regra: todo cenário com dados ricos traz outro
+   medicamento (`featureRichUser` cria BPC-157; `cycleEnabled` e `effectsByMedication`, semaglutida),
+   e o seed roda de novo no início de cada roteiro. Medido em 2026-10-09: apagar o BPC-157 na mesma
+   sessão deixa o Início com os números antigos até o app reabrir, e reabrir perde o idioma e o
+   relógio fixos do seed. Resolver isso é a tarefa GP1.1 do plano; até lá, as capturas do inventário
+   servem só de referência.
 8. **Estado padrão.** `featureRichUser` deixa a atividade estimada e o ciclo **ligados** (estado
    herdado das execuções). O texto do guia deve dizer que os dois vêm **desligados** na instalação.
 9. **Alt text** em `messages/{pt-BR,en,es}.json`, descrevendo o que a tela mostra (não "captura de tela").
@@ -112,7 +115,7 @@ os roteiros em [`capturas/flows/`](capturas/flows/) recriam todas menos a `43`.
 
 ## Telas por guia
 
-Legenda de estado: ✅ capturada (pt-BR) · 🔧 recapturar depois da correção no app · 📷 falta capturar.
+Legenda de estado: ✅ capturada (pt-BR, referência; a versão publicada vem da recaptura só com Tirzepatida) · 🔧 recapturar depois da correção no app · 📷 falta capturar.
 
 ### G01 — `glp-1-tracking` · Diário de GLP-1
 
@@ -133,7 +136,7 @@ Legenda de estado: ✅ capturada (pt-BR) · 🔧 recapturar depois da correção
 | Ordem | Tela | Seção | Estado |
 | --- | --- | --- | --- |
 | 1 | `43-medication-new` | catálogo × personalizado | ✅ |
-| 2 | `40-catalog-1` (recorte nas classes, sem destacar nomes) | escolher do catálogo | ✅ |
+| 2 | — (texto; o catálogo não é publicado, regra 7) | escolher do catálogo | — |
 | 3 | `47-medication-custom-1` | entrada personalizada (classe, via, unidade, frequência) | ✅ |
 | 4 | `71-application-form-1` | registrar aplicação | ✅ |
 | 5 | `73-application-bodymap-back` | locais e rodízio → link G08 | ✅ |
@@ -200,7 +203,7 @@ Legenda de estado: ✅ capturada (pt-BR) · 🔧 recapturar depois da correção
 | 2 | `73-application-bodymap-back` | costas | ✅ |
 | 3 | `44-medication-detail-1` | histórico de locais | ✅ |
 | 4 | `45-medication-detail-2` (recorte: "Habilitar rotação de locais") | ligar/desligar o rodízio | ✅ |
-| 5 | Mapa para medicamento IM (testosterona): livre, sem sugestão, sem último local, sem rodízio (PR 1 do mobile) | medicamentos intramusculares | 📷 🔧 |
+| 5 | — (texto; sem captura de medicamento intramuscular, regra 7) | medicamentos intramusculares | — |
 
 ### G09 — `medication-reminders` · Lembretes
 
@@ -235,21 +238,16 @@ Legenda de estado: ✅ capturada (pt-BR) · 🔧 recapturar depois da correção
 
 | Ordem | Tela | Seção | Estado |
 | --- | --- | --- | --- |
-| 1 | `42-catalog-3` (recorte: hormônios) | escolher no catálogo | ✅ |
-| 2 | Registrar aplicação de testosterona IM (mapa livre, sem sugestão nem último local) | local IM | 📷 🔧 |
-| 3 | Detalhe do medicamento (via intramuscular, frequência) | esquema da receita | 📷 |
+| 1 | — (texto; sem captura de testosterona, regra 7) | escolher no catálogo, local IM, esquema da receita | — |
 | 4 | `37-export-1` | levar ao médico | ✅ |
 
-> Exige um cenário de seed com testosterona (não existe em `e2e-fixtures.ts`; criar no mobile ou
-> adicionar pelo fluxo de catálogo antes da captura).
+> Pela regra 7, o G12 não mostra telas de testosterona; o fluxo é descrito em texto.
 
 ### G13 — `injectable-vitamins-log` · Vitaminas injetáveis
 
 | Ordem | Tela | Seção | Estado |
 | --- | --- | --- | --- |
-| 1 | `42-catalog-3` (recorte: vitaminas injetáveis) | catálogo | ✅ / 🔧 (descrições de metilcobalamina e MIC) |
-| 2 | Detalhe de B12 com frequência (ex.: mensal) | frequência como prescrita | 📷 |
-| 3 | Registrar aplicação de B12 | registrar | 📷 |
+| 1 | — (texto; sem captura de vitaminas, regra 7) | catálogo, frequência como prescrita, registrar | — |
 
 ### G14 — `menstrual-cycle-alongside-treatment` · Ciclo junto ao tratamento
 
@@ -281,14 +279,12 @@ Legenda de estado: ✅ capturada (pt-BR) · 🔧 recapturar depois da correção
 | 5 | Estado "registre pelo menos 3 aplicações" | G06 | cenário com < 3 aplicações (`twoApplications`) |
 | 6 | Folha de nova medida com instruções | G10 | Métricas › Medidas › card › "Novo registro" |
 | 7 | Bem-estar após aplicação com dados | G11 | cenário `effectsByMedication` (≥3 semanas de bem-estar) |
-| 8 | Fluxo de testosterona IM | G12 | depois do PR 1 do mobile (regra IM) |
-| 9 | Fluxo de B12 | G13 | depois da correção das descrições no mobile |
 | 10 | Gráficos por fase do ciclo | G14 | `cycleEnabled` + Progresso › Análises avançadas |
 | 11 | Permissão e notificação do iOS | G09 | instalação nova; aceitar permissão; disparar lembrete com relógio próximo |
 
 ## Recapturas depois das correções no mobile
 
 As correções enviadas à sessão do mobile (20 itens, 2026-10-07) mudam telas usadas aqui. Recapturar
-**depois** do merge delas: telas de medicamento IM (regra sem sugestão/rodízio; `72`/`73` de SC não mudam — o mapa não filtra zonas), `42` (texto de vitaminas e hidroxocobalamina), `71` (campo de lote), `37`/`38` (seções novas de ciclo e bem-estar; sem preset "tudo"), `35` com dados
+**depois** do merge delas: `71` (campo de lote), `37`/`38` (seções novas de ciclo e bem-estar; sem preset "tudo"), `35` com dados
 (título do gráfico de bem-estar em en/es), `94` (fase "estimada"), `47` (grafia de UI, se mudar),
 `23b` (placeholder da nota de nutrição).
