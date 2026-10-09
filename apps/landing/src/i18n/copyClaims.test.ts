@@ -1,0 +1,185 @@
+/**
+ * Catalog-content tests for the claims the site may not make about the app.
+ *
+ * Layer: i18n (test).
+ * Goal: keep the copy from promising what the app does not do. Each phrase
+ * below is false against the app: health data that "never leaves" the device,
+ * while exports, crash reports, RevenueCat and the update check use the
+ * network; an estimated activity curve presented as a measurement or a timing
+ * aid; a catalog count, export options and a gauge label the app does not
+ * have; and an unconditional "free". The key-parity gate cannot see any of
+ * this, because the keys stay the same while the words change.
+ * Mocks: `@/i18n/routing`, whose next-intl navigation cannot load outside Next
+ * (needed to build the llms.txt body, which carries hard-coded prose).
+ */
+
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+import { describe, expect, it, vi } from 'vitest'
+
+vi.mock('@/i18n/routing', () => ({
+  routing: {
+    locales: ['pt-BR', 'en', 'es'],
+    defaultLocale: 'pt-BR',
+    localePrefix: 'as-needed'
+  }
+}))
+
+import { LOCALES } from '@/i18n/locales'
+import type { Locale } from '@/i18n/locales'
+import { buildLlmsTxt } from '@/lib/llmsTxt'
+import { LOCALE_META } from '@/lib/seo'
+
+const MESSAGES_DIR = join(import.meta.dirname, '..', '..', 'messages')
+
+/** A phrase the copy may not contain, with the app fact it contradicts. */
+interface ForbiddenClaim {
+  pattern: RegExp
+  rule: string
+}
+
+const PRIVACY =
+  'privacy: records are stored on the device, but exports, crash reports, RevenueCat and the update check leave it'
+const ESTIMATE =
+  'estimated activity is a relative drawing of your own pattern, not a measurement, a timing aid or an appetite read'
+const OUTCOME = 'the app records; it does not prevent, resolve or measure health outcomes'
+const EXPORT = 'export: no "all" period, up to 8 CSVs, sections chosen by the user'
+const CATALOG = 'the app catalog has 26 medications'
+const GAUGE = 'the app gauge reads High / Alta, not "at peak"'
+const PRICE =
+  'price: free during launch, early-adopter access stays on that device, no promise that export never sits behind a paywall'
+const REMINDERS = 'reminders are local notifications; connectivity does not affect them'
+
+/** The claims each locale may not make, written in that locale's words. */
+const FORBIDDEN: Record<Locale, ForbiddenClaim[]> = {
+  'pt-BR': [
+    { pattern: /nunca saem/i, rule: PRIVACY },
+    { pattern: /100% local/i, rule: PRIVACY },
+    { pattern: /exclusivamente no seu dispositivo/i, rule: PRIVACY },
+    { pattern: /não são enviados (à|para)/i, rule: PRIVACY },
+    { pattern: /recebe apenas o identificador/i, rule: PRIVACY },
+    { pattern: /a bordo/i, rule: ESTIMATE },
+    { pattern: /melhor momento|efeito cai|exatamente onde|apetite/i, rule: ESTIMATE },
+    { pattern: /antes de virar problema|resolve cada/i, rule: OUTCOME },
+    { pattern: /exporte tudo|\btudo ou (um período )?personalizado|\(até 6\)/i, rule: EXPORT },
+    { pattern: /\b25 medicamentos/i, rule: CATALOG },
+    { pattern: /\bno pico\b/i, rule: GAUGE },
+    { pattern: /sem paywall|baixar grátis|enquanto usar o app/i, rule: PRICE },
+    { pattern: /ausência de conexão/i, rule: REMINDERS }
+  ],
+  en: [
+    { pattern: /never leaves?|every health record stays/i, rule: PRIVACY },
+    { pattern: /100% local/i, rule: PRIVACY },
+    { pattern: /exclusively on your device/i, rule: PRIVACY },
+    { pattern: /not sent to (telemetry|our servers)/i, rule: PRIVACY },
+    { pattern: /only the local identifier/i, rule: PRIVACY },
+    { pattern: /on board/i, rule: ESTIMATE },
+    { pattern: /best moment|effect drops|exactly where|appetite/i, rule: ESTIMATE },
+    { pattern: /before it becomes a problem|solves each/i, rule: OUTCOME },
+    { pattern: /export everything|\b(all|everything) or (a )?custom|\bup to 6\b/i, rule: EXPORT },
+    { pattern: /\b25 (curated )?medications/i, rule: CATALOG },
+    { pattern: /\bat peak\b/i, rule: GAUGE },
+    { pattern: /no paywall|download free|for as long as they use the app/i, rule: PRICE },
+    { pattern: /lack of connectivity/i, rule: REMINDERS }
+  ],
+  es: [
+    { pattern: /nunca salen/i, rule: PRIVACY },
+    { pattern: /100% local/i, rule: PRIVACY },
+    { pattern: /exclusivamente en tu dispositivo/i, rule: PRIVACY },
+    { pattern: /no se envían a (la telemetría|nuestros servidores)/i, rule: PRIVACY },
+    { pattern: /recibe solo el identificador/i, rule: PRIVACY },
+    { pattern: /a bordo/i, rule: ESTIMATE },
+    { pattern: /mejor momento|cae el efecto|exactamente dónde|apetito/i, rule: ESTIMATE },
+    { pattern: /antes de que se vuelva problema|resuelve cada/i, rule: OUTCOME },
+    { pattern: /exporta todo|\btodo o (un período )?personalizado|\(hasta 6\)/i, rule: EXPORT },
+    { pattern: /\b25 medicamentos/i, rule: CATALOG },
+    { pattern: /\ben el pico\b/i, rule: GAUGE },
+    { pattern: /sin paywall|descargar gratis|mientras use la app/i, rule: PRICE },
+    { pattern: /falta de conexión/i, rule: REMINDERS }
+  ]
+}
+
+/**
+ * Flattens a parsed catalog into `[path, text]` pairs, one per string leaf.
+ *
+ * @param node - the catalog subtree.
+ * @param path - the dotted path of `node`.
+ * @returns every string under `node`, with its path.
+ */
+function leaves(node: unknown, path = ''): [string, string][] {
+  if (typeof node === 'string') return [[path, node]]
+  if (Array.isArray(node)) return node.flatMap((child, i) => leaves(child, `${path}[${i}]`))
+  if (node !== null && typeof node === 'object') {
+    return Object.entries(node).flatMap(([key, child]) =>
+      leaves(child, path ? `${path}.${key}` : key)
+    )
+  }
+  return []
+}
+
+/**
+ * Lists every forbidden claim found in a set of texts.
+ *
+ * @param texts - `[where, text]` pairs to scan.
+ * @param locale - which locale's forbidden list applies.
+ * @returns one `where: "match" — rule` line per hit.
+ */
+function violations(texts: [string, string][], locale: Locale): string[] {
+  return texts.flatMap(([where, text]) =>
+    FORBIDDEN[locale]
+      .map(({ pattern, rule }) => ({ match: pattern.exec(text), rule }))
+      .filter(hit => hit.match !== null)
+      .map(hit => `${where}: "${hit.match?.[0]}" — ${hit.rule}`)
+  )
+}
+
+describe('site copy claims', () => {
+  it.each(LOCALES)('makes no claim the app does not keep in %s', locale => {
+    /*
+     * Scenario: every string in one locale's catalog, legal pages included —
+     * the FAQ also feeds the FAQPage JSON-LD and /llms.txt.
+     * Rule: no string makes a claim the app contradicts, whether it arrives
+     * through an edit or a re-translation.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const found = violations(leaves(catalog), locale)
+
+    // Assert
+    expect(found).toEqual([])
+  })
+
+  it('keeps the same rules in the prose /llms.txt and the JSON-LD hard-code', () => {
+    /*
+     * Scenario: the llms.txt body around the catalog content, and the
+     * per-locale definitions in LOCALE_META that feed it and the JSON-LD.
+     * Rule: text written in code obeys the same claims as the catalogs.
+     */
+    // Arrange
+    const body = buildLlmsTxt({
+      definition: LOCALE_META.en.definition,
+      features: [],
+      faq: [],
+      localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
+      legalTitles: { privacidade: 'Privacy', termos: 'Terms', 'aviso-medico': 'Disclaimer' }
+    })
+    const meta = LOCALES.flatMap(locale =>
+      violations(
+        [
+          [`LOCALE_META.${locale}.definition`, LOCALE_META[locale].definition],
+          [`LOCALE_META.${locale}.description`, LOCALE_META[locale].description]
+        ],
+        locale
+      )
+    )
+
+    // Act
+    const found = [...violations([['llms.txt', body]], 'en'), ...meta]
+
+    // Assert
+    expect(found).toEqual([])
+  })
+})
