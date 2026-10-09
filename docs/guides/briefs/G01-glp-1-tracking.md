@@ -27,7 +27,7 @@ Um diário de GLP-1 é um histórico datado do que você aplicou, onde aplicou, 
 - Lembretes: por medicamento (liga/desliga e horário, padrão 08:00), interruptor geral e check-in semanal de peso e medidas (segunda-feira). Só notificações locais.
 - Exportação em PDF ou ZIP de CSVs, com as seções aplicações, peso, medidas, efeitos, nutrição e atividade estimada (esta só quando o recurso está ligado). Detalhes no G03.
 - Atividade estimada: desligada por padrão (Ajustes › Ferramentas, com aviso), exige pelo menos 3 aplicações, vale só para entradas do catálogo SC/IM; medidor Alta/Média/Baixa; nunca mostra o próximo vale.
-- Telemetria (PostHog para uso, Sentry para falhas) vem ligada, com interruptores para desligar; identificador pseudônimo (hash SHA-256); os eventos de uso não levam nomes de medicamentos nem valores de saúde, e os relatórios de erro passam por um filtro que remove dados de saúde, ainda não conferido no tráfego de produção. Tudo é gratuito.
+- Telemetria (PostHog para uso, Sentry para falhas) vem ligada, com interruptores para desligar; identificador pseudônimo (hash SHA-256); os eventos de uso não levam nomes de medicamentos nem valores de saúde, e os relatórios de erro passam por um filtro de palavras-chave, ainda não conferido no tráfego de produção. Tudo é gratuito.
 
 ## Estrutura do guia
 

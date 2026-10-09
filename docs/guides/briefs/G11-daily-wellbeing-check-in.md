@@ -20,7 +20,7 @@ No Bymax Bio, o bem-estar é uma nota única por dia, escolhida entre cinco rost
 - **Cartão no Início:** mostra os rostos; depois do registro, o rosto e "Alterar", que abre a edição. O cartão **se esconde depois de 7 dias seguidos sem nota**.
 - **Gráfico "Bem-estar após aplicação (últimos 90 dias)":** média da nota do dia da aplicação até 6 dias depois. Só aparece com dados suficientes: o app pede pelo menos 3 semanas de registros (tecnicamente, pelo menos 3 dias após a aplicação, cada um com pelo menos 3 ciclos). Antes disso, mostra "Log wellbeing for at least 3 weeks to see the correlation" (en).
 - Com o ciclo menstrual ligado, aparece também "Bem-estar por fase do ciclo (últimos 90 dias)" (ver G14).
-- **Guardado só no aparelho** e não enviado à telemetria (comentário no código: "never sent to analytics"; a política de privacidade lista "daily wellbeing" como dado inserido pelo usuário).
+- **Guardado só no aparelho**; a nota não vai para a telemetria, e salvar gera só o evento de uso `wellbeing_logged`, sem a nota (comentário no código: "never sent to analytics"; a política de privacidade lista "daily wellbeing" como dado inserido pelo usuário).
 - **Exportação do bem-estar:** hoje (`c60d228b`) fora da exportação; com o PR 2 do mobile entra como seção opcional, **desmarcada por padrão** — ao escrever, descrever o comportamento da versão publicada.
 - **O app não tem nenhum texto de crise** (CVV, 988, 024). O guia é o lugar desse quadro.
 - A escala de 5 rostos **não é** o WHO-5 nem outro instrumento validado.
@@ -37,7 +37,7 @@ No Bymax Bio, o bem-estar é uma nota única por dia, escolhida entre cinco rost
 | `what-it-is-not` | O que esta nota não é | Não é teste nem escala validada (não é o WHO-5); registrar não trata nem piora em média; se pesar, pare | [7] [8] [9] [13] | — |
 | `bring-it-to-your-appointment` | Como levar o padrão para a consulta | Mostrar a tela, ou marcar a seção Bem-estar ao exportar na versão com o PR 2 do mobile; cansaço nas bulas e o elo com o guia de efeitos colaterais | [6] [14] [9] | `11-home-2` ou captura #7 |
 | `what-regulators-say` | Humor e medicamentos GLP-1: o que os reguladores concluíram (em outubro de 2026) | Parágrafo curto e datado: PRAC 2024, FDA 2026, resultados dos ensaios e um sinal contrário | [1] [2] [3] [4] [5] [15] | — |
-| `where-it-is-stored` | Onde fica o registro | No aparelho, fora da telemetria, sem backup; link para G04 | Fatos do app | — |
+| `where-it-is-stored` | Onde fica o registro | No aparelho; a nota fica fora da telemetria (só o evento `wellbeing_logged`, sem a nota); sem backup; link para G04 | Fatos do app | — |
 | `practical-questions` | Perguntas práticas | 4–6 perguntas abaixo | — | — |
 
 O quadro de apoio deve aparecer **no topo**, não no fim. Repetir uma versão curta dele em qualquer outro guia que fale de humor.
@@ -90,7 +90,7 @@ O quadro de apoio deve aparecer **no topo**, não no fim. Repetir uma versão cu
 
 - **"Esqueci de registrar alguns dias. Isso estraga o gráfico?"** Não. Dias sem nota ficam vazios e não contam como dia ruim. O gráfico só aparece com dados suficientes.
 - **"Por que o gráfico depois da aplicação ainda não aparece?"** O app espera cerca de três semanas de notas para que poucos dias não criem um padrão por acaso.
-- **"Alguém vê quando eu marco 'Muito mal'?"** Não. O registro fica no aparelho e não vai para a telemetria. Por isso o app não pode reagir. Se você precisar de ajuda agora, use o quadro do topo.
+- **"Alguém vê quando eu marco 'Muito mal'?"** Não. A nota fica no aparelho e não vai para a telemetria; o app só registra, sem a nota, que houve um registro. Por isso o app não pode reagir. Se você precisar de ajuda agora, use o quadro do topo.
 - **"Dá para registrar humor, sono e energia separadamente?"** Não. É uma nota para o dia inteiro. Use o que pesou no dia (sono, disposição, sintomas) para escolher o rosto.
 - **"Como mostro isso ao médico?"** Abra o gráfico na consulta, ou anote os dias que se repetem. Se houver sintomas, registre-os como efeitos (G07), que entram na exportação.
 - **"Parei de registrar e o cartão sumiu. E agora?"** O cartão se esconde depois de 7 dias sem nota. Você pode voltar pelo botão + quando quiser, ou simplesmente parar.

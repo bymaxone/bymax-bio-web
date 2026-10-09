@@ -10,7 +10,7 @@ O G04 explica como o Bymax Bio guarda os registros. Este guia olha para fora. Re
 
 ## Resposta direta
 
-Para avaliar a privacidade de um app de saúde, pergunte onde ficam os registros, se há conta, quais serviços de terceiros recebem dados e com que conteúdo, o que vem ligado por padrão e o que acontece quando você apaga o app ou exporta um arquivo. Os rótulos das lojas ajudam pouco, porque são autodeclarações. No Bymax Bio, os registros ficam no aparelho, sem conta, e o app desativa o backup deles (a exclusão no iOS ainda não foi conferida em aparelho físico). A telemetria de uso e de erros vem ligada, é pseudônima e pode ser desligada em Ajustes › Privacidade & dados; os eventos de uso não levam nomes de medicamentos nem valores de saúde (abrir a aba Ciclo é registrado como uso), e os relatórios de erro passam por um filtro que remove dados de saúde.
+Para avaliar a privacidade de um app de saúde, pergunte onde ficam os registros, se há conta, quais serviços de terceiros recebem dados e com que conteúdo, o que vem ligado por padrão e o que acontece quando você apaga o app ou exporta um arquivo. Os rótulos das lojas ajudam pouco, porque são autodeclarações. No Bymax Bio, os registros ficam no aparelho, sem conta, e o app desativa o backup deles (a exclusão no iOS ainda não foi conferida em aparelho físico). A telemetria de uso e de erros vem ligada, é pseudônima e pode ser desligada em Ajustes › Privacidade & dados; os eventos de uso não levam nomes de medicamentos nem valores de saúde (abrir a aba Ciclo é registrado como uso), e os relatórios de erro passam por um filtro de palavras-chave, ainda não conferido no tráfego de produção.
 
 ## O que o app faz (fatos verificados)
 
@@ -22,7 +22,7 @@ Usado só na última seção, como exemplo concreto:
 - **Telemetria ligada por padrão:** PostHog para uso e Sentry para erros.
   - Dois interruptores em **Ajustes › Privacidade & dados**: "Dados de uso" (eventos pseudônimos) e "Relatórios de erro".
   - Identificador: hash SHA-256 (pseudônimo, não anônimo).
-  - Os eventos de uso não levam valores de saúde; os relatórios de erro passam por um filtro que remove dados de saúde, ainda não conferido no tráfego de produção.
+  - Os eventos de uso não levam valores de saúde; os relatórios de erro passam por um filtro de palavras-chave, ainda não conferido no tráfego de produção.
   - Base legal declarada: legítimo interesse.
   - Nunca escrever "anônimo", "só com opt-in", "sem rastreamento" nem "nada sai do aparelho".
 - A mesma tela traz a política, os termos, o aviso médico, as versões online e **"Apagar todos os dados"**, que pede para digitar uma palavra de confirmação.
@@ -104,8 +104,8 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 - **"O rótulo da loja diz que o app não coleta dados. Posso confiar?"** É uma declaração do próprio desenvolvedor. Estudos acharam divergências frequentes entre rótulo e política. Confira também os ajustes do app.
 - **"O app diz que os dados são anônimos. O que isso significa?"** Muitas vezes, quer dizer um identificador com hash. Pela lei europeia, isso é pseudônimo e continua sendo dado pessoal.
 - **"É melhor um app com backup ou sem backup?"** É uma troca. Com backup, você pode recuperar os registros, mas eles saem do aparelho. Sem backup, ficam no telefone e não conte com recuperá-los se você apagar o app ou perder o aparelho.
-- **"No Bymax Bio, o que sai do meu telefone?"** Os eventos de uso, sem valores de saúde, e os relatórios de erro, filtrados para tirar dados de saúde, ambos pseudônimos, a menos que você desligue os dois em Ajustes › Privacidade & dados. Também saem os arquivos que você mesmo exportar.
-- **"Como apago tudo no Bymax Bio?"** Em Ajustes › Privacidade & dados, use "Apagar todos os dados" e digite a palavra de confirmação. Não há cópia para recuperar.
+- **"No Bymax Bio, o que sai do meu telefone?"** Os eventos de uso, sem valores de saúde, e os relatórios de erro, com um filtro de palavras-chave ainda não conferido em produção, ambos pseudônimos, a menos que você desligue os dois em Ajustes › Privacidade & dados. Também saem os arquivos que você mesmo exportar.
+- **"Como apago tudo no Bymax Bio?"** Em Ajustes › Privacidade & dados, use "Apagar todos os dados" e digite a palavra de confirmação. A Bymax não tem cópia para recuperar.
 
 ## Links internos
 
