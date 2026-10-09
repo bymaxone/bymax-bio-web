@@ -10,7 +10,7 @@ Este guia não faz triagem de sintomas ("é normal", "passa em X dias"), não re
 
 ## Resposta direta
 
-No Bymax Bio, você registra um efeito pelo botão + › Efeito. Escolhe um dos 15 efeitos do catálogo ou cria um personalizado, marca a intensidade de 1 a 5 e, se quiser, vincula o registro a um medicamento e à aplicação mais recente que você registrou. O histórico e as análises em Progresso ajudam a descrever ao seu profissional o que aconteceu e quando. Se você suspeitar de uma reação a um medicamento, pode também notificá-la você mesmo à autoridade sanitária (VigiMed no Brasil). O app guarda o registro, mas não envia nada a ninguém.
+No Bymax Bio, você registra um efeito pelo botão + › Efeito. Escolhe um dos 15 efeitos do catálogo ou cria um personalizado, marca a intensidade de 1 a 5 e, se quiser, vincula o registro a um medicamento e à aplicação mais recente que você registrou. O histórico e as análises em Progresso ajudam a descrever ao seu profissional o que aconteceu e quando. Se você suspeitar de uma reação a um medicamento, pode também notificá-la você mesmo à autoridade sanitária (VigiMed no Brasil). O app guarda o registro, mas não notifica nenhuma autoridade sanitária nem o fabricante por você.
 
 ## O que o app faz (fatos verificados)
 
@@ -83,7 +83,7 @@ Em es, reservar "notificar/notificación" para o regulador e usar "informe" para
 
 | Frase proibida | Por quê | Alternativa segura |
 |---|---|---|
-| "O app notifica a ANVISA/FDA/AEMPS" ou "registrar já conta como notificação" | O app não envia nada | "O app guarda o seu registro; notificar é um passo seu, pelo canal oficial" |
+| "O app notifica a ANVISA/FDA/AEMPS" ou "registrar já conta como notificação" | O app não envia notificação a nenhuma autoridade | "O app guarda o seu registro; notificar é um passo seu, pelo canal oficial" |
 | "Este sintoma foi causado pelo medicamento" | VigiMed e AEMPS falam em "suspeita" | "Uma suspeita, que o profissional ou a autoridade avaliam" |
 | "É normal", "passa em X dias", "tome X para a náusea" | Triagem e conselho clínico; as bulas têm advertências que não cabem em paráfrase | "Leia a bula; em sintomas graves, procure atendimento urgente" |
 | "A intensidade 1–5 é uma escala clínica" | Não é validada | "Uma nota pessoal para comparar dias" |
