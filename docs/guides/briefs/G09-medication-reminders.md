@@ -101,7 +101,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 ## Links internos
 
 - `/guides/glp-1-tracking` e `/guides/peptide-tracking`: os dois pilares, onde o lembrete aparece no fluxo do medicamento.
-- `/guides/consistent-weight-and-measurements`: o check-in semanal.
+- `/guides/consistent-weight-and-measurements`: o check-in semanal (só depois de publicado; até lá, sem link).
 - `/guides/on-device-privacy`: notificação local, sem conta.
 - `/guides/dose-units-as-prescribed`: esquema e dose vêm da prescrição.
 

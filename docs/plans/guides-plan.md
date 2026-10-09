@@ -138,10 +138,12 @@ GP3 (infra #77) ─────────────────────�
    locais quando o brief indicar (ANVISA/AEMPS/CIMA nas versões pt-BR/es).
 10. **Toda prosa, título, descrição, legenda, alt text e rótulo** nos catálogos
     `messages/{pt-BR,en,es}.json`, com paridade verificada por `check:i18n`.
-11. **Link para guia de onda posterior só depois que ele for publicado.** As setas "→ Gxx" das
-    tabelas de estrutura e a lista de links internos de cada brief indicam o destino final; enquanto
-    o guia de destino não estiver no ar, o trecho sai sem o link (sem link quebrado nem "em breve"),
-    e a publicação da onda seguinte (GP5, GP6) acrescenta os links nos guias já publicados.
+11. **Link para outro guia só depois que ele for publicado.** As setas "→ Gxx" das tabelas de
+    estrutura e a lista de links internos de cada brief indicam o destino final; enquanto o guia de
+    destino não estiver no ar (de onda posterior ou da mesma onda, publicado depois), o trecho sai
+    sem o link (sem link quebrado nem "em breve"). Os guias da onda 1 vão ao ar no mesmo deploy
+    (GP4); nas ondas 2 e 3, cada publicação acrescenta os links que os guias já publicados guardavam
+    para ela (GP5, GP6).
 
 ### Referências
 
@@ -269,13 +271,15 @@ idioma quebra o teste; guia sem `published` não aparece em navegação, hub, si
 Ordem de publicação recomendada pela pesquisa: G05 → G06 → G07 → G08 → G09 → G10. Cada guia segue o
 fluxo de GP2 e entra no registro com `published` só quando os três idiomas estiverem prontos. G08
 descreve a regra IM do mapa, já no app (`23c7b5e6`); G09 depende das capturas de
-permissão (GP1.2).
+permissão (GP1.2). Ao publicar cada guia, acrescentar os links para ele nos guias já publicados
+(convenção 11).
 
 ### GP6 — Onda 3 (G11–G15)
 
 Ordem: G11 → G12 → G13 → G14 → G15. G11 leva o quadro de apoio em crise (CVV 188 / 988 / 024);
 as correções de catálogo e zonas (G12, G13) e a exportação opcional do ciclo (G14) já estão no app
-em `23c7b5e6`; G15 é checklist genérico, sem concorrentes nem capturas de loja.
+em `23c7b5e6`; G15 é checklist genérico, sem concorrentes nem capturas de loja. Ao publicar cada guia,
+acrescentar os links para ele nos guias já publicados (convenção 11).
 
 ### GP7 — Manutenção contínua
 

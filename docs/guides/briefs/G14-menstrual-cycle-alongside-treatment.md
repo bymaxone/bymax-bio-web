@@ -109,7 +109,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 - `/guides/daily-wellbeing-check-in` (G11): bem-estar por fase.
 - `/guides/glp-1-tracking` (G01): datas de início e de aumento de dose.
 - `/guides/doctor-report` (G03): o que entra no relatório (o ciclo é seção opcional, desmarcada por padrão).
-- `/guides/on-device-privacy` (G04) e `/guides/evaluate-health-app-privacy` (G15).
+- `/guides/on-device-privacy` (G04) e `/guides/evaluate-health-app-privacy` (G15; só depois de publicado; até lá, sem link).
 - Páginas legais: `/privacidade`, `/aviso-medico`.
 
 ## Metadados (rascunho)

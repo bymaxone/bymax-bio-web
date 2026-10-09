@@ -107,7 +107,7 @@ Em es, reservar "notificar/notificación" para o regulador e usar "informe" para
 
 - `/guides/glp-1-tracking`: contexto do diário. A seção `#nutrition-and-hydration` é relevante em náusea, vômito e diarreia (o app registra a ingestão de líquidos, sem meta).
 - `/guides/doctor-report`: como exportar a seção "efeitos".
-- `/guides/injection-site-rotation`: reações no local da aplicação.
+- `/guides/injection-site-rotation`: reações no local da aplicação (só depois de publicado; até lá, sem link).
 - `/guides/daily-wellbeing-check-in`: nota do dia que complementa este guia. Linkar nos dois sentidos quando o G11 for publicado.
 - `/guides/peptide-tracking`: lembrar que não há canal indicado para peptídeo sem registro.
 - `/guides/on-device-privacy`: os registros ficam no aparelho.

@@ -98,7 +98,7 @@ O quadro de apoio deve aparecer **no topo**, não no fim. Repetir uma versão cu
 ## Links internos
 
 - `/guides/log-and-report-side-effects` (G07): link forte, a partir de cansaço e de dias baixos depois da aplicação.
-- `/guides/menstrual-cycle-alongside-treatment` (G14): "Bem-estar por fase do ciclo".
+- `/guides/menstrual-cycle-alongside-treatment` (G14): "Bem-estar por fase do ciclo" (só depois de publicado; até lá, sem link).
 - `/guides/doctor-report` (G03): o que entra no relatório e o que é melhor mostrar na tela.
 - `/guides/on-device-privacy` (G04): onde o registro fica.
 - `/guides/glp-1-tracking` (G01).

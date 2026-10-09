@@ -34,7 +34,7 @@ O relatório é um arquivo que o próprio app gera a partir do que você registr
 
 ## Estrutura do guia
 
-Setas "→ Gxx" para guias de ondas posteriores só viram link depois que o guia de destino for publicado (convenção 11 do plano).
+Setas "→ Gxx" para guias ainda não publicados só viram link depois que o guia de destino for publicado (convenção 11 do plano).
 
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 |---|---|---|---|---|

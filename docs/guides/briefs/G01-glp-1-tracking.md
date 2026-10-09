@@ -31,7 +31,7 @@ Um diário de GLP-1 é um histórico datado do que você aplicou, onde aplicou, 
 
 ## Estrutura do guia
 
-Setas "→ Gxx" para guias de ondas posteriores só viram link depois que o guia de destino for publicado (convenção 11 do plano).
+Setas "→ Gxx" para guias ainda não publicados só viram link depois que o guia de destino for publicado (convenção 11 do plano).
 
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 |---|---|---|---|---|

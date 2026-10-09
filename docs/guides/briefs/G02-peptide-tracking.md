@@ -30,7 +30,7 @@ Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual pr
 
 ## Estrutura do guia
 
-Setas "→ Gxx" para guias de ondas posteriores só viram link depois que o guia de destino for publicado (convenção 11 do plano).
+Setas "→ Gxx" para guias ainda não publicados só viram link depois que o guia de destino for publicado (convenção 11 do plano).
 
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 |---|---|---|---|---|
