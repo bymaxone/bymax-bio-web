@@ -4,13 +4,13 @@
 
 ## Intenção
 
-Quem já usa um tratamento injetável prescrito e quer responder, com algo melhor do que a memória, à pergunta "como você tem se sentido?". O leitor típico pergunta: "por que me sinto pior nos dias depois da aplicação, e como mostro isso ao médico?". O guia explica o registro de bem-estar do app (uma nota por dia), como ler os dois gráficos e como usar isso numa consulta. Também diz com clareza o que a nota não é: não é teste, não é escala validada e ninguém a acompanha.
+Quem já usa um tratamento injetável prescrito e quer responder, com algo melhor do que a memória, à pergunta "como você tem se sentido?". O leitor típico pergunta: "por que me sinto pior nos dias depois da aplicação, e como mostro isso ao médico?". O guia explica o registro de bem-estar do app (uma nota por dia), como ler os dois gráficos e como usar isso numa consulta. Também diz com clareza o que a nota não é: não é teste, não é escala validada, e o app não reage a ela nem avisa ninguém.
 
 Este é um guia **curto** (P, cerca de 800 a 1.200 palavras por idioma), com risco **alto** (saúde mental). Não é artigo sobre humor e GLP-1. O parágrafo regulatório existe só para não repetir uma informação que ficou desatualizada em 2026.
 
 ## Resposta direta
 
-No Bymax Bio, o bem-estar é uma nota única por dia, escolhida entre cinco rostos, de "Muito mal" a "Muito bem", na pergunta "Como foi hoje?". Com algumas semanas de registros, o app mostra a média de cada dia depois da aplicação, um padrão que você pode mostrar ao profissional que acompanha seu tratamento. A nota é um registro pessoal guardado no aparelho. Ela não mede depressão, e ninguém a acompanha.
+No Bymax Bio, o bem-estar é uma nota única por dia, escolhida entre cinco rostos, de "Muito mal" a "Muito bem", na pergunta "Como foi hoje?". Com algumas semanas de registros, o app mostra a média de cada dia depois da aplicação, um padrão que você pode mostrar ao profissional que acompanha seu tratamento. A nota é um registro pessoal guardado no aparelho. Ela não mede depressão, e o app não reage a ela nem avisa ninguém.
 
 ## O que o app faz (fatos verificados)
 
@@ -30,7 +30,7 @@ No Bymax Bio, o bem-estar é uma nota única por dia, escolhida entre cinco rost
 
 | Âncora | H2 (pt-BR) | O que cobre | Fatos/refs | Tela |
 | --- | --- | --- | --- | --- |
-| `if-you-need-help-now` | (quadro, sem H2) Se você não estiver bem agora | Quadro visível logo depois da resposta direta: linhas de apoio por locale e a frase "ninguém acompanha o que você registra no app" | [12] | — |
+| `if-you-need-help-now` | (quadro, sem H2) Se você não estiver bem agora | Quadro visível logo depois da resposta direta: linhas de apoio por locale e a frase "o app não reage ao que você registra nem avisa ninguém" | [12] | — |
 | `what-the-check-in-records` | O que o registro de bem-estar guarda | Uma nota por dia, cinco rostos, nada de subcampos; dia sem nota fica vazio | Fatos do app | `80-wellbeing-log` |
 | `log-your-day` | Como registrar o seu dia | Pelo cartão do Início ou pelo botão +; o cartão some depois de 7 dias sem nota, e tudo bem parar | [8] | `11-home-2` (recorte do card), `70-fab-menu` (recorte: bem-estar) |
 | `read-the-pattern` | Como ler o padrão depois de cada aplicação | Gráfico do dia 0 ao dia 6; por que espera 3 semanas; padrão descritivo, não causa | [10] | Captura #7 (📷 🔧); `35-progress-advanced-2` só como estado vazio, se útil |
@@ -79,7 +79,7 @@ O quadro de apoio deve aparecer **no topo**, não no fim. Repetir uma versão cu
 | "GLP-1 causa depressão" ou "é comprovadamente seguro para a saúde mental" | Nenhuma das duas frases se sustenta [1] [15] | "A maioria das análises grandes não encontrou aumento de risco; a pesquisa continua" |
 | "Semaglutida melhora o humor" | RR abaixo de 1 não prova benefício [5] | Não incluir |
 | "Pare o remédio se se sentir mal" | A FDA orienta não parar sem falar com o profissional [1] | "Conte ao profissional que acompanha seu tratamento" |
-| "O app detecta, prevê ou alerta" | Ninguém acompanha o registro | "O app não reage a um dia 'Muito mal' nem avisa ninguém" |
+| "O app detecta, prevê ou alerta" | O app não reage ao registro nem avisa ninguém | "O app não reage a um dia 'Muito mal' nem avisa ninguém" |
 | "O gráfico mostra que o remédio faz você se sentir pior" | Média descritiva, não causa | "Um padrão que vale mencionar" |
 | "Registrar o bem-estar melhora o humor" | Efeito nulo em ECRs [7] | "Ajuda a lembrar e a descrever" |
 | "Você vai se sentir melhor quando emagrecer" | Estigma [11] | Não incluir |
@@ -90,7 +90,7 @@ O quadro de apoio deve aparecer **no topo**, não no fim. Repetir uma versão cu
 
 - **"Esqueci de registrar alguns dias. Isso estraga o gráfico?"** Não. Dias sem nota ficam vazios e não contam como dia ruim. O gráfico só aparece com dados suficientes.
 - **"Por que o gráfico depois da aplicação ainda não aparece?"** O app espera cerca de três semanas de notas para que poucos dias não criem um padrão por acaso.
-- **"Alguém vê quando eu marco 'Muito mal'?"** Ninguém acompanha a nota. Ela fica no aparelho e não vai para os eventos de uso; o app só registra, sem a nota, que houve um registro, e os relatórios de erro passam por um filtro de palavras-chave ainda não conferido em produção. Por isso o app não pode reagir. Se você precisar de ajuda agora, use o quadro do topo.
+- **"Alguém vê quando eu marco 'Muito mal'?"** O app não reage à nota nem avisa ninguém. Ela fica no aparelho e não vai para os eventos de uso; o app só registra, sem a nota, que houve um registro, e os relatórios de erro passam por um filtro de palavras-chave ainda não conferido em produção. Se você precisar de ajuda agora, use o quadro do topo.
 - **"Dá para registrar humor, sono e energia separadamente?"** Não. É uma nota para o dia inteiro. Use o que pesou no dia (sono, disposição, sintomas) para escolher o rosto.
 - **"Como mostro isso ao médico?"** Abra o gráfico na consulta, ou marque a seção Bem-estar ao exportar (ela vem desmarcada; o gráfico em si fica no app). Se houver sintomas, registre-os como efeitos (G07), que também entram na exportação.
 - **"Parei de registrar e o cartão sumiu. E agora?"** O cartão se esconde depois de 7 dias sem nota. Você pode voltar pelo botão + quando quiser, ou simplesmente parar.
