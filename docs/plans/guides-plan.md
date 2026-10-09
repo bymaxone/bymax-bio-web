@@ -104,8 +104,8 @@ GP3 (infra #77) ─────────────────────�
 
 - **GP2 e GP3 andam em paralelo** desde já: redação não depende de código e a infra não depende do
   texto final (usa o brief para a estrutura de seções).
-- **GP1 espera GP0** só nas telas marcadas 🔧 em [`telas.md`](../guides/telas.md); as telas ✅ já
-  servem para a onda 1 em pt-BR.
+- **GP1 espera GP0** nas telas marcadas 🔧 em [`telas.md`](../guides/telas.md) e a GP1.1 (só
+  Tirzepatida) em todas: as telas ✅ são referência, e a versão publicada sai da recaptura.
 - **GP5/GP6** reaproveitam toda a infra de GP3 — cada guia novo é conteúdo nos catálogos + entrada no
   registro + assets, sem código novo.
 

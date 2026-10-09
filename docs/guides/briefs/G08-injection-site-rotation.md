@@ -38,7 +38,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 | `suggested-next-site` | A sugestão de próximo local | O que é e o que não é. Escolha entre os locais da sua bula | app; [1] | `72-application-bodymap-front` (🔧 se a sugestão mudar) |
 | `rotation-setting` | Ligar ou desligar o rodízio por medicamento | Interruptor no detalhe do medicamento | app | `45-medication-detail-2` (recorte) |
 | `site-history` | Ver onde você aplicou | Histórico por aplicação, com dose e local | app; [10] | `44-medication-detail-1` |
-| `intramuscular` | Medicamentos intramusculares | **Pendente da correção mobile.** Registre o local onde a aplicação foi feita, conforme o prescritor. Sem técnica IM | app | 📷🔧 mapa para medicamento IM (`telas.md` G08, linha 5) |
+| `intramuscular` | Medicamentos intramusculares | **Pendente da correção mobile.** Registre o local onde a aplicação foi feita, conforme o prescritor. Sem técnica IM | app | — (texto, regra 7) |
 | `site-reactions` | Reação no local da aplicação | Anotar como efeito personalizado, com o local. Link para o G07 | — | — |
 | `disposal` | Descarte de agulhas e canetas | Só um ponteiro para as regras locais | [13] [14] | — |
 | `questions` | Perguntas práticas | Ver abaixo | — | — |
