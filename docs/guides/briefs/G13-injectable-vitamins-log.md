@@ -28,7 +28,7 @@ No Bymax Bio, você registra cada aplicação de vitamina injetável como qualqu
 - **Dose:** obrigatória e positiva, nunca preenchida pelo app. Sem conversão de unidades. Nota de até 500 caracteres, útil para produto, concentração e farmácia.
 - **Lembrete por medicamento** (local, horário padrão 08:00), **histórico por medicamento** e **exportação** iniciada pelo usuário (PDF ou ZIP de CSV; 30/90/180 dias ou personalizado).
 - O app **não tem** registro de soro intravenoso nem de "soroterapia".
-- Contexto geral: sem conta; registros locais; **backup desativado**; telemetria ligada por padrão, com dois interruptores e sem valores de saúde. Ver G04.
+- Contexto geral: sem conta; registros locais; **backup desativado**; telemetria ligada por padrão, com dois interruptores; eventos de uso sem valores de saúde (relatórios de erro: ver G04). Ver G04.
 
 ## Estrutura do guia
 

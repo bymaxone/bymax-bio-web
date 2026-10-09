@@ -1,6 +1,6 @@
 # G15 — Como avaliar a privacidade de um app de saúde
 
-> **Slug**: `evaluate-health-app-privacy` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como avaliar a privacidade de um app de saúde" / en "How to evaluate a health app's privacy" / es "Cómo evaluar la privacidad de una app de salud" · **Depende de**: ponto #17 do relatório R2 (auditar o conteúdo dos eventos de telemetria, sem nomes de medicamentos nem eventos que revelem condição; no Android 12+, conferir `dataExtractionRules` e a transferência entre aparelhos), item 16 do relatório R1 (coerência entre o guia e os rótulos da App Store e do Google Play), verificação em aparelho da exclusão do banco do backup do iOS; decisão editorial sobre manter este guia ou fundi-lo como seção do G04 (o relatório R2 admite as duas opções); captura #1 (en/es) de `telas.md`
+> **Slug**: `evaluate-health-app-privacy` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como avaliar a privacidade de um app de saúde" / en "How to evaluate a health app's privacy" / es "Cómo evaluar la privacidad de una app de salud" · **Depende de**: ponto #17 do relatório R2 (eventos de uso verificados; falta conferir os relatórios de erro em produção; no Android 12+, conferir `dataExtractionRules` e a transferência entre aparelhos), item 16 do relatório R1 (coerência entre o guia e os rótulos da App Store e do Google Play), verificação em aparelho da exclusão do banco do backup do iOS; decisão editorial sobre manter este guia ou fundi-lo como seção do G04 (o relatório R2 admite as duas opções); captura #1 (en/es) de `telas.md`
 
 ## Intenção
 
@@ -10,7 +10,7 @@ O G04 explica como o Bymax Bio guarda os registros. Este guia olha para fora. Re
 
 ## Resposta direta
 
-Para avaliar a privacidade de um app de saúde, pergunte onde ficam os registros, se há conta, quais serviços de terceiros recebem dados e com que conteúdo, o que vem ligado por padrão e o que acontece quando você apaga o app ou exporta um arquivo. Os rótulos das lojas ajudam pouco, porque são autodeclarações. No Bymax Bio, os registros ficam no aparelho, sem conta, e o app desativa o backup deles (a exclusão no iOS ainda não foi conferida em aparelho físico). A telemetria de uso e de erros vem ligada, é pseudônima, não leva nomes de medicamentos nem valores de saúde (abrir a aba Ciclo é registrado como uso) e pode ser desligada em Ajustes › Privacidade & dados.
+Para avaliar a privacidade de um app de saúde, pergunte onde ficam os registros, se há conta, quais serviços de terceiros recebem dados e com que conteúdo, o que vem ligado por padrão e o que acontece quando você apaga o app ou exporta um arquivo. Os rótulos das lojas ajudam pouco, porque são autodeclarações. No Bymax Bio, os registros ficam no aparelho, sem conta, e o app desativa o backup deles (a exclusão no iOS ainda não foi conferida em aparelho físico). A telemetria de uso e de erros vem ligada, é pseudônima e pode ser desligada em Ajustes › Privacidade & dados; os eventos de uso não levam nomes de medicamentos nem valores de saúde (abrir a aba Ciclo é registrado como uso), e os relatórios de erro passam por um filtro que remove dados de saúde.
 
 ## O que o app faz (fatos verificados)
 
@@ -22,7 +22,7 @@ Usado só na última seção, como exemplo concreto:
 - **Telemetria ligada por padrão:** PostHog para uso e Sentry para erros.
   - Dois interruptores em **Ajustes › Privacidade & dados**: "Dados de uso" (eventos pseudônimos) e "Relatórios de erro".
   - Identificador: hash SHA-256 (pseudônimo, não anônimo).
-  - Os valores de saúde não são enviados.
+  - Os eventos de uso não levam valores de saúde; os relatórios de erro passam por um filtro que remove dados de saúde, ainda não conferido no tráfego de produção.
   - Base legal declarada: legítimo interesse.
   - Nunca escrever "anônimo", "só com opt-in", "sem rastreamento" nem "nada sai do aparelho".
 - A mesma tela traz a política, os termos, o aviso médico, as versões online e **"Apagar todos os dados"**, que pede para digitar uma palavra de confirmação.
@@ -38,7 +38,7 @@ Usado só na última seção, como exemplo concreto:
 | `third-parties-and-events` | 2. Quem mais recebe dados, e o que vai junto? | Serviços de análise, de anúncios e de relatório de erros; perguntar o que os eventos contêm | [1] [2] [4] [5] | — |
 | `anonymous-or-pseudonymous` | 3. "Anônimo" ou pseudônimo? | Um identificador com hash continua sendo dado pessoal; desconfiar de "anônimo" | [11] [10] | — |
 | `defaults-and-switches` | 4. O que vem ligado, e como desligar? | Procurar interruptores nos ajustes; ver o padrão; ler a base legal na política | [10] [11] | `55-settings-privacy-1` (exemplo do que procurar) |
-| `backup-and-deletion` | 5. O que acontece se eu apagar o app ou trocar de telefone? | Backup do sistema e recuperação; apagar dentro do app; sem backup, sem recuperação | [13] [14] | — |
+| `backup-and-deletion` | 5. O que acontece se eu apagar o app ou trocar de telefone? | Backup do sistema e recuperação; apagar dentro do app; backup desativado; não contar com recuperação | [13] [14] | — |
 | `encryption` | 6. Quem criptografa os dados? | Criptografia do sistema e bloqueio de tela; desconfiar de "criptografia de nível militar" sem detalhe | [15] [16] | — |
 | `exports` | 7. O que sai quando eu exporto? | O arquivo passa a seguir as regras de quem recebe; onde ele fica salvo | Fatos do app | — |
 | `store-labels` | Rótulos das lojas: um sinal, não uma prova | Definições de "coleta"; autodeclaração; estudos de imprecisão; descrever em texto, sem captura | [6] [7] [8] [9] | — (não usar captura de loja) |
@@ -86,7 +86,7 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 
 | Frase proibida | Por quê | Alternativa segura |
 | --- | --- | --- |
-| "Sem rastreamento", "só com opt-in", "nada sai do aparelho" (sobre o Bymax Bio) | A telemetria vem ligada e sai do aparelho; exportações também saem | "A telemetria vem ligada; você pode desligá-la; valores de saúde não são enviados" |
+| "Sem rastreamento", "só com opt-in", "nada sai do aparelho" (sobre o Bymax Bio) | A telemetria vem ligada e sai do aparelho; exportações também saem | "A telemetria vem ligada; você pode desligá-la; os eventos de uso não levam valores de saúde" |
 | "Anônimo" para a telemetria | Pseudonimizado é dado pessoal [11] | "Pseudônimo (hash), não anônimo" |
 | "Criptografado pelo app" | Não há criptografia própria | "O sistema criptografa o armazenamento quando há bloqueio de tela" [15] [16] |
 | Recuperação após desinstalar ou trocar de aparelho | O backup está desativado | "O app desativa o backup: não conte com recuperar os registros" |
@@ -103,8 +103,8 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 - **"A política de privacidade é longa demais. O que procuro primeiro?"** Quais serviços de terceiros recebem dados, o que vai nos eventos, se há conta e como apagar tudo.
 - **"O rótulo da loja diz que o app não coleta dados. Posso confiar?"** É uma declaração do próprio desenvolvedor. Estudos acharam divergências frequentes entre rótulo e política. Confira também os ajustes do app.
 - **"O app diz que os dados são anônimos. O que isso significa?"** Muitas vezes, quer dizer um identificador com hash. Pela lei europeia, isso é pseudônimo e continua sendo dado pessoal.
-- **"É melhor um app com backup ou sem backup?"** É uma troca. Com backup, você pode recuperar os registros, mas eles saem do aparelho. Sem backup, ficam no telefone e não há como recuperá-los se você apagar o app ou perder o aparelho.
-- **"No Bymax Bio, o que sai do meu telefone?"** Os eventos de uso e os relatórios de erro, pseudônimos e sem valores de saúde, a menos que você desligue os dois em Ajustes › Privacidade & dados. Também saem os arquivos que você mesmo exportar.
+- **"É melhor um app com backup ou sem backup?"** É uma troca. Com backup, você pode recuperar os registros, mas eles saem do aparelho. Sem backup, ficam no telefone e não conte com recuperá-los se você apagar o app ou perder o aparelho.
+- **"No Bymax Bio, o que sai do meu telefone?"** Os eventos de uso, sem valores de saúde, e os relatórios de erro, filtrados para tirar dados de saúde, ambos pseudônimos, a menos que você desligue os dois em Ajustes › Privacidade & dados. Também saem os arquivos que você mesmo exportar.
 - **"Como apago tudo no Bymax Bio?"** Em Ajustes › Privacidade & dados, use "Apagar todos os dados" e digite a palavra de confirmação. Não há cópia para recuperar.
 
 ## Links internos
@@ -153,7 +153,7 @@ Não usar: o estudo CHI 2024 da Duke e o número de 84% da ORCHA (ambos **[não 
 
 ## Pendências antes de escrever
 
-- **Ponto #17 (verificado):** a lista de eventos permitidos (`src/shared/observability/events.ts`) proíbe nomes de medicamentos, doses, valores e locais. Um evento revela uso de um recurso: abrir a aba Ciclo (`metrics_tab_viewed`, `tab: 'cycle'`), mantido por decisão do produto; o texto menciona essa ressalva.
+- **Ponto #17 (eventos de uso verificados; relatórios de erro pendentes):** a lista de eventos permitidos (`src/shared/observability/events.ts`) proíbe nomes de medicamentos, doses, valores e locais. Um evento revela uso de um recurso: abrir a aba Ciclo (`metrics_tab_viewed`, `tab: 'cycle'`), mantido por decisão do produto; o texto menciona essa ressalva. Relatórios de erro (Sentry): o filtro `sanitize.ts` remove dados por palavra-chave e não é lista de campos permitidos; a conferência do tráfego de produção ainda não foi feita (inventário de telemetria do app, seções 6 e 7). Até lá, nada de "não leva" para os relatórios de erro.
 - **Android 12+:** conferir `dataExtractionRules` (seções `<cloud-backup>` e `<device-transfer>`). Até lá, o guia não afirma nem recuperação nem impossibilidade de transferência.
 - **iOS:** verificar em aparelho que o banco fica fora do Backup do iCloud. Até lá, escrever "o app desativa o backup dos registros" e não "os registros nunca aparecem num backup" (a exclusão no iOS é só uma dica ao sistema).
 - Verificado no código (`src/features/export/services/cleanup.ts`): o app apaga a própria cópia exportada do cache em 1 hora, se continuar aberto, ou na primeira abertura depois disso. O arquivo já compartilhado fica fora do controle do app; o guia não promete mais que isso.

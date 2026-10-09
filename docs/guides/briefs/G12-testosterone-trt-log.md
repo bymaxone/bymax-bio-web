@@ -25,7 +25,7 @@ No Bymax Bio, você registra cada aplicação de testosterona com o produto, a d
 - **Exportação** iniciada pelo usuário pela folha de compartilhar do sistema: PDF ou ZIP de CSV, períodos 30/90/180 dias ou personalizado. Ver G03.
 - **Atividade estimada** (desligada por padrão): o relatório R2 indica que vale para o cipionato. Conferir para enantato e propionato. É um desenho a partir do registro, não o nível de testosterona. Ver G06.
 - Os termos de uso do app já dizem que o Bymax Bio "does not auto-fill dose values and does not validate incorrect entries" e "does not constitute medical advice, diagnosis, prescription, treatment".
-- Contexto geral: sem conta; registros locais; **backup desativado**; telemetria ligada por padrão, com dois interruptores e sem valores de saúde. Ver G04.
+- Contexto geral: sem conta; registros locais; **backup desativado**; telemetria ligada por padrão, com dois interruptores; eventos de uso sem valores de saúde (relatórios de erro: ver G04). Ver G04.
 
 ## Estrutura do guia
 

@@ -24,7 +24,7 @@ No Bymax Bio, o bem-estar é uma nota única por dia, escolhida entre cinco rost
 - **Exportação do bem-estar:** hoje (`c60d228b`) fora da exportação; com o PR 2 do mobile entra como seção opcional, **desmarcada por padrão** — ao escrever, descrever o comportamento da versão publicada.
 - **O app não tem nenhum texto de crise** (CVV, 988, 024). O guia é o lugar desse quadro.
 - A escala de 5 rostos **não é** o WHO-5 nem outro instrumento validado.
-- Contexto geral do produto: sem conta; registros locais (SQLite + MMKV); **backup desativado**; sem criptografia própria do app (só a do sistema). Telemetria (PostHog + Sentry) ligada por padrão, com dois interruptores, identificador SHA-256 e sem valores de saúde. Ver G04.
+- Contexto geral do produto: sem conta; registros locais (SQLite + MMKV); **backup desativado**; sem criptografia própria do app (só a do sistema). Telemetria (PostHog + Sentry) ligada por padrão, com dois interruptores e identificador SHA-256; eventos de uso sem valores de saúde (relatórios de erro: ver G04). Ver G04.
 
 ## Estrutura do guia
 

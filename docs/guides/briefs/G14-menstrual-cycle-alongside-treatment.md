@@ -24,7 +24,7 @@ No Bymax Bio, o registro do ciclo vem desligado e é ativado em Ajustes › Saú
 - **Textos do app:** "Seus dados de ciclo ficam somente neste dispositivo", e o aviso de Ajustes diz que a ferramenta "não é um rastreador de fertilidade".
 - **"Limpar dados de ciclo"** em Ajustes, com confirmação.
 - **Exportação do ciclo:** hoje (`c60d228b`) fora da exportação; com o PR 2 do mobile entra como seção opcional, **desmarcada por padrão** — ao escrever, descrever o comportamento da versão publicada.
-- Contexto geral: sem conta; registros locais (SQLite + MMKV); **backup desativado** (Android `allowBackup=false`; no iOS o banco fica excluído do backup, ainda não verificado em aparelho); sem criptografia própria do app. Telemetria (PostHog + Sentry) ligada por padrão, com dois interruptores e sem valores de saúde. Ver G04.
+- Contexto geral: sem conta; registros locais (SQLite + MMKV); **backup desativado** (Android `allowBackup=false`; no iOS o banco fica excluído do backup, ainda não verificado em aparelho); sem criptografia própria do app. Telemetria (PostHog + Sentry) ligada por padrão, com dois interruptores; eventos de uso sem valores de saúde (relatórios de erro: ver G04). Ver G04.
 
 ## Estrutura do guia
 
