@@ -1,6 +1,6 @@
 # G15 — Como avaliar a privacidade de um app de saúde
 
-> **Slug**: `evaluate-health-app-privacy` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como avaliar a privacidade de um app de saúde" / en "How to evaluate a health app's privacy" / es "Cómo evaluar la privacidad de una app de salud" · **Depende de**: ponto #17 do relatório R2 (eventos de uso e `dataExtractionRules` verificados; falta conferir os relatórios de erro em produção), item 16 do relatório R1 (coerência entre o guia e os rótulos da App Store e do Google Play), verificação em aparelho da exclusão do banco do backup do iOS; decisão editorial sobre manter este guia ou fundi-lo como seção do G04 (o relatório R2 admite as duas opções); captura #1 (en/es) de `telas.md`
+> **Slug**: `evaluate-health-app-privacy` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como avaliar a privacidade de um app de saúde" / en "How to evaluate a health app's privacy" / es "Cómo evaluar la privacidad de una app de salud" · **Depende de**: ponto #17 do relatório R2 (eventos de uso e `dataExtractionRules` verificados; falta conferir os relatórios de erro em produção), item 16 do relatório R1 (coerência entre o guia e os rótulos da App Store e do Google Play), verificação em aparelho da exclusão do banco do backup do iOS; tarefa 2.5 do plano (cópia do site sem promessas absolutas); captura #1 (en/es) de `telas.md`
 
 ## Intenção
 

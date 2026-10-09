@@ -44,7 +44,7 @@ cd docs/guides/capturas/flows
 | `b2-progress-export.yaml` | `featureRichUser` | 30–39 (a metodologia, `30m`, fica no `b6`)             |
 | `b3-logging.yaml`       | `featureRichUser` | 70–80                                                    |
 | `b4-settings.yaml`      | `featureRichUser` | 50–51, 57, 44–46                                         |
-| `b4b-settings.yaml`     | `featureRichUser` | 40–42b, 47–48, 52–60                                     |
+| `b4b-settings.yaml`     | `featureRichUser` | 43, 40–42b, 47–48, 52–56, 58–60                 |
 | `b5-cycle.yaml`         | `cycleEnabled`    | 90–96                                                    |
 | `b6-extras.yaml`        | `featureRichUser` | 30m (metodologia), 79 (cintura)                          |
 

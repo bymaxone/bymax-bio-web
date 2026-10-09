@@ -1,6 +1,6 @@
 # G04 — Como o Bymax Bio guarda seus registros no aparelho
 
-> **Slug**: `on-device-privacy` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como o Bymax Bio guarda seus registros no aparelho" / en "How Bymax Bio stores your records on your device" / es "Cómo Bymax Bio guarda tus registros en el dispositivo" · **Depende de**: capturas pendentes #1 (en/es) e #4 (confirmação de "Apagar todos os dados") de telas.md; verificação da exclusão de backup do iOS em aparelho físico; pendência #16 do relatório 1 (rótulos das lojas coerentes com o guia)
+> **Slug**: `on-device-privacy` · **Onda**: 1 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Como o Bymax Bio guarda seus registros no aparelho" / en "How Bymax Bio stores your records on your device" / es "Cómo Bymax Bio guarda tus registros en el dispositivo" · **Depende de**: capturas pendentes #1 (en/es) e #4 (confirmação de "Apagar todos os dados") de telas.md; verificação da exclusão de backup do iOS em aparelho físico; pendência #16 do relatório 1 (rótulos das lojas coerentes com o guia); tarefa 2.5 do plano (cópia do site sem promessas absolutas)
 
 ## Intenção
 

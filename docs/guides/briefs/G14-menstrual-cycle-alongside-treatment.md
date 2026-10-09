@@ -1,6 +1,6 @@
 # G14 — Ciclo menstrual junto com o tratamento: o que o app registra e o que ele não prevê
 
-> **Slug**: `menstrual-cycle-alongside-treatment` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Ciclo menstrual junto com o tratamento: o que o app registra e o que ele não prevê" / en "Your menstrual cycle alongside treatment: what the app logs and what it doesn't predict" / es "El ciclo menstrual junto al tratamiento: qué registra la app y qué no predice" · **Depende de**: captura #10 (gráficos por fase), recaptura de `94` e captura #1 (en/es) de `telas.md`
+> **Slug**: `menstrual-cycle-alongside-treatment` · **Onda**: 3 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "Ciclo menstrual junto com o tratamento: o que o app registra e o que ele não prevê" / en "Your menstrual cycle alongside treatment: what the app logs and what it doesn't predict" / es "El ciclo menstrual junto al tratamiento: qué registra la app y qué no predice" · **Depende de**: captura #10 (gráficos por fase), recaptura de `94` e captura #1 (en/es) de `telas.md`; tarefa 2.5 do plano (cópia do site sem promessas absolutas)
 
 ## Intenção
 
