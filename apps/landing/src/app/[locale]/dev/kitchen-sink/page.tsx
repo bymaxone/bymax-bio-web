@@ -70,9 +70,9 @@ export default function KitchenSinkPage() {
       <Block title="Pills · Eyebrow · LimeDivider">
         <div className="flex flex-wrap items-center gap-4">
           <Pill variant="eyebrow">GLP-1 · Peptides · TRT · Vitamins</Pill>
-          <Pill variant="success">At peak</Pill>
+          <Pill variant="success">High</Pill>
           <Pill variant="tag">Bymax Bio logs, doesn&apos;t prescribe.</Pill>
-          <Eyebrow>Pharmacokinetic intelligence</Eyebrow>
+          <Eyebrow>Estimated activity</Eyebrow>
         </div>
         <Container className="mt-8 px-0">
           <Reveal>

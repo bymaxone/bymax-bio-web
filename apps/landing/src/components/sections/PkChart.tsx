@@ -6,7 +6,7 @@ import { PkLine } from './PkLine'
 
 /**
  * Card header: the mono label, the 38px estimated-level gauge value, and the
- * at-peak status pill.
+ * status pill with the gauge's level label (the app's "High" reading).
  *
  * @returns the PK gauge header row.
  */

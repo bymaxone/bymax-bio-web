@@ -3,12 +3,12 @@
  *
  * Layer: i18n (test).
  * Goal: keep the copy from promising what the app does not do. Each phrase
- * below was once on the site and was false against the app: health data that
- * "never leaves" the device while exports, crash reports, RevenueCat and the
- * update check use the network; an estimated activity curve sold as a
- * measurement; a catalog count, export options and a gauge label the app no
- * longer has; and an unconditional "free". The key-parity gate cannot see any
- * of this, because the keys never change — only the words do.
+ * below is false against the app: health data that "never leaves" the device,
+ * while exports, crash reports, RevenueCat and the update check use the
+ * network; an estimated activity curve presented as a measurement or a timing
+ * aid; a catalog count, export options and a gauge label the app does not
+ * have; and an unconditional "free". The key-parity gate cannot see any of
+ * this, because the keys stay the same while the words change.
  * Mocks: `@/i18n/routing`, whose next-intl navigation cannot load outside Next
  * (needed to build the llms.txt body, which carries hard-coded prose).
  */
@@ -33,7 +33,7 @@ import { LOCALE_META } from '@/lib/seo'
 
 const MESSAGES_DIR = join(import.meta.dirname, '..', '..', 'messages')
 
-/** A phrase the copy may not contain, with the reason it was removed. */
+/** A phrase the copy may not contain, with the app fact it contradicts. */
 interface ForbiddenClaim {
   pattern: RegExp
   rule: string
@@ -139,8 +139,8 @@ describe('site copy claims', () => {
     /*
      * Scenario: every string in one locale's catalog, legal pages included —
      * the FAQ also feeds the FAQPage JSON-LD and /llms.txt.
-     * Rule: none of the phrases removed for being false against the app comes
-     * back through an edit or a re-translation.
+     * Rule: no string makes a claim the app contradicts, whether it arrives
+     * through an edit or a re-translation.
      */
     // Arrange
     const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
