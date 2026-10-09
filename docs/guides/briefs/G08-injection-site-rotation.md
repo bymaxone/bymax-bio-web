@@ -19,8 +19,8 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 - **Mapa corporal com 12 zonas e "Não informar".**
   - Frente (`72-application-bodymap-front`): abdome esquerdo, abdome direito, abdome superior, abdome inferior, coxa esquerda e coxa direita.
   - Costas (`73-application-bodymap-back`): braço esquerdo e direito (tríceps), flanco esquerdo e direito, glúteo esquerdo e direito.
-- **"Último local"** aparece no mapa ao registrar uma aplicação (só em medicamentos de aplicação subcutânea).
-- **Sugestão de próximo local**, calculada por um algoritmo de rodízio (só em medicamentos de aplicação subcutânea).
+- **"Último local"** aparece no mapa ao registrar uma aplicação (só com o rodízio ligado).
+- **Sugestão de próximo local**, calculada por um algoritmo de rodízio (só com o rodízio ligado).
 - **Rodízio por medicamento** (só em medicamentos de aplicação subcutânea): liga e desliga no detalhe do medicamento (`45-medication-detail-2`, recorte).
 - **Histórico de locais**: cada aplicação mostra dose e local no detalhe do medicamento (`44-medication-detail-1`).
 - **Zonas e via** — regra decidida pelo usuário em 2026-10-07: o mapa **não filtra zonas**. Medicamento SC mantém as 12 zonas, a sugestão de próximo local, o destaque do último local e a opção de rodízio, inclusive para GLP-1 (flanco e glúteo continuam disponíveis); medicamento só IM (testosterona, nandrolona) tem o mapa livre para marcar onde a aplicação foi feita, **sem** sugestão de próximo local, **sem** destaque do último local e **sem** a opção de rodízio. O guia **não** pode dizer que o app restringe GLP-1 a abdome/coxa/braço nem IM ao glúteo.
