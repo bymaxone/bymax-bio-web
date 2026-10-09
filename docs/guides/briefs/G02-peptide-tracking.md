@@ -8,7 +8,7 @@
 
 **Para quem:** quem registra um ou mais peptídeos (incluindo GLP-1, que também são peptídeos) e precisa de uma lista organizada para mostrar ao profissional. Inclui quem usa produtos fora do catálogo.
 
-**O que distingue este guia:** o G01 é o diário de um tratamento GLP-1 (peso, sintomas, nutrição). Este guia é sobre **organizar vários medicamentos**: catálogo × personalizado, unidade e frequência por medicamento, rodízio e lembrete por medicamento, e uma lista atualizada para a consulta. Mantém GLP-1 e peptídeos como pilares do produto sem igualá-los: "peptídeo" é uma classe química, não um status regulatório. Não é guia de tratamento, protocolo, preparo ou compra.
+**O que distingue este guia:** o G01 é o diário de um tratamento GLP-1 (peso, sintomas, nutrição). Este guia é sobre **organizar vários medicamentos**: catálogo × personalizado, unidade e frequência por medicamento, lembrete por medicamento, rodízio (só em medicamentos de aplicação subcutânea), e uma lista atualizada para a consulta. Mantém GLP-1 e peptídeos como pilares do produto sem igualá-los: "peptídeo" é uma classe química, não um status regulatório. Não é guia de tratamento, protocolo, preparo ou compra.
 
 ## Resposta direta
 

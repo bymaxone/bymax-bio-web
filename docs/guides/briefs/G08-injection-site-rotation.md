@@ -96,7 +96,7 @@ Fonte: fatos de produto confirmados no código mobile (brief da tarefa) e `telas
 
 1. **O app sugeriu o glúteo (ou o flanco), mas a bula do meu medicamento não fala nisso. O que faço?** Escolha um local que a bula lista, por exemplo abdome, coxa ou braço nos GLP-1 injetáveis. A sugestão é só uma conveniência. O mapa não filtra zonas por produto: quem escolhe o local é você, seguindo a bula e o prescritor.
 2. **Não quero registrar onde apliquei. Tem problema?** Não. Use "Não informar". O histórico fica sem local nessa aplicação, e a sugestão do app perde essa informação. Confirmar no código se "Não informar" altera a sugestão.
-3. **Uso dois medicamentos injetáveis. O rodízio é separado?** O rodízio liga e desliga por medicamento. Confirmar no código se o "Último local" e a sugestão consideram só o medicamento atual ou todos.
+3. **Uso dois medicamentos injetáveis. O rodízio é separado?** O rodízio liga e desliga por medicamento (só em medicamentos de aplicação subcutânea). Confirmar no código se o "Último local" e a sugestão consideram só o medicamento atual ou todos.
 4. **Apareceu vermelhidão no local. Onde anoto?** Registre como efeito personalizado e anote o local na nota. Ver o guia de efeitos colaterais. Em reação grave, procure atendimento.
 5. **Trocar de local muda a ação do remédio?** Entre os locais que a bula lista, as bulas descrevem exposição semelhante. O rodízio é sobre a pele.
 6. **Meu medicamento é intramuscular. O mapa serve?** Sim, para marcar onde a aplicação foi feita, conforme orientação do prescritor. Para medicamentos só IM o app não sugere o próximo local, não destaca o último e não oferece rodízio (o rodízio por lipo-hipertrofia é conceito de aplicação subcutânea). Confirmar a redação depois do PR 1 do mobile.

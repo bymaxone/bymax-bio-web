@@ -24,7 +24,7 @@ No Bymax Bio, você registra cada aplicação de vitamina injetável como qualqu
   - O texto da metilcobalamina diz "via subcutânea" / "subcutaneous" / "subcutánea", e o seed diz IM (ponto #1).
   - O MIC é descrito "para metabolismo lipídico" / "for lipid metabolism", uma alegação de benefício (ponto #2).
   - A **hidroxocobalamina**, forma rotulada nos EUA, na Espanha e no Reino Unido, não está no catálogo. Hoje entra como personalizada.
-- **Medicamento personalizado:** nome, classe, via, unidade (mg, mcg, UI, mL), primeira aplicação, frequência e rodízio. Serve para hidroxocobalamina, para produtos manipulados e para um GLP-1 manipulado com B12, registrado como um único item.
+- **Medicamento personalizado:** nome, classe, via, unidade (mg, mcg, UI, mL), primeira aplicação, frequência e rodízio (só em medicamentos de aplicação subcutânea; não aparece para via intramuscular). Serve para hidroxocobalamina, para produtos manipulados e para um GLP-1 manipulado com B12, registrado como um único item.
 - **Dose:** obrigatória e positiva, nunca preenchida pelo app. Sem conversão de unidades. Nota de até 500 caracteres, útil para produto, concentração e farmácia.
 - **Lembrete por medicamento** (local, horário padrão 08:00), **histórico por medicamento** e **exportação** iniciada pelo usuário (PDF ou ZIP de CSV; 30/90/180 dias ou personalizado).
 - O app **não tem** registro de soro intravenoso nem de "soroterapia".
