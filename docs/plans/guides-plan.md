@@ -130,7 +130,9 @@ GP3 (infra #77) ─────────────────────�
    A/S — Ozempic, Wegovy, Victoza, Saxenda; Eli Lilly and Company — Mounjaro, Zepbound, Trulicity) e
    princípio ativo primeiro.
 7. **Telemetria**: "pseudônima", ligada por padrão com interruptores para desligar; nunca "anônima",
-   "só com consentimento" ou "nada sai do aparelho".
+   "só com consentimento" ou "nada sai do aparelho". Toda frase dizendo que um dado de saúde fica
+   fora da telemetria, só sai por exportação ou não chega a ninguém vale para os eventos de uso e leva
+   a ressalva dos relatórios de erro (filtro de palavras-chave ainda não conferido em produção).
 8. **Datas reais.** Byline da organização Bymax (sem revisor médico inventado). Data de revisão só a
    real; afirmações regulatórias que mudaram em 2025–2026 levam "situação em <mês/ano>" e entram no
    calendário de revisão (GP7). Nunca "atualizado hoje" pelo relógio do build.

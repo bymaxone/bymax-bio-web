@@ -1,6 +1,6 @@
 # G05 — mg, mcg, UI ou mL: registre a dose exatamente como prescrita
 
-> **Slug**: `dose-units-as-prescribed` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "mg, mcg, UI ou mL: registre a dose exatamente como prescrita" / en "mg, mcg, IU or mL: log your dose exactly as prescribed" / es "mg, mcg, UI o mL: registra la dosis tal como está prescrita" · **Depende de**: capturas en/es (telas.md, pendente #1); decisão sobre o caso das "unidades de seringa" (bloqueio de publicação listado no relatório da rodada 2)
+> **Slug**: `dose-units-as-prescribed` · **Onda**: 2 · **Status**: 📋 Brief pronto · **Títulos**: pt-BR "mg, mcg, UI ou mL: registre a dose exatamente como prescrita" / en "mg, mcg, IU or mL: log your dose exactly as prescribed" / es "mg, mcg, UI o mL: registra la dosis tal como está prescrita" · **Depende de**: capturas en/es (telas.md, pendente #1); decisão sobre o caso das "unidades de seringa" (sem ela, a orientação para esse caso fica fora do texto publicado; ver Pendências)
 
 ## Intenção
 

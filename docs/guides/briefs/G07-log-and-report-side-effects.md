@@ -4,7 +4,7 @@
 
 ## Intenção
 
-A pergunta típica é: "Tive náusea dois dias depois da aplicação. Como registro isso, e devo contar a alguém além do médico?". O guia ensina a registrar um efeito com data, intensidade e vínculo com a aplicação. Mostra onde ver o histórico e as análises, e como levar isso à consulta. Também separa duas coisas que o leitor costuma confundir: **registrar no app** é uma anotação pessoal, e **notificar uma suspeita** à autoridade sanitária é um passo do cidadão, por um canal oficial. O app não notifica ninguém.
+A pergunta típica é: "Tive náusea dois dias depois da aplicação. Como registro isso, e devo contar a alguém além do médico?". O guia ensina a registrar um efeito com data, intensidade e vínculo com a aplicação. Mostra onde ver o histórico e as análises, e como levar isso à consulta. Também separa duas coisas que o leitor costuma confundir: **registrar no app** é uma anotação pessoal, e **notificar uma suspeita** à autoridade sanitária é um passo do cidadão, por um canal oficial. O app não faz essa notificação por você.
 
 Este guia não faz triagem de sintomas ("é normal", "passa em X dias"), não recomenda remédios para náusea e não diz que um sintoma foi causado pelo medicamento.
 
