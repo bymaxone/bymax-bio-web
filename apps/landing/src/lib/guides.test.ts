@@ -148,12 +148,25 @@ describe('published-only lookups', () => {
 
   it('returns nothing when no guide is published', () => {
     /*
-     * Scenario: the current state, every guide a draft.
+     * Scenario: a registry whose every guide is still a draft.
      * Rule: nothing reaches the hub, the sitemap or llms.txt.
      */
-    expect(registry.publishedGuides()).toEqual([])
-    expect(registry.publishedGuidesByGroup()).toEqual([])
     expect(registry.publishedGuides([draft])).toEqual([])
+    expect(registry.publishedGuidesByGroup([draft])).toEqual([])
+  })
+
+  it('keeps the two guides awaiting a human review out of the live set', () => {
+    /*
+     * Scenario: the testosterone guide waits for the Brazilian advertising
+     * review and the wellbeing guide for a native read of its Spanish crisis
+     * box (both in their briefs).
+     * Rule: they stay drafts until those reviews are recorded; the rest of
+     * the registry is live.
+     */
+    const live = registry.publishedGuides().map(guide => guide.slug)
+    expect(live).not.toContain('testosterone-trt-log')
+    expect(live).not.toContain('daily-wellbeing-check-in')
+    expect(live).toHaveLength(registry.GUIDES.length - 2)
   })
 })
 

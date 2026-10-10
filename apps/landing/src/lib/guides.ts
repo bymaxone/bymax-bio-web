@@ -141,8 +141,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: true,
     reviewedOn: '2026-10-09',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'peptide-tracking',
@@ -218,8 +218,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: false,
     reviewedOn: '2026-10-09',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'doctor-report',
@@ -296,8 +296,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: false,
     reviewedOn: '2026-10-09',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'on-device-privacy',
@@ -379,8 +379,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: false,
     reviewedOn: '2026-10-09',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'dose-units-as-prescribed',
@@ -432,8 +432,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: false,
     reviewedOn: '2026-10-10',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'estimated-activity-explained',
@@ -494,8 +494,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: false,
     reviewedOn: '2026-10-10',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'log-and-report-side-effects',
@@ -550,8 +550,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: true,
     reviewedOn: '2026-10-10',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'injection-site-rotation',
@@ -614,8 +614,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: true,
     reviewedOn: '2026-10-10',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'medication-reminders',
@@ -666,8 +666,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: false,
     reviewedOn: '2026-10-10',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'consistent-weight-and-measurements',
@@ -724,8 +724,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: false,
     reviewedOn: '2026-10-10',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'daily-wellbeing-check-in',
@@ -932,8 +932,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: false,
     reviewedOn: '2026-10-10',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'menstrual-cycle-alongside-treatment',
@@ -992,8 +992,8 @@ export const GUIDES: readonly Guide[] = [
     ],
     mentionsBrands: false,
     reviewedOn: '2026-10-10',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   },
   {
     slug: 'evaluate-health-app-privacy',
@@ -1090,8 +1090,8 @@ export const GUIDES: readonly Guide[] = [
     related: ['on-device-privacy', 'doctor-report', 'menstrual-cycle-alongside-treatment'],
     mentionsBrands: false,
     reviewedOn: '2026-10-10',
-    publishedOn: null,
-    published: false
+    publishedOn: '2026-10-10',
+    published: true
   }
 ]
 
