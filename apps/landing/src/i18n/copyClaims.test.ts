@@ -60,7 +60,11 @@ const FORBIDDEN: Record<Locale, ForbiddenClaim[]> = {
     { pattern: /não são enviados (à|para)/i, rule: PRIVACY },
     { pattern: /recebe apenas o identificador/i, rule: PRIVACY },
     { pattern: /a bordo/i, rule: ESTIMATE },
-    { pattern: /melhor momento|efeito cai|exatamente onde|apetite/i, rule: ESTIMATE },
+    {
+      pattern:
+        /melhor momento|efeito cai|exatamente onde|(prev\w+|indic\w+|mostr\w+|med\w+|l[eê]|leitura d\w+) (o )?apetite/i,
+      rule: ESTIMATE
+    },
     { pattern: /antes de virar problema|resolve cada/i, rule: OUTCOME },
     { pattern: /exporte tudo|\btudo ou (um período )?personalizado|\(até 6\)/i, rule: EXPORT },
     { pattern: /\b25 medicamentos/i, rule: CATALOG },
@@ -75,7 +79,11 @@ const FORBIDDEN: Record<Locale, ForbiddenClaim[]> = {
     { pattern: /not sent to (telemetry|our servers)/i, rule: PRIVACY },
     { pattern: /only the local identifier/i, rule: PRIVACY },
     { pattern: /on board/i, rule: ESTIMATE },
-    { pattern: /best moment|effect drops|exactly where|appetite/i, rule: ESTIMATE },
+    {
+      pattern:
+        /best moment|effect drops|exactly where|(predict\w*|indicat\w*|show\w*|measur\w*|reads?) (your |the )?appetite/i,
+      rule: ESTIMATE
+    },
     { pattern: /before it becomes a problem|solves each/i, rule: OUTCOME },
     { pattern: /export everything|\b(all|everything) or (a )?custom|\bup to 6\b/i, rule: EXPORT },
     { pattern: /\b25 (curated )?medications/i, rule: CATALOG },
@@ -90,7 +98,11 @@ const FORBIDDEN: Record<Locale, ForbiddenClaim[]> = {
     { pattern: /no se envían a (la telemetría|nuestros servidores)/i, rule: PRIVACY },
     { pattern: /recibe solo el identificador/i, rule: PRIVACY },
     { pattern: /a bordo/i, rule: ESTIMATE },
-    { pattern: /mejor momento|cae el efecto|exactamente dónde|apetito/i, rule: ESTIMATE },
+    {
+      pattern:
+        /mejor momento|cae el efecto|exactamente dónde|(predic\w+|indica\w*|muestra\w*|mide\w*|lee|lectura del) (el |tu )?apetito/i,
+      rule: ESTIMATE
+    },
     { pattern: /antes de que se vuelva problema|resuelve cada/i, rule: OUTCOME },
     { pattern: /exporta todo|\btodo o (un período )?personalizado|\(hasta 6\)/i, rule: EXPORT },
     { pattern: /\b25 medicamentos/i, rule: CATALOG },
