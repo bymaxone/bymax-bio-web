@@ -28,16 +28,33 @@ no simulador do iPhone, com dados fictícios do seed de desenvolvimento do `byma
   `featureRichUser` não liga o recurso, que vem desligado. O `b6` para com uma asserção nomeada quando ele está
   desligado.
 
-## Rodar
+## Rodar (só com Tirzepatida, os três idiomas)
 
 ```bash
 export JAVA_HOME=$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home
+docs/guides/capturas/capturar-tudo.sh [UDID]
+```
+
+O `capturar-tudo.sh` faz, para `pt-BR`, `en` e `es`: [`preparar.sh`](preparar.sh), os roteiros `b1`–`b4b` e `b6`
+com [`rodar.sh`](rodar.sh), e [`publicar.mjs`](publicar.mjs), que reduz as telas que as guias citam para
+804×1748 e as grava em `apps/landing/public/assets/guides/<idioma>/`. Para acrescentar uma tela de guia,
+inclua o id em `SCREENS` de `publicar.mjs`.
+
+- `preparar.sh <idioma>` troca o idioma do sistema, aplica `featureRichUser` **no relógio real**
+  (`common/seed-real-clock.yaml`), apaga o BPC-157 direto no SQLite (regra 7), reinicia o app sem refazer o
+  seed (`common/start-sem-seed.yaml`) e liga a atividade estimada e os dois interruptores de telemetria
+  (`ligar-atividade.yaml`), que o seed deixa desligados e a instalação nova traz ligados.
+- `rodar.sh <idioma> <roteiro> <pasta>` carrega os `T_*` do idioma e roda o roteiro numa cópia em que
+  `start.yaml` é o `start-sem-seed.yaml`: refazer o seed trocaria o medicamento. Navegue por deep link
+  (`bymaxbio:///metrics`, `/progress`, `/settings`); tocar na aba já ativa reaplica um seed antigo.
+
+Para rodar um roteiro avulso com o seed do cenário (outro medicamento, só para depuração):
+
+```bash
 cd docs/guides/capturas/flows
 ARGS=(-e SCENARIO=featureRichUser -e LOCALE=pt-BR -e NOW=1791382260000)
-# rótulos do idioma (os roteiros tocam por texto onde o app não expõe testID)
 while IFS='=' read -r k v; do [[ -z "$k" || "$k" == \#* ]] || ARGS+=(-e "$k=$v"); done < ../locales/pt-BR.env
-~/.maestro/bin/maestro --device <UDID> test "${ARGS[@]}" \
-  --test-output-dir <pasta-de-saida> b1-home-metrics.yaml
+~/.maestro/bin/maestro --device <UDID> test "${ARGS[@]}" --test-output-dir <pasta-de-saida> b1-home-metrics.yaml
 ```
 
 Os rótulos de cada idioma (`T_*`) ficam em [`locales/`](locales/) (`pt-BR.env`, `en.env`, `es.env`),
@@ -61,7 +78,6 @@ e um intervalo curto (`common/settle.yaml`), porque a troca de rota é assíncro
 
 - Os toques por **texto** usam as variáveis `T_*` (`locales/<idioma>.env`), com os rótulos de cada idioma
   no app `23c7b5e6`; se o app mudar um rótulo, o `.env` precisa acompanhar.
-- Os roteiros refazem o seed, e o cenário `featureRichUser` traz outro medicamento (regra 7 de `telas.md`);
-  a preparação só com Tirzepatida ainda não faz parte destes roteiros (fase GP1.1).
+- O `b5-cycle.yaml` usa o cenário `cycleEnabled`, que traz outro medicamento: suas telas não são publicadas.
 - No Maestro 2.10, `takeScreenshot` só grava dentro de `--test-output-dir`; use nomes relativos.
 - O Maestro grava imagens de depuração (`step-*.png`) junto das capturas; apague antes de usar.

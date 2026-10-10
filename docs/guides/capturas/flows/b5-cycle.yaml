@@ -1,6 +1,6 @@
 appId: one.bymax.bio
 env:
-  SETTLE: 2500
+  SETTLE: 6000
 ---
 - runFlow: common/start.yaml
 - takeScreenshot: "90-home-cycle-1"
@@ -8,8 +8,8 @@ env:
 - takeScreenshot: "91-home-cycle-2"
 - runFlow: common/scroll.yaml
 - takeScreenshot: "92-home-cycle-3"
-- tapOn:
-    id: 'tab-metrics'
+- openLink: "bymaxbio:///metrics"
+- runFlow: common/settle.yaml
 - tapOn:
     id: 'metrics-tab-cycle'
 - runFlow: common/settle.yaml

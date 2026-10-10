@@ -1,10 +1,10 @@
 appId: one.bymax.bio
 env:
-  SETTLE: 2500
+  SETTLE: 6000
 ---
 - runFlow: common/start.yaml
-- tapOn:
-    id: 'tab-settings'
+- openLink: "bymaxbio:///settings"
+- runFlow: common/settle.yaml
 - tapOn:
     id: 'settings-row-medications'
 - tapOn:
@@ -26,8 +26,8 @@ env:
 - runFlow: common/scroll.yaml
 - takeScreenshot: "42b-catalog-4"
 - runFlow: common/start.yaml
-- tapOn:
-    id: 'tab-settings'
+- openLink: "bymaxbio:///settings"
+- runFlow: common/settle.yaml
 - tapOn:
     id: 'settings-row-medications'
 - tapOn:
@@ -39,8 +39,8 @@ env:
 - runFlow: common/scroll.yaml
 - takeScreenshot: "48-medication-custom-2"
 - runFlow: common/start.yaml
-- tapOn:
-    id: 'tab-settings'
+- openLink: "bymaxbio:///settings"
+- runFlow: common/settle.yaml
 - tapOn:
     text: '${T_NOTIFICATIONS}'
 - runFlow: common/settle.yaml

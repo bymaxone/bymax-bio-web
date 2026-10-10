@@ -1,0 +1,15 @@
+appId: one.bymax.bio
+---
+# Aplica featureRichUser no relógio real (sem `now`), usado por ../../preparar.sh.
+- stopApp
+- openLink: "bymaxbio://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081"
+- extendedWaitUntil:
+    visible:
+      id: 'fab-center'
+    timeout: 60000
+    optional: true
+- openLink: "bymaxbio:///_dev/seed?scenario=featureRichUser&locale=${LOCALE}"
+- extendedWaitUntil:
+    visible:
+      id: 'fab-center'
+    timeout: 30000
