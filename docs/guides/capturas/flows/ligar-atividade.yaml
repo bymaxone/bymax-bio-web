@@ -27,6 +27,10 @@ env:
 - runFlow: common/settle.yaml
 - openLink: "bymaxbio:///settings"
 - runFlow: common/settle.yaml
+- scrollUntilVisible:
+    element:
+      text: '${T_PRIVACY}'
+    direction: DOWN
 - tapOn: '${T_PRIVACY}'
 - runFlow: common/settle.yaml
 # Só toca no que está desligado, para o estado final ser sempre "ligado".
