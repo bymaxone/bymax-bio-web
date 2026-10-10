@@ -27,8 +27,11 @@
    composta (`rect x=276.5 y=27.5 w=251 h=73 rx=36.5 fill=rgb(8,8,9)` em 804×1748).
 5. **Barra de status padronizada**: 11:11, Wi-Fi, 4 barras, bateria branca (`--batteryState
    discharging --batteryLevel 100`).
-6. **Recorte em vez de tela inteira** quando só uma parte importa (ex.: o campo de dose). O recorte
-   é feito a partir da captura 1206×2622 original, não da versão reduzida.
+6. **Tela inteira, com a legenda apontando a região.** O artigo mostra cada tela dentro da moldura de
+   celular, que tem a proporção da tela inteira; por isso `publicar.mjs` só reduz a captura 1206×2622 e
+   as tabelas abaixo, onde dizem "recorte", marcam a região que a legenda e o texto alternativo devem
+   destacar. Um recorte de verdade pede um componente próprio no artigo e sai da captura original, não
+   da versão reduzida.
 7. **Só Tirzepatida.** Toda captura publicada no site mostra **apenas a Tirzepatida** como
    medicamento (decisão do usuário, 2026-10-09). Telas de outro medicamento (catálogo de peptídeos,
    hormônios e vitaminas; mapa de aplicação intramuscular) não são publicadas: esses trechos dos guias
