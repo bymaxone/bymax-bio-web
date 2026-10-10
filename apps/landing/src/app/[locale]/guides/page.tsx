@@ -46,10 +46,10 @@ export async function generateMetadata({
 function HubGroup({ group, guides }: { group: GuideGroup; guides: readonly Guide[] }) {
   const t = useTranslations('guides')
   return (
-    <section aria-labelledby={`group-${group}`} className="mb-10 scroll-mt-24">
+    <section aria-labelledby={`group-${group}`} className="mb-10">
       <h2
         id={`group-${group}`}
-        className="mb-1 font-display text-[26px] leading-tight text-ink-strong"
+        className="mb-1 scroll-mt-24 font-display text-[26px] leading-tight text-ink-strong"
       >
         {t(`hub.groups.${group}.title`)}
       </h2>
