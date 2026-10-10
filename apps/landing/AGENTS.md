@@ -228,8 +228,12 @@ Only the rules a reviewer of **this** repository gets wrong. Each one has cost s
 
 `public/assets/screens/<locale>/` holds every app screenshot three times, once per language, and
 `screen-home-{morning,afternoon,evening}.png` three more times each. `screenAsset()` in
-`src/lib/screens.ts` is the only path builder; a literal `/assets/screen-*.png` in a component is a
-regression to the single-language site. The home variant is picked in the browser by `useDaypart()`
+`src/lib/screens.ts` is the only path builder for those; a literal `/assets/screen-*.png` in a
+component is a regression to the single-language site. Two more trees are captured and named
+differently and have their own builder in the same module, `onboardingAsset()` for
+`public/assets/onboarding/<locale>/` and `guideScreenAsset()` for `public/assets/guides/<locale>/`
+(tirzepatide-only captures keyed by the screen ids of the guides registry). A component never
+builds any of these paths itself. The home variant is picked in the browser by `useDaypart()`
 with the same thresholds as the mobile app's greeting (noon and six), through `useSyncExternalStore`
 so the server renders `morning` and hydration swaps without a mismatch. Do not "simplify" it into
 `new Date()` in a Server Component: the pages are prerendered, so that is the build's clock.
