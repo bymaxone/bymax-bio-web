@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { PhoneFrame } from '@/components/ui/PhoneFrame'
 import type { GuideContent } from '@/lib/guideContent'
-import { citedSources, relatedPublishedGuides, type Guide } from '@/lib/guides'
+import { citedSources, formatGuideDate, relatedPublishedGuides, type Guide } from '@/lib/guides'
 import { GUIDE_SOURCES } from '@/lib/guideSources'
 import { guideScreenAsset } from '@/lib/screens'
 import type { Locale } from '@/lib/seo'
@@ -54,7 +54,7 @@ export function GuideArticle({ locale, guide, content, relatedText }: GuideArtic
           </h1>
           <p className="font-mono text-[12.5px] text-mute">
             {t('byline')} · {t('reviewedOn')}{' '}
-            <time dateTime={guide.reviewedOn}>{guide.reviewedOn}</time>
+            <time dateTime={guide.reviewedOn}>{formatGuideDate(guide.reviewedOn, locale)}</time>
           </p>
         </header>
 

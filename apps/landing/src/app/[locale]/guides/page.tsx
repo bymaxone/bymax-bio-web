@@ -70,7 +70,7 @@ export default async function GuidesHubPage({ params }: { params: Promise<{ loca
           <p className="text-[17px] leading-[1.65] text-body">{t('hub.lead')}</p>
         </header>
         {groups.map(({ group, guides }) => (
-          <section key={group} aria-labelledby={`group-${group}`} className="mb-10">
+          <section key={group} aria-labelledby={`group-${group}`} className="mb-10 scroll-mt-24">
             <h2
               id={`group-${group}`}
               className="mb-1 font-display text-[26px] leading-tight text-ink-strong"

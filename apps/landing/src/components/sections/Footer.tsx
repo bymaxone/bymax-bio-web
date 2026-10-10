@@ -8,7 +8,7 @@ import { Container } from '@/components/ui/Container'
 import { CopyrightLine } from '@/components/ui/CopyrightLine'
 import { StoreBadge } from '@/components/ui/StoreBadge'
 import { STORE_URLS } from '@/lib/appStores'
-import { publishedGuides } from '@/lib/guides'
+import { publishedGuides, publishedGuidesByGroup } from '@/lib/guides'
 import { SOCIAL_LINKS, type SocialNetwork } from '@/lib/seo'
 
 /** Human-readable text for one footer link, read from the catalog. */
@@ -176,15 +176,20 @@ function LinkColumn({
 }
 
 /**
- * The guides column: the hub and every published guide. Rendered only when at
- * least one guide is published, so the footer never links to a 404.
+ * The guides column: the hub plus one link per hub group with its guide count,
+ * each landing on that group's section of the hub. Its height is fixed by the
+ * number of groups, not of guides, so the column stays as short as its
+ * neighbours however many guides are published; rendered only while at least
+ * one guide is, so the footer never links to a 404.
  *
  * @returns the guides column, or nothing while no guide is published.
  */
 function GuidesColumn() {
   const t = useTranslations('guides')
-  const guides = publishedGuides()
-  if (guides.length === 0) return null
+  const groups = publishedGuidesByGroup()
+  if (groups.length === 0) return null
+  const linkClassName = 'text-sm text-body transition-colors duration-150 hover:text-ink'
+
   return (
     <div>
       <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
@@ -192,20 +197,17 @@ function GuidesColumn() {
       </h3>
       <ul className="flex flex-col gap-2">
         <li>
-          <Link
-            href="/guides"
-            className="text-sm text-body transition-colors duration-150 hover:text-ink"
-          >
+          <Link href="/guides" className={linkClassName}>
             {t('ui.footerHub')}
           </Link>
         </li>
-        {guides.map(guide => (
-          <li key={guide.slug}>
-            <Link
-              href={`/guides/${guide.slug}`}
-              className="text-sm text-body transition-colors duration-150 hover:text-ink"
-            >
-              {t(`items.${guide.slug}.title`)}
+        {groups.map(({ group, guides }) => (
+          <li key={group}>
+            <Link href={`/guides#group-${group}`} className={`${linkClassName} inline-flex gap-2`}>
+              {t(`hub.groups.${group}.title`)}
+              <span aria-hidden="true" className="font-mono text-xs tabular-nums text-subtle">
+                {guides.length}
+              </span>
             </Link>
           </li>
         ))}

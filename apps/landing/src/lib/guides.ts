@@ -1160,3 +1160,16 @@ export const citedSources = (guide: Guide, locale: Locale): GuideSourceId[] =>
   [...new Set(guide.sections.flatMap(section => section.sources))].filter(id =>
     (GUIDE_SOURCES[id].locales as readonly string[]).includes(locale)
   )
+
+/**
+ * Formats an ISO calendar date the way the reader's language writes it. The
+ * date is read as UTC so the day never shifts with the server's time zone.
+ *
+ * @param isoDate - a `YYYY-MM-DD` date, such as {@link Guide.reviewedOn}.
+ * @param locale - the page locale.
+ * @returns the long date, e.g. "10 de outubro de 2026" or "October 10, 2026".
+ */
+export const formatGuideDate = (isoDate: string, locale: Locale): string =>
+  new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(`${isoDate}T00:00:00Z`)
+  )

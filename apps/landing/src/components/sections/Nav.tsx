@@ -15,7 +15,7 @@ const NAV_HREFS: readonly string[] = ['#recursos', '#nivel', '#privacidade', '#p
  * preview's `.nav`. The bar pins to the top with a translucent canvas tint and a
  * 14px backdrop blur over scrolled content, a 1px bottom hairline, and a 66px
  * inner height. Left: the brand (helix logo + serif wordmark). Centre: five
- * anchor links. Right: the functional {@link LanguageSwitcher} and the primary CTA.
+ * anchor links, then the guides route once a guide is published. Right: the functional {@link LanguageSwitcher} and the primary CTA.
  *
  * Below 900px the link row and the language switcher collapse (the preview has no
  * hamburger — sections are reached via the mobile sticky CTA + footer).
@@ -35,6 +35,7 @@ const NAV_HREFS: readonly string[] = ['#recursos', '#nivel', '#privacidade', '#p
 export function Nav() {
   const t = useTranslations('nav')
   const links = t.raw('links') as { label: string }[]
+  const hasGuides = publishedGuides().length > 0
 
   return (
     <nav
@@ -56,13 +57,24 @@ export function Nav() {
               {links[index]?.label}
             </a>
           ))}
-        </div>
-
-        <div className="flex items-center gap-3">
-          {publishedGuides().length > 0 ? (
+          {/* A route, not an anchor: it leads out of the page, so it closes the row. */}
+          {hasGuides ? (
             <Link
               href="/guides"
               className="text-sm text-body transition-colors duration-150 hover:text-ink"
+            >
+              {t('guides')}
+            </Link>
+          ) : null}
+        </div>
+
+        <div className="flex items-center gap-3">
+          {/* Below 900px the link row is gone, so the guides link stays within
+              reach here, beside the language switch; above it, it joins the row. */}
+          {hasGuides ? (
+            <Link
+              href="/guides"
+              className="text-sm text-body transition-colors duration-150 hover:text-ink min-[901px]:hidden"
             >
               {t('guides')}
             </Link>

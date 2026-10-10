@@ -208,3 +208,17 @@ describe('citedSources', () => {
     expect(registry.citedSources(guide, 'pt-BR')).toEqual([first])
   })
 })
+
+describe('formatGuideDate', () => {
+  it('writes the review date in the reader language, in UTC', () => {
+    /*
+     * Scenario: the same ISO date rendered for each locale.
+     * Rule: the byline shows the long date of the page language, and the day
+     * never shifts with the server's time zone (the date is read as UTC).
+     */
+    expect(registry.formatGuideDate('2026-10-10', 'pt-BR')).toBe('10 de outubro de 2026')
+    expect(registry.formatGuideDate('2026-10-10', 'en')).toBe('October 10, 2026')
+    expect(registry.formatGuideDate('2026-10-10', 'es')).toBe('10 de octubre de 2026')
+    expect(registry.formatGuideDate('2026-01-01', 'en')).toBe('January 1, 2026')
+  })
+})
