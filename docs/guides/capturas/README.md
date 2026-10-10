@@ -33,11 +33,15 @@ no simulador do iPhone, com dados fictícios do seed de desenvolvimento do `byma
 ```bash
 export JAVA_HOME=$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home
 cd docs/guides/capturas/flows
-~/.maestro/bin/maestro --device <UDID> test \
-  -e SCENARIO=featureRichUser -e LOCALE=pt-BR -e NOW=1791382260000 \
+ARGS=(-e SCENARIO=featureRichUser -e LOCALE=pt-BR -e NOW=1791382260000)
+# rótulos do idioma (os roteiros tocam por texto onde o app não expõe testID)
+while IFS='=' read -r k v; do [[ -z "$k" || "$k" == \#* ]] || ARGS+=(-e "$k=$v"); done < ../locales/pt-BR.env
+~/.maestro/bin/maestro --device <UDID> test "${ARGS[@]}" \
   --test-output-dir <pasta-de-saida> b1-home-metrics.yaml
 ```
 
+Os rótulos de cada idioma (`T_*`) ficam em [`locales/`](locales/) (`pt-BR.env`, `en.env`, `es.env`),
+extraídos do bundle do app em `23c7b5e6`. Para en ou es, troque `LOCALE` e o arquivo `.env`.
 | Roteiro                 | Cenário           | Telas                                                    |
 | ----------------------- | ----------------- | -------------------------------------------------------- |
 | `b1-home-metrics.yaml`  | `featureRichUser` | 10–12, 20–23b                                            |
@@ -55,7 +59,9 @@ e um intervalo curto (`common/settle.yaml`), porque a troca de rota é assíncro
 
 ## Limites
 
-- Os toques por **texto** estão em pt-BR (`'Análises avançadas'`, `'Exportar relatório'`, `'Náusea'`,
-  rótulos dos Ajustes…). Para en/es, trocar por `testID` ou passar os rótulos por `-e` (fase GP1.1).
+- Os toques por **texto** usam as variáveis `T_*` (`locales/<idioma>.env`), com os rótulos de cada idioma
+  no app `23c7b5e6`; se o app mudar um rótulo, o `.env` precisa acompanhar.
+- Os roteiros refazem o seed, e o cenário `featureRichUser` traz outro medicamento (regra 7 de `telas.md`);
+  a preparação só com Tirzepatida ainda não faz parte destes roteiros (fase GP1.1).
 - No Maestro 2.10, `takeScreenshot` só grava dentro de `--test-output-dir`; use nomes relativos.
 - O Maestro grava imagens de depuração (`step-*.png`) junto das capturas; apague antes de usar.

@@ -22,10 +22,10 @@ env:
 - runFlow: common/settle.yaml
 - takeScreenshot: "57-settings-medications"
 - tapOn:
-    text: 'Tirzepatida'
+    text: '${T_TIRZEPATIDE}'
 - extendedWaitUntil:
     visible:
-      text: 'Histórico'
+      text: '${T_HISTORY}'
     timeout: 10000
 - runFlow: common/settle.yaml
 - takeScreenshot: "44-medication-detail-1"

@@ -11,10 +11,10 @@ env:
     timeout: 15000
 - runFlow: common/scroll.yaml
 - assertVisible:
-    text: 'Como esta estimativa é calculada'
+    text: '${T_METHODOLOGY}'
     label: 'Atividade estimada precisa estar ligada (Ajustes › Ferramentas)'
 - tapOn:
-    text: 'Como esta estimativa é calculada'
+    text: '${T_METHODOLOGY}'
 - runFlow: common/settle.yaml
 - takeScreenshot: "30m-activity-methodology-1"
 - runFlow: common/scroll.yaml
