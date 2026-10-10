@@ -147,6 +147,26 @@ export type LegalSlug = (typeof LEGAL_SLUGS)[number]
  */
 export const legalUrl = (locale: Locale, slug: LegalSlug): string => `${localeUrl(locale)}/${slug}`
 
+/** Route segment shared by the guides hub and every article, identical in all locales. */
+export const GUIDES_SEGMENT = 'guides'
+
+/**
+ * Absolute URL of the guides hub in a given locale.
+ *
+ * @param locale - the locale the hub is rendered in.
+ * @returns the hub URL, honoring the `as-needed` locale prefix.
+ */
+export const guidesHubUrl = (locale: Locale): string => `${localeUrl(locale)}/${GUIDES_SEGMENT}`
+
+/**
+ * Absolute URL of one guide in a given locale.
+ *
+ * @param locale - the locale the guide is rendered in.
+ * @param slug - the guide's route segment.
+ * @returns the article URL, honoring the `as-needed` locale prefix.
+ */
+export const guideUrl = (locale: Locale, slug: string): string => `${guidesHubUrl(locale)}/${slug}`
+
 /**
  * Builds the hreflang map for one page: every locale's URL plus `x-default`,
  * which names the URL a search engine should show when none of the listed
