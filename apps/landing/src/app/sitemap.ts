@@ -29,15 +29,17 @@ const LEGAL_PRIORITY = 0.3
 const GUIDES_PRIORITY = 0.6
 
 /*
- * No `lastmod` on purpose. The only date available at build time is the
- * repository's, and stamping twelve URLs with it on every commit publishes a
- * per-repo value as the per-page signal the protocol defines — which search
- * engines discard once it proves inaccurate. An absent field is honest.
+ * No `lastmod` on the home and legal entries, on purpose. The only date
+ * available for them at build time is the repository's, and stamping every
+ * such URL with it on every commit publishes a per-repo value as the per-page
+ * signal the protocol defines, which search engines discard once it proves
+ * inaccurate. An absent field is honest. A guide article is the exception: its
+ * `reviewedOn` is the date its facts were last checked, a real per-page value.
  */
 
 /**
- * Next.js sitemap route handler. Emits one entry per locale for the home page
- * and one per locale for each legal page, each carrying an
+ * Next.js sitemap route handler. Emits one entry per locale for the home page,
+ * the guides hub, each published guide and each legal page, each carrying an
  * `alternates.languages` map covering every hreflang variant plus `x-default`,
  * so a crawler reaching any single URL can discover every localized version of
  * that page.
