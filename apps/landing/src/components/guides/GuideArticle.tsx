@@ -208,7 +208,9 @@ function ArticleFaq({ items }: { items: GuideContent['faq'] }) {
   const t = useTranslations('guides.ui')
   return (
     <section className="mb-10">
-      <h2 className={`mb-4 ${H2_CLASS} text-[28px] leading-tight`}>{t('faqTitle')}</h2>
+      <h2 className="mb-4 font-display text-[28px] leading-tight text-ink-strong">
+        {t('faqTitle')}
+      </h2>
       <dl className="space-y-5">
         {items.map(item => (
           <div key={item.q}>
