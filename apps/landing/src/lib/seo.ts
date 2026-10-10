@@ -280,6 +280,35 @@ export const buildLegalMetadata = (
 }
 
 /**
+ * Complete metadata for one page that is not the home page or a legal page:
+ * its own title, description and canonical, the hreflang map over every
+ * locale, and social cards rebuilt for it (the Metadata API merges by
+ * top-level key, so a page that set only `title` would inherit the layout's
+ * home `openGraph` and `twitter`).
+ *
+ * @param locale - the locale the page is rendered in.
+ * @param urlFor - maps a locale to this page's absolute URL.
+ * @param title - the localized page title.
+ * @param description - the localized meta description.
+ * @returns the `Metadata` object for `generateMetadata`.
+ */
+export const buildPageMetadata = (
+  locale: Locale,
+  urlFor: (locale: Locale) => string,
+  title: string,
+  description: string
+): Metadata => {
+  const canonical = urlFor(locale)
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: buildLanguages(urlFor) },
+    openGraph: buildOpenGraph(locale, canonical, title, description),
+    twitter: buildTwitter(locale, title, description)
+  }
+}
+
+/**
  * Robots and GoogleBot directives for every page — allow full indexing with no
  * snippet/image/video limits. The not-found route still ends up `noindex`:
  * Next.js injects that directive on every 404 render regardless of metadata.

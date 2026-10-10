@@ -9,6 +9,7 @@
 import { getTranslations } from 'next-intl/server'
 
 import { parseLocaleNames } from '@/lib/catalogGuards'
+import { publishedGuides } from '@/lib/guides'
 import { parseFaqItems, parseStringList } from '@/lib/jsonLd'
 import { buildLlmsTxt, FILE_LOCALE } from '@/lib/llmsTxt'
 import { LOCALE_META } from '@/lib/seo'
@@ -23,11 +24,12 @@ export const dynamic = 'force-static'
  * @returns a `text/plain` response with the generated file.
  */
 export async function GET(): Promise<Response> {
-  const [nav, pricing, faq, legal] = await Promise.all([
+  const [nav, pricing, faq, legal, guidesCatalog] = await Promise.all([
     getTranslations({ locale: FILE_LOCALE, namespace: 'nav' }),
     getTranslations({ locale: FILE_LOCALE, namespace: 'pricing' }),
     getTranslations({ locale: FILE_LOCALE, namespace: 'faq' }),
-    getTranslations({ locale: FILE_LOCALE, namespace: 'legal' })
+    getTranslations({ locale: FILE_LOCALE, namespace: 'legal' }),
+    getTranslations({ locale: FILE_LOCALE, namespace: 'guides' })
   ])
 
   const body = buildLlmsTxt({
@@ -39,7 +41,12 @@ export async function GET(): Promise<Response> {
       privacidade: legal('privacy.title'),
       termos: legal('terms.title'),
       'aviso-medico': legal('disclaimer.title')
-    }
+    },
+    guidesTitle: guidesCatalog('hub.title'),
+    guides: publishedGuides().map(guide => ({
+      slug: guide.slug,
+      title: guidesCatalog(`items.${guide.slug}.title`)
+    }))
   })
 
   return new Response(body, {

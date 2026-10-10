@@ -1,9 +1,11 @@
 import { useTranslations } from 'next-intl'
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
+import { Link } from '@/components/ui/AppLink'
 import { BrandLockup } from '@/components/ui/BrandLockup'
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
+import { publishedGuides } from '@/lib/guides'
 
 /** In-page anchor targets for the primary nav links, paired by index to `nav.links`. */
 const NAV_HREFS: readonly string[] = ['#recursos', '#nivel', '#privacidade', '#precos', '#faq']
@@ -57,6 +59,14 @@ export function Nav() {
         </div>
 
         <div className="flex items-center gap-3">
+          {publishedGuides().length > 0 ? (
+            <Link
+              href="/guides"
+              className="text-sm text-body transition-colors duration-150 hover:text-ink"
+            >
+              {t('guides')}
+            </Link>
+          ) : null}
           <LanguageSwitcher />
           <Button variant="primary" href="#download" className="max-[768px]:hidden">
             {t('cta')}

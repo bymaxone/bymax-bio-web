@@ -12,7 +12,8 @@
 import type { MetadataRoute } from 'next'
 
 import { routing } from '@/i18n/routing'
-import { buildLanguages, legalUrl, LEGAL_SLUGS, localeUrl } from '@/lib/seo'
+import { publishedGuides } from '@/lib/guides'
+import { buildLanguages, guideUrl, guidesHubUrl, legalUrl, LEGAL_SLUGS, localeUrl } from '@/lib/seo'
 import type { Locale } from '@/lib/seo'
 
 /**
@@ -23,6 +24,9 @@ const HOME_PRIORITY = 1
 
 /** Legal pages are indexed but should not outrank the home page. */
 const LEGAL_PRIORITY = 0.3
+
+/** The guides hub and articles rank between the home page and the legal pages. */
+const GUIDES_PRIORITY = 0.6
 
 /*
  * No `lastmod` on purpose. The only date available at build time is the
@@ -63,5 +67,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   })
 
-  return [...home, ...legal]
+  // Nothing unpublished is listed: an empty registry adds no entries, not even the hub.
+  const published = publishedGuides()
+  const hubLanguages = buildLanguages(guidesHubUrl)
+  const hub: MetadataRoute.Sitemap =
+    published.length === 0
+      ? []
+      : routing.locales.map(locale => ({
+          url: guidesHubUrl(locale as Locale),
+          changeFrequency: 'monthly' as const,
+          priority: GUIDES_PRIORITY,
+          alternates: { languages: hubLanguages }
+        }))
+  const articles: MetadataRoute.Sitemap = published.flatMap(guide => {
+    const languages = buildLanguages(loc => guideUrl(loc, guide.slug))
+    return routing.locales.map(locale => ({
+      url: guideUrl(locale as Locale, guide.slug),
+      lastModified: guide.reviewedOn,
+      changeFrequency: 'monthly' as const,
+      priority: GUIDES_PRIORITY,
+      alternates: { languages }
+    }))
+  })
+
+  return [...home, ...hub, ...articles, ...legal]
 }

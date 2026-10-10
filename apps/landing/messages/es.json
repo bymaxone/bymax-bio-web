@@ -872,7 +872,8 @@
       "medicalNote": "Bymax Bio registra lo que introduces y no da asesoramiento médico.",
       "medicalLink": "Aviso médico",
       "brandNote": "Ozempic®, Wegovy®, Victoza® y Saxenda® son marcas registradas de Novo Nordisk A/S; Mounjaro® y Zepbound® son marcas registradas de Eli Lilly and Company. Aparecen solo para identificar el principio activo, sin afiliación con Bymax Bio.",
-      "screenFigure": "Pantalla de la app"
+      "screenFigure": "Pantalla de la app",
+      "footerHub": "Todas las guías"
     },
     "items": {
       "glp-1-tracking": {

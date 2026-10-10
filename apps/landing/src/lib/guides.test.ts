@@ -72,6 +72,18 @@ describe('registry invariants', () => {
     }
   })
 
+  it('dates a guide only when it is published', () => {
+    /*
+     * Scenario: a guide marked published without a publication date, or a draft
+     * that already carries one.
+     * Rule: publishedOn is a real ISO date exactly when the guide is live.
+     */
+    for (const guide of GUIDES) {
+      if (guide.published) expect(guide.publishedOn, guide.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      else expect(guide.publishedOn, guide.slug).toBeNull()
+    }
+  })
+
   it('cites every bibliography entry from at least one section and over valid locales', () => {
     /*
      * Scenario: a source stays in the bibliography after the last section that
@@ -155,5 +167,31 @@ describe('guide URLs', () => {
     expect(guidesHubUrl('en')).toMatch(/\/en\/guides$/)
     expect(guideUrl('es', 'doctor-report')).toMatch(/\/es\/guides\/doctor-report$/)
     expect(guideUrl('pt-BR', 'doctor-report')).toMatch(/[^/]\/guides\/doctor-report$/)
+  })
+})
+
+describe('citedSources', () => {
+  it('lists each cited source once, in first-cited order, for the locale that cites it', () => {
+    /*
+     * Scenario: a guide whose sections repeat a source, with one source that
+     * only some locales cite.
+     * Rule: no repeats, order of first citation, and a locale never lists a
+     * source its version of the guide does not cite.
+     */
+    const first = (Object.keys(GUIDE_SOURCES) as (keyof typeof GUIDE_SOURCES)[]).find(
+      id => GUIDE_SOURCES[id].locales.length === 3
+    )
+    const onlyEn = (Object.keys(GUIDE_SOURCES) as (keyof typeof GUIDE_SOURCES)[]).find(
+      id => GUIDE_SOURCES[id].locales.length === 1 && GUIDE_SOURCES[id].locales[0] === 'en'
+    )!
+    const guide = {
+      ...GUIDES[0]!,
+      sections: [
+        { anchor: 'a', screen: null, sources: [first!, onlyEn] },
+        { anchor: 'b', screen: null, sources: [first!] }
+      ]
+    }
+    expect(registry.citedSources(guide, 'en')).toEqual([first, onlyEn])
+    expect(registry.citedSources(guide, 'pt-BR')).toEqual([first])
   })
 })

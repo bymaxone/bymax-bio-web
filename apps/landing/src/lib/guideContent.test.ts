@@ -22,6 +22,7 @@ const GUIDE: Guide = {
   related: [],
   mentionsBrands: false,
   reviewedOn: '2026-10-09',
+  publishedOn: null,
   published: false
 }
 
@@ -91,6 +92,11 @@ describe('parseGuideContent', () => {
       'an empty step list',
       (g: Record<string, unknown>) => ((g.sections as Record<string, unknown>[])[0]!.steps = []),
       'steps'
+    ],
+    [
+      'a null section',
+      (g: Record<string, unknown>) => ((g.sections as unknown[])[1] = null),
+      'sections[1].heading'
     ],
     [
       'a screen without alt text',

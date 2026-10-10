@@ -8,6 +8,7 @@ import { Container } from '@/components/ui/Container'
 import { CopyrightLine } from '@/components/ui/CopyrightLine'
 import { StoreBadge } from '@/components/ui/StoreBadge'
 import { STORE_URLS } from '@/lib/appStores'
+import { publishedGuides } from '@/lib/guides'
 import { SOCIAL_LINKS, type SocialNetwork } from '@/lib/seo'
 
 /** Human-readable text for one footer link, read from the catalog. */
@@ -127,16 +128,20 @@ function BrandColumn() {
  * @param props.column - the column's heading and ordered link labels.
  * @param props.columnIndex - its position, which selects the matching href row.
  * @param props.className - optional grid-placement classes for the column.
+ * @param props.onHome - false on pages other than the home page, where the
+ *   product anchors become `/#anchor` links back to it.
  * @returns the footer column.
  */
 function LinkColumn({
   column,
   columnIndex,
-  className
+  className,
+  onHome
 }: {
   column: FooterColumnText
   columnIndex: number
   className?: string
+  onHome: boolean
 }) {
   const linkClassName = 'text-sm text-body transition-colors duration-150 hover:text-ink'
 
@@ -147,7 +152,9 @@ function LinkColumn({
       </h3>
       <ul className="flex flex-col gap-2">
         {column.links.map((link, linkIndex) => {
-          const href = LINK_HREFS[columnIndex]?.[linkIndex] ?? '#'
+          const target = LINK_HREFS[columnIndex]?.[linkIndex] ?? '#'
+          // Off the home page an in-page anchor must lead back to it.
+          const href = !onHome && target.startsWith('#') ? `/${target}` : target
 
           return (
             <li key={link.label}>
@@ -169,6 +176,45 @@ function LinkColumn({
 }
 
 /**
+ * The guides column: the hub and every published guide. Rendered only when at
+ * least one guide is published, so the footer never links to a 404.
+ *
+ * @returns the guides column, or nothing while no guide is published.
+ */
+function GuidesColumn() {
+  const t = useTranslations('guides')
+  const guides = publishedGuides()
+  if (guides.length === 0) return null
+  return (
+    <div>
+      <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
+        {t('hub.eyebrow')}
+      </h3>
+      <ul className="flex flex-col gap-2">
+        <li>
+          <Link
+            href="/guides"
+            className="text-sm text-body transition-colors duration-150 hover:text-ink"
+          >
+            {t('ui.footerHub')}
+          </Link>
+        </li>
+        {guides.map(guide => (
+          <li key={guide.slug}>
+            <Link
+              href={`/guides/${guide.slug}`}
+              className="text-sm text-body transition-colors duration-150 hover:text-ink"
+            >
+              {t(`items.${guide.slug}.title`)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/**
  * Site footer — a Server Component reproducing the preview's `.footer`. A
  * three-column grid ({@link BrandColumn} + product + legal, with the follow row
  * wrapping under the brand column) collapses to a single stacked column below
@@ -176,11 +222,14 @@ function LinkColumn({
  * above the follow row: brand, product, follow, legal. Below the grid sit the
  * medical disclaimer and the bottom meta row. Column headings are mono uppercase.
  *
+ * @param props.onHome - false on pages other than the home page, so the product
+ *   anchors lead back to it. Defaults to true.
  * @returns the site footer.
  */
-export function Footer() {
+export function Footer({ onHome = true }: { onHome?: boolean }) {
   const t = useTranslations('footer')
   const columns = t.raw('columns') as FooterColumnText[]
+  const hasGuides = publishedGuides().length > 0
 
   // Below 768px StickyCta is fixed to the bottom of the viewport, so the
   // footer's closing rows need clearance to stay readable beneath it. 112px
@@ -189,7 +238,11 @@ export function Footer() {
   return (
     <footer className="border-t border-hairline pt-16 pb-8 max-[768px]:pb-28">
       <Container>
-        <div className="grid grid-cols-[2fr_1fr_1fr] gap-8 max-[900px]:grid-cols-1 max-[900px]:gap-7">
+        <div
+          className={`grid gap-8 max-[900px]:grid-cols-1 max-[900px]:gap-7 ${
+            hasGuides ? 'grid-cols-[2fr_1fr_1fr_1fr]' : 'grid-cols-[2fr_1fr_1fr]'
+          }`}
+        >
           <BrandColumn />
 
           {columns.map((column, columnIndex) => (
@@ -197,12 +250,14 @@ export function Footer() {
               key={column.heading}
               column={column}
               columnIndex={columnIndex}
+              onHome={onHome}
               className={columnIndex === columns.length - 1 ? 'max-[900px]:order-last' : undefined}
             />
           ))}
 
           {/* Fourth grid item: wraps under the brand column on desktop, sits
               between the product links and the legal column when stacked. */}
+          <GuidesColumn />
           <SocialRow />
         </div>
 

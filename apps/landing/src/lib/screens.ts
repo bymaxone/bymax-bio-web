@@ -94,3 +94,19 @@ export function screenAsset(
   const file = screen === 'home' ? `screen-home-${daypart}` : `screen-${screen}`
   return `/assets/screens/${locale}/${file}.png`
 }
+
+/**
+ * Builds the public path of one screen used by a guide. Guide screens live
+ * under `/assets/guides/<locale>/`; the onboarding privacy screen already ships
+ * with the site, so its guide id resolves to that file instead of a copy.
+ *
+ * @param locale - The page's locale; decides which language the phone shows.
+ * @param screenId - The screen id registered for the guide section.
+ * @returns A root-relative path to the PNG.
+ */
+export function guideScreenAsset(locale: Locale, screenId: string): string {
+  const onboarding = ONBOARDING_SCREENS.find(screen => `onboarding-${screen}` === screenId)
+  return onboarding === undefined
+    ? `/assets/guides/${locale}/${screenId}.png`
+    : onboardingAsset(locale, onboarding)
+}

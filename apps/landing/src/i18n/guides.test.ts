@@ -9,7 +9,7 @@
  * Mocks: none — the real catalogs are read from disk.
  */
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -17,8 +17,10 @@ import { describe, expect, it } from 'vitest'
 import { LOCALES } from '@/i18n/locales'
 import { parseGuideContent } from '@/lib/guideContent'
 import { GUIDES } from '@/lib/guides'
+import { guideScreenAsset } from '@/lib/screens'
 
 const MESSAGES_DIR = join(import.meta.dirname, '..', '..', 'messages')
+const PUBLIC_DIR = join(import.meta.dirname, '..', '..', 'public')
 
 /** Reads the `guides.items` map of one locale straight from `messages/`. */
 function items(locale: string): Record<string, unknown> {
@@ -73,5 +75,25 @@ describe('guides catalog content', () => {
       })
       expect(new Set(shapes).size, guide.slug).toBe(1)
     }
+  })
+
+  it('ships the screens of every published guide in all three locales', () => {
+    /*
+     * Scenario: a guide marked published whose sections name a screen that has
+     * no PNG in one locale.
+     * Rule: a guide goes live only with every screen present in pt-BR, en and
+     * es, so no article shows a broken image or another language's capture.
+     * Drafts are exempt: their screens may still be missing.
+     */
+    const missing = GUIDES.filter(guide => guide.published).flatMap(guide =>
+      guide.sections.flatMap(section =>
+        LOCALES.filter(
+          locale =>
+            section.screen !== null &&
+            !existsSync(join(PUBLIC_DIR, guideScreenAsset(locale, section.screen)))
+        ).map(locale => `${guide.slug} ${section.screen} ${locale}`)
+      )
+    )
+    expect(missing).toEqual([])
   })
 })

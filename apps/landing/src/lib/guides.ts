@@ -7,7 +7,8 @@
  * draft never leaks. Layer: lib (pure data and lookups).
  */
 
-import type { GuideSourceId } from '@/lib/guideSources'
+import { GUIDE_SOURCES, type GuideSourceId } from '@/lib/guideSources'
+import type { Locale } from '@/lib/seo'
 
 /** Hub groups, by the need a visitor arrives with, in display order. */
 export const GUIDE_GROUPS = ['register', 'appointment', 'privacy'] as const
@@ -41,6 +42,8 @@ export interface Guide {
   readonly mentionsBrands: boolean
   /** ISO date the facts and sources were last checked, never the build date. */
   readonly reviewedOn: string
+  /** ISO date the guide went live, null while it is a draft; never the build date. */
+  readonly publishedOn: string | null
   /** True only when the three locales, the screens and the sources are ready. */
   readonly published: boolean
 }
@@ -130,6 +133,7 @@ export const GUIDES: readonly Guide[] = [
     related: ['doctor-report', 'on-device-privacy', 'peptide-tracking'],
     mentionsBrands: true,
     reviewedOn: '2026-10-09',
+    publishedOn: null,
     published: false
   },
   {
@@ -199,6 +203,7 @@ export const GUIDES: readonly Guide[] = [
     related: ['glp-1-tracking', 'doctor-report', 'on-device-privacy'],
     mentionsBrands: false,
     reviewedOn: '2026-10-09',
+    publishedOn: null,
     published: false
   },
   {
@@ -270,6 +275,7 @@ export const GUIDES: readonly Guide[] = [
     related: ['glp-1-tracking', 'peptide-tracking', 'on-device-privacy'],
     mentionsBrands: false,
     reviewedOn: '2026-10-09',
+    publishedOn: null,
     published: false
   },
   {
@@ -346,6 +352,7 @@ export const GUIDES: readonly Guide[] = [
     related: ['doctor-report', 'glp-1-tracking', 'peptide-tracking'],
     mentionsBrands: false,
     reviewedOn: '2026-10-09',
+    publishedOn: null,
     published: false
   }
 ]
@@ -401,3 +408,17 @@ export const relatedPublishedGuides = (
   guides: readonly Guide[] = GUIDES
 ): readonly Guide[] =>
   guide.related.flatMap(slug => publishedGuides(guides).filter(other => other.slug === slug))
+
+/**
+ * The sources a guide cites for one locale, in first-cited order, without
+ * repeats. A source whose locales exclude the page's is skipped: each language
+ * cites its own regulator, label or guideline.
+ *
+ * @param guide - the registry entry.
+ * @param locale - the page locale.
+ * @returns the cited source ids.
+ */
+export const citedSources = (guide: Guide, locale: Locale): GuideSourceId[] =>
+  [...new Set(guide.sections.flatMap(section => section.sources))].filter(id =>
+    (GUIDE_SOURCES[id].locales as readonly string[]).includes(locale)
+  )

@@ -8,6 +8,8 @@
 import { routing } from '@/i18n/routing'
 import type { FaqItem } from '@/lib/jsonLd'
 import {
+  guideUrl,
+  guidesHubUrl,
   LEGAL_SLUGS,
   legalUrl,
   localeUrl,
@@ -32,6 +34,10 @@ export interface LlmsTxtInput {
   localeNames: Record<Locale, string>
   /** English legal page titles, keyed by route segment. */
   legalTitles: Record<LegalSlug, string>
+  /** The published guides' English titles, in display order; empty hides the section. */
+  guides?: { slug: string; title: string }[]
+  /** English title of the guides hub, used when `guides` is not empty. */
+  guidesTitle?: string
 }
 
 /**
@@ -53,6 +59,17 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     slug => `- [${input.legalTitles[slug]}](${legalUrl(FILE_LOCALE, slug)})`
   ).join('\n')
 
+  const guides =
+    input.guides === undefined || input.guides.length === 0
+      ? []
+      : [
+          '## Guides',
+          '',
+          `- [${input.guidesTitle ?? 'Guides'}](${guidesHubUrl(FILE_LOCALE)})`,
+          ...input.guides.map(guide => `- [${guide.title}](${guideUrl(FILE_LOCALE, guide.slug)})`),
+          ''
+        ]
+
   return [
     `# ${SITE_NAME}`,
     '',
@@ -70,6 +87,7 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     '',
     faq,
     '',
+    ...guides,
     '## Publisher',
     '',
     `- [${PUBLISHER_NAME}](${PUBLISHER_URL})`,
