@@ -50,10 +50,12 @@ function NavLinks({ hasGuides }: { hasGuides: boolean }) {
  * preview's `.nav`. The bar pins to the top with a translucent canvas tint and a
  * 14px backdrop blur over scrolled content, a 1px bottom hairline, and a 66px
  * inner height. Left: the brand (helix logo + serif wordmark). Centre: five
- * anchor links, then the guides route once a guide is published. Right: the functional {@link LanguageSwitcher} and the primary CTA.
+ * anchor links, then the guides route once a guide is published. Right: the
+ * functional {@link LanguageSwitcher} and the primary CTA.
  *
- * Below 900px the link row and the language switcher collapse (the preview has no
- * hamburger — sections are reached via the mobile sticky CTA + footer).
+ * Below 900px the link row collapses and the switcher keeps only its globe (the
+ * preview has no hamburger — sections are reached via the mobile sticky CTA +
+ * footer), and the guides link moves from the row to sit beside the switcher.
  *
  * Below 768px the CTA goes too, at the width where {@link StickyCta} takes over.
  * Kept, it would only ever duplicate a button already in view — the hero's until

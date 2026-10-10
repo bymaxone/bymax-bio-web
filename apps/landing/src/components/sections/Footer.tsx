@@ -217,12 +217,13 @@ function GuidesColumn() {
 }
 
 /**
- * Site footer — a Server Component reproducing the preview's `.footer`. A
- * three-column grid ({@link BrandColumn} + product + legal, with the follow row
- * wrapping under the brand column) collapses to a single stacked column below
- * 900px, reordered so the product links sit right under the store badges and
- * above the follow row: brand, product, follow, legal. Below the grid sit the
- * medical disclaimer and the bottom meta row. Column headings are mono uppercase.
+ * Site footer — a Server Component reproducing the preview's `.footer`. A grid
+ * of {@link BrandColumn}, the product and legal columns and, once a guide is
+ * published, the guides column, with the follow row wrapping under the brand
+ * column, collapses to a single stacked column below 900px. The legal column
+ * moves last, so the order is brand, product, guides (when published), follow,
+ * legal. Below the grid sit the medical disclaimer and the bottom meta row.
+ * Column headings are mono uppercase.
  *
  * @param props.onHome - false on pages other than the home page, so the product
  *   anchors lead back to it. Defaults to true.
@@ -257,8 +258,9 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
             />
           ))}
 
-          {/* Fourth grid item: wraps under the brand column on desktop, sits
-              between the product links and the legal column when stacked. */}
+          {/* Fourth item of the first row once a guide is published. The follow
+              row after it is the item that wraps under the brand column; stacked,
+              the guides column follows the product links. */}
           <GuidesColumn />
           <SocialRow />
         </div>
