@@ -7,21 +7,23 @@
  * draft never leaks. Layer: lib (pure data and lookups).
  */
 
+import { MEDICATION_GUIDES } from '@/lib/guidesMedications'
 import { GUIDE_SOURCES, type GuideSourceId } from '@/lib/guideSources'
-import { WAVE_ONE_GUIDES } from '@/lib/guidesWaveOne'
-import { WAVE_THREE_GUIDES } from '@/lib/guidesWaveThree'
-import { WAVE_TWO_GUIDES } from '@/lib/guidesWaveTwo'
+import { REPORT_AND_PRIVACY_GUIDES } from '@/lib/guidesReportAndPrivacy'
+import { TRACKING_GUIDES } from '@/lib/guidesTracking'
 import { GUIDE_GROUPS, type Guide, type GuideGroup } from '@/lib/guideTypes'
 import type { Locale } from '@/lib/seo'
 
 export { GUIDE_GROUPS } from '@/lib/guideTypes'
 export type { Guide, GuideGroup, GuideSection } from '@/lib/guideTypes'
 
-/** Every guide, in display order: the waves in the order they were planned. */
+/**
+ * Every guide. The order is the order each hub group lists its guides in.
+ */
 export const GUIDES: readonly Guide[] = [
-  ...WAVE_ONE_GUIDES,
-  ...WAVE_TWO_GUIDES,
-  ...WAVE_THREE_GUIDES
+  ...MEDICATION_GUIDES,
+  ...TRACKING_GUIDES,
+  ...REPORT_AND_PRIVACY_GUIDES
 ]
 
 /**

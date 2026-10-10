@@ -14,7 +14,6 @@ import type { Guide } from './guides'
 const GUIDE: Guide = {
   slug: 'demo',
   group: 'register',
-  wave: 1,
   sections: [
     { anchor: 'one', screen: '10-home-1', sources: [] },
     { anchor: 'two', screen: null, sources: [] }

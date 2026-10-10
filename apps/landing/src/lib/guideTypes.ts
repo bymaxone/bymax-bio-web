@@ -27,8 +27,6 @@ export interface Guide {
   readonly slug: string
   /** Hub group the guide is listed under. */
   readonly group: GuideGroup
-  /** Publication wave from the guides plan. */
-  readonly wave: 1 | 2 | 3
   /** Sections in reading order; catalogs hold one entry per section, same order. */
   readonly sections: readonly GuideSection[]
   /** Slugs of related guides shown at the end of the article. */
