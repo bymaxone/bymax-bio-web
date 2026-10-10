@@ -15,7 +15,7 @@
 1. **Só dados fictícios.** Cenários de seed do app (`featureRichUser`, `cycleEnabled`), nunca dados
    reais. Relógio: o `now` fixo do seed se perde quando o app reinicia, e a preparação reinicia o app para
    remover o BPC-157; as capturas publicadas usam por isso o relógio real do dia, e uma leva inteira tem
-   de sair no mesmo dia (o `capturar-tudo.sh` aborta se a data mudar entre os idiomas).
+   de sair no mesmo dia.
 2. **Uma captura por idioma.** O texto da tela tem de estar no idioma da página: a versão `en` usa a
    captura `en`, a `es` usa a `es`. Nunca mostrar tela em português numa página em inglês ou espanhol
    (mesma regra de [`src/lib/screens.ts`](../../apps/landing/src/lib/screens.ts)).
