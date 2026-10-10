@@ -43,3 +43,10 @@ env:
     checked: false
     optional: true
 - runFlow: common/settle.yaml
+# O estado final tem de ser "ligado": os toques acima são opcionais, então confirma aqui.
+- assertVisible:
+    id: 'settings-consent-analytics'
+    checked: true
+- assertVisible:
+    id: 'settings-consent-crash'
+    checked: true

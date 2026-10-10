@@ -21,3 +21,8 @@ appId: one.bymax.bio
     visible:
       id: 'fab-center'
     timeout: 30000
+# O seed é assíncrono: espera terminar antes de o shell abrir o SQLite (como start.yaml).
+- runFlow:
+    file: settle.yaml
+    env:
+      SETTLE: 4000
