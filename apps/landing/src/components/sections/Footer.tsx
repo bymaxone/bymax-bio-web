@@ -91,8 +91,8 @@ function SocialRow() {
 /**
  * The footer's wide first column: logo and wordmark, the blurb and the two
  * app-store badges. The follow row is a sibling grid item rather than part of
- * this column, so the stacked mobile order can slot the product links between
- * the badges and it.
+ * this column, so the stacked mobile order can slot the product links and the
+ * guides column between the badges and it.
  *
  * The badges link straight to the store listings in {@link STORE_URLS}, the
  * same ones the `/app` short link picks between. The block carries the

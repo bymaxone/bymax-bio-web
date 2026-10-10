@@ -29,7 +29,7 @@ const LEGAL_PRIORITY = 0.3
 const GUIDES_PRIORITY = 0.6
 
 /*
- * No `lastmod` on the home and legal entries, on purpose. The only date
+ * No `lastmod` on the home, hub and legal entries, on purpose. The only date
  * available for them at build time is the repository's, and stamping every
  * such URL with it on every commit publishes a per-repo value as the per-page
  * signal the protocol defines, which search engines discard once it proves
