@@ -81,7 +81,7 @@ export const REPORT_AND_PRIVACY_GUIDES: readonly Guide[] = [
       'log-and-report-side-effects'
     ],
     mentionsBrands: false,
-    reviewedOn: '2026-10-09',
+    reviewedOn: '2026-10-10',
     publishedOn: '2026-10-10',
     published: true
   },
@@ -163,7 +163,7 @@ export const REPORT_AND_PRIVACY_GUIDES: readonly Guide[] = [
       'menstrual-cycle-alongside-treatment'
     ],
     mentionsBrands: false,
-    reviewedOn: '2026-10-09',
+    reviewedOn: '2026-10-10',
     publishedOn: '2026-10-10',
     published: true
   },

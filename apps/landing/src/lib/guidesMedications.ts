@@ -97,7 +97,7 @@ export const MEDICATION_GUIDES: readonly Guide[] = [
       'injection-site-rotation'
     ],
     mentionsBrands: true,
-    reviewedOn: '2026-10-09',
+    reviewedOn: '2026-10-10',
     publishedOn: '2026-10-10',
     published: true
   },
@@ -173,7 +173,7 @@ export const MEDICATION_GUIDES: readonly Guide[] = [
       'injectable-vitamins-log'
     ],
     mentionsBrands: false,
-    reviewedOn: '2026-10-09',
+    reviewedOn: '2026-10-10',
     publishedOn: '2026-10-10',
     published: true
   },

@@ -84,6 +84,20 @@ describe('registry invariants', () => {
     }
   })
 
+  it('never dates the modification before the publication', () => {
+    /*
+     * Scenario: a guide published after the day its facts were last checked.
+     * Rule: the Article dateModified and the sitemap lastmod come from
+     * reviewedOn, so a live guide's review date is never earlier than its
+     * publication date (crawlers would read contradictory freshness).
+     */
+    for (const guide of GUIDES) {
+      if (guide.publishedOn !== null) {
+        expect(guide.reviewedOn >= guide.publishedOn, guide.slug).toBe(true)
+      }
+    }
+  })
+
   it('cites every bibliography entry from at least one section and over valid locales', () => {
     /*
      * Scenario: a source stays in the bibliography after the last section that
