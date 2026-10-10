@@ -35,7 +35,7 @@ export JAVA_HOME=$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home
 docs/guides/capturas/capturar-tudo.sh [UDID]
 ```
 
-O `capturar-tudo.sh` faz, para `pt-BR`, `en` e `es`: [`preparar.sh`](preparar.sh), os roteiros `b1`–`b4b` e `b6`
+O `capturar-tudo.sh` faz, para `pt-BR`, `en` e `es`: [`preparar.sh`](preparar.sh), os roteiros
 com [`rodar.sh`](rodar.sh), e [`publicar.mjs`](publicar.mjs), que reduz as telas que as guias citam para
 804×1748 e as grava em `apps/landing/public/assets/guides/<idioma>/`. Para acrescentar uma tela de guia,
 inclua o id em `SCREENS` de `publicar.mjs`.
@@ -43,10 +43,9 @@ inclua o id em `SCREENS` de `publicar.mjs`.
 - `preparar.sh <idioma>` troca o idioma do sistema, aplica `featureRichUser` **no relógio real**
   (`common/seed-real-clock.yaml`), apaga o BPC-157 direto no SQLite (regra 7), reinicia o app sem refazer o
   seed (`common/start-sem-seed.yaml`) e liga a atividade estimada e os dois interruptores de telemetria
-  (`ligar-atividade.yaml`), que o seed deixa desligados e a instalação nova traz ligados.
+  (`ligar-atividade.yaml`), que os guias mostram ligados.
 - `rodar.sh <idioma> <roteiro> <pasta>` carrega os `T_*` do idioma e roda o roteiro numa cópia em que
-  `start.yaml` é o `start-sem-seed.yaml`: refazer o seed trocaria o medicamento. Navegue por deep link
-  (`bymaxbio:///metrics`, `/progress`, `/settings`); tocar na aba já ativa reaplica um seed antigo.
+  `start.yaml` é o `start-sem-seed.yaml`: refazer o seed trocaria o medicamento. Navegue por deep link; tocar na aba já ativa reaplica um seed antigo.
 
 Para rodar um roteiro avulso com o seed do cenário (outro medicamento, só para depuração):
 
