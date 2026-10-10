@@ -269,7 +269,7 @@ referências e o agrupamento do hub.
 | 3.2 | Modelo de conteúdo nos catálogos (seções com IDs estruturais; guardas para `t.raw()` falhando o build com mensagem clara)               | ✅     |
 | 3.3 | Rotas hub + artigo com `generateStaticParams`, `setRequestLocale`, `dynamicParams = false`; slug desconhecido → 404                     | ✅     |
 | 3.4 | `GuideArticle`, `GuideCard`, navegação; telas com `AppScreenshot`; referências renderizadas do registro                                  | ✅     |
-| 3.5 | `Nav` (link "Guias" junto dos outros links acima de 900px e ao lado do seletor de idioma abaixo) e `Footer` (coluna de guias com um link por grupo do hub, de altura fixa) com prop de contexto (âncoras de produto viram `/<locale>#…` nas páginas de guia) | ✅ |
+| 3.5 | `Nav` (link "Guias" junto dos outros links acima de 900px e ao lado do seletor de idioma abaixo) e `Footer` (coluna de guias com um link por grupo do hub) com prop de contexto (âncoras de produto viram `/<locale>#…` nas páginas de guia) | ✅ |
 | 3.6 | SEO: metadados próprios, canônico, hreflang recíproco + `x-default`, OG/Twitter; JSON-LD `Article` (com `citation` das referências) + `BreadcrumbList`; hub `CollectionPage`; sitemap só com `published`; `llms.txt` | ✅ |
 | 3.7 | Gates: `pnpm turbo run type-check lint build test check:i18n`, `pnpm format:check`, `pnpm --filter @bymax/landing test:coverage`, `pnpm --filter @bymax/landing preview` (runtime do Worker) | ✅ |
 
