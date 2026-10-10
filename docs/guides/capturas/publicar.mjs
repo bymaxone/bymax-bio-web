@@ -33,7 +33,8 @@ const SCREENS = [
   '71-application-form-1', '72-application-bodymap-front', '73-application-bodymap-back',
   '76-effect-log', '11-home-2', '21-metrics-measures', '30m-activity-methodology-1',
   '30m-activity-methodology-2', '32-progress-3', '53-settings-tools', '54-settings-health',
-  '74-application-form-end', '75-effect-catalog', '77-weight-log', '79-measure-waist-log'
+  '74-application-form-end', '75-effect-catalog', '77-weight-log', '79-measure-waist-log',
+  '22b-metrics-effects-2', '35-progress-advanced-2', '80-wellbeing-log'
 ]
 
 /** Acha `<id>.png` dentro da pasta do Maestro (a execução mais recente que o tiver). */
@@ -60,7 +61,7 @@ for (const id of SCREENS) {
     missing += 1
     continue
   }
-  await sharp(input).resize(804, 1748, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toFile(path.join(out, `${id}.png`))
+  await sharp(input).resize(804, 1748, { kernel: 'lanczos3' }).png({ palette: true, quality: 90, effort: 10 }).toFile(path.join(out, `${id}.png`))
 }
 console.log(`${locale}: ${SCREENS.length - missing}/${SCREENS.length} telas em ${path.relative(ROOT, out)}`)
 process.exit(missing === 0 ? 0 : 1)

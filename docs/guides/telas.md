@@ -13,7 +13,9 @@
 ## Regras para toda tela publicada
 
 1. **Só dados fictícios.** Cenários de seed do app (`featureRichUser`, `cycleEnabled`), nunca dados
-   reais. Relógio fixo `07/10/2026 11:11` (`now=1791382260000`) para todas as capturas da mesma leva.
+   reais. Relógio: o `now` fixo do seed se perde quando o app reinicia, e a preparação reinicia o app para
+   remover o BPC-157; as capturas publicadas usam por isso o relógio real do dia, e uma leva inteira tem
+   de sair no mesmo dia (o `capturar-tudo.sh` aborta se a data mudar entre os idiomas).
 2. **Uma captura por idioma.** O texto da tela tem de estar no idioma da página: a versão `en` usa a
    captura `en`, a `es` usa a `es`. Nunca mostrar tela em português numa página em inglês ou espanhol
    (mesma regra de [`src/lib/screens.ts`](../../apps/landing/src/lib/screens.ts)).
@@ -34,8 +36,8 @@
    medicamento (`featureRichUser` cria BPC-157; `cycleEnabled` e `effectsByMedication`, semaglutida),
    e o seed roda de novo no início de cada roteiro. Medido em 2026-10-09: apagar o BPC-157 na mesma
    sessão deixa o Início com os números antigos até o app reabrir, e reabrir perde o idioma e o
-   relógio fixos do seed. Resolver isso é a tarefa GP1.1 do plano; até lá, as capturas do inventário
-   servem só de referência.
+   relógio fixos do seed. A preparação de `capturas/preparar.sh` resolve isso (GP1.1); as capturas
+   do inventário continuam só como referência.
 8. **Estado padrão.** `featureRichUser` deixa a atividade estimada e o ciclo **ligados** (estado
    herdado das execuções). O texto do guia deve dizer que os dois vêm **desligados** na instalação.
 9. **Alt text** em `messages/{pt-BR,en,es}.json`, descrevendo o que a tela mostra (não "captura de tela").

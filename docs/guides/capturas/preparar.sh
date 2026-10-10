@@ -31,4 +31,4 @@ fi
 echo "medicamentos: $(sqlite3 "$DB" "select group_concat(catalog_id) from user_medications")"
 "$MAESTRO" --device "$UDID" test --test-output-dir "$OUT" "$HERE/flows/common/start-sem-seed.yaml"
 # 5. liga a atividade estimada, que vem desligada na instalação (os guias mostram o medidor)
-"$HERE/rodar.sh" "$LOCALE" ligar-atividade.yaml "$OUT"
+"$HERE/rodar.sh" "$LOCALE" ligar-atividade.yaml "$OUT" "$UDID"
