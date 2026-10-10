@@ -37,6 +37,8 @@ export interface Guide {
   readonly sections: readonly GuideSection[]
   /** Slugs of related guides shown at the end of the article. */
   readonly related: readonly string[]
+  /** True when the prose names a registered brand, which adds the trademark footnote. */
+  readonly mentionsBrands: boolean
   /** ISO date the facts and sources were last checked, never the build date. */
   readonly reviewedOn: string
   /** True only when the three locales, the screens and the sources are ready. */
@@ -126,6 +128,7 @@ export const GUIDES: readonly Guide[] = [
       { anchor: 'privacy', screen: null, sources: [] }
     ],
     related: ['doctor-report', 'on-device-privacy', 'peptide-tracking'],
+    mentionsBrands: true,
     reviewedOn: '2026-10-09',
     published: false
   },
@@ -194,6 +197,7 @@ export const GUIDES: readonly Guide[] = [
       { anchor: 'offline-and-privacy', screen: null, sources: [] }
     ],
     related: ['glp-1-tracking', 'doctor-report', 'on-device-privacy'],
+    mentionsBrands: false,
     reviewedOn: '2026-10-09',
     published: false
   },
@@ -264,6 +268,7 @@ export const GUIDES: readonly Guide[] = [
       }
     ],
     related: ['glp-1-tracking', 'peptide-tracking', 'on-device-privacy'],
+    mentionsBrands: false,
     reviewedOn: '2026-10-09',
     published: false
   },
@@ -339,6 +344,7 @@ export const GUIDES: readonly Guide[] = [
       }
     ],
     related: ['doctor-report', 'glp-1-tracking', 'peptide-tracking'],
+    mentionsBrands: false,
     reviewedOn: '2026-10-09',
     published: false
   }

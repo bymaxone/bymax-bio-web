@@ -264,7 +264,7 @@ referências e o agrupamento do hub.
 | #   | Tarefa                                                                                                                                    | Status |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | 3.1 | `src/lib/guides.ts` + `src/lib/guideSources.ts` + testes (100% de cobertura, como o gate de `src/lib`)                                   | ✅     |
-| 3.2 | Modelo de conteúdo nos catálogos (seções com IDs estruturais; guardas para `t.raw()` falhando o build com mensagem clara)               | 📋     |
+| 3.2 | Modelo de conteúdo nos catálogos (seções com IDs estruturais; guardas para `t.raw()` falhando o build com mensagem clara)               | ✅     |
 | 3.3 | Rotas hub + artigo com `generateStaticParams`, `setRequestLocale`, `dynamicParams = false`; slug desconhecido → 404                     | 📋     |
 | 3.4 | `GuideArticle`, `GuideCard`, navegação; telas com `AppScreenshot`; referências renderizadas do registro                                  | 📋     |
 | 3.5 | `Nav` (link "Guias" visível também abaixo de 900px) e `Footer` com prop de contexto (âncoras de produto viram `/<locale>#…` nas páginas de guia) | 📋 |
