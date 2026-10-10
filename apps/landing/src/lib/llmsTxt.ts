@@ -41,6 +41,24 @@ export interface LlmsTxtInput {
 }
 
 /**
+ * The Guides link list, or nothing while no guide is published, so the file
+ * never links to a 404.
+ *
+ * @param input - catalog-sourced content, see {@link LlmsTxtInput}.
+ * @returns the section's lines, empty when there is nothing to list.
+ */
+function guidesSection(input: LlmsTxtInput): string[] {
+  if (input.guides === undefined || input.guides.length === 0) return []
+  return [
+    '## Guides',
+    '',
+    `- [${input.guidesTitle ?? 'Guides'}](${guidesHubUrl(FILE_LOCALE)})`,
+    ...input.guides.map(guide => `- [${guide.title}](${guideUrl(FILE_LOCALE, guide.slug)})`),
+    ''
+  ]
+}
+
+/**
  * Renders the llms.txt document. Follows the spec's shape: H1, blockquote
  * summary, prose sections, then H2 link lists with `[name](url): description`.
  *
@@ -59,16 +77,7 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     slug => `- [${input.legalTitles[slug]}](${legalUrl(FILE_LOCALE, slug)})`
   ).join('\n')
 
-  const guides =
-    input.guides === undefined || input.guides.length === 0
-      ? []
-      : [
-          '## Guides',
-          '',
-          `- [${input.guidesTitle ?? 'Guides'}](${guidesHubUrl(FILE_LOCALE)})`,
-          ...input.guides.map(guide => `- [${guide.title}](${guideUrl(FILE_LOCALE, guide.slug)})`),
-          ''
-        ]
+  const guides = guidesSection(input)
 
   return [
     `# ${SITE_NAME}`,

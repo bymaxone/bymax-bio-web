@@ -1,3 +1,7 @@
+/**
+ * @file The guides' compact sticky nav. Layer: component (Server Component).
+ */
+
 import { useTranslations } from 'next-intl'
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'

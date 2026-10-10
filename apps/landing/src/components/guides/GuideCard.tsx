@@ -1,3 +1,8 @@
+/**
+ * @file Card linking to one guide, used by the hub and the related list.
+ * Layer: component (Server Component).
+ */
+
 import { Link } from '@/components/ui/AppLink'
 
 type GuideCardProps = {

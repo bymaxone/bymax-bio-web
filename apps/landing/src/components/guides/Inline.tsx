@@ -1,3 +1,7 @@
+/**
+ * @file Renders the one inline tag guide prose may carry. Layer: component.
+ */
+
 import { Fragment, type ReactNode } from 'react'
 
 /**

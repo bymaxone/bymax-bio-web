@@ -1,3 +1,9 @@
+/**
+ * @file `/guides/<slug>`, one guide: static params for the published guides,
+ * metadata, Article and BreadcrumbList JSON-LD and the article itself.
+ * Layer: route (Server Component).
+ */
+
 import { notFound } from 'next/navigation'
 
 import type { Metadata } from 'next'

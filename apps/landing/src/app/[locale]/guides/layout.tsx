@@ -1,3 +1,8 @@
+/**
+ * @file Layout of the `guides` segment: the guides' compact nav over the dark
+ * canvas. Layer: route (Server Component).
+ */
+
 import { type ReactNode } from 'react'
 
 import { setRequestLocale } from 'next-intl/server'

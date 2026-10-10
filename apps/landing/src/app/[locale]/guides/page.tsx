@@ -1,12 +1,19 @@
+/**
+ * @file `/guides`, the hub: metadata, the CollectionPage JSON-LD and the guides
+ * grouped by the need a visitor arrives with. Layer: route (Server Component).
+ */
+
 import { notFound } from 'next/navigation'
 
 import type { Metadata } from 'next'
+import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { GuideCard } from '@/components/guides/GuideCard'
 import { Footer } from '@/components/sections/Footer'
 import { Eyebrow } from '@/components/ui/Eyebrow'
-import { publishedGuides, publishedGuidesByGroup } from '@/lib/guides'
+import { publishedGuides, publishedGuidesByGroup, type GuideGroup } from '@/lib/guides'
+import type { Guide } from '@/lib/guides'
 import { collectionPageLd, jsonLdGraph, organizationLd, serializeJsonLd } from '@/lib/jsonLd'
 import { buildPageMetadata, guideUrl, guidesHubUrl } from '@/lib/seo'
 import type { Locale } from '@/lib/seo'
@@ -26,6 +33,41 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'guides.hub' })
   return buildPageMetadata(locale as Locale, guidesHubUrl, t('metaTitle'), t('metaDescription'))
+}
+
+/**
+ * One hub group: its title, description and the cards of its published guides.
+ * The section id is the anchor the footer links to.
+ *
+ * @param props.group - the hub group.
+ * @param props.guides - the group's published guides.
+ * @returns the group section.
+ */
+function HubGroup({ group, guides }: { group: GuideGroup; guides: readonly Guide[] }) {
+  const t = useTranslations('guides')
+  return (
+    <section aria-labelledby={`group-${group}`} className="mb-10 scroll-mt-24">
+      <h2
+        id={`group-${group}`}
+        className="mb-1 font-display text-[26px] leading-tight text-ink-strong"
+      >
+        {t(`hub.groups.${group}.title`)}
+      </h2>
+      <p className="mb-4 text-sm text-mute">{t(`hub.groups.${group}.description`)}</p>
+      <ul className="grid grid-cols-2 gap-4 max-[768px]:grid-cols-1">
+        {guides.map(guide => (
+          <li key={guide.slug}>
+            <GuideCard
+              slug={guide.slug}
+              title={t(`items.${guide.slug}.title`)}
+              description={t(`items.${guide.slug}.metaDescription`)}
+              action={t('hub.read')}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
 }
 
 /**
@@ -70,27 +112,7 @@ export default async function GuidesHubPage({ params }: { params: Promise<{ loca
           <p className="text-[17px] leading-[1.65] text-body">{t('hub.lead')}</p>
         </header>
         {groups.map(({ group, guides }) => (
-          <section key={group} aria-labelledby={`group-${group}`} className="mb-10 scroll-mt-24">
-            <h2
-              id={`group-${group}`}
-              className="mb-1 font-display text-[26px] leading-tight text-ink-strong"
-            >
-              {t(`hub.groups.${group}.title`)}
-            </h2>
-            <p className="mb-4 text-sm text-mute">{t(`hub.groups.${group}.description`)}</p>
-            <ul className="grid grid-cols-2 gap-4 max-[768px]:grid-cols-1">
-              {guides.map(guide => (
-                <li key={guide.slug}>
-                  <GuideCard
-                    slug={guide.slug}
-                    title={t(`items.${guide.slug}.title`)}
-                    description={t(`items.${guide.slug}.metaDescription`)}
-                    action={t('hub.read')}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
+          <HubGroup key={group} group={group} guides={guides} />
         ))}
       </main>
       <Footer onHome={false} />
