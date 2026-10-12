@@ -13,7 +13,9 @@
 ## Regras para toda tela publicada
 
 1. **Só dados fictícios.** Cenários de seed do app (`featureRichUser`, `cycleEnabled`), nunca dados
-   reais. Relógio fixo `07/10/2026 11:11` (`now=1791382260000`) para todas as capturas da mesma leva.
+   reais. Relógio: o `now` fixo do seed se perde quando o app reinicia, e a preparação reinicia o app para
+   remover o BPC-157; as capturas publicadas usam por isso o relógio real do dia, e uma leva inteira tem
+   de sair no mesmo dia.
 2. **Uma captura por idioma.** O texto da tela tem de estar no idioma da página: a versão `en` usa a
    captura `en`, a `es` usa a `es`. Nunca mostrar tela em português numa página em inglês ou espanhol
    (mesma regra de [`src/lib/screens.ts`](../../apps/landing/src/lib/screens.ts)).
@@ -25,8 +27,10 @@
    composta (`rect x=276.5 y=27.5 w=251 h=73 rx=36.5 fill=rgb(8,8,9)` em 804×1748).
 5. **Barra de status padronizada**: 11:11, Wi-Fi, 4 barras, bateria branca (`--batteryState
    discharging --batteryLevel 100`).
-6. **Recorte em vez de tela inteira** quando só uma parte importa (ex.: o campo de dose). O recorte
-   é feito a partir da captura 1206×2622 original, não da versão reduzida.
+6. **Tela inteira, com a legenda apontando a região.** A tela publicada é sempre a inteira; onde as
+   tabelas abaixo dizem "recorte", a legenda e o texto alternativo apontam a região a destacar. Um
+   recorte de verdade pede um componente próprio no artigo e sai da captura original, não da versão
+   reduzida.
 7. **Só Tirzepatida.** Toda captura publicada no site mostra **apenas a Tirzepatida** como
    medicamento (decisão do usuário, 2026-10-09). Telas de outro medicamento (catálogo de peptídeos,
    hormônios e vitaminas; mapa de aplicação intramuscular) não são publicadas: esses trechos dos guias
@@ -34,8 +38,8 @@
    medicamento (`featureRichUser` cria BPC-157; `cycleEnabled` e `effectsByMedication`, semaglutida),
    e o seed roda de novo no início de cada roteiro. Medido em 2026-10-09: apagar o BPC-157 na mesma
    sessão deixa o Início com os números antigos até o app reabrir, e reabrir perde o idioma e o
-   relógio fixos do seed. Resolver isso é a tarefa GP1.1 do plano; até lá, as capturas do inventário
-   servem só de referência.
+   relógio fixos do seed. A preparação de `capturas/preparar.sh` resolve isso (GP1.1); as capturas
+   do inventário continuam só como referência.
 8. **Estado padrão.** `featureRichUser` deixa a atividade estimada e o ciclo **ligados** (estado
    herdado das execuções). O texto do guia deve dizer que os dois vêm **desligados** na instalação.
 9. **Alt text** em `messages/{pt-BR,en,es}.json`, descrevendo o que a tela mostra (não "captura de tela").

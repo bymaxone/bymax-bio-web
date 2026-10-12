@@ -1,0 +1,28 @@
+appId: one.bymax.bio
+---
+# Variante de start.yaml que NÃO aplica o seed: reabre o dev client e lê o banco como está.
+# ../../rodar.sh a copia por cima de start.yaml numa pasta temporária, para os roteiros
+# rodarem sobre o estado preparado por ../../preparar.sh (só Tirzepatida).
+- stopApp
+- openLink: "bymaxbio://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081"
+- extendedWaitUntil:
+    visible:
+      id: 'fab-center'
+    timeout: 60000
+    optional: true
+- runFlow:
+    when:
+      visible:
+        text: 'This is the developer menu'
+    commands:
+      - tapOn:
+          text: 'Continue'
+          optional: true
+- extendedWaitUntil:
+    visible:
+      id: 'fab-center'
+    timeout: 30000
+- runFlow:
+    file: settle.yaml
+    env:
+      SETTLE: 4000

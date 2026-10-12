@@ -1,10 +1,10 @@
 appId: one.bymax.bio
 env:
-  SETTLE: 2500
+  SETTLE: 6000
 ---
 - runFlow: common/start.yaml
-- tapOn:
-    id: 'tab-progress'
+- openLink: "bymaxbio:///progress"
+- runFlow: common/settle.yaml
 - extendedWaitUntil:
     visible:
       id: 'progress-panels'

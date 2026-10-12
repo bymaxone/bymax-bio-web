@@ -1,0 +1,52 @@
+appId: one.bymax.bio
+env:
+  SETTLE: 3000
+---
+# Liga a atividade estimada (Ajustes › Ferramentas) e os dois interruptores de telemetria
+# (dados de uso e relatórios de erro), que o seed deixa desligados: a instalação nova os
+# traz ligados, e os guias G01, G04 e G06 mostram o medidor e os interruptores nesse estado.
+# Num build de desenvolvimento a telemetria não envia nada (PostHog `disabled: __DEV__`,
+# Sentry `enabled: !__DEV__`), então ligar os interruptores só muda o estado exibido.
+- runFlow: common/start.yaml
+- openLink: "bymaxbio:///settings"
+- runFlow: common/settle.yaml
+- tapOn: '${T_TOOLS}'
+- runFlow: common/settle.yaml
+# O estado persiste entre seeds (MMKV): se o recurso já estava ligado, o primeiro toque o
+# desliga sem diálogo, e um segundo toque abre o diálogo de confirmação.
+- tapOn: '${T_ACTIVITY}'
+- runFlow:
+    when:
+      notVisible: '${T_CONFIRM}'
+    commands:
+      - tapOn: '${T_ACTIVITY}'
+- extendedWaitUntil:
+    visible: '${T_CONFIRM}'
+    timeout: 8000
+- tapOn: '${T_CONFIRM}'
+- runFlow: common/settle.yaml
+- openLink: "bymaxbio:///settings"
+- runFlow: common/settle.yaml
+- scrollUntilVisible:
+    element:
+      text: '${T_PRIVACY}'
+    direction: DOWN
+- tapOn: '${T_PRIVACY}'
+- runFlow: common/settle.yaml
+# Só toca no que está desligado, para o estado final ser sempre "ligado".
+- tapOn:
+    id: 'settings-consent-analytics'
+    checked: false
+    optional: true
+- tapOn:
+    id: 'settings-consent-crash'
+    checked: false
+    optional: true
+- runFlow: common/settle.yaml
+# O estado final tem de ser "ligado": os toques acima são opcionais, então confirma aqui.
+- assertVisible:
+    id: 'settings-consent-analytics'
+    checked: true
+- assertVisible:
+    id: 'settings-consent-crash'
+    checked: true
