@@ -1,6 +1,6 @@
 # Política de Privacidade — Bymax Bio
 
-**Última atualização**: 22 de setembro de 2026
+**Última atualização**: 13 de outubro de 2026
 **URL pública**: bymax.bio/privacy (a ser ativada antes da submissão às lojas)
 
 Texto base abaixo. Revisão final com advogado recomendada antes do lançamento em jurisdições múltiplas (BR, US, UE).
@@ -9,11 +9,11 @@ Texto base abaixo. Revisão final com advogado recomendada antes do lançamento 
 
 ## 1. Quem somos
 
-Bymax Bio é um aplicativo de registro de protocolos de saúde (peptídeos, hormônios e vitaminas injetáveis), desenvolvido por **Maximiliano Salvatti**.
+Bymax Bio é um aplicativo de registro de protocolos de saúde (peptídeos, hormônios e vitaminas injetáveis), desenvolvido e mantido pela **Bymax One LTDA**, empresa registrada no Brasil.
 
 **Contato de privacidade**: support@bymax.one
 
-**Controlador de dados (LGPD Art. 5, VI)**: Maximiliano Salvatti.
+**Controlador de dados (LGPD Art. 5, VI; GDPR Art. 4(7))**: Bymax One LTDA.
 
 ## 2. Dados que NÃO coletamos
 
@@ -54,21 +54,21 @@ No primeiro uso, o app gera um UUID aleatório (`local_user_id`) que fica salvo 
 
 Para telemetria e relatórios de erro, o hash unidirecional não permite reconstituir o identificador original nem vinculá-lo a você. Já para o RevenueCat, o identificador é compartilhado em sua forma original junto ao recibo de compra da Apple ou do Google — que essas lojas associam à conta usada na compra — então esse identificador não deve ser tratado como não vinculável a você nesse fluxo.
 
-### 3.3 Telemetria pseudonimizada (ativa por padrão)
+### 3.3 Telemetria pseudonimizada (ativa por padrão fora da UE, do EEE e do Reino Unido)
 
-Dados de uso e relatórios de erro ficam ativos por padrão a partir do primeiro uso, e não incluem seus registros de saúde:
+Fora da União Europeia, da Noruega, da Islândia, de Liechtenstein e do Reino Unido, dados de uso e relatórios de erro ficam ativos por padrão a partir do primeiro uso, com base em interesse legítimo (LGPD Art. 7, IX). Na União Europeia, na Noruega, na Islândia, em Liechtenstein e no Reino Unido — conforme a região ou o fuso horário do aparelho —, os dois começam desligados e só são enviados se você os ligar; ali a base é o seu consentimento (GDPR Art. 6(1)(a)). Em nenhum caso incluem seus registros de saúde:
 
 - **Eventos de uso** (ex: "aplicação registrada", "exportação gerada") — sem conteúdo pessoal, sem nome de medicamento, sem dose, associados ao identificador pseudônimo descrito em 3.2
 - **Relatórios de erro técnico** — sem conteúdo pessoal, stack traces sanitizadas, associados ao mesmo identificador
 
-Pseudonimizado não é anônimo: o identificador é estável por instalação, então os eventos formam uma série contínua ligada ao seu aparelho. Você pode desligar cada opção a qualquer momento em **Ajustes → Privacidade**; apagar os dados locais ou desinstalar o app não exclui a telemetria já enviada — consulte a seção 6 (Retenção) para solicitar essa exclusão.
+Pseudonimizado não é anônimo: o identificador é estável por instalação, então os eventos formam uma série contínua ligada ao seu aparelho. Você pode ligar ou desligar cada opção a qualquer momento em **Ajustes → Privacidade**; apagar os dados locais ou desinstalar o app não exclui a telemetria já enviada — consulte a seção 6 (Retenção) para solicitar essa exclusão.
 
 ## 4. Terceiros que processam dados
 
 | Terceiro            | Propósito                                      | Dados enviados                                             | Base legal                     | Jurisdição |
 | ------------------- | ---------------------------------------------- | ---------------------------------------------------------- | ------------------------------ | ---------- |
-| **PostHog**         | Analytics de uso pseudonimizado                | Eventos nomeados (ex: `application_logged`), UUID hasheado | Interesse legítimo (Art. 7, IX LGPD) | EUA        |
-| **Sentry**          | Relatórios de erro técnico                     | Stack traces sanitizadas, UUID hasheado                    | Interesse legítimo (Art. 7, IX LGPD) | EUA        |
+| **PostHog**         | Analytics de uso pseudonimizado                | Eventos nomeados (ex: `application_logged`), UUID hasheado | Interesse legítimo (Art. 7, IX LGPD); consentimento na UE, no EEE e no Reino Unido (GDPR Art. 6(1)(a)) | EUA        |
+| **Sentry**          | Relatórios de erro técnico                     | Stack traces sanitizadas, UUID hasheado                    | Interesse legítimo (Art. 7, IX LGPD); consentimento na UE, no EEE e no Reino Unido (GDPR Art. 6(1)(a)) | EUA        |
 | **RevenueCat**      | Gerenciamento de compras in-app (quando ativo) | UUID, recibo de compra da Apple/Google                     | Contrato (Art. 7, V LGPD)      | EUA        |
 | **Apple App Store** | Distribuição e pagamentos                      | Conforme Apple Privacy Policy                              | Contrato                       | EUA        |
 | **Google Play**     | Distribuição e pagamentos                      | Conforme Google Privacy Policy                             | Contrato                       | EUA        |
@@ -83,7 +83,7 @@ Você pode, a qualquer momento:
 - **Corrigir** dados — editando registros no app
 - **Exportar** dados — PDF ou CSV em Ajustes → Exportar
 - **Apagar** todos os dados — Ajustes → "Apagar todos os dados" (ação irreversível)
-- **Desativar** os dados de uso e relatórios de erro (opor-se ao tratamento por interesse legítimo) — Ajustes → Privacidade
+- **Desativar** os dados de uso e relatórios de erro (opor-se ao tratamento por interesse legítimo, ou revogar o consentimento na UE, no EEE e no Reino Unido) — Ajustes → Privacidade
 - **Solicitar informações** adicionais — support@bymax.one
 
 Respondemos em até **15 dias corridos** (LGPD Art. 19).
