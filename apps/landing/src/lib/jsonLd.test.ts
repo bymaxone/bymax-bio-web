@@ -12,6 +12,9 @@ vi.mock('@/i18n/routing', () => ({
 }))
 
 import {
+  articleLd,
+  breadcrumbLd,
+  collectionPageLd,
   faqPageLd,
   jsonLdGraph,
   organizationLd,
@@ -233,5 +236,70 @@ describe('serializeJsonLd', () => {
     expect(html).not.toContain('</script>')
     expect(html).toContain('\\u003c/script>')
     expect(JSON.parse(html)).toMatchObject({ '@context': 'https://schema.org' })
+  })
+})
+
+describe('breadcrumbLd', () => {
+  it('numbers the trail from one in the order given', () => {
+    /*
+     * Scenario: home > guides > one guide.
+     * Rule: positions start at 1 and follow the trail order.
+     */
+    const node = breadcrumbLd([
+      { name: 'Home', url: 'https://x/' },
+      { name: 'Guides', url: 'https://x/guides' }
+    ])
+    expect(node['@type']).toBe('BreadcrumbList')
+    expect(node.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://x/' },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://x/guides' }
+    ])
+  })
+})
+
+describe('articleLd', () => {
+  const base = {
+    headline: 'H',
+    description: 'D',
+    url: 'https://x/guides/a',
+    inLanguage: 'en',
+    dateModified: '2026-10-09',
+    citations: [{ citation: 'Source A', url: 'https://s/a' }]
+  }
+
+  it('names the organization as author and publisher and lists the citations', () => {
+    /*
+     * Scenario: a published guide.
+     * Rule: no person is named; the sources shown on the page are the citations.
+     */
+    const node = articleLd({ ...base, datePublished: '2026-10-10' })
+    expect(node.author).toEqual(node.publisher)
+    expect(node.datePublished).toBe('2026-10-10')
+    expect(node.citation).toEqual([
+      { '@type': 'CreativeWork', name: 'Source A', url: 'https://s/a' }
+    ])
+  })
+
+  it('omits datePublished while the guide has none', () => {
+    /*
+     * Scenario: a guide with no real publication date yet.
+     * Rule: the date is left out rather than invented from the clock.
+     */
+    expect(articleLd({ ...base, datePublished: null })).not.toHaveProperty('datePublished')
+  })
+})
+
+describe('collectionPageLd', () => {
+  it('lists the visible guides as an ordered item list', () => {
+    /*
+     * Scenario: a hub with two guides.
+     * Rule: the structured list matches what the page shows, in order.
+     */
+    const node = collectionPageLd('Guides', 'https://x/guides', [
+      { name: 'A', url: 'https://x/guides/a' },
+      { name: 'B', url: 'https://x/guides/b' }
+    ])
+    expect(node['@type']).toBe('CollectionPage')
+    expect((node.mainEntity as { itemListElement: unknown[] }).itemListElement).toHaveLength(2)
   })
 })

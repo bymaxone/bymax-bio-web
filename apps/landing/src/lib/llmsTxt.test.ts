@@ -74,4 +74,32 @@ describe('buildLlmsTxt', () => {
     expect(text).toContain('- [Bymax](https://bymax.one)')
     expect(text.endsWith('\n')).toBe(true)
   })
+
+  it('adds a Guides section with the hub and the published guides only when given', () => {
+    /*
+     * Scenario: the file with and without published guides.
+     * Rule: a draft never reaches llms.txt, so no guides input means no section.
+     */
+    const without = buildLlmsTxt(INPUT)
+    expect(without).not.toContain('## Guides')
+    expect(buildLlmsTxt({ ...INPUT, guides: [] })).not.toContain('## Guides')
+    const withGuides = buildLlmsTxt({
+      ...INPUT,
+      guidesTitle: 'Bymax Bio guides',
+      guides: [{ slug: 'doctor-report', title: 'Doctor report' }]
+    })
+    expect(withGuides).toContain('## Guides')
+    expect(withGuides).toContain(`[Bymax Bio guides](${SITE_URL}/en/guides)`)
+    expect(withGuides).toContain(`[Doctor report](${SITE_URL}/en/guides/doctor-report)`)
+  })
+
+  it('falls back to a plain hub title when none is given', () => {
+    /*
+     * Scenario: guides without a hub title.
+     * Rule: the hub link still has a name.
+     */
+    expect(buildLlmsTxt({ ...INPUT, guides: [{ slug: 'a', title: 'A' }] })).toContain(
+      `[Guides](${SITE_URL}/en/guides)`
+    )
+  })
 })

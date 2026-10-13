@@ -33,10 +33,12 @@
 
 ## Progresso
 
-**Geral**: 📋 0 / 8 fases · briefs dos 15 guias prontos (material), nenhum guia escrito.
-**Próximo passo**: GP2 (redação da onda 1) e GP3 (infra da #77) em paralelo; as correções e as
-decisões de produto enviadas ao `bymax-bio-mobile` em 2026-10-07 já estão no app em `23c7b5e6` (GP0.1).
-**Bloqueado**: capturas finais, até as recapturas listadas em `telas.md` (GP1).
+**Geral**: 🔄 3 / 8 fases concluídas (GP1–GP3 salvo 1.2) · 15 guias escritos nos três idiomas, 13 prontos para ir ao ar
+na PR da `feat/guides-hub`; G11 e G12 seguem rascunho até as revisões humanas dos briefs.
+**Próximo passo**: merge da PR dos guias e do roteiro de captura (feito pelo dono do repositório), deploy,
+pós-deploy e IndexNow (GP4.2–4.3); depois as revisões de G11 (leitura nativa do quadro de crise em es) e
+G12 (revisão de publicidade no Brasil), e as capturas 📷 restantes (GP1.2).
+**Bloqueado**: nada além das revisões humanas citadas.
 
 ---
 
@@ -45,12 +47,12 @@ decisões de produto enviadas ao `bymax-bio-mobile` em 2026-10-07 já estão no 
 | ID  | Fase                                                          | Status  | Progresso | Tamanho | Atualizado |
 | --- | ------------------------------------------------------------- | ------- | --------- | ------- | ---------- |
 | GP0 | Pré-requisitos: correções no app, decisões, checagens manuais | 🔄 Em andamento | 2/5 | M       | 2026-10-09 |
-| GP1 | Capturas finais pt-BR/en/es e preparo dos assets              | 📋 A fazer | 0/4    | M       | 2026-10-07 |
-| GP2 | Redação da onda 1 (G01–G04) nos três idiomas e cópia do site  | 📋 A fazer | 0/5    | L       | 2026-10-07 |
-| GP3 | Infraestrutura dos guias (issue #77)                          | 📋 A fazer | 0/7    | L       | 2026-10-07 |
-| GP4 | Publicação da onda 1 e verificação pós-deploy                 | 📋 A fazer | 0/3    | S       | 2026-10-07 |
-| GP5 | Onda 2 (G05–G10)                                              | 📋 A fazer | 0/6    | L       | 2026-10-07 |
-| GP6 | Onda 3 (G11–G15)                                              | 📋 A fazer | 0/5    | L       | 2026-10-07 |
+| GP1 | Capturas finais pt-BR/en/es e preparo dos assets              | 🔄 Em andamento | 3/4 | M       | 2026-10-10 |
+| GP2 | Redação da onda 1 (G01–G04) nos três idiomas e cópia do site  | ✅ Concluída | 5/5 | L       | 2026-10-10 |
+| GP3 | Infraestrutura dos guias (issue #77)                          | ✅ Concluída | 7/7 | L       | 2026-10-10 |
+| GP4 | Publicação da onda 1 e verificação pós-deploy                 | 🔄 Em andamento | 0/3 | S       | 2026-10-10 |
+| GP5 | Onda 2 (G05–G10)                                              | 🔄 Em andamento | 6/6 escritos | L       | 2026-10-10 |
+| GP6 | Onda 3 (G11–G15)                                              | 🔄 Em andamento | 5/5 escritos | L       | 2026-10-10 |
 | GP7 | Manutenção contínua                                           | 📋 A fazer | —      | S       | 2026-10-07 |
 
 ---
@@ -230,10 +232,10 @@ marcas e nomes de peptídeos.
 
 | #   | Tarefa                                                                                                                         | Status |
 | --- | ------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| 1.1 | Generalizar os roteiros de [`capturas/flows/`](../guides/capturas/flows/) para en/es (toques por `testID` ou rótulos por idioma via `-e`) e garantir só Tirzepatida nas capturas publicadas (regra 7 de `telas.md`) | 📋 |
+| 1.1 | Generalizar os roteiros de [`capturas/flows/`](../guides/capturas/flows/) para en/es (toques por `testID` ou rótulos por idioma via `-e`) e garantir só Tirzepatida nas capturas publicadas (regra 7 de `telas.md`) | ✅ |
 | 1.2 | Capturar o que está 📷 em `telas.md` | 📋 |
-| 1.3 | Recapturar o que está 🔧 depois de GP0.1, nos três idiomas                                                                     | 📋     |
-| 1.4 | Preparar os PNG publicados (804×1748, paleta, pílula quando sem moldura) em `public/assets/guides/<locale>/` e escrever o alt text | 📋 |
+| 1.3 | Recapturar o que está 🔧 depois de GP0.1, nos três idiomas                                                                     | ✅ |
+| 1.4 | Preparar os PNG publicados (804×1748, paleta, pílula quando sem moldura) em `public/assets/guides/<locale>/` e escrever o alt text | ✅ |
 
 **Aceite**: cada tela listada nos briefs da onda existe nos três idiomas; nenhuma com dado real;
 alt text nos três catálogos.
@@ -246,11 +248,11 @@ es (naturais, com as substituições de fonte do brief) → revisão final nos t
 
 | #   | Guia | Status |
 | --- | ---- | ------ |
-| 2.1 | G01 `glp-1-tracking` (com seções de nutrição e atividade estimada) | 📋 |
-| 2.2 | G02 `peptide-tracking` (quadro regulatório datado)                 | 📋 |
-| 2.3 | G03 `doctor-report` (exemplo fictício do PDF; PDF × CSV)            | 📋 |
-| 2.4 | G04 `on-device-privacy` (sem backup; telemetria pseudônima)         | 📋 |
-| 2.5 | Cópia do site nos três idiomas (`messages/*.json`, que também alimentam o JSON-LD do FAQ e o `llms.txt`): tirar as promessas absolutas de `privacy.title` e `privacy.cards[1].body` ("nunca saem do aparelho"), `faq.items[2].a` ("só saem quando você exporta"; relatórios de erro "não incluem seus registros"), `legal.privacy.cards[3].paragraphs[2]` e `cards[6].paragraphs[1]` ("não são enviados à telemetria nem a terceiros") e `legal.privacy.cards[4].paragraphs[1]` (Sentry "sem registros de saúde"; RevenueCat "recebe apenas o identificador local", quando o SDK também recebe dados do aparelho, o último uso, o recibo da compra e o histórico de compras e assinaturas), pondo a ressalva dos relatórios de erro (filtro ainda não conferido em produção) e, onde a frase lista destinatários, o RevenueCat; aceite: a varredura da convenção 7 sobre os catálogos não acha promessa sem a ressalva. Pré-requisito para publicar G04 (e, depois, G14 e G15) | 📋 |
+| 2.1 | G01 `glp-1-tracking` (com seções de nutrição e atividade estimada) | ✅ |
+| 2.2 | G02 `peptide-tracking` (quadro regulatório datado)                 | ✅ |
+| 2.3 | G03 `doctor-report` (exemplo fictício do PDF; PDF × CSV)            | ✅ |
+| 2.4 | G04 `on-device-privacy` (sem backup; telemetria pseudônima)         | ✅ |
+| 2.5 | Cópia do site nos três idiomas (`messages/*.json`, que também alimentam o JSON-LD do FAQ e o `llms.txt`): tirar as promessas absolutas de `privacy.title` e `privacy.cards[1].body` ("nunca saem do aparelho"), `faq.items[2].a` ("só saem quando você exporta"; relatórios de erro "não incluem seus registros"), `legal.privacy.cards[3].paragraphs[2]` e `cards[6].paragraphs[1]` ("não são enviados à telemetria nem a terceiros") e `legal.privacy.cards[4].paragraphs[1]` (Sentry "sem registros de saúde"; RevenueCat "recebe apenas o identificador local", quando o SDK também recebe dados do aparelho, o último uso, o recibo da compra e o histórico de compras e assinaturas), pondo a ressalva dos relatórios de erro (filtro ainda não conferido em produção) e, onde a frase lista destinatários, o RevenueCat; aceite: a varredura da convenção 7 sobre os catálogos não acha promessa sem a ressalva. Pré-requisito para publicar G04 (e, depois, G14 e G15) | ✅ |
 
 **Aceite**: 12 versões completas e distintas; cada afirmação rastreável a uma fonte do brief ou ao
 código; notas de fonte prontas para o PR (a #77 pede notas que tornem os fatos revisáveis); a cópia do
@@ -263,13 +265,13 @@ referências e o agrupamento do hub.
 
 | #   | Tarefa                                                                                                                                    | Status |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| 3.1 | `src/lib/guides.ts` + `src/lib/guideSources.ts` + testes (100% de cobertura, como o gate de `src/lib`)                                   | 📋     |
-| 3.2 | Modelo de conteúdo nos catálogos (seções com IDs estruturais; guardas para `t.raw()` falhando o build com mensagem clara)               | 📋     |
-| 3.3 | Rotas hub + artigo com `generateStaticParams`, `setRequestLocale`, `dynamicParams = false`; slug desconhecido → 404                     | 📋     |
-| 3.4 | `GuideArticle`, `GuideCard`, navegação; telas com `AppScreenshot`; referências renderizadas do registro                                  | 📋     |
-| 3.5 | `Nav` (link "Guias" visível também abaixo de 900px) e `Footer` com prop de contexto (âncoras de produto viram `/<locale>#…` nas páginas de guia) | 📋 |
-| 3.6 | SEO: metadados próprios, canônico, hreflang recíproco + `x-default`, OG/Twitter; JSON-LD `Article` (com `citation` das referências) + `BreadcrumbList`; hub `CollectionPage`; sitemap só com `published`; `llms.txt` | 📋 |
-| 3.7 | Gates: `pnpm turbo run type-check lint build test check:i18n`, `pnpm format:check`, `pnpm --filter @bymax/landing test:coverage`, `pnpm --filter @bymax/landing preview` (runtime do Worker) | 📋 |
+| 3.1 | `src/lib/guides.ts` + `src/lib/guideSources.ts` + testes (100% de cobertura, como o gate de `src/lib`)                                   | ✅     |
+| 3.2 | Modelo de conteúdo nos catálogos (seções com IDs estruturais; guardas para `t.raw()` falhando o build com mensagem clara)               | ✅     |
+| 3.3 | Rotas hub + artigo com `generateStaticParams`, `setRequestLocale`, `dynamicParams = false`; slug desconhecido → 404                     | ✅     |
+| 3.4 | `GuideArticle`, `GuideCard`, navegação; telas com `AppScreenshot`; referências renderizadas do registro                                  | ✅     |
+| 3.5 | `Nav` (link "Guias" junto dos outros links acima de 900px e ao lado do seletor de idioma abaixo) e `Footer` (coluna de guias com um link por grupo do hub) com prop de contexto (âncoras de produto viram `/<locale>#…` nas páginas de guia) | ✅ |
+| 3.6 | SEO: metadados próprios, canônico, hreflang recíproco + `x-default`, OG/Twitter; JSON-LD `Article` (com `citation` das referências) + `BreadcrumbList`; hub `CollectionPage`; sitemap só com `published`; `llms.txt` | ✅ |
+| 3.7 | Gates: `pnpm turbo run type-check lint build test check:i18n`, `pnpm format:check`, `pnpm --filter @bymax/landing test:coverage`, `pnpm --filter @bymax/landing preview` (runtime do Worker) | ✅ |
 
 **Aceite**: checklist de verificação da #77 inteiro, mais: referência inexistente ou tela ausente num
 idioma quebra o teste; guia sem `published` não aparece em navegação, hub, sitemap nem `llms.txt`.
@@ -278,7 +280,7 @@ idioma quebra o teste; guia sem `published` não aparece em navegação, hub, si
 
 | #   | Tarefa                                                                                                  | Status |
 | --- | ------------------------------------------------------------------------------------------------------- | ------ |
-| 4.1 | PR com as notas de fonte, revisão Claude + Codex pelo protocolo do projeto, merge, deploy autorizado    | 📋     |
+| 4.1 | PR com as notas de fonte, revisão Claude + Codex pelo protocolo do projeto, merge, deploy autorizado    | 🔄 |
 | 4.2 | Pós-deploy: status, conteúdo, metadados, robots e sitemap (27 URLs) em produção                         | 📋     |
 | 4.3 | `submit:indexnow` + inspeção no Search Console; registrar evidências no PR                              | 📋     |
 
@@ -351,3 +353,4 @@ registrar no log abaixo e, se um guia mudou de estado, atualizar o cabeçalho do
 | Data       | Item                                                                                           |
 | ---------- | ---------------------------------------------------------------------------------------------- |
 | 2026-10-07 | Pesquisa (duas rodadas, 11 frentes), 62 capturas pt-BR, 15 briefs e este plano                  |
+| 2026-10-10 | GP1.1/1.3/1.4: preparo só com Tirzepatida e captura em três idiomas (30 telas por idioma); GP2: 15 guias escritos, cada afirmação sobre o app conferida contra o código por leitor independente; GP3: infraestrutura, gates e prévia no runtime do Worker (54 URLs no sitemap, 2,0 MiB gzip); G11 e G12 ficam rascunho até as revisões humanas dos briefs |

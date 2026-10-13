@@ -14,6 +14,7 @@ import { LOCALES } from '@/i18n/locales'
 import {
   APP_SCREENS,
   daypartFor,
+  guideScreenAsset,
   ONBOARDING_SCREENS,
   onboardingAsset,
   screenAsset
@@ -122,5 +123,28 @@ describe('onboardingAsset', () => {
       '06',
       '07'
     ])
+  })
+})
+
+describe('guideScreenAsset', () => {
+  it.each(LOCALES)('serves a guide screen from its own folder in %s', locale => {
+    /*
+     * Scenario: a screen captured for the guides, e.g. the application form.
+     * Rule: guide screens live under /assets/guides/<locale>/<id>.png, one
+     * folder per language, so a locale can never show another's capture.
+     */
+    expect(guideScreenAsset(locale, '71-application-form-1')).toBe(
+      `/assets/guides/${locale}/71-application-form-1.png`
+    )
+  })
+
+  it.each(LOCALES)('reuses the onboarding privacy screen the site already ships in %s', locale => {
+    /*
+     * Scenario: the privacy guide's first screen is the onboarding privacy step.
+     * Rule: it resolves to the existing onboarding asset instead of a copy.
+     */
+    expect(guideScreenAsset(locale, 'onboarding-04-privacy')).toBe(
+      onboardingAsset(locale, '04-privacy')
+    )
   })
 })

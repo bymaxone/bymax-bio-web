@@ -27,7 +27,8 @@
     },
     "cta": "Baixar",
     "stickyTagline": "Seu protocolo de biohacking, em tempo real.",
-    "skipToContent": "Pular para o conteúdo"
+    "skipToContent": "Pular para o conteúdo",
+    "guides": "Guias"
   },
   "hero": {
     "eyebrow": "GLP-1 · Peptídeos · TRT · Vitaminas",
@@ -834,5 +835,1803 @@
     "title": "Esta página não existe.",
     "body": "O endereço pode ter mudado, ou o link que te trouxe até aqui está desatualizado.",
     "cta": "Voltar ao início"
+  },
+  "guides": {
+    "hub": {
+      "eyebrow": "Guias",
+      "title": "Guias do Bymax Bio",
+      "lead": "Respostas práticas sobre como registrar suas aplicações, levar o histórico à consulta e entender onde ficam seus dados. Cada guia explica o que o app faz e só isso: o Bymax Bio registra, não prescreve.",
+      "metaTitle": "Guias do Bymax Bio: registro, consulta e privacidade",
+      "metaDescription": "Guias práticos do Bymax Bio: como registrar aplicações, preparar o relatório para a consulta e entender onde seus dados ficam.",
+      "read": "Ler o guia",
+      "groups": {
+        "register": {
+          "title": "Registrar",
+          "description": "O que o diário guarda e como usar no dia a dia."
+        },
+        "appointment": {
+          "title": "Levar à consulta",
+          "description": "Do histórico ao arquivo que você compartilha."
+        },
+        "privacy": {
+          "title": "Privacidade",
+          "description": "Onde ficam os registros e o que sai do aparelho."
+        }
+      }
+    },
+    "ui": {
+      "breadcrumbHome": "Início",
+      "breadcrumbGuides": "Guias",
+      "tocLabel": "Neste guia",
+      "faqTitle": "Perguntas frequentes",
+      "reviewedOn": "Fatos e fontes conferidos em",
+      "byline": "Por Bymax",
+      "referencesTitle": "Referências",
+      "relatedTitle": "Guias relacionados",
+      "downloadTitle": "Veja no seu celular",
+      "downloadBody": "O Bymax Bio é gratuito no lançamento e guarda seus registros no aparelho.",
+      "downloadCta": "Baixar o app",
+      "medicalNote": "O Bymax Bio registra o que você informa e não dá orientação médica.",
+      "medicalLink": "Aviso médico",
+      "brandNote": "Ozempic®, Wegovy®, Victoza® e Saxenda® são marcas registradas da Novo Nordisk A/S; Mounjaro® e Zepbound® são marcas registradas da Eli Lilly and Company. Aparecem só para identificar o princípio ativo, sem afiliação com o Bymax Bio.",
+      "screenFigure": "Tela do app",
+      "footerHub": "Todos os guias"
+    },
+    "items": {
+      "glp-1-tracking": {
+        "title": "Diário de GLP-1: aplicações, peso e sintomas",
+        "metaTitle": "Diário de GLP-1: aplicações, peso e sintomas | Bymax Bio",
+        "metaDescription": "Registre aplicações com a dose da sua receita, o local no mapa do corpo, peso, sintomas e hidratação, tudo no aparelho, e leve o histórico à consulta.",
+        "summary": [
+          "Um diário de GLP-1 é um histórico datado do que você aplicou, onde aplicou, quanto pesou e como se sentiu. No Bymax Bio você registra cada aplicação com a dose que o seu médico prescreveu (o app nunca preenche a dose), marca o local no mapa do corpo e acompanha peso, medidas, sintomas, líquidos, calorias e proteína, tudo guardado no próprio aparelho. Decisões sobre dose, horário e continuidade do tratamento continuam sendo suas e do seu profissional de saúde."
+        ],
+        "sections": [
+          {
+            "heading": "O que o diário de GLP-1 registra",
+            "paragraphs": [
+              "O diário junta a aplicação (medicamento, data, dose e, se você quiser, lote e nota), o local no mapa do corpo, peso e medidas, sintomas com intensidade e uma linha diária de nutrição. O Início resume a semana e mostra a próxima aplicação, calculada pela frequência que você cadastrou.",
+              "O Bymax Bio registra, não prescreve: não sugere tratamento, dose nem horário. O diário serve para levar datas à consulta, em vez de lembranças."
+            ],
+            "screenAlt": "Início do Bymax Bio com a próxima aplicação de Tirzepatida e o resumo da semana.",
+            "screenCaption": "A próxima aplicação vem da frequência que você cadastrou."
+          },
+          {
+            "heading": "Seu medicamento no catálogo ou como personalizado",
+            "paragraphs": [
+              "O catálogo tem 26 medicamentos em 6 classes. Na classe GLP-1 estão a semaglutida (Ozempic®, Wegovy®), a tirzepatida (Mounjaro®, Zepbound®), a liraglutida (Saxenda®, Victoza®), a retatrutida e o orforglipron, os dois últimos sem nome comercial. Num item do catálogo, classe, via e unidade ficam bloqueadas, e a frequência sugerida é editável: as bulas americanas indicam semaglutida e tirzepatida semanais e liraglutida diária, mas o que conta é a sua receita.",
+              "A dulaglutida não está no catálogo. Para ela, ou qualquer outro medicamento, use “Adicionar personalizado” (nome, classe, via, unidade, primeira aplicação e frequência; as notas ficam para depois, nos detalhes do medicamento). Nos dois casos, o medicamento não guarda dose."
+            ]
+          },
+          {
+            "heading": "Como registrar uma aplicação",
+            "paragraphs": [
+              "A dose é sempre digitada por você, a partir da receita: o campo vem vazio, com o texto “Dose prescrita pelo seu médico”.",
+              "As fichas técnicas europeias pedem que o nome e o lote do produto aplicado fiquem registrados, e no Brasil a ANVISA determinou em julho de 2026 a apreensão de lotes falsificados de tirzepatida (Mounjaro®). O lote anotado ajuda a comparar com alertas oficiais, mas não confirma que a caneta é original."
+            ],
+            "steps": [
+              "Toque no botão + no centro da barra inferior e escolha “Aplicar”. Confira o campo “Medicamento”, no topo: o formulário já abre com um dos seus medicamentos ativos selecionado.",
+              "Em “Data e hora”, escolha “Hoje”, “Ontem” ou “Outro...”. O registro aceita até 365 dias para trás e 7 para frente; mais de 30 dias para trás ou mais de 1 dia para frente pede confirmação.",
+              "Digite a dose da receita, ou toque em “Usar última dose” para copiar o valor e a unidade da aplicação anterior desse medicamento.",
+              "Marque o local no mapa do corpo ou toque em “Não informar”.",
+              "Se quiser, preencha “Lote (opcional)”, com até 40 caracteres, e uma nota. Toque em “Registrar”."
+            ],
+            "screenAlt": "Formulário Registrar aplicação com Tirzepatida, atalhos de data e o campo de dose vazio.",
+            "screenCaption": "A dose nunca vem preenchida: você digita a da receita ou copia a última."
+          },
+          {
+            "heading": "O local de aplicação no mapa do corpo",
+            "paragraphs": [
+              "O mapa tem 12 zonas, na frente e nas costas, e cada aplicação recebe um local ou “Não informar”; medicamentos orais não pedem local. Se o seu esquema pede mais de uma injeção na mesma aplicação, marque uma e anote as outras na nota.",
+              "As bulas listam abdome, coxa e parte superior do braço, e a do Wegovy® pede trocar o local a cada dose. A bula brasileira do Ozempic® diz que ele “deve ser injetado por via subcutânea no abdome, na coxa ou na parte superior do braço”, e nas bulas da tirzepatida a parte de trás do braço deve ser aplicada por outra pessoa. O consenso FITTER liga a lipo-hipertrofia à falta de rodízio, mas com evidência de insulina, não de GLP-1.",
+              "Quando a rotação de locais está ligada no medicamento (“Habilitar rotação de locais de aplicação”, que já vem ligada nos subcutâneos), o mapa mostra o “Último local” e faz pulsar a zona sugerida, ambos considerando as aplicações de todos os medicamentos. A sugestão pode apontar flanco ou glúteo, que as bulas de GLP-1 não listam. Escolha entre os locais da bula do seu produto."
+            ],
+            "screenAlt": "Mapa do corpo em vista frontal com a legenda Último local e o botão Não informar.",
+            "screenCaption": "Um local por aplicação; os locais válidos são os da bula do seu produto."
+          },
+          {
+            "heading": "Seu histórico de aplicações",
+            "paragraphs": [
+              "Os detalhes de cada medicamento, abertos pelo nome do medicamento no card da próxima aplicação no Início ou em Ajustes › Medicamentos, mostram o “Histórico” com dose, local e lote das 5 aplicações mais recentes; “Ver tudo” abre a lista completa. Toque numa linha para editar ou deslize para a esquerda para excluir (o app pede confirmação).",
+              "As pausas também aparecem: numa coorte de 125.474 adultos nos EUA, 64,8% dos que não tinham diabetes tipo 2 interromperam o GLP-1 em um ano, e 36,3% desses retomaram em até um ano."
+            ],
+            "screenAlt": "Detalhes da Tirzepatida com o histórico de aplicações, cada uma com dose e local.",
+            "screenCaption": "Toque numa aplicação do histórico para editá-la."
+          },
+          {
+            "heading": "Lembretes para o esquema que você já tem",
+            "paragraphs": [
+              "O lembrete segue a frequência cadastrada. Em Ajustes › Notificações ficam “Lembretes ativos” e o “Horário padrão”, que começa em 08:00; nos detalhes de cada medicamento, “Lembrete ativado” e “Horário” ajustam só aquele. A “Pesagem semanal”, ligada por padrão, lembra de registrar peso e medidas às segundas-feiras, e o dia pode ser trocado.",
+              "São notificações locais, sem opção de adiar, que dependem das permissões e dos ajustes do aparelho. No Android 13 ou mais recente, elas ficam desligadas até você conceder a permissão; no iOS, você pode mudar essa autorização a qualquer momento."
+            ]
+          },
+          {
+            "heading": "Peso e medidas",
+            "paragraphs": [
+              "No botão +, “Peso” leva a Métricas › Peso e abre o campo de registro, na unidade escolhida em Ajustes (kg ou lb), e “Medida” leva a Métricas › Medidas, onde você toca no card de cintura, quadril, peito ou braço e vê a instrução de onde passar a fita. Em Métricas › Peso, o gráfico mostra 30d, 90d, 180d ou Tudo; a lista abaixo traz até 10 registros dos últimos 30 dias.",
+              "O número é um dado, não uma avaliação. Em programas comportamentais sem GLP-1, o automonitoramento digital frequente se associou à perda de peso (associação, não causa), e, em 17 estudos, pesar-se com regularidade não se associou a depressão ou ansiedade."
+            ],
+            "screenAlt": "Métricas na aba Peso, com o gráfico, os filtros 30d, 90d, 180d e Tudo e o histórico.",
+            "screenCaption": "O gráfico troca de período; a lista abaixo mostra os 10 registros mais recentes dos últimos 30 dias."
+          },
+          {
+            "heading": "Sintomas e efeitos colaterais",
+            "paragraphs": [
+              "No botão +, “Efeito” leva a Métricas › Efeitos, que lista os 15 efeitos do catálogo com a intensidade média e o número de registros dos últimos 30 dias; toque num deles (ou em “+ Adicionar efeito personalizado”) para abrir “Registrar efeito”, com intensidade de “Leve” a “Severo” (1 a 5), medicamento (já preenchido se você tem só um medicamento ativo) e nota opcionais. “Vincular à última aplicação” usa a aplicação mais recente de qualquer medicamento, não necessariamente o escolhido. A escala é pessoal: compare com os seus próprios registros.",
+              "Nos estudos, os efeitos gastrointestinais predominam: no STEP 1 (semaglutida), náusea e diarreia foram os mais comuns, em geral transitórios e de leves a moderados; no SURMOUNT-1 (tirzepatida), ocorreram principalmente no escalonamento de dose. A bula americana do Wegovy® traz náusea em 44% dos pacientes (16% no placebo) e diarreia em 30% (16%).",
+              "Registrar não é notificar: para isso, fale com o seu profissional ou use o canal da autoridade sanitária do seu país. Em sintomas graves, procure atendimento."
+            ],
+            "screenAlt": "Folha Registrar efeito com intensidade Moderado e a opção Vincular à última aplicação.",
+            "screenCaption": "O vínculo usa a aplicação mais recente, de qualquer medicamento."
+          },
+          {
+            "heading": "Hidratação, calorias e proteína: o registro diário",
+            "paragraphs": [
+              "O app não diz quanto beber nem quanta proteína comer. Em Métricas › Nutrição há uma linha por dia com “Hidratação” (ml), “Calorias” (kcal), “Proteína” (g) e “Observação”; os botões +250, +500 e +1000 ml somam ao total do dia e não são meta. “Hidratação” é a ingestão de líquidos registrada, não o seu estado de hidratação. Não há refeições, metas nem lembrete de água.",
+              "A bula americana do Wegovy® diz que é importante beber líquidos para reduzir a chance de desidratação, sem fixar quantidade, e pede relatar náusea, vômito ou diarreia persistentes. Um Advisory americano de 2025 recomenda nutricionista e cita o registro alimentar como apoio; um consenso de 2026 pede acompanhar a hidratação no escalonamento; e, no Brasil, a diretriz de 2025 considera essencial acompanhar o consumo de proteína com semaglutida e tirzepatida. Metas são definidas com o seu médico ou nutricionista.",
+              "Na exportação, o CSV traz uma linha por dia, com a observação, e o PDF mostra só as três médias, cada uma calculada apenas sobre os dias em que aquele valor foi preenchido, sem as observações."
+            ],
+            "screenAlt": "Métricas na aba Nutrição, com o gráfico da semana e os campos do dia.",
+            "screenCaption": "Os botões de ml somam ao total do dia; o app não define metas."
+          },
+          {
+            "heading": "Atividade estimada: um desenho, não uma medição",
+            "paragraphs": [
+              "Recurso opcional e desligado por padrão: liga-se em Ajustes › Ferramentas › “Atividade estimada”, depois de um aviso. Desenha uma curva relativa a partir das suas aplicações e de médias publicadas, com pelo menos 3 aplicações e só para itens do catálogo subcutâneos ou intramusculares com parâmetros registrados no catálogo (personalizados não ganham card, e o orforglipron, que é oral, mostra “Estimativa indisponível para este medicamento.”).",
+              "O medidor “Alta”, “Média” ou “Baixa” indica a posição em relação ao pico do seu próprio padrão registrado. Não mede nada no sangue, não se compara entre medicamentos e não considera peso, função renal nem local. Na semaglutida, o desenho é coerente com a bula americana do Ozempic®, que situa o pico entre 1 e 3 dias após a dose, mas segue sendo média da população.",
+              "Não indica horário nem dose, e o app não marca nem avisa quando a curva fica baixa: ela só aparece no desenho, que cobre dias passados e os próximos. No Brasil, a ANVISA trata software com indicação de cálculo de dose como dispositivo médico; o Bymax Bio registra, e dose e horário são decisões do seu médico."
+            ],
+            "screenAlt": "Card Atividade estimada da Tirzepatida em Progresso, com o medidor Alta, Média e Baixa.",
+            "screenCaption": "Vem desligado na instalação; aqui foi ligado em Ajustes › Ferramentas."
+          },
+          {
+            "heading": "Levar o histórico à consulta",
+            "paragraphs": [
+              "Em Progresso › “Exportar relatório”, escolha PDF ou ZIP CSV (um CSV por seção, até 8), o período (30, 90 ou 180 dias, ou “Personalizado”) e as seções; atividade estimada, ciclo menstrual e bem-estar só aparecem se o recurso estiver ligado e começam desmarcados. “Gerar” abre o compartilhamento do sistema, e quem decide se o arquivo vai para alguém é você.",
+              "Uma revisão Cochrane, não específica de GLP-1, concluiu que devolver ao profissional medidas relatadas pelo paciente provavelmente melhora de forma moderada a comunicação. O guia sobre o relatório para a consulta detalha o passo a passo."
+            ],
+            "screenAlt": "Tela Exportar com formatos PDF e ZIP CSV, períodos e lista de seções.",
+            "screenCaption": "Você escolhe formato, período e seções antes de gerar o arquivo."
+          },
+          {
+            "heading": "Onde ficam os seus registros",
+            "paragraphs": [
+              "Não há conta. Os registros de saúde ficam guardados no aparelho, sem nuvem nem backup, e o app não importa nem restaura dados: desinstalar apaga tudo, e os registros não vão para outro aparelho (no Android, o app não participa da transferência para iPhone).",
+              "Usam a rede as exportações que você compartilha, o RevenueCat (assinaturas), a verificação de atualizações, os dados de uso e os relatórios de erro. Esses dois vêm ligados, podem ser desligados em Ajustes › Privacidade e usam um identificador pseudônimo; os eventos de uso não levam nomes de medicamentos nem valores de saúde, e o filtro de palavras-chave dos relatórios de erro ainda não foi conferido no tráfego de produção. O guia sobre privacidade no aparelho detalha cada caso."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "O app me diz qual dose aplicar ou o que fazer se eu esquecer uma aplicação?",
+            "a": "Não. A dose é sempre digitada por você, a partir da receita, e o app não orienta sobre esquecimento, atraso ou troca de dia. Isso está na bula do seu produto e com o seu profissional."
+          },
+          {
+            "q": "Meu medicamento não aparece no catálogo. Consigo registrar?",
+            "a": "Sim, como medicamento personalizado. A atividade estimada não se aplica a itens personalizados."
+          },
+          {
+            "q": "Esqueci de registrar a aplicação de ontem. Posso lançar depois?",
+            "a": "Sim: escolha “Ontem” ou “Outro...”, até 365 dias para trás; datas com mais de 30 dias pedem confirmação. Registros também podem ser editados ou excluídos."
+          },
+          {
+            "q": "O app avisa se eu estiver bebendo pouca água ou comendo pouca proteína?",
+            "a": "Não. Ele soma o que você anota; metas e interpretação ficam com o seu médico ou nutricionista."
+          },
+          {
+            "q": "Uso dois medicamentos. Os registros se misturam?",
+            "a": "Cada aplicação é ligada a um medicamento, com histórico e lembrete próprios. Só o “Último local”, a sugestão do mapa e “Vincular à última aplicação” consideram todos. O guia sobre peptídeos trata de vários produtos."
+          }
+        ]
+      },
+      "peptide-tracking": {
+        "title": "Tracker de peptídeos: registros e lembretes",
+        "metaTitle": "Tracker de peptídeos: registros e lembretes | Bymax Bio",
+        "metaDescription": "Organize vários medicamentos, do catálogo ou personalizados, com dose e unidade da receita, local de aplicação e lembrete próprio, tudo no seu aparelho.",
+        "summary": [
+          "Um tracker de peptídeos é uma lista datada de tudo o que você aplica: qual produto, quanto (na unidade da receita), quando e onde. No Bymax Bio, cada medicamento, do catálogo ou personalizado, tem histórico, unidade, frequência e lembrete próprios e, se for de aplicação subcutânea, rodízio de locais. Os registros ficam guardados no aparelho.",
+          "O app registra o que você informa: não recomenda produtos, doses nem esquemas, e <strong>estar no catálogo não significa que um produto seja aprovado</strong>. Este guia vale para os dois pilares do app, GLP-1 e peptídeos."
+        ],
+        "sections": [
+          {
+            "heading": "O que um tracker de peptídeos registra",
+            "paragraphs": [
+              "“Peptídeo” é uma classe de moléculas, não um tipo de produto: desde a insulina, mais de 80 medicamentos peptídicos chegaram ao mercado (contagem de 2021). Quem usa mais de um injetável precisa de um registro que não misture nada: medicamento, dose e unidade da receita, data, hora e local. O diário de GLP-1 acompanha um tratamento; este guia organiza vários medicamentos. A OMS recomenda manter <strong>uma lista completa e atualizada de todos os medicamentos</strong>, e é essa lista que o app ajuda a montar.",
+              "Para começar: Ajustes › Medicamentos › “Adicionar medicamento”. A tela “Novo medicamento” oferece “Escolher do catálogo” ou “Adicionar personalizado”, com o aviso “Bymax Bio registra, não prescreve. Siga a orientação do seu médico.”"
+            ],
+            "screenAlt": "Tela Novo medicamento com os botões Escolher do catálogo e Adicionar personalizado e o aviso de que o Bymax Bio registra e não prescreve.",
+            "screenCaption": "Dois caminhos para cadastrar um medicamento: catálogo ou personalizado."
+          },
+          {
+            "heading": "Peptídeos e GLP-1: dois pilares, status diferentes",
+            "paragraphs": [
+              "O app atende quem registra GLP-1 e peptídeos, mas os dois grupos não têm a mesma situação regulatória. A ANVISA cita a insulina e o GLP-1 entre os peptídeos mais conhecidos e afirma que a semaglutida e a tirzepatida são medicamentos devidamente regularizados. “Peptídeo” descreve a química, não uma aprovação.",
+              "<strong>Situação em outubro de 2026.</strong> No Brasil, a ANVISA afirma que GHK-Cu, BPC-157, TB-500, CJC-1295 e ipamorelina não estão registrados, que nenhum suplemento alimentar pode ser injetável e que não existem cosméticos injetáveis. Nos Estados Unidos, a página da FDA sobre a Categoria 2 de substâncias para manipulação (conteúdo de 22/04/2026) mantém a justificativa de segurança de cada uma; sobre o BPC-157, a agência diz não ter informação suficiente para saber se ele causaria dano em humanos. A Lista Proibida 2026 da Agência Mundial Antidoping (WADA) proíbe BPC-157, TB-500, CJC-1295, ipamorelina e GHRPs em qualquer momento. Na Espanha, a AEMPS alerta para um forte aumento de GLP-1 ilegais e lembra que vender medicamento com receita pela internet é ilegal no país.",
+              "O catálogo do app reflete o que as pessoas registram; não indica aprovação. Dúvidas sobre um produto, sua origem ou seu uso são para o médico ou o farmacêutico: num alerta de setembro de 2026, a ANVISA diz que o mais seguro é procurar a orientação de um deles antes de qualquer aplicação. Compre só em farmácias regularizadas, com receita; fora do Brasil, consulte a autoridade sanitária do seu país."
+            ]
+          },
+          {
+            "heading": "Escolher do catálogo",
+            "paragraphs": [
+              "O catálogo tem 26 medicamentos em 6 classes: GLP-1 (semaglutida, tirzepatida, retatrutida, liraglutida e orforglipron); peptídeos de recovery (BPC-157 e TB-500); peptídeos de GH (CJC-1295, ipamorelina, hexarelina, GHK-Cu e epitalon); hormônios; antidiabéticos orais (metformina); e vitaminas injetáveis (três formas de B12, vitamina D3 e MIC).",
+              "Num item do catálogo, classe, via e unidade ficam fixas (“Classe, via e unidade vêm do catálogo e não podem ser alteradas.”); a frequência e o lembrete você ajusta. No registro de cada aplicação, o seletor de unidade ao lado da dose começa na unidade do catálogo, mas pode ser trocado. Se a unidade do catálogo não for a da sua receita, fale com o prescritor ou o farmacêutico antes de registrar."
+            ],
+            "screenAlt": "Detalhe da Tirzepatida com a identidade vinda do catálogo (classe, via e unidade), o esquema, o rodízio de locais, as notas e o lembrete.",
+            "screenCaption": "Num medicamento do catálogo, classe, via e unidade ficam fixas; esquema e lembrete são seus."
+          },
+          {
+            "heading": "Adicionar um medicamento personalizado",
+            "paragraphs": [
+              "Se o produto não está no catálogo, toque em “Adicionar personalizado” e copie da receita ou do rótulo, não de memória: “Nome”, “Classe” (“Outro” para o que não se encaixa), “Via de administração”, “Unidade de dose” (mg, mcg, UI ou ml) e “Frequência” (de “Diária” a “Mensal”, ou “Personalizada”). O formulário já abre com classe “Outro”, via “Subcutânea”, unidade mg e frequência “Semanal”: confira cada campo.",
+              "A via muda o registro de cada aplicação: nas vias oral, transdérmica e “Outra” não há local; na intramuscular, o mapa do corpo fica disponível, sem sugestão; só na subcutânea aparece “Habilitar rotação de locais de aplicação”.",
+              "O ISMP, instituto dos EUA dedicado à segurança no uso de medicamentos, lista “U”, “IU” e “µg” entre as abreviações propensas a erro e recomenda “mcg” para micrograma. No app, micrograma aparece como mcg e unidade internacional como UI."
+            ],
+            "screenAlt": "Formulário de medicamento personalizado com os campos nome, classe, via de administração, unidade de dose, primeira aplicação e frequência, e o interruptor de rotação de locais.",
+            "screenCaption": "No personalizado, classe, via, unidade e frequência vêm da sua receita."
+          },
+          {
+            "heading": "Registrar uma aplicação sem confundir produtos",
+            "paragraphs": [
+              "Na tela “Registrar aplicação”, confira primeiro o “Medicamento” e só depois digite a dose: o formulário já abre com um dos seus medicamentos ativos selecionado (ou com o do card da próxima aplicação, se você chegou pelo botão “Registrar agora”). O campo nunca vem preenchido (“Dose prescrita pelo seu médico”); “Usar última dose”, que só aparece quando aquele medicamento já tem uma aplicação, copia valor e unidade da aplicação anterior e só serve se a prescrição não mudou.",
+              "Por que importa: a FDA, agência dos EUA, recebeu relatos de pacientes que aplicaram de 5 a 20 vezes a dose pretendida de semaglutida manipulada; num caso, a intenção era 0,25 mg (5 unidades), mas foram prescritas 25 unidades. Um centro de toxicologia dos EUA descreveu erros de dez vezes, como o de um paciente que media a dose em mililitros e unidades, não em miligramas. <strong>Registrar dose e unidade como prescritas ajuda a notar uma discrepância</strong>; medição e preparo são assunto para o prescritor ou o farmacêutico.",
+              "“Lote (opcional)” guarda o código impresso na embalagem, e o registro pode ser editado ou apagado depois."
+            ],
+            "steps": [
+              "Toque no + e em “Aplicar”.",
+              "Confira o medicamento e troque se preciso.",
+              "Digite a dose da receita e confira a unidade.",
+              "Ajuste data e hora e, se a via tiver local de aplicação, marque o local.",
+              "Toque em “Registrar”."
+            ],
+            "screenAlt": "Formulário Registrar aplicação com a Tirzepatida selecionada, data e hora, o campo de dose vazio com o texto Dose prescrita pelo seu médico, o atalho Usar última dose e o seletor de unidade.",
+            "screenCaption": "A dose nunca vem preenchida; o atalho só copia a última quando você toca nele."
+          },
+          {
+            "heading": "Locais de aplicação e rodízio",
+            "paragraphs": [
+              "O mapa do corpo tem 12 zonas, na frente e nas costas (abdômen, braços, flancos, glúteos e coxas). Cada aplicação guarda um local, ou nenhum, com “Não informar”.",
+              "O rodízio é por medicamento: o interruptor existe nos de aplicação subcutânea, incluindo os do catálogo cuja via inclui a subcutânea (como BPC-157 e TB-500, que listam subcutânea e intramuscular). Ligado (ele já vem ligado), o mapa marca o “Último local” e sugere o próximo, <strong>considerando as aplicações de todos os medicamentos</strong>, porque a pele é a mesma. Nos só intramusculares, o mapa fica livre, sem sugestão nem “Último local”.",
+              "O consenso internacional FITTER liga o rodízio correto à prevenção da lipo-hipertrofia, com evidência vinda da insulina. Para produtos sem bula, não há orientação oficial de local: quem decide é o prescritor."
+            ],
+            "screenAlt": "Mapa do corpo na vista de costas, com as zonas que podem ser marcadas e o botão Não informar.",
+            "screenCaption": "Frente e costas: 12 zonas, um local por aplicação."
+          },
+          {
+            "heading": "Lembretes por medicamento",
+            "paragraphs": [
+              "Cada medicamento novo começa com o lembrete ligado, no “Horário padrão” (08:00, se você não mudou); no cartão “Lembrete” do detalhe, dá para trocar o “Horário” só daquele medicamento. Em Ajustes › Notificações ficam o interruptor geral “Lembretes ativos” e a lista “Por medicamento”.",
+              "São notificações locais, sem opção de adiar, e dependem da permissão do sistema: no Android 13 ou mais recente, ficam desligadas até você permitir; no iPhone, a autorização pode ser mudada a qualquer momento. O app pede a permissão ao salvar um medicamento do catálogo com lembrete ligado ou ao ligar “Lembretes ativos”; ao salvar um medicamento personalizado, não pede. Bateria e modos de economia também podem atrasar um aviso.",
+              "Uma meta-análise de lembretes por SMS em doenças crônicas encontrou razão de chances de 2,11 para a adesão, 1,68 após ajuste por viés de publicação; uma revisão Cochrane considera as intervenções de adesão, em geral, complexas e pouco eficazes. O lembrete ajuda a lembrar, mas não garante a aplicação."
+            ],
+            "screenAlt": "Tela de notificações com o interruptor Lembretes ativos, o horário padrão 08:00, a pesagem semanal e a lista Por medicamento com a Tirzepatida.",
+            "screenCaption": "O interruptor geral e o lembrete de cada medicamento precisam estar ligados."
+          },
+          {
+            "heading": "Observações e exportação",
+            "paragraphs": [
+              "Toque no + e em “Efeito” para abrir Métricas › Efeitos e escolha um efeito: são 15 no catálogo, mais os que você criar, com intensidade de 1 a 5, “Medicamento (opcional)” e “Vincular à última aplicação”. Com mais de um medicamento ativo, o campo “Medicamento (opcional)” começa vazio, para o app não adivinhar a causa; com um só, ele já vem preenchido. Esse vínculo vai para a aplicação registrada mais recente, de qualquer medicamento, não necessariamente a do medicamento escolhido.",
+              "A exportação gera PDF ou ZIP de CSVs, no período e nas seções que você escolher, com as aplicações de todos os medicamentos; cada uma traz o nome do medicamento, o local e o lote. O arquivo só sai do aparelho quando você o compartilha. O guia sobre o relatório para a consulta detalha as opções."
+            ],
+            "screenAlt": "Tela Registrar efeito com a intensidade Moderado, o campo Medicamento opcional com a Tirzepatida, uma nota e a opção Vincular à última aplicação.",
+            "screenCaption": "O vínculo vai para a aplicação mais recente, de qualquer medicamento."
+          },
+          {
+            "heading": "Vários medicamentos ao mesmo tempo",
+            "paragraphs": [
+              "Cada medicamento tem página própria: “Histórico” com dose e local das 5 aplicações mais recentes (“Ver tudo” abre a lista completa), “Identidade” (classe, via e unidade), “Esquema”, rodízio quando se aplica, “Notas” e “Lembrete”.",
+              "Ao parar um medicamento, prefira “Arquivar”: o histórico fica, os lembretes param e dá para “Reativar” depois. “Apagar” exclui o medicamento e todas as aplicações dele.",
+              "Uma lista completa ajuda a conversa com o profissional, sobretudo com produtos que não aparecem em outros registros a que ele tem acesso. A OMS observa que divergências nas listas de medicamentos atingem quase todo paciente que passa de um ponto de atendimento a outro."
+            ]
+          },
+          {
+            "heading": "Sem internet e sem conta",
+            "paragraphs": [
+              "Não há conta. Registros, histórico e lembretes funcionam sem internet e ficam guardados no aparelho, sem nuvem, backup nem sincronização entre aparelhos.",
+              "Usam a rede: os arquivos que você exporta e compartilha; os dados de uso e os relatórios de erro, pseudônimos, ligados por padrão e desligáveis em Ajustes › Privacidade & dados (o filtro de palavras-chave dos relatórios de erro ainda não foi conferido em produção); o serviço de compras; e a checagem de atualizações. O guia sobre registros no aparelho explica cada um."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Posso registrar vários medicamentos ao mesmo tempo?",
+            "a": "Sim. Cada um tem histórico, unidade e lembrete próprios; já a sugestão de local e o “Último local” consideram as aplicações de todos. No registro, escolha o medicamento antes de digitar a dose."
+          },
+          {
+            "q": "O produto que uso não está no catálogo. E agora?",
+            "a": "Adicione um medicamento personalizado com nome, via, unidade e frequência da receita ou do rótulo; a classe “Outro” cobre o que não se encaixa."
+          },
+          {
+            "q": "A unidade do catálogo não é a da minha receita. E agora?",
+            "a": "Fale com o prescritor ou o farmacêutico antes de registrar e registre a dose na unidade prescrita, sem trocar por conta própria."
+          },
+          {
+            "q": "O lembrete não tocou. O que verificar?",
+            "a": "Se o lembrete daquele medicamento e “Lembretes ativos” estão ligados e se o sistema permite notificações do app. Modos de economia de bateria também podem atrasar o aviso."
+          }
+        ]
+      },
+      "doctor-report": {
+        "title": "Como preparar seu relatório para a consulta",
+        "metaTitle": "Como preparar seu relatório para a consulta | Bymax Bio",
+        "metaDescription": "Escolha período, seções e formato (PDF ou CSV), confira o arquivo e decida com quem compartilhar o histórico que você registrou no Bymax Bio.",
+        "summary": [
+          "O relatório é um arquivo que o Bymax Bio gera a partir do que você registrou. Você escolhe o período (30, 90 ou 180 dias, ou um intervalo personalizado), as seções e o formato: <strong>PDF</strong> para ler na consulta ou <strong>ZIP com um CSV por seção</strong> para planilha. “Gerar” cria o arquivo no aparelho e abre direto a folha de compartilhamento do sistema; se, como e com quem compartilhar é decisão sua.",
+          "Ele mostra o que foi anotado entre as consultas, e o próprio PDF avisa que <strong>não é um documento médico</strong>. Combine com o seu profissional de saúde como ele prefere receber o arquivo."
+        ],
+        "sections": [
+          {
+            "heading": "O que o relatório contém e quem decide o que vai",
+            "paragraphs": [
+              "O que você anota fora do consultório, de sintomas a efeitos de medicamentos, tem nome na literatura: dados de saúde gerados pelo paciente. Num projeto americano, profissionais de saúde valorizaram ver o que acontece entre as consultas; um relato lembra que, sem isso, eles só viam as pesagens a cada três meses, mais ou menos.",
+              "O relatório reúne Aplicações, Peso, Medidas, Efeitos e Nutrição, mais três seções opcionais: Bem-estar, que já aparece de início, e Atividade estimada e Ciclo menstrual, que só aparecem com o recurso ligado (a atividade estimada vem desligada e se liga em Ajustes › Ferramentas; o ciclo, em Ajustes › Saúde feminina). <strong>Você escolhe período, seções, formato e destinatário</strong>; o app não envia o arquivo a ninguém por conta própria. E não conte com ele entrando sozinho no prontuário: uma revisão sistemática encontrou uso clínico desses dados ainda muito limitado."
+            ],
+            "screenAlt": "Tela Progresso do Bymax Bio com o mapa de calor de adesão diária e a curva de peso, preenchidos com dados fictícios.",
+            "screenCaption": "Em Progresso fica o histórico que alimenta o relatório."
+          },
+          {
+            "heading": "Antes de exportar: o que vale levar",
+            "paragraphs": [
+              "O relatório mostra só o que está no app. A AHRQ, agência de pesquisa e qualidade em saúde dos EUA, recomenda levar à consulta todos os medicamentos que você usa, incluindo vitaminas e suplementos alimentares ou fitoterápicos, e anotar as perguntas. Em oncologia, listas de perguntas preparadas aumentaram a participação dos pacientes e a lembrança das informações; é uma analogia, não prova de que um relatório de app faça o mesmo.",
+              "A reconciliação medicamentosa é um processo dos profissionais, em parceria com o paciente; a OMS recomenda manter uma lista completa, em papel ou eletrônica. O relatório é uma lista datada que apoia a conversa sem substituí-la: uma revisão encontrou pouca ou nenhuma evidência de que ferramentas eletrônicas melhorem essa reconciliação, embora os pacientes as achem úteis para se comunicar. Marque só as seções úteis: relatórios resumidos, lidos pouco antes da consulta, se encaixaram bem na rotina dos profissionais."
+            ]
+          },
+          {
+            "heading": "Passo a passo da exportação",
+            "paragraphs": [
+              "O botão fica no fim da tela Progresso, abaixo de Análises avançadas, e só aparece quando o período escolhido no topo da tela tem aplicações, peso, medidas ou efeitos. Se não o encontrar, troque esse período.",
+              "Não há etapa para ver o arquivo dentro do app. Para conferir, salve-o primeiro num lugar seu e abra-o ali antes de repassar. Se fechar a folha sem escolher nada, toque em “Gerar” de novo."
+            ],
+            "steps": [
+              "Em <strong>Progresso</strong>, role até o fim e toque em <strong>Exportar relatório</strong>.",
+              "Em <strong>Formato</strong>, escolha <strong>PDF</strong> (já vem selecionado) ou <strong>ZIP CSV</strong>.",
+              "Em <strong>Período</strong>, toque em 30 dias, 90 dias (o padrão), 180 dias ou Personalizado.",
+              "Em <strong>Incluir</strong>, ligue ou desligue as seções. Aplicações, Peso, Medidas, Efeitos e Nutrição vêm ligadas; Atividade estimada, Bem-estar e Ciclo menstrual, quando aparecem, vêm desligadas.",
+              "Toque em <strong>Gerar</strong> (o botão mostra “Gerando…”) e escolha o destino na folha de compartilhamento do sistema."
+            ],
+            "screenAlt": "Modal Exportar com os chips de formato PDF e ZIP CSV, os períodos 30, 90 e 180 dias e Personalizado, e a lista de seções em Incluir.",
+            "screenCaption": "O modal Exportar segue esta ordem: formato, período, seções e Gerar."
+          },
+          {
+            "heading": "Escolher o período",
+            "paragraphs": [
+              "Em geral, escolha o intervalo desde a última consulta: é o trecho entre consultas que os profissionais do estudo citado acima disseram valorizar. Os chips de 30, 90 e 180 dias contam a partir do momento em que você toca em “Gerar”.",
+              "Em <strong>Personalizado</strong>, a folha Intervalo personalizado pede as datas De e Até; toque em Confirmar. O intervalo vai até 365 dias e não passa de hoje. Não há opção “todo o histórico”; o filtro Tudo, no topo de Progresso, vale só para a tela."
+            ],
+            "screenAlt": "Folha Intervalo personalizado com os seletores de data De e Até, aberta sobre o modal Exportar.",
+            "screenCaption": "Personalizado abre um seletor de datas; o intervalo vai até 365 dias."
+          },
+          {
+            "heading": "PDF ou CSV: qual levar",
+            "paragraphs": [
+              "O <strong>PDF</strong> é para ler na consulta: período, data de geração, um resumo com a contagem de cada seção marcada (menos a atividade estimada) e as seções em tabelas e médias, sem gráficos; em Medidas, o último valor e a variação no período. Num estudo, um especialista disse não querer pilhas de papel, e sim dados mostrados de forma visual ou numérica; mas o nível de resumo de que os profissionais precisam ainda é incerto, e a integração aos prontuários está no início. Pergunte ao seu.",
+              "O <strong>ZIP CSV</strong> traz um arquivo por seção marcada: applications.csv, weights.csv, body-measures.csv, side-effects.csv, nutrition.csv e, se incluídos, wellbeing.csv e cycle.csv; o medication-level.csv só é criado se houver dados. Os cabeçalhos são fixos em inglês (date, medication, dose, site, lot…), o separador é a vírgula e os arquivos são UTF-8 com BOM, no formato documentado no RFC 4180, que é informativo e não define um padrão da internet. Dose, peso e medidas saem como texto com a unidade; as datas misturam o formato do idioma e AAAA-MM-DD.",
+              "Segundo a Microsoft, o BOM é o que permite ao Excel abrir os acentos corretamente. Se tudo cair numa coluna só, o que é comum quando o sistema usa vírgula decimal, como em português, importe o arquivo pelo menu de dados do Excel, com UTF-8 e a vírgula como delimitador."
+            ]
+          },
+          {
+            "heading": "Um exemplo fictício",
+            "paragraphs": [
+              "<strong>Exemplo fictício</strong>, com dados inventados, de como começa um PDF gerado em português. Os dados não são de nenhuma pessoa real.",
+              "No topo, “Relatório Bymax Bio”, “Período: 09/07/2026 — 07/10/2026 (90 dias)” e “Gerado em 07/10/2026 às 11:11”. No “Resumo”: “13 aplicação(ões)”, “12 registro(s) de peso”, “8 medida(s) corporal(is)”, “3 efeito(s) registrado(s)” e “41 dia(s) com nutrição”.",
+              "Em Aplicações, uma tabela com as colunas Data, Medicamento, Dose, Local, Lote e Nota; cada linha traz data e hora, “Tirzepatida”, a dose como foi registrada, um local como “Abdômen esquerdo”, o lote (ou um traço) e a nota. Efeitos traz, por medicamento, a contagem (“4 reg.”) e a intensidade média (“Int. média: 2,3”). No fim: “Documento gerado automaticamente pelo Bymax Bio. Não é um documento médico.” e “UUID: ab12****ef34”, os quatro primeiros e os quatro últimos caracteres do identificador local do app."
+            ]
+          },
+          {
+            "heading": "Seções vazias e o que o relatório não mostra",
+            "paragraphs": [
+              "Só aparece o que foi registrado no período. Uma seção marcada sem registros sai no PDF com “Nenhum registro neste período.” e, no ZIP, com o CSV só com o cabeçalho (a atividade estimada sem dados suficientes nem gera CSV). As médias de nutrição usam apenas os dias em que aquele valor foi anotado (“Hidratação média: … ml por dia com registro”), e o PDF não traz as notas de nutrição.",
+              "A atividade estimada é estimativa do modelo, não medição. No PDF ela sai como “Atividade estimada do medicamento”, com o aviso “Estimativa baseada em parâmetros médios. Consulte seu médico.”; o CSV não repete o aviso e traz as colunas estimatedLevel e parameterBasis, esta com uma frase sobre a origem dos parâmetros. Do ciclo saem só os eventos registrados, nunca as fases estimadas. Os efeitos saem sem data, agrupados por medicamento, do mais intenso em média ao menos intenso."
+            ]
+          },
+          {
+            "heading": "Análises no app que ajudam a conversa",
+            "paragraphs": [
+              "Em Progresso, <strong>Análises avançadas</strong> reúne Dose × efeitos, os efeitos por intensidade e, com os recursos ligados, gráficos de bem-estar e de ciclo. Nada disso vai para o arquivo; se ajudar, mostre na tela durante a consulta. Dose × efeitos põe a intensidade de cada efeito ao lado da dose da aplicação anterior, numa janela de horas indicada no gráfico. Uma relação no gráfico não prova que o medicamento causou o efeito."
+            ],
+            "screenAlt": "Análises avançadas abertas em Progresso, com o gráfico Dose × efeitos: dose no eixo X e intensidade de 1 a 5 no eixo Y, com dados fictícios.",
+            "screenCaption": "As análises avançadas ficam no app; mostre-as na tela se forem úteis."
+          },
+          {
+            "heading": "Compartilhar: você decide, o destino passa a valer",
+            "paragraphs": [
+              "O arquivo sai do aparelho quando você escolhe um destino na folha de compartilhamento. O app apaga a própria cópia do cache 1 hora depois, se continuar aberto, ou na primeira abertura depois disso. O nome do arquivo começa com bymax-bio-relatorio.",
+              "Depois de enviado, o arquivo segue as regras de quem o recebeu, e o Bymax Bio não consegue apagá-lo. Nos EUA, o Departamento de Saúde explica que dados que chegam a um app fora da HIPAA deixam de ter essa proteção; no Brasil, a LGPD trata dado referente à saúde como dado pessoal sensível. Use o canal combinado com a clínica e apague cópias desnecessárias. O relatório não é backup: o app não importa arquivos."
+            ]
+          },
+          {
+            "heading": "Registrar um efeito não é notificar",
+            "paragraphs": [
+              "Anotar um efeito colateral no app não avisa ninguém, e um registro é uma suspeita, não prova de que o medicamento causou o efeito. Relatos de pacientes têm valor próprio: uma revisão sistemática concluiu que eles descrevem a gravidade e o impacto das reações no dia a dia, complementando o que os profissionais informam. Para notificar uma suspeita no Brasil, use o <strong>VigiMed</strong>, da Anvisa, aberto ao cidadão; em outro país, notifique à autoridade sanitária do seu país. E leve o assunto à consulta."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Que período devo escolher?",
+            "a": "Em geral, o intervalo desde a última consulta: 30, 90 ou 180 dias ou um intervalo personalizado de até 365 dias. A exportação não tem a opção “todo o histórico”."
+          },
+          {
+            "q": "PDF ou CSV?",
+            "a": "PDF para ler na consulta; ZIP CSV para abrir em planilha. Se no Excel tudo cair numa coluna, importe pelo menu de dados com UTF-8 e a vírgula como delimitador."
+          },
+          {
+            "q": "O arquivo fica guardado no app?",
+            "a": "Não. O app apaga a própria cópia 1 hora depois, se continuar aberto, ou na primeira abertura depois disso. Uma cópia salva em outro app fica onde você a salvou."
+          },
+          {
+            "q": "Meus registros de ciclo e bem-estar entram?",
+            "a": "Só se você marcar essas seções, que vêm desmarcadas. O Ciclo menstrual só aparece com o recurso ligado; o Bem-estar já aparece de início."
+          }
+        ]
+      },
+      "on-device-privacy": {
+        "title": "Como o Bymax Bio guarda seus registros no aparelho",
+        "metaTitle": "Como o Bymax Bio guarda seus registros no aparelho",
+        "metaDescription": "Sem conta e sem nuvem: onde ficam seus registros de saúde, o que sai do aparelho, como desligar dados de uso e o que acontece se você apagar o app.",
+        "summary": [
+          "O Bymax Bio não tem conta. Seus registros de saúde ficam no aparelho, sem sincronização em nuvem, e a Bymax não tem cópia deles. Também não há backup nem restauração: o app deixa os registros fora do backup do sistema, então não conte com recuperá-los se apagar o app ou perder o aparelho.",
+          "Algumas coisas saem do celular: dados de uso e relatórios de erro, pseudônimos (ligados por padrão e desligáveis em <strong>Ajustes › Privacidade & dados</strong>), a verificação de atualizações na Expo, os dados de compras enviados ao RevenueCat quando o build tem a chave de compras e os arquivos que você decide exportar e compartilhar."
+        ],
+        "sections": [
+          {
+            "heading": "Sem conta: seus registros ficam no aparelho",
+            "paragraphs": [
+              "Não há cadastro nem login. Os registros vão para um banco de dados local no aparelho (SQLite) e as preferências, para um armazenamento local (MMKV); nada é sincronizado com um servidor da Bymax, e o app não importa nem restaura registros.",
+              "Por isso a Bymax não consegue ler seus registros, nem recuperá-los ou apagá-los por você: quem apaga é você, no app. Os lembretes são notificações locais."
+            ],
+            "screenAlt": "Tela de privacidade do onboarding do Bymax Bio com o título “Seus dados são seus.” e o texto “Seus registros de saúde ficam neste aparelho. Sem cadastro, sem servidor, sem sincronização.”",
+            "screenCaption": "Onboarding: sem cadastro e sem sincronização. A ressalva dos relatórios de erro, explicada abaixo, vale também para esta promessa."
+          },
+          {
+            "heading": "Por que guardar no aparelho importa",
+            "paragraphs": [
+              "Apps de saúde costumam repassar dados a terceiros, quase sempre por SDKs de análise e publicidade. Em 24 apps Android ligados a medicamentos, 19 (79%) compartilhavam dados de usuário com 55 entidades. Em 36 apps de depressão e de cessação do tabagismo (2019), 33 (92%) enviavam dados a terceiros, e só 43% dos que mandavam dados ao Google declaravam isso.",
+              "Entre 20.991 apps de saúde, 88% tinham código capaz de coletar dados de usuário, mas só 3,9% transmitiram dados no tráfego observado. A FTC, dos Estados Unidos, acusou o app de fertilidade Flo de repassar informações de saúde a ferramentas de análise como “app events” e multou a GoodRx em US$ 1,5 milhão em 2023, na primeira ação sob a Health Breach Notification Rule.",
+              "Nenhum desses estudos testou o Bymax Bio, que também usa SDKs de terceiros; a seção seguinte diz o que cada um recebe."
+            ]
+          },
+          {
+            "heading": "O que funciona sem internet",
+            "paragraphs": [
+              "Registro, histórico, gráficos, lembretes e relatórios funcionam sem internet. Além dos dados de uso e dos relatórios de erro, usam a rede:",
+              "<strong>Verificação de atualizações (Expo):</strong> ao abrir o app, e quando você toca em “Verificar atualizações” em Ajustes › Sobre & suporte, o app envia à Expo dados técnicos do aparelho e da versão instalada (plataforma, versão de runtime e atualização em uso). Nenhum dado de saúde vai junto, e os interruptores de privacidade não a desligam.",
+              "<strong>Compras (RevenueCat):</strong> quando o build tem a chave de compras, o RevenueCat é iniciado a cada abertura e recebe o identificador local na forma original (não o hash que os outros serviços recebem) e, pelo próprio SDK, o tipo de aparelho, o sistema operacional e o horário do último uso. Depois de uma compra ou restauração, recebe também o recibo ou token da App Store ou do Google Play e monta a partir dele o seu histórico de compras e assinaturas. Os interruptores de privacidade não desligam isso.",
+              "<strong>O que você abre:</strong> as políticas online, os links de Sobre & suporte, o pedido de avaliação e o destino de um arquivo compartilhado. Todo serviço também vê o endereço IP do aparelho."
+            ]
+          },
+          {
+            "heading": "Registros de saúde × dados de uso e relatórios de erro",
+            "paragraphs": [
+              "Os dois vêm <strong>ligados por padrão</strong>, desde a primeira abertura, antes da pergunta do onboarding. Os <strong>dados de uso</strong> são eventos de uma lista fixa sobre telas abertas e ações concluídas, como registrar um peso, sem o valor. Não levam nomes de medicamentos, doses, valores, anotações nem locais de aplicação, mas abrir a aba Ciclo em Métricas é registrado.",
+              "Os <strong>relatórios de erro</strong> descrevem a falha e o aparelho; sob o mesmo interruptor, uma amostra das aberturas envia também tempos de inicialização do app. Um filtro por palavras-chave tenta retirar antes trechos ligados a saúde, e-mails e identificadores, mas ainda não foi conferido no tráfego de produção, então um trecho de registro pode escapar. Deixar dados de saúde de fora é o objetivo, não uma garantia.",
+              "Os dois usam um hash SHA-256 do identificador local, não o seu nome: é <strong>pseudônimo, não anônimo</strong>, porque o identificador estável liga os eventos ao aparelho. Pela LGPD (art. 13, § 4º), o dado pseudonimizado só pode ser associado a alguém com informação adicional guardada à parte; pelo Considerando 26 do RGPD, continua sendo informação sobre pessoa identificável."
+            ],
+            "steps": [
+              "Abra <strong>Ajustes › Privacidade & dados</strong>.",
+              "Desligue <strong>Dados de uso</strong>, <strong>Relatórios de erro</strong> ou os dois; são interruptores separados.",
+              "O envio para na hora, e o que estava pendente é descartado, não enviado."
+            ],
+            "screenAlt": "Ajustes › Privacidade & dados do Bymax Bio, com os interruptores Dados de uso e Relatórios de erro e os links para a Política de Privacidade e os Termos de Uso.",
+            "screenCaption": "Os mesmos dois interruptores aparecem também no onboarding."
+          },
+          {
+            "heading": "Criptografia: do sistema, não do app",
+            "paragraphs": [
+              "O Bymax Bio não acrescenta criptografia própria; a proteção em repouso é a do sistema operacional e depende de um bloqueio de tela. No iPhone, a classe padrão de Proteção de Dados para apps de terceiros mantém os arquivos protegidos até o primeiro desbloqueio depois de um reinício. No Android, aparelhos lançados com Android 10 ou mais recente precisam usar criptografia baseada em arquivos.",
+              "Então defina um código, PIN ou senha. O app não tem bloqueio próprio: quem desbloqueia o aparelho consegue abri-lo."
+            ]
+          },
+          {
+            "heading": "Quando um arquivo sai do aparelho",
+            "paragraphs": [
+              "Um relatório só sai quando você o exporta: o app gera o PDF ou o ZIP de CSVs no aparelho e o entrega à folha de compartilhamento do sistema, e você escolhe o destino. As seções de ciclo, bem-estar e atividade estimada vêm desmarcadas. O PDF traz no rodapé o identificador local abreviado (os quatro primeiros e os quatro últimos caracteres).",
+              "O app apaga a própria cópia 1 hora depois, se continuar aberto, ou na primeira abertura depois disso. Cópias salvas ou enviadas seguem as regras do destino; no Android, o armazenamento compartilhado, como Downloads, sobrevive à desinstalação. O app não importa um relatório de volta, então ele não é um backup."
+            ],
+            "screenAlt": "Tela Exportar do Bymax Bio com a escolha de formato (PDF ou ZIP de CSVs), o período e as seções do relatório.",
+            "screenCaption": "O arquivo é gerado no aparelho e só sai quando você o compartilha."
+          },
+          {
+            "heading": "Apagar todos os dados",
+            "paragraphs": [
+              "Fica em <strong>Ajustes › Privacidade & dados</strong>, na Zona de risco, e não tem volta.",
+              "Apaga todos os registros, as preferências, os dados de uso não enviados e os lembretes agendados, e mantém os catálogos do app (medicamentos, efeitos e sintomas), o identificador local (para que as compras possam ser restauradas) e a data da primeira instalação (que sustenta o acesso de quem instalou cedo). Como o identificador não muda, o código de telemetria feito com o hash dele também não: o que for enviado depois continua ligado ao que foi enviado antes. Os dois interruptores de privacidade voltam ligados, mesmo que você os tivesse desligado, e o onboarding pergunta de novo.",
+              "Nem isso nem desinstalar apaga o que os provedores já receberam. Para isso, toque em <strong>Suporte</strong>, em Ajustes › Sobre & suporte: o e-mail sai com o seu código para pedidos de privacidade, que não identifica você pelo nome. Peça antes de desinstalar, porque a desinstalação apaga o identificador, que só existe no seu aparelho."
+            ],
+            "steps": [
+              "Em <strong>Ajustes › Privacidade & dados</strong>, toque em <strong>Apagar todos os dados</strong>.",
+              "O aviso oferece <strong>Exportar antes</strong> ou <strong>Continuar</strong>; um arquivo exportado não pode ser importado de volta.",
+              "Digite <strong>APAGAR</strong> e toque em <strong>Apagar tudo</strong>."
+            ],
+            "screenAlt": "Ajustes › Privacidade & dados do Bymax Bio, com os Termos de Uso, as versões online das políticas e, na Zona de risco, o botão Apagar todos os dados.",
+            "screenCaption": "A confirmação pede que você digite uma palavra antes de apagar."
+          },
+          {
+            "heading": "Desinstalar, trocar ou perder o aparelho",
+            "paragraphs": [
+              "O app deixa os registros fora do backup do sistema e não tem restauração. Ao apagar o app, os registros vão junto, e um aparelho novo ou perdido não os carrega. Não conte com backup para recuperá-los.",
+              "<strong>Android:</strong> o backup está desligado (o automático incluiria bancos SQLite) e regras excluem os dados do app do backup em nuvem e da transferência entre aparelhos, porque a partir do Android 12 desligar só o backup pode não impedi-la. O app não participa da transferência para iPhone.",
+              "<strong>iPhone:</strong> o Backup do iCloud inclui dados de apps; o app marca as pastas do banco e dos ajustes como excluídas, mas isso ainda não foi conferido num aparelho físico, e a Apple diz que essa marcação não é um mecanismo que garanta que o arquivo nunca apareça num backup.",
+              "Arquivos exportados continuam onde você os salvou. O app é gratuito no lançamento (situação em outubro de 2026), e esse acesso fica no aparelho: quem já instalou o mantém ali quando os planos pagos forem ativados, mas reinstalar ou trocar de aparelho não o preserva."
+            ]
+          },
+          {
+            "heading": "O que a Bymax recebe e os seus direitos",
+            "paragraphs": [
+              "Por meio dos provedores, a Bymax recebe os envios descritos acima, mas nenhuma cópia dos seus registros (a ressalva dos relatórios de erro continua valendo).",
+              "Pela LGPD, dado referente à saúde é dado pessoal sensível (art. 5º, II), e o art. 18 garante, perante o controlador, a eliminação e a portabilidade dos dados que ele trata. O RGPD também põe os dados de saúde numa categoria especial (art. 9º) e prevê o apagamento (art. 17).",
+              "Os registros do aparelho você mesmo vê, exporta e apaga; para o que foi enviado, peça por Suporte ou pelo endereço da Política de Privacidade. Este guia descreve comportamentos, não uma certificação de conformidade."
+            ]
+          },
+          {
+            "heading": "Os rótulos de privacidade das lojas",
+            "paragraphs": [
+              "Para a Apple, dado processado apenas no aparelho não é “coletado”: o rótulo cobre o que sai do celular, que no Bymax Bio são os envios listados acima.",
+              "Rótulos são autodeclarações: num estudo de 2024 com quase 475 mil apps de iOS, 97% dos que exibiam “Data Not Collected” tinham uma política de privacidade indicando outra coisa. Confira também a política e os controles dentro do app.",
+              "As perguntas valem para qualquer app: onde ficam os dados, o que sai e onde desligar."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "A Bymax consegue ver meus registros?",
+            "a": "Não há conta nem cópia em servidor. Se você não desligar os interruptores, a Bymax recebe dados de uso sem valores de saúde e relatórios de erro com um filtro ainda não conferido em produção; com a chave de compras, o RevenueCat recebe também os dados descritos acima, que os interruptores não desligam."
+          },
+          {
+            "q": "Como desligo os dados de uso e os relatórios de erro?",
+            "a": "No onboarding ou em <strong>Ajustes › Privacidade & dados</strong>. Depois de Apagar todos os dados, desligue de novo."
+          },
+          {
+            "q": "Troquei de celular. Meus registros vêm junto?",
+            "a": "Não conte com isso: não há sincronização, backup nem restauração."
+          },
+          {
+            "q": "Se eu apagar o app, perco tudo?",
+            "a": "Os registros saem junto com o app; não conte com recuperá-los. Arquivos exportados e salvos em outro lugar continuam lá. Peça a exclusão do que os provedores receberam antes de desinstalar."
+          },
+          {
+            "q": "O que mais protege meus registros no aparelho?",
+            "a": "Um bloqueio de tela: o app depende da criptografia do sistema, que se apoia nele."
+          }
+        ]
+      },
+      "dose-units-as-prescribed": {
+        "title": "mg, mcg, UI ou mL: registre a dose exatamente como prescrita",
+        "metaTitle": "mg, mcg, UI ou mL: registre a dose como prescrita",
+        "metaDescription": "Por que o Bymax Bio não preenche nem converte a dose no registro, de onde vem a unidade (mg, mcg, UI ou mL) e por que a frequência também vem da receita.",
+        "summary": [
+          "Registre a dose e a unidade exatamente como estão na sua receita ou no rótulo: miligrama (mg), micrograma (mcg), unidade internacional (UI) ou mililitro (mL). No Bymax Bio, o campo de dose começa vazio e o registro de aplicação não converte unidades. O app guarda o que você digita, e a receita é a fonte.",
+          "Confundir unidades é um dos erros de medicação mais documentados, e esta página explica o motivo, de onde vem a unidade de cada medicamento e o que o registro faz e não faz. Dúvidas sobre medida ou sobre como a dose deve ser escrita ficam com o prescritor ou o farmacêutico."
+        ],
+        "sections": [
+          {
+            "heading": "Por que a unidade importa",
+            "paragraphs": [
+              "Erros de unidade e de medida aparecem nos relatos de segurança com frequência. Em 2024, a agência americana FDA registrou pacientes que receberam de cinco a vinte vezes mais do que a dose pretendida de semaglutida manipulada, e descreveu um caso em que o profissional pretendia 0,25 mg (descritos como 5 unidades), mas prescreveu 25 unidades. São relatos de casos, não uma regra de equivalência: este guia não converte nenhuma unidade.",
+              "Um centro de toxicologia nos Estados Unidos descreveu erros de dez vezes em doses de semaglutida manipulada, e um paciente relatou que dosava em mililitros e em unidades, e não em miligramas. O Institute for Safe Medication Practices (ISMP) mantém uma lista de abreviações perigosas: \"U\" pode ser lido como zero ou 4, e \".5 mg\", sem o zero à esquerda, pode virar 5 mg. A lista recomenda escrever \"unit(s)\" por extenso, usar \"mcg\" no lugar de \"µg\" e manter o zero antes da vírgula ou do ponto.",
+              "A Organização Mundial da Saúde trata erros de medicação como causa evitável de dano no desafio global \"Medication Without Harm\". Nenhuma das fontes consultadas mostra que um app de registro reduza esses erros, e este guia também não afirma isso. O que o registro pode fazer é deixar à vista, para você e para o profissional, o que foi escrito na receita e o que foi anotado."
+            ]
+          },
+          {
+            "heading": "As quatro unidades do app",
+            "paragraphs": [
+              "O Bymax Bio registra doses em quatro unidades: <strong>mg</strong> (miligrama), <strong>mcg</strong> (micrograma, escrito sempre assim e nunca como \"µg\"), <strong>UI</strong> (unidade internacional) e <strong>mL</strong> (mililitro). São as quatro opções do seletor de unidade, na tela de medicamento personalizado e no registro de cada aplicação.",
+              "Escreva valores menores que 1 com o zero à esquerda, como 0,25 mg, igual ao que o ISMP recomenda para evitar leitura errada. O campo de dose aceita um valor maior que zero e até 10.000, e só isso: o app não sabe se o número que você digitou é o certo para o seu caso.",
+              "Cada unidade é uma grandeza diferente. Miligrama e micrograma medem massa, unidade internacional mede atividade biológica de uma substância e mililitro mede volume. Por isso o registro de aplicação não troca uma pela outra."
+            ],
+            "screenAlt": "Tela Medicamento personalizado do Bymax Bio com os campos de nome, classe, via, unidade de dose e frequência, preenchidos com dados fictícios.",
+            "screenCaption": "O campo \"Unidade de dose\" na tela de medicamento personalizado: mg, mcg, UI ou mL."
+          },
+          {
+            "heading": "Registrar como está na receita",
+            "paragraphs": [
+              "O medicamento não guarda uma dose. Ao registrar uma aplicação, o campo \"Dose\" vem vazio, com a indicação \"Dose prescrita pelo seu médico\". É assim por desenho: preencher sozinho poderia repetir um valor errado ou desatualizado. A Organização Mundial da Saúde recomenda que o paciente mantenha uma lista completa e atualizada dos seus medicamentos, em papel ou em formato eletrônico, e o histórico do app pode ser uma dessas formas.",
+              "Registrar dose e unidade como prescritas ajuda você e o profissional a notar discrepâncias. Não há verificação automática: o app aceita o que você digitar."
+            ],
+            "steps": [
+              "Abra a tela \"Registrar aplicação\" e escolha o medicamento.",
+              "Com a receita ou o rótulo à mão, digite o valor no campo \"Dose\".",
+              "Confira a unidade ao lado do valor. Ela começa com a unidade do medicamento e você pode trocá-la para que fique igual à receita.",
+              "Use \"Usar última dose\" só se a receita não mudou desde a aplicação anterior. O botão mostra o valor e a unidade que serão copiados; confira com a receita antes de seguir.",
+              "Se quiser, acrescente uma \"Nota (opcional)\" de até 500 caracteres.",
+              "Toque em \"Registrar\". Se errar o valor ou a unidade, abra o registro no histórico do medicamento e use \"Salvar alterações\" ou \"Apagar registro\"."
+            ],
+            "screenAlt": "Tela Registrar aplicação do Bymax Bio com o campo Dose vazio e a indicação \"Dose prescrita pelo seu médico\", o seletor de unidade e o botão \"Usar última dose\".",
+            "screenCaption": "No registro de aplicação, a dose começa vazia e a unidade é escolhida ao lado."
+          },
+          {
+            "heading": "De onde vem a unidade",
+            "paragraphs": [
+              "Em um medicamento <strong>do catálogo</strong>, a unidade vem do catálogo, assim como a classe e a via, e fica fixa no cadastro. A tela de detalhe mostra a \"Unidade de dose\" e avisa que classe, via e unidade vêm do catálogo e não podem ser alteradas. A frequência pode ser editada. No registro de cada aplicação, o campo de unidade pode ser trocado.",
+              "Em um medicamento <strong>personalizado</strong> (\"Adicionar personalizado\"), você escolhe a unidade da sua receita, além de nome, classe, via e frequência (as notas entram depois, no detalhe do medicamento). A opção de rodízio de locais existe só para medicamentos de aplicação subcutânea.",
+              "Se a unidade do catálogo não bate com a da sua receita, fale com o prescritor ou o farmacêutico antes de registrar, para saber como a dose deve ser escrita. O catálogo organiza o cadastro; ele não substitui a prescrição."
+            ],
+            "screenAlt": "Tela de detalhe de um medicamento do Bymax Bio com o cartão Identidade, que mostra classe, via e Unidade de dose, e o aviso de que esses dados vêm do catálogo.",
+            "screenCaption": "No detalhe de um medicamento do catálogo, classe, via e unidade vêm do catálogo."
+          },
+          {
+            "heading": "A frequência também faz parte da prescrição",
+            "paragraphs": [
+              "A unidade não é o único dado que se confunde. A agência espanhola de medicamentos (AEMPS) publicou uma nota sobre casos graves de hipercalcemia por vitamina D tomada todos os dias quando a apresentação era de uso mensal. O exemplo mostra que valor, unidade e intervalo andam juntos.",
+              "Ao cadastrar um medicamento, a frequência do app deve ser a da sua receita, e não a que o catálogo sugere. A frequência e a dose vêm da sua prescrição; o catálogo não é recomendação de uso. Em dúvida sobre intervalo, pergunte ao prescritor ou ao farmacêutico."
+            ]
+          },
+          {
+            "heading": "Por que o registro não preenche nem converte",
+            "paragraphs": [
+              "No Brasil, a Anvisa classifica como dispositivo médico os softwares com indicação de uso para cálculos de dose, e entende que um aplicativo de lembretes e histórico fica fora dessa regulação. O Bymax Bio foi pensado para ficar no segundo grupo: guarda o que a receita diz e não preenche nem sugere a dose por você. Na versão Android há, em Ajustes › Ferramentas, uma calculadora de reconstituição que converte uma dose que você já tem em volume e unidades de seringa; ela não preenche o campo de dose.",
+              "Os termos de uso dizem: \"O Bymax Bio não autopreenche valores de dose e não confere segurança a registros incorretos: a precisão das informações depende exclusivamente de você.\" Em outras palavras, o app aceita o que você digita e não avalia se a dose está alta ou baixa.",
+              "O escopo é o registro de aplicação, que não preenche nem converte a dose. O app não faz recomendação de tratamento e não substitui a orientação do prescritor ou do farmacêutico."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Por que o campo de dose vem vazio?",
+            "a": "Porque a dose é a da sua receita, não a do app. Preencher automaticamente poderia repetir um valor errado ou desatualizado. O campo mostra \"Dose prescrita pelo seu médico\" até você digitar."
+          },
+          {
+            "q": "O medicamento do catálogo está em uma unidade, mas minha receita está em outra. O que faço?",
+            "a": "Antes de registrar, confirme com o prescritor ou o farmacêutico como a dose deve ser escrita. No registro de cada aplicação, a unidade pode ser trocada, mas qual usar é uma decisão da sua prescrição."
+          },
+          {
+            "q": "Errei a unidade ou o valor em um registro antigo. Dá para corrigir?",
+            "a": "Sim. Abra o registro no histórico do medicamento e use \"Salvar alterações\" para corrigir ou \"Apagar registro\" para excluir."
+          },
+          {
+            "q": "\"Usar última dose\" é seguro?",
+            "a": "É um atalho que copia o valor e a unidade da aplicação anterior daquele medicamento. Use só quando a sua receita não mudou desde então, e confira com a receita antes de registrar."
+          },
+          {
+            "q": "O app me diz se a dose está alta ou baixa?",
+            "a": "Não. Ele registra o que você digita, aceita um valor maior que zero e até 10.000 e não avalia a dose."
+          }
+        ]
+      },
+      "estimated-activity-explained": {
+        "title": "Atividade estimada: o que o gráfico mostra e o que ele não mostra",
+        "metaTitle": "Atividade estimada: o que o gráfico mostra e o que não",
+        "metaDescription": "Como ler Alta, Média e Baixa, de onde vêm os números e por que a curva não é uma medição nem indica quando aplicar.",
+        "summary": [
+          "Não, “Alta” não é o nível do medicamento no seu sangue. A atividade estimada é uma curva <strong>relativa</strong>: o app a calcula a partir das aplicações que você registrou e de parâmetros médios publicados, e mostra em que ponto do seu próprio padrão você está. “Alta” quer dizer acima de 70% do pico desse padrão. A curva não mede nada no seu sangue nem no seu corpo, e não indica quando nem quanto aplicar.",
+          "O recurso vem <strong>desligado</strong>. Você o liga em Ajustes › Ferramentas, e ele só estima depois de três aplicações registradas de um medicamento injetável compatível do catálogo (subcutâneo ou intramuscular)."
+        ],
+        "sections": [
+          {
+            "heading": "Um desenho, não um exame",
+            "paragraphs": [
+              "A atividade estimada aparece como um card no Início e como uma seção em Progresso. Ela desenha uma curva a partir do que você anotou no app. A palavra “atividade” é relativa: o app compara onde você está hoje com o pico do seu próprio padrão de aplicações, e nada além disso. A frase da folha de metodologia resume: “Estimativa relativa. Não é uma medição.”",
+              "Também não é um exame de sangue, não é a concentração do medicamento no corpo e não é um resultado clínico. Quando há estimativa, o card no Início mostra o percentual com a faixa (Alta, Média ou Baixa), uma minicurva e o aviso fixo “Estimativa baseada em parâmetros médios. Consulte seu médico.”; em Progresso aparecem o medidor e a curva de 14 dias."
+            ],
+            "screenAlt": "Tela Início do Bymax Bio com o card Atividade estimada da tirzepatida, junto do bem-estar do dia e dos últimos 14 dias.",
+            "screenCaption": "O card no Início, com dados fictícios. Na instalação o recurso vem desligado; nesta captura ele está ligado."
+          },
+          {
+            "heading": "Onde ligar e quando aparece",
+            "paragraphs": [
+              "O recurso é opcional e vem desligado. Ele só estima para itens do catálogo aplicados sob a pele ou no músculo e com parâmetros registrados: 18 dos 26 medicamentos do catálogo. Ficam sem estimativa os medicamentos personalizados, os de via oral ou transdérmica (como orforglipron, estradiol oral, progesterona, metformina e o adesivo de estradiol) e os itens do catálogo sem base de parâmetros. Para os medicamentos personalizados o app não mostra card; para os itens do catálogo orais, transdérmicos ou sem base de parâmetros, o card diz “Estimativa indisponível para este medicamento.”",
+              "Além das três aplicações, o intervalo médio entre elas precisa ser razoável: registros feitos com segundos de diferença não descrevem um padrão, e o app não estima a partir deles."
+            ],
+            "steps": [
+              "Abra Ajustes › Ferramentas.",
+              "Ligue o interruptor “Atividade estimada”. A descrição ao lado diz: “Estimativa visual da atividade relativa do medicamento, a partir dos seus registros. Modelo educacional.”",
+              "Leia o aviso que o app mostra ao ligar: “Esta ferramenta usa um modelo matemático simplificado para estimar a atividade relativa do medicamento a partir dos seus registros. Não é uma medição. É educacional e não substitui orientação médica.”",
+              "Registre pelo menos três aplicações do mesmo medicamento. Antes disso, o card diz “Registre pelo menos 3 aplicações para ver a estimativa.”",
+              "Para desligar, volte ao mesmo interruptor em Ajustes › Ferramentas."
+            ],
+            "screenAlt": "Tela Ajustes › Ferramentas do Bymax Bio com o interruptor Atividade estimada e a descrição do recurso.",
+            "screenCaption": "Ajustes › Ferramentas. Na instalação o interruptor vem desligado; nesta captura ele está ligado."
+          },
+          {
+            "heading": "Como ler Alta, Média e Baixa",
+            "paragraphs": [
+              "O medidor tem três faixas: <strong>Alta</strong> (acima de 70%), <strong>Média</strong> (entre 40% e 70%) e <strong>Baixa</strong> (abaixo de 40%). O percentual é a curva dividida pelo pico de um padrão simulado com a sua dose média e o seu intervalo médio entre aplicações. Por isso 100% quer dizer “o ponto mais alto do seu padrão”, e não concentração máxima nem efeito máximo.",
+              "Duas consequências práticas. Primeiro, o percentual de dois medicamentos diferentes não se compara: cada um é medido contra o próprio padrão. Segundo, se você mudar a dose ou o intervalo, a referência de 100% muda junto.",
+              "O app usa faixas, e não mostra “próximo vale”. É uma escolha de desenho: um momento em que a curva chega ao fundo seria lido como a hora da próxima dose. “Baixa” descreve apenas a posição na curva, não é um sinal para fazer algo."
+            ],
+            "screenAlt": "Tela Progresso do Bymax Bio com o medidor de atividade estimada da tirzepatida e a curva de 14 dias.",
+            "screenCaption": "Progresso: o medidor com as faixas Alta, Média e Baixa e a curva, com dados fictícios."
+          },
+          {
+            "heading": "A curva de 14 dias",
+            "paragraphs": [
+              "O gráfico vai de 7 dias antes a 7 dias depois de hoje, e o card mostra uma minicurva de 3 dias para cada lado. O trecho à frente supõe que você <strong>não fará nenhuma nova aplicação</strong>. É só a queda da curva: não é uma previsão do que vai acontecer nem um calendário.",
+              "“Pico” é a concentração máxima do modelo, o ponto mais alto da curva calculada, e não um valor medido.",
+              "Com aplicação semanal, a curva sobe nas primeiras semanas antes de se estabilizar. As bulas descrevem o mesmo comportamento: a exposição chega ao estado de equilíbrio em 4 a 5 semanas com a semaglutida e em 4 semanas com a tirzepatida."
+            ]
+          },
+          {
+            "heading": "De onde vêm os números",
+            "paragraphs": [
+              "O cálculo roda no aparelho, com os registros guardados nele. O modelo é de um compartimento, com absorção e eliminação de primeira ordem (a função de Bateman). Para cada aplicação, o app desenha uma curva escalada pela dose que você registrou, soma todas e divide o total pelo pico do seu padrão. O resultado fica entre 0 e 1. A meia-vida e a velocidade de absorção são médias do catálogo do app.",
+              "A estrutura é a mesma do modelo populacional publicado para a semaglutida subcutânea. Para a tirzepatida, o modelo publicado tem dois compartimentos, então no app o formato é uma simplificação. A função de Bateman tem uma limitação conhecida: falha quando as duas taxas são iguais. Nesse caso o app suspende a estimativa.",
+              "Para a semaglutida, a tirzepatida e a liraglutida, o pico que o modelo calcula cai dentro do intervalo que a bula publica: de 1 a 3 dias após a dose na semaglutida (modelo: cerca de 49 h), de 8 a 72 h na tirzepatida (cerca de 39 h) e de 8 a 12 h na liraglutida (cerca de 10 h). Isso <strong>não vale para todos os itens</strong>. Vários não têm pico publicado para conferir, e a marcação do catálogo diz só que existe uma bula, não que cada número saiu dela. A tela não distingue os itens conferidos valor a valor dos demais."
+            ],
+            "screenAlt": "Folha “Como esta estimativa é calculada” do Bymax Bio, com as partes sobre o que o percentual significa e de onde vêm os números.",
+            "screenCaption": "A folha de metodologia, aberta pelo link “Como esta estimativa é calculada”."
+          },
+          {
+            "heading": "Onde a estimativa é frágil",
+            "paragraphs": [
+              "A exposição real varia entre as pessoas. Na análise populacional da semaglutida subcutânea, em comparação com uma pessoa de referência de 85 kg, quem pesava 55 kg teve em média 40% mais exposição, e quem pesava 127 kg teve 27% menos. A bula brasileira dá a mesma ordem de grandeza: uma diferença de 20% no peso corporal resulta em 16% de diferença na exposição. Os fabricantes concluíram que a dose não precisa de ajuste por peso. O ponto aqui é outro: a curva do app trata todo mundo como a pessoa média.",
+              "O próprio texto do app lista o que o modelo ignora: peso, função renal ou hepática, alimentação, local de aplicação e rodízio. E um erro de registro, como uma dose digitada errada, muda a curva duas vezes: na aplicação e na referência de 100%, que usa a sua dose média. Corrigir o registro corrige a curva.",
+              "Individualizar de verdade exige medir. Ferramentas de dose individualizada usam concentrações do medicamento medidas em cada paciente, e a bula de uma testosterona injetável (enantato) ajusta a dose a partir de uma concentração medida no sangue. O app não mede nada.",
+              "Quando o composto não tem bula aprovada, o card traz um aviso mais forte: “Este composto não tem bula aprovada, então seus parâmetros não podem ser conferidos contra uma. A incerteza é bem maior.”"
+            ],
+            "screenAlt": "Folha de metodologia do Bymax Bio, com as partes “Onde a estimativa é mais frágil” e “O que esta tela não diz”.",
+            "screenCaption": "A segunda parte da folha de metodologia."
+          },
+          {
+            "heading": "O que a curva não diz",
+            "paragraphs": [
+              "<strong>Um ponto mais alto não quer dizer mais efeito naquele dia.</strong> O retardo do esvaziamento gástrico causado por agonistas do GLP-1 perde força rapidamente, um fenômeno chamado taquifilaxia. Com semaglutida 2,4 mg, a ficha técnica europeia não encontrou efeito relevante no esvaziamento gástrico na semana 20, provavelmente por um efeito de tolerância. Na resposta da HbA1c, o efeito satura com a dose, e os efeitos gastrointestinais aumentam com a exposição, mas são contrabalançados pelo desenvolvimento de tolerância.",
+              "Isso não significa que a curva não tenha nenhuma relação com o efeito: existe relação entre exposição e resposta ao longo de semanas. A frase certa é “não é uma relação de um para um”. A curva não é um termômetro do dia.",
+              "<strong>A curva não indica horário nem dose.</strong> O app não diz quando aplicar, quanto aplicar nem avalia eficácia ou segurança. No Brasil, a Anvisa trata software que calcula dose como dispositivo médico, e o app não faz esse papel: horário e dose vêm da sua prescrição e do seu médico."
+            ]
+          },
+          {
+            "heading": "A atividade estimada na exportação",
+            "paragraphs": [
+              "Na tela “Exportar”, a seção “Atividade estimada” só existe com o recurso ligado, e começa desmarcada: você escolhe se ela entra. Com o recurso desligado, ela some da exportação.",
+              "No PDF, a seção se chama “Atividade estimada do medicamento” e traz o aviso “Estimativa baseada em parâmetros médios. Consulte seu médico.” No CSV, o arquivo medication-level.csv traz as colunas estimatedLevel e parameterBasis (uma frase sobre a origem dos parâmetros, com aviso de incerteza maior quando não há bula aprovada), e <strong>não traz o aviso do PDF</strong>. Quem recebe o CSV precisa saber, por você, que são números de uma estimativa, não de uma medição."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "“Alta” quer dizer que o remédio está fazendo mais efeito agora?",
+            "a": "Não. “Alta” quer dizer que a curva está acima de 70% do pico do seu próprio padrão de registros. Efeito e curva não andam juntos dia a dia: alguns efeitos diminuem com o tempo mesmo com a exposição estável."
+          },
+          {
+            "q": "Por que a estimativa não aparece para o meu medicamento?",
+            "a": "Há quatro casos: faltam três aplicações registradas; o medicamento é personalizado; a via é oral ou transdérmica; ou o item do catálogo não tem base de parâmetros. No medicamento personalizado não aparece card; nos casos de via oral ou transdérmica e de item sem base de parâmetros, o card diz que a estimativa está indisponível. Isso descreve o alcance do modelo, não a qualidade do medicamento."
+          },
+          {
+            "q": "Posso usar o gráfico para decidir quando aplicar?",
+            "a": "Não. O trecho futuro supõe que você não fará nova aplicação, e o app não mostra o “vale” justamente para não sugerir horário. Horário e dose vêm da sua prescrição e do seu médico."
+          },
+          {
+            "q": "Registrei uma dose errada. A curva muda?",
+            "a": "Muda, e duas vezes: na aplicação e na referência de 100%, que usa a sua dose média. Corrigir o registro corrige a curva."
+          },
+          {
+            "q": "Posso desligar depois?",
+            "a": "Sim, no mesmo lugar, em Ajustes › Ferramentas. Com o recurso desligado, a seção de atividade estimada também sai da exportação."
+          }
+        ]
+      },
+      "log-and-report-side-effects": {
+        "title": "Como registrar efeitos colaterais e notificar uma suspeita",
+        "metaTitle": "Efeitos colaterais: como registrar e notificar",
+        "metaDescription": "Registre efeitos com intensidade de 1 a 5 e vínculo com a aplicação, e saiba como notificar uma suspeita à autoridade sanitária do seu país.",
+        "summary": [
+          "No Bymax Bio, você registra um efeito pelo botão <strong>+</strong> › <strong>Efeito</strong> (que leva à lista em Métricas › Efeitos): escolhe um dos 15 efeitos do catálogo ou cria um personalizado, marca a intensidade de 1 a 5 e, se quiser, vincula o registro a um medicamento e à aplicação mais recente que você registrou. O histórico e as análises em Progresso ajudam a descrever ao seu profissional o que aconteceu e quando.",
+          "Registrar no app é uma anotação pessoal: <strong>não é uma notificação</strong>. O app não envia nada à autoridade sanitária nem ao fabricante. Se você suspeita de uma reação a um medicamento, pode notificá-la você mesmo, pelo canal oficial do seu país (no Brasil, o VigiMed). Isso não substitui falar com quem prescreveu."
+        ],
+        "sections": [
+          {
+            "heading": "Por que anotar a data e a intensidade",
+            "paragraphs": [
+              "Nas bulas e nos ensaios dos medicamentos da classe GLP-1, os efeitos gastrointestinais predominam. Na tabela de reações adversas da bula americana do Wegovy (semaglutida), náusea aparece em 44% dos participantes contra 16% no placebo, diarreia em 30% contra 16% e vômito em 24% contra 6%. No STEP 1, com semaglutida, náusea e diarreia foram os eventos mais comuns.",
+              "Esses efeitos também se concentram no aumento de dose: no SURMOUNT-1, com tirzepatida, os eventos gastrointestinais ocorreram principalmente durante o escalonamento. Por isso o padrão no tempo é a informação útil, e vale anotar quando o efeito apareceu e quão forte foi.",
+              "Há outros efeitos que se beneficiam de um registro com data. A bula americana do Saxenda (liraglutida) relata astenia, fadiga e tontura principalmente nas primeiras 12 semanas, muitas vezes junto com eventos gastrointestinais. A bula americana do Zepbound (tirzepatida) lista reação no local da aplicação em 6% a 8% dos participantes, contra 2% no placebo.",
+              "O app não afirma que um efeito veio do medicamento. Ele guarda o que você anotou, com a data, para você mostrar ao profissional que acompanha o seu tratamento."
+            ]
+          },
+          {
+            "heading": "Os efeitos do catálogo e os personalizados",
+            "paragraphs": [
+              "O catálogo traz 15 efeitos em seis grupos. <strong>Gastrointestinal</strong>: Náusea, Vômito, Constipação, Diarreia, Refluxo e Inchaço. <strong>Apetite</strong>: Ruído alimentar e Perda de apetite. <strong>Neurológico</strong>: Dor de cabeça. <strong>Energia</strong>: Cansaço e Mais energia. <strong>Psicológico</strong>: Humor baixo e Humor bom. <strong>Sono</strong>: Insônia e Sono melhor.",
+              "Alguns itens não são queixas: Mais energia, Humor bom e Sono melhor existem para você anotar também os dias bons. São só opções de registro, não indicam benefício de tratamento.",
+              "O que não está no catálogo vira um <strong>efeito personalizado</strong>, com nome de 2 a 60 caracteres, por exemplo dor abdominal ou vermelhidão onde você aplicou. Use a nota para o detalhe, como o local da aplicação."
+            ],
+            "screenAlt": "Lista de efeitos do catálogo organizada por grupos, como Gastrointestinal, Apetite, Neurológico, Energia, Psicológico e Sono.",
+            "screenCaption": "O catálogo agrupa os 15 efeitos; o que ficar de fora entra como efeito personalizado."
+          },
+          {
+            "heading": "Como registrar um efeito",
+            "paragraphs": [
+              "O app grava a data e a hora do momento em que você salva o registro, então anote perto de quando o efeito aconteceu. Depois de salvo, dá para editar a intensidade, o medicamento, a nota e o vínculo; o efeito escolhido não muda. O registro também pode ser apagado, e o app pede confirmação.",
+              "O botão <strong>Vincular à última aplicação</strong> liga o efeito à aplicação mais recente que você registrou, <strong>de qualquer medicamento</strong>, não necessariamente o que você escolheu no campo de medicamento. Não é possível escolher outra aplicação. Se você usa mais de um medicamento, confira qual foi a última antes de vincular.",
+              "Os registros ficam guardados no aparelho. O app não tem conta nem backup, então não conte com recuperá-los se você perder o aparelho ou desinstalar o app."
+            ],
+            "steps": [
+              "Toque no botão <strong>+</strong> e escolha <strong>Efeito</strong>. Abre Métricas › Efeitos, com a lista do catálogo.",
+              "Toque no efeito desejado, ou em <strong>+ Adicionar efeito personalizado</strong> e digite o nome. Abre a tela <strong>Registrar efeito</strong>, onde ainda dá para alternar entre <strong>Catálogo</strong> e <strong>Personalizado</strong>.",
+              "Marque a <strong>Intensidade</strong>, de 1 a 5. Nenhum valor vem selecionado.",
+              "Se quiser, escolha o <strong>Medicamento (opcional)</strong> (com um só medicamento ativo, ele já vem selecionado) e, havendo ao menos uma aplicação registrada, toque em <strong>Vincular à última aplicação</strong>. Para desfazer, use <strong>Remover vínculo com aplicação</strong>.",
+              "Se quiser, escreva uma <strong>Nota (opcional)</strong> de até 500 caracteres.",
+              "Toque em <strong>Registrar efeito</strong>."
+            ],
+            "screenAlt": "Tela Registrar efeito com a escolha entre Catálogo e Personalizado, a intensidade de 1 a 5, o medicamento, o botão Vincular à última aplicação e a nota.",
+            "screenCaption": "A tela Registrar efeito reúne efeito, intensidade, medicamento, vínculo com a aplicação e nota."
+          },
+          {
+            "heading": "O que a intensidade de 1 a 5 quer dizer",
+            "paragraphs": [
+              "Os cinco níveis se chamam <strong>Leve, Suave, Moderado, Forte e Severo</strong>. É uma nota pessoal para comparar um dia com outro, não uma graduação clínica validada. Não existe resposta certa: escolha o número que você usaria para dizer que hoje foi mais forte ou mais fraco que ontem.",
+              "Por isso o app não traz valor pré-selecionado e não interpreta a nota. Ela não classifica gravidade nem diz se algo é esperado."
+            ]
+          },
+          {
+            "heading": "Histórico e análises",
+            "paragraphs": [
+              "O histórico fica em <strong>Métricas › Efeitos</strong>. Ali aparecem, só dos últimos 30 dias, a contagem de cada efeito e, em Histórico, cada registro com a data e a intensidade; quando há vínculo, a linha mostra a marca ↳ Aplicação. Registros mais antigos não aparecem nessa lista; a exportação usa o período que você escolher.",
+              "Em <strong>Progresso › Análises avançadas</strong>, o gráfico <strong>Dose × efeitos</strong> liga cada efeito que tem medicamento escolhido à última aplicação desse medicamento nas 24 horas anteriores (efeitos sem medicamento, ou sem aplicação nesse intervalo, ficam de fora), e o painel <strong>Efeitos</strong> reúne os registros agrupados por medicamento. Coincidência no tempo não é causa: essas telas mostram o que você anotou, não o que provocou o sintoma.",
+              "Usadas com a data de cada registro, elas ajudam a responder o que o profissional costuma perguntar: quando começou e quanto tempo depois da aplicação."
+            ],
+            "screenAlt": "Tela de Análises avançadas aberta no gráfico Dose × efeitos, com os efeitos registrados ao lado das doses.",
+            "screenCaption": "Dose × efeitos mostra quando cada efeito coincidiu com uma dose registrada."
+          },
+          {
+            "heading": "O que as bulas pedem para comunicar",
+            "paragraphs": [
+              "A bula americana do Wegovy orienta o paciente a comunicar prontamente ao profissional de saúde náusea, vômito e diarreia persistentes ou prolongados, porque podem levar à desidratação e, em alguns casos, à lesão renal aguda. Aqui o guia só cita essa orientação: leia a bula do seu medicamento, que traz outras advertências que não cabem em um resumo.",
+              "Em sintomas graves, procure atendimento urgente, pelo número de emergência do seu país. Este guia não diz se um sintoma é normal, quanto tempo deve durar nem o que tomar contra ele. Decisões sobre o tratamento, incluindo o aumento de dose, são de quem prescreveu."
+            ]
+          },
+          {
+            "heading": "Notificar uma suspeita à autoridade sanitária",
+            "paragraphs": [
+              "<strong>Registrar não é notificar.</strong> O registro no app é uma anotação sua; notificar é um passo seu, pelo canal oficial. O app não notifica a Anvisa, o fabricante nem qualquer outra autoridade.",
+              "No Brasil, o canal é o <strong>VigiMed</strong>, da Anvisa, que recebe notificações de cidadãos e de profissionais de saúde. Se você está em outro país, notifique à autoridade sanitária do seu país.",
+              "O que se notifica é uma <strong>suspeita</strong>: quem avalia se há relação com o medicamento são o profissional e a autoridade, não você nem o app. Relatos de pacientes acrescentam informação, porque descrevem a gravidade e o impacto das reações no dia a dia.",
+              "Este guia trata de medicamentos com registro sanitário. Para um produto sem registro, ele não indica nenhum canal."
+            ]
+          },
+          {
+            "heading": "Levar o histórico à consulta",
+            "paragraphs": [
+              "Para a consulta, exporte um arquivo: em <strong>Progresso</strong>, role até o fim e toque em <strong>Exportar relatório</strong>. Na folha <strong>Exportar</strong>, a seção <strong>Efeitos</strong> já vem marcada e entra no PDF e no ZIP com um CSV por seção, para o período que você escolher (30, 90 ou 180 dias, ou personalizado).",
+              "No arquivo, os efeitos saem agrupados por medicamento, com a contagem e a intensidade média de cada um, sem a data de cada registro. As datas ficam no histórico do app, que você pode mostrar na consulta.",
+              "Uma revisão Cochrane de 116 ensaios concluiu que devolver ao profissional medidas relatadas pelo paciente provavelmente produz melhoras moderadas na comunicação; não é um resultado específico para GLP-1. Preencher esses relatos também dá ao paciente licença para levantar assuntos com o profissional. O app não envia o arquivo a ninguém: você exporta e escolhe com quem compartilhar."
+            ],
+            "screenAlt": "Folha Exportar com o formato PDF ou ZIP CSV, o período de 30, 90 ou 180 dias ou personalizado e a lista de seções, incluindo Efeitos.",
+            "screenCaption": "Na folha Exportar, a seção Efeitos acompanha o período e o formato que você escolher."
+          }
+        ],
+        "faq": [
+          {
+            "q": "O efeito que sinto não está no catálogo, por exemplo dor abdominal ou vermelhidão no local. E agora?",
+            "a": "Crie um efeito personalizado, com nome de 2 a 60 caracteres, e use a nota para o detalhe. No caso do local, anote onde aplicou."
+          },
+          {
+            "q": "Preciso marcar a intensidade?",
+            "a": "Sim, de 1 a 5, e nenhum valor vem pré-selecionado. Escolha o número que você usaria para comparar com outro dia."
+          },
+          {
+            "q": "Vale a pena vincular o efeito à última aplicação?",
+            "a": "O vínculo é opcional e aparece no histórico como “↳ Aplicação”. Ele liga o efeito à aplicação mais recente que você registrou, de qualquer medicamento. O gráfico Dose × efeitos não usa esse vínculo: usa o medicamento escolhido no registro e a última aplicação dele nas 24 horas anteriores, e ajuda a ver quanto tempo depois da aplicação o efeito apareceu. Se você usa mais de um medicamento, confira qual foi a última."
+          },
+          {
+            "q": "Notificar à autoridade sanitária substitui falar com o médico?",
+            "a": "Não, são caminhos diferentes. No Brasil, a notificação é feita no VigiMed; em outro país, na autoridade sanitária do seu país. Em sintomas graves, procure atendimento urgente."
+          },
+          {
+            "q": "Posso registrar um dia bom?",
+            "a": "Sim. O catálogo inclui Mais energia, Humor bom e Sono melhor. Para uma nota do dia como um todo, o menu + tem a opção Bem-estar."
+          }
+        ]
+      },
+      "injection-site-rotation": {
+        "title": "Rodízio dos locais de aplicação com o mapa corporal",
+        "metaTitle": "Rodízio dos locais de aplicação com o mapa corporal",
+        "metaDescription": "Nas aplicações subcutâneas, registre o local, veja o último e use a sugestão do mapa, sempre entre os locais que a bula do seu produto lista.",
+        "summary": [
+          "Ao registrar uma aplicação no Bymax Bio, você marca o local num mapa do corpo com 12 zonas ou toca em “Não informar”. Nos medicamentos de aplicação subcutânea com o rodízio ligado, o app mostra o <strong>“Último local”</strong> e sugere um próximo local, considerando as aplicações de todos os seus medicamentos. Escolha sempre entre os locais que a bula do seu produto indica e siga a orientação de quem prescreveu: a sugestão é uma conveniência do app, não uma recomendação clínica.",
+          "O mapa ajuda a seguir uma instrução que já está na bula, a de trocar o local a cada aplicação. Ele não ensina técnica de aplicação, não substitui as instruções de uso do produto e não previne nada por conta própria. Os registros ficam no aparelho, sem conta e sem backup."
+        ],
+        "sections": [
+          {
+            "heading": "Por que trocar o local a cada aplicação",
+            "paragraphs": [
+              "Trocar o local é instrução de bula, não invenção do app. Nos Estados Unidos, o Guia de Medicação da semaglutida (Ozempic®) e o da liraglutida (Saxenda®) pedem para alternar o local de cada injeção. As instruções de uso da tirzepatida (Mounjaro®) pedem o mesmo e ligam o rodízio à redução de lipodistrofia e de amiloidose cutânea localizada. A bula do Saxenda® pede que a troca seja feita dentro da mesma região do corpo.",
+              "A evidência mais forte sobre o que acontece quando o local não é trocado vem da insulina, não dos GLP-1. O consenso FITTER, de 183 especialistas de 54 países, afirma que a lipo-hipertrofia (alteração do tecido sob a pele nos pontos de aplicação) distorce a absorção da insulina e que o rodízio correto ajuda a preveni-la; a atualização FITTER Forward é de 2025. Em 430 pessoas que usavam insulina, 64,4% tinham lipo-hipertrofia, contra 5% entre as que faziam o rodízio corretamente, mas o estudo é transversal e por isso não prova causa. Uma meta-análise de 2026 aponta o rodízio incorreto como o fator modificável mais forte (razão de chances combinada de 8,85).",
+              "Dois limites: a evidência de que programas de educação sobre a técnica de aplicação melhoram os desfechos se resume a 3 ensaios clínicos randomizados de certeza baixa, e não encontramos estudo que tenha medido lipo-hipertrofia em quem usa GLP-1. Por isso este guia fala em seguir a bula, e não em prometer proteção."
+            ]
+          },
+          {
+            "heading": "Os locais que as bulas listam",
+            "paragraphs": [
+              "A bula brasileira do Ozempic® diz que ele deve ser injetado por via subcutânea no abdome, na coxa ou na parte superior do braço. As bulas americanas dos GLP-1 consultados listam os mesmos três locais. Na tirzepatida (Mounjaro®), a parte de trás da parte superior do braço deve ser aplicada por outra pessoa; siga as instruções de uso do seu produto.",
+              "Entre esses locais, as bulas descrevem exposição semelhante: a do Ozempic® diz que a exposição é semelhante no abdome, na coxa ou na parte superior do braço, e a do Mounjaro® diz o mesmo. Com a liraglutida (Victoza®), a AUC na coxa foi 22% menor, e mesmo assim a bula considera as exposições comparáveis entre os locais.",
+              "Por isso o rodízio serve para cuidar da pele, não para “escolher o local que funciona melhor”."
+            ]
+          },
+          {
+            "heading": "O mapa corporal do app",
+            "paragraphs": [
+              "O mapa tem 12 zonas, em duas vistas. Em “Frente”: abdome esquerdo, direito, superior e inferior, e coxa esquerda e direita. Em “Costas”: braço esquerdo e direito (rotulados “Tríceps”), flanco esquerdo e direito e glúteo esquerdo e direito. Cada aplicação tem um único local.",
+              "O mapa tem zonas a mais do que as bulas de GLP-1 consultadas listam: flanco e glúteo não aparecem nelas. O app não filtra zonas por produto, então escolha o local que a bula do seu produto ou o prescritor indicar."
+            ],
+            "screenAlt": "Mapa corporal na vista Costas, com as zonas Tríceps, Flanco e Glúteo, no registro de uma aplicação de tirzepatida.",
+            "screenCaption": "A vista Costas tem zonas que as bulas de GLP-1 consultadas não citam."
+          },
+          {
+            "heading": "Registrar o local numa aplicação",
+            "paragraphs": [
+              "O local escolhido aparece como “Selecionado” no mapa. Com o rodízio ligado, o mapa também marca o “Último local”; com o rodízio desligado, ele continua aceitando o seu toque e só deixa de mostrar a sugestão e a marca do último local. Medicamentos sem local de injeção, como os orais e os adesivos, não mostram o mapa.",
+              "Se a instrução de uso do seu produto pedir mais de um local numa mesma aplicação, o app guarda um só: marque um e anote os outros em “Nota (opcional)”."
+            ],
+            "steps": [
+              "Toque no botão + no centro da barra inferior e escolha “Aplicar”.",
+              "Escolha o medicamento e preencha a data e a dose da sua receita, como em qualquer registro.",
+              "Em “Local de aplicação”, toque numa zona do mapa. Alterne entre “Frente” e “Costas” para ver as outras zonas.",
+              "Se não quiser registrar o local, toque em “Não informar”.",
+              "Toque em “Registrar”."
+            ],
+            "screenAlt": "Formulário de registro de aplicação com tirzepatida, a data e o campo de dose “Dose prescrita pelo seu médico”.",
+            "screenCaption": "O local é o último campo importante do registro; o mapa fica logo abaixo da dose."
+          },
+          {
+            "heading": "A sugestão de próximo local",
+            "paragraphs": [
+              "Com o rodízio ligado num medicamento subcutâneo, o app sugere um próximo local no mapa e abre a vista (frente ou costas) em que a sugestão está. O cálculo é de conveniência: usa as aplicações de <strong>todos</strong> os seus medicamentos, não só do atual; ignora as aplicações marcadas com “Não informar”; e prioriza as zonas que você nunca usou ou que usou há mais tempo, evita as três últimas e dá só um pequeno bônus ao lado oposto (esquerdo ou direito) do último local, dentro da mesma região.",
+              "A sugestão não é uma recomendação para você. O algoritmo conhece a ordem do seu histórico, não a sua bula nem o seu prescritor, e o mapa tem zonas que as bulas de GLP-1 consultadas não citam. Se o app sugerir uma zona que a bula do seu produto não lista, escolha outra, entre as que ela lista."
+            ],
+            "screenAlt": "Mapa corporal na vista Frente, com as zonas de abdome e coxa, e o botão “Não informar”.",
+            "screenCaption": "A vista Frente do mapa, com o último local marcado e a opção “Não informar”."
+          },
+          {
+            "heading": "Ligar ou desligar o rodízio por medicamento",
+            "paragraphs": [
+              "O rodízio é uma opção de cada medicamento: o interruptor “Habilitar rotação de locais de aplicação”. Ele existe nos medicamentos de aplicação subcutânea e nos itens do catálogo cuja via inclui a subcutânea (inclusive os que listam subcutânea e intramuscular); nos personalizados, só quando a via escolhida é subcutânea. Não existe nos medicamentos só intramusculares, orais ou transdérmicos.",
+              "O interruptor vale só para o medicamento em que você mexeu, mas o “Último local” e a sugestão olham as aplicações de todos eles: a pele que você acabou de usar com um produto conta para o outro."
+            ],
+            "steps": [
+              "Abra o detalhe do medicamento, pelo card da próxima aplicação no Início ou em Ajustes › Medicamentos.",
+              "Ligue ou desligue “Habilitar rotação de locais de aplicação”."
+            ],
+            "screenAlt": "Detalhe do medicamento tirzepatida, com o interruptor “Habilitar rotação de locais de aplicação”.",
+            "screenCaption": "O interruptor de rodízio fica no detalhe de cada medicamento."
+          },
+          {
+            "heading": "Ver onde você aplicou",
+            "paragraphs": [
+              "No detalhe de cada medicamento, o “Histórico” mostra a dose e o local das aplicações mais recentes (as 5 últimas), e “Ver tudo” abre a lista completa. Toque numa linha para editar ou deslize para a esquerda para excluir. Na exportação, o local sai na coluna “Local” do PDF e no campo site do CSV.",
+              "Anotar o local não é capricho do app: as instruções de uso de pelo menos um injetável trazem uma figura intitulada “Record the abdomen injection site” (registre o local de aplicação no abdome). O histórico ajuda a seguir a bula, mas não garante nenhum resultado."
+            ],
+            "screenAlt": "Detalhe do medicamento tirzepatida, com o Histórico de aplicações, cada uma com dose e local.",
+            "screenCaption": "Cada linha do Histórico mostra a dose e o local da aplicação."
+          },
+          {
+            "heading": "Medicamentos intramusculares",
+            "paragraphs": [
+              "Para medicamentos só intramusculares (por exemplo, a testosterona e as vitaminas injetáveis do catálogo), o mapa serve apenas para marcar onde a aplicação foi feita: o app não sugere o próximo local, não marca o “Último local” e não mostra o interruptor de rodízio. O mapa fica livre, sem filtro de zonas.",
+              "Registre o local conforme a orientação de quem prescreveu. Este guia não trata de técnica intramuscular, que é assunto da bula e do profissional de saúde. O conselho de trocar de local citado acima vem de produtos subcutâneos."
+            ]
+          },
+          {
+            "heading": "Reação no local da aplicação",
+            "paragraphs": [
+              "Vermelhidão, caroço ou dor no local não têm um campo no mapa. Ao registrar um efeito, use “+ Adicionar efeito personalizado” e anote o local na nota do registro; assim a data e o local ficam à mão na consulta.",
+              "O app não avalia a gravidade nem diagnostica. Em reação intensa ou que piora, procure atendimento."
+            ]
+          },
+          {
+            "heading": "Descarte de agulhas e canetas",
+            "paragraphs": [
+              "Descarte é regra local, e o app não a substitui. No Brasil, a diretriz da Sociedade Brasileira de Diabetes sobre técnicas de aplicação de insulina orienta usar um coletor de perfurocortantes ou um recipiente rígido à prova de perfuração. Se você mora em outro país ou município, siga as regras de descarte da autoridade sanitária ou do serviço de limpeza urbana de onde mora."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "O app sugeriu glúteo ou flanco, mas a bula do meu medicamento não fala nisso. O que faço?",
+            "a": "Escolha um local que a bula lista, por exemplo abdome, coxa ou braço nos GLP-1 injetáveis. A sugestão é só uma conveniência. O mapa não filtra zonas por produto: quem escolhe o local é você, seguindo a bula e o prescritor."
+          },
+          {
+            "q": "Não quero registrar onde apliquei. Tem problema?",
+            "a": "Não. Toque em “Não informar”. A aplicação fica sem local no histórico, e a sugestão do app ignora essa aplicação e se baseia nas anteriores que têm local."
+          },
+          {
+            "q": "Uso dois medicamentos injetáveis. O rodízio é separado?",
+            "a": "Só o interruptor: ele liga e desliga por medicamento. O “Último local” e a sugestão consideram as aplicações de todos os seus medicamentos, então a pele que você acabou de usar com um produto conta para o outro."
+          },
+          {
+            "q": "Trocar de local muda a ação do remédio?",
+            "a": "Entre os locais que a bula lista, as bulas descrevem exposição semelhante. O rodízio é sobre cuidar da pele, não sobre escolher o local que funciona melhor."
+          },
+          {
+            "q": "Meu medicamento é intramuscular. O mapa serve?",
+            "a": "Serve para marcar onde a aplicação foi feita, conforme a orientação de quem prescreveu. Para medicamentos só intramusculares o app não sugere o próximo local, não destaca o último e não oferece rodízio."
+          }
+        ]
+      },
+      "medication-reminders": {
+        "title": "Lembretes de aplicação no Android e iPhone: configurar e falhas",
+        "metaTitle": "Lembretes de aplicação: configurar e resolver falhas",
+        "metaDescription": "Como ligar o lembrete de cada medicamento no Android e no iPhone, e o que verificar quando a notificação não chega.",
+        "summary": [
+          "O Bymax Bio cria os lembretes como <strong>notificações locais</strong>, no próprio aparelho, sem servidor e sem e-mail. Cada medicamento tem o seu lembrete, com liga/desliga e horário. Há também um interruptor geral e um lembrete semanal para pesar e medir.",
+          "Para o aviso chegar, o sistema precisa permitir as notificações do app, e os ajustes de bateria ou de Foco podem atrasá-lo ou segurá-lo. É o Android ou o iOS que decide se o aviso toca. Este guia mostra onde ligar cada lembrete e um roteiro para investigar quando ele não aparece."
+        ],
+        "sections": [
+          {
+            "heading": "Como os lembretes funcionam",
+            "paragraphs": [
+              "Os lembretes do Bymax Bio são notificações criadas no próprio aparelho. Não existe servidor enviando avisos, nem e-mail, nem sincronização com outro aparelho: o app não tem conta, e os lembretes ficam onde os registros ficam.",
+              "Tocar na notificação abre a tela relacionada. O lembrete de um medicamento abre o formulário de nova aplicação já com aquele medicamento; o lembrete de peso abre Métricas › Peso.",
+              "O lembrete ajuda a lembrar do <strong>seu</strong> esquema, mas não o define. O horário e a frequência vêm da sua prescrição, e o app não tem opção de adiar o aviso."
+            ]
+          },
+          {
+            "heading": "Ligar o lembrete de um medicamento",
+            "paragraphs": [
+              "Cada medicamento tem um lembrete próprio, com liga/desliga e horário. Eles ficam no card “Lembrete” do detalhe do medicamento. Se o interruptor geral estiver desligado, o card avisa: “Ative os lembretes em Ajustes para usar este recurso.”",
+              "O “Horário padrão” (08:00 no início) preenche os medicamentos novos, mas é só um ponto de partida editável. Ajuste conforme a sua prescrição. Nos Estados Unidos, a FDA deixa em discricionariedade de fiscalização as funções de software que registram medicamentos e dão lembretes configurados pelo usuário, e a ANVISA põe lembretes com agenda e histórico fora da regulação de dispositivo médico: nos dois casos, o horário é escolha de quem usa, não do app."
+            ],
+            "steps": [
+              "Abra o detalhe do medicamento e vá ao card “Lembrete”.",
+              "Ligue “Lembrete ativado”.",
+              "Toque em “Horário” e, na janela “Horário do lembrete”, escolha a hora combinada com o seu profissional de saúde.",
+              "Se as notificações do Bymax Bio ainda não estiverem permitidas, ative-as nos ajustes do sistema: o card do detalhe não abre o pedido de permissão."
+            ],
+            "screenAlt": "Detalhe de um medicamento no Bymax Bio, com o card Lembrete, o interruptor e o horário do aviso.",
+            "screenCaption": "O card “Lembrete” no detalhe do medicamento. Dados fictícios."
+          },
+          {
+            "heading": "Interruptor geral e horário padrão",
+            "paragraphs": [
+              "Em Ajustes › Notificações ficam o interruptor “Lembretes ativos” e o “Horário padrão”, além da lista de lembretes por medicamento. O horário padrão (08:00 no início) é usado nos medicamentos novos e no check-in semanal; mudá-lo não altera os medicamentos que você já configurou.",
+              "Desligar “Lembretes ativos” cancela todos os avisos, inclusive o semanal, mas preserva a configuração de cada medicamento. Quando você religa, ela volta a valer."
+            ],
+            "screenAlt": "Tela Ajustes › Notificações com Lembretes ativos, Horário padrão e Pesagem semanal.",
+            "screenCaption": "Ajustes › Notificações: interruptor geral, horário padrão e pesagem semanal. Dados fictícios."
+          },
+          {
+            "heading": "O lembrete semanal de peso e medidas",
+            "paragraphs": [
+              "A “Pesagem semanal” é um lembrete por semana para registrar peso e medidas. A segunda-feira é o dia padrão, e o dia pode ser trocado na mesma tela. O horário segue o “Horário padrão”.",
+              "O dia do check-in é só um ajuste do app, não uma recomendação: não encontramos fonte que defina com que frequência se pesar durante um tratamento. Mude o dia, ou desligue o lembrete, se isso fizer sentido para você."
+            ],
+            "screenAlt": "Seção Pesagem semanal em Ajustes › Notificações, com o dia da semana do lembrete.",
+            "screenCaption": "A pesagem semanal fica na mesma tela de notificações. Dados fictícios."
+          },
+          {
+            "heading": "A próxima aplicação no Início",
+            "paragraphs": [
+              "O card “Próxima aplicação” do Início mostra uma contagem até a data prevista. O app calcula essa data pela última aplicação registrada (ou pela data de início, se ainda não houve registro) somada ao intervalo da frequência cadastrada no medicamento (ou ao próximo dia da semana escolhido, nas frequências por dias da semana).",
+              "É uma conta do esquema que você informou, não uma orientação. Se a frequência cadastrada estiver errada, a data também estará: corrija no medicamento."
+            ],
+            "screenAlt": "Tela Início do Bymax Bio com o card Próxima aplicação e a contagem de tempo.",
+            "screenCaption": "O card “Próxima aplicação” no Início. Dados fictícios."
+          },
+          {
+            "heading": "Permissões no Android e no iPhone",
+            "paragraphs": [
+              "O app pede a permissão de notificações em apenas dois momentos: ao salvar um medicamento do catálogo com o lembrete ligado e ao ligar “Lembretes ativos”. Ela não é pedida no início do uso, ao criar um medicamento personalizado nem no detalhe do medicamento.",
+              "No Android 13 ou superior, as notificações de um app ficam desligadas até você conceder a permissão. No iPhone, a autorização pode ser mudada a qualquer momento, inclusive depois de ter sido concedida.",
+              "Se a permissão estiver negada, Ajustes › Notificações mostra “Permissão não concedida” e o botão “Abrir ajustes do sistema”, que leva às configurações de notificação do Bymax Bio no aparelho. Lá você pode permitir de novo."
+            ]
+          },
+          {
+            "heading": "Por que um lembrete pode não tocar",
+            "paragraphs": [
+              "Quem decide se o aviso aparece é o sistema operacional. Por isso o lembrete depende das permissões e dos ajustes do aparelho, e o app não garante que ele toque na hora. Confira nesta ordem:",
+              "<strong>1. Permissão.</strong> As notificações do Bymax Bio estão permitidas nos ajustes do sistema? É a causa mais simples e a mais comum de aviso que nunca chega.",
+              "<strong>2. Ajustes do app.</strong> O lembrete do medicamento e o interruptor geral estão ligados, e o horário é o que você espera? Depois de trocar de fuso horário, abra o app ou registre algo: o lembrete segue o horário local, mas só é reagendado no fuso novo na próxima abertura, registro ou edição.",
+              "<strong>3. Bateria (Android).</strong> Com o aparelho parado, o modo Doze adia alarmes comuns para a próxima janela de manutenção, e a otimização de bateria também pode atrasar avisos. Nos aparelhos com Android 12 ou superior, os lembretes do app não são alarmes exatos, então podem não chegar no minuto marcado. Os nomes dos menus de bateria variam conforme o fabricante.",
+              "<strong>4. Foco e resumo programado (iPhone).</strong> Os modos de Foco e o resumo programado de notificações podem segurar avisos que não sejam classificados como urgentes no tempo (Time Sensitive). O Bymax Bio não usa esse nível, então confira se o Foco ativo ou o resumo permitem o app.",
+              "<strong>5. Aparelho ligado.</strong> Um aparelho desligado na hora marcada não pode exibir o aviso."
+            ]
+          },
+          {
+            "heading": "O que um lembrete não faz",
+            "paragraphs": [
+              "Um lembrete não garante que a aplicação aconteça. Em estudos, lembretes por mensagem de texto tiveram uma razão de chances de 2,11 sobre a adesão, que caiu para 1,68 depois do ajuste por viés de publicação, com medidas autorrelatadas e ensaios curtos. Revisões de aplicativos e de intervenções de saúde móvel mostraram efeitos parecidos, mas a revisão Cochrane conclui que as intervenções para melhorar a adesão são, em geral, complexas e pouco eficazes. A evidência é modesta e heterogênea.",
+              "Nenhuma dessas revisões trata de aplicação semanal injetável, e o Bymax Bio não foi estudado. Por isso, tome o lembrete como um apoio para lembrar do esquema que você já segue, nada além disso.",
+              "Ele também não define dose nem horário. Dose esquecida: siga a bula e o seu profissional de saúde."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "O lembrete não tocou. Por onde começo?",
+            "a": "Pelo roteiro, na ordem: (1) notificações do Bymax Bio permitidas no sistema; (2) lembrete do medicamento e “Lembretes ativos” ligados no app; (3) no Android, bateria sem restrição para o app; (4) no iPhone, Foco e resumo programado; (5) aparelho ligado na hora marcada."
+          },
+          {
+            "q": "Neguei a permissão sem querer. Como volto atrás?",
+            "a": "Em Ajustes › Notificações, o app mostra “Permissão não concedida” e o botão “Abrir ajustes do sistema”, que leva às configurações de notificação do Bymax Bio no aparelho."
+          },
+          {
+            "q": "Mudei de fuso horário ou o horário de verão mudou. O lembrete acompanha?",
+            "a": "O lembrete segue o horário local do aparelho, e a mudança de horário de verão é tratada. Depois de trocar de fuso, abra o app ou registre algo para que os lembretes sejam reagendados no fuso novo."
+          },
+          {
+            "q": "Tenho dois medicamentos em horários diferentes. Dá?",
+            "a": "Sim. Cada medicamento tem o seu lembrete e o seu horário."
+          },
+          {
+            "q": "Desliguei o interruptor geral. Os lembretes por medicamento somem?",
+            "a": "Os avisos param, inclusive o da pesagem semanal, mas a configuração de cada medicamento fica guardada e volta a valer quando você religa “Lembretes ativos”."
+          }
+        ]
+      },
+      "consistent-weight-and-measurements": {
+        "title": "Peso e medidas: como medir sempre do mesmo jeito",
+        "metaTitle": "Peso e medidas: medir sempre do mesmo jeito",
+        "metaDescription": "Registre peso, cintura, quadril, peito e braço no Bymax Bio e compare com o mesmo método, olhando a tendência de semanas e não o dia isolado.",
+        "summary": [
+          "O peso de um dia isolado diz pouco. O que ajuda é comparar números tirados do mesmo jeito: na mesma hora, na mesma balança, com a mesma fita métrica e no mesmo ponto do corpo. No Bymax Bio você registra o peso em kg ou lb e quatro medidas (cintura, quadril, peito e braço) em cm ou polegadas, e acompanha tudo no gráfico, no histórico e na variação do período, em Progresso.",
+          "Olhe a tendência de semanas, não o dia. O que os números significam para o seu tratamento é conversa para o seu profissional de saúde: o app guarda os registros e os mostra com clareza, e não interpreta o resultado."
+        ],
+        "sections": [
+          {
+            "heading": "Por que medir sempre do mesmo jeito",
+            "paragraphs": [
+              "Quando o peso sobe um quilo de um dia para o outro, a pergunta natural é se isso é real. Por um dia só, quase nunca dá para saber: horário, refeição, hidratação e a própria balança mexem no número. Oscilações pequenas e de curto prazo são esperadas, e por isso a comparação só faz sentido entre medições feitas do mesmo jeito.",
+              "Com as medidas é igual, e os protocolos oficiais nem sempre coincidem. O da Organização Mundial da Saúde (OMS) mede a cintura no ponto médio entre a última costela palpável e o topo do osso do quadril, ao fim de uma expiração normal, e a própria OMS observa que estudos americanos como o NIH e o NHANES usam outro marco. O instituto americano NHLBI orienta medir logo acima dos ossos do quadril, depois de soltar o ar. Misturar métodos cria uma diferença que não existe no corpo. O que importa é escolher um método e mantê-lo."
+            ]
+          },
+          {
+            "heading": "Registrar o peso",
+            "paragraphs": [
+              "A unidade vem de um único ajuste: Ajustes › Conta & perfil › Unidades, com as opções “Métrico (kg, cm)” e “Imperial (lb, in)”. O app guarda tudo em kg e cm e converte na tela, então trocar o ajuste muda a exibição de todo o histórico, peso e medidas.",
+              "A nota opcional serve para explicar o registro. Escrever “balança nova”, por exemplo, esclarece depois um degrau no gráfico que não vem do corpo.",
+              "O app aceita pesos de 10 a 600 kg. Fora de 20 a 500 kg, ele pergunta antes de salvar (“Valor fora do intervalo esperado (20–500 kg). Confirma?”) e você pode usar “Confirmar mesmo assim”. É só um aviso de digitação, para pegar um zero a mais: o app não avalia se o seu peso está “normal”. Os dois avisos citam kg mesmo no sistema imperial."
+            ],
+            "steps": [
+              "Toque no botão + e escolha <strong>Peso</strong>.",
+              "Digite o valor, em kg ou lb conforme o seu ajuste de unidades.",
+              "Se quiser, escreva uma nota (o campo diz “Opcional”).",
+              "Toque em <strong>Salvar</strong>."
+            ],
+            "screenAlt": "Tela Registrar peso do Bymax Bio, com o campo do valor e a nota opcional.",
+            "screenCaption": "Registrar peso: o valor e, se quiser, uma nota."
+          },
+          {
+            "heading": "Gráfico e histórico do peso",
+            "paragraphs": [
+              "Em Métricas › Peso, o gráfico mostra o período que você escolher: 30d, 90d, 180d ou Tudo. Abaixo dele fica o histórico dos últimos 30 dias, com os 10 registros mais recentes e a data de cada um; tocar num registro abre a edição.",
+              "Um ponto isolado pesa menos do que a direção de várias semanas. Por isso o gráfico de 90d ou de 180d costuma ser mais útil do que o último valor para ver o que está acontecendo. Se algo chamar a sua atenção, leve a curva ao seu profissional em vez de tirar conclusões sozinho."
+            ],
+            "screenAlt": "Tela Métricas › Peso, com o gráfico de peso, os períodos 30d, 90d, 180d e Tudo e o histórico de registros.",
+            "screenCaption": "O gráfico de peso e o histórico, com os períodos 30d, 90d, 180d e Tudo."
+          },
+          {
+            "heading": "As quatro medidas",
+            "paragraphs": [
+              "Em Métricas › Medidas ficam quatro cartões: Cintura, Quadril, Peito e Braço. Os valores seguem o mesmo ajuste de Unidades, em cm ou polegadas.",
+              "Toque num cartão para abrir o histórico daquela medida. Nessa tela, “Novo registro” abre uma entrada nova (o botão se chama “Registrar”); tocar num registro existente abre a edição, com “Salvar”, “Apagar” e “Ver histórico”. Cada registro aceita uma nota de até 280 caracteres, útil para anotar a fita usada ou o horário."
+            ],
+            "screenAlt": "Tela Métricas › Medidas, com os cartões de Cintura, Quadril, Peito e Braço.",
+            "screenCaption": "Os quatro cartões de medidas: Cintura, Quadril, Peito e Braço."
+          },
+          {
+            "heading": "As instruções de medição no app",
+            "paragraphs": [
+              "Ao registrar uma medida, o app mostra como medir aquele ponto do corpo. Os textos são estes.",
+              "Cintura: “A meia distância entre a última costela e o osso do quadril, em pé, após expirar normalmente.”",
+              "Quadril: “Na parte mais larga dos glúteos, com os pés juntos.”",
+              "Peito: “Na altura dos mamilos, com a fita paralela ao chão, após expirar normalmente.”",
+              "Braço: “Braço direito relaxado ao lado do corpo, a meia distância entre o ombro e o cotovelo.”",
+              "A instrução da cintura segue o ponto médio do protocolo da OMS; o NHLBI usa outro marco. O que importa é manter o mesmo: use sempre a instrução do app, ou, se o seu profissional indicar outro ponto, use sempre o dele. Não compare uma medida tirada num marco com outra tirada em outro."
+            ]
+          },
+          {
+            "heading": "Histórico de cada medida",
+            "paragraphs": [
+              "Cada medida tem a sua lista, com a data e o valor de cada registro dos últimos 12 meses. Para abri-la, toque no cartão da medida: o histórico abre direto. Nessa tela, o botão “Novo registro” abre um registro novo.",
+              "Um registro digitado errado pode ser apagado, e a ação não pode ser desfeita."
+            ],
+            "screenAlt": "Tela do histórico da Cintura, com os registros por data e o botão Novo registro.",
+            "screenCaption": "O histórico da Cintura, com o botão “Novo registro”."
+          },
+          {
+            "heading": "A variação no período, em Progresso",
+            "paragraphs": [
+              "Na aba Progresso, a seção Medidas mostra uma grade 2×2 com Cintura, Quadril, Peito e Braço e a variação (Δ) de cada uma no período escolhido. No gráfico de peso, a linha “Variação:” resume a mudança no mesmo período. Os períodos são 30 dias, 90 dias, 180 dias ou Personalizado.",
+              "A variação mostra quanto o número mudou, não por que mudou nem se isso é bom ou ruim. Ela só vale tanto quanto os métodos foram parecidos: se você trocou de balança ou de fita no meio do período, parte da variação pode ser a troca."
+            ],
+            "screenAlt": "Tela Progresso, com a grade 2×2 de medidas e a variação de cada uma no período.",
+            "screenCaption": "Progresso: as medidas em grade 2×2 e a variação no período."
+          },
+          {
+            "heading": "Como ler a tendência sem julgar o número",
+            "paragraphs": [
+              "O número da balança é uma informação, não um veredito sobre a pessoa. O consenso internacional para acabar com o estigma da obesidade registra que o estigma do peso pode causar dano físico e psicológico. Por isso este guia fala de pessoas e de tendências, e não de culpa.",
+              "Oscilações curtas são esperadas, inclusive ao longo do ciclo menstrual. Num estudo, o peso ficou em média 0,45 kg mais alto durante a menstruação do que na primeira semana do ciclo, quase todo atribuído à água extracelular. Outro estudo, com ou sem contraceptivo hormonal, encontrou só pequenas variações individuais nas estimativas de composição corporal. Quem menstrua pode comparar dias parecidos do ciclo, além de olhar a tendência de semanas.",
+              "A balança também não separa gordura de massa magra. Num estudo com exames de DXA em adultos com obesidade ou sobrepeso que usaram tirzepatida, a massa gorda caiu 33,9% e a massa magra 10,9%. A massa magra inclui órgãos e água e nem sempre reflete mudanças na massa muscular, e o significado desses achados ainda é debatido. Quem pode avaliar a composição corporal no seu caso é o seu profissional.",
+              "Registrar o peso está associado à perda de peso em programas comportamentais, mas é uma evidência observacional, que uma revisão chamou de fraca, e não vem de pessoas em tratamento com GLP-1. Revisões sobre automonitoramento digital apontam a mesma associação, e uma revisão de 17 estudos não ligou a pesagem regular a depressão ou ansiedade. O Bymax Bio não promete que registrar faz emagrecer: o registro serve para ver a tendência e mostrá-la ao profissional.",
+              "Se o peso subiu, isso não quer dizer que algo está errado. Uma oscilação de dias pode ser água; converse com o seu profissional sobre a tendência. Com o acompanhamento do ciclo ligado e pesos já classificados por fase, Progresso › Análises avançadas (seção que vem fechada) também mostra “Peso por fase do ciclo (últimos 90 dias)”. Com o ciclo desligado, esse gráfico não aparece."
+            ]
+          },
+          {
+            "heading": "O lembrete semanal",
+            "paragraphs": [
+              "Em Ajustes › Notificações, a seção “Pesagem semanal” tem o “Lembrete semanal”: um aviso por semana para registrar peso e medidas. O dia é editável em “Dia da semana”, com segunda-feira como padrão, e o horário é o “Horário padrão” das notificações. Ele depende de “Lembretes ativos” estar ligado.",
+              "Segunda-feira é só o padrão do app, não uma recomendação. O app não indica com que frequência pesar; se tiver dúvida, combine com o seu profissional. Mude o dia ou desligue o lembrete, se preferir."
+            ],
+            "screenAlt": "Tela Ajustes › Notificações, com os lembretes ativos, o horário padrão e a seção de pesagem semanal.",
+            "screenCaption": "Ajustes › Notificações: o lembrete semanal de peso e medidas."
+          },
+          {
+            "heading": "Levar à consulta",
+            "paragraphs": [
+              "Em Exportar, as seções Peso e Medidas entram no PDF ou no ZIP CSV, para o período de 30 dias, 90 dias, 180 dias ou Personalizado. Você escolhe as seções antes de gerar o arquivo.",
+              "Num estudo do Project HealthDesign, profissionais de saúde se interessaram por pesagens frequentes porque só veem o peso das pessoas a cada três meses, mais ou menos. Um histórico feito sempre do mesmo jeito ajuda a preencher esse intervalo, mas o que fazer com esses números é decisão do profissional. Os registros ficam guardados no aparelho, e o arquivo exportado só é compartilhado por você."
+            ],
+            "screenAlt": "Tela Exportar, com o formato PDF ou ZIP CSV, o período e as seções a incluir.",
+            "screenCaption": "Exportar: formato, período e seções, com Peso e Medidas."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Meu peso subiu 1 kg de um dia para o outro. É gordura?",
+            "a": "Dificilmente se sabe por um dia. Água, horário e refeição mudam a balança. Compare dias parecidos, no mesmo horário, e olhe a tendência de semanas no gráfico de 90d ou 180d. Se a preocupação continuar, leve o gráfico ao seu profissional."
+          },
+          {
+            "q": "Troquei de balança. E agora?",
+            "a": "Anote na nota do registro (por exemplo, “balança nova”) para explicar um degrau no gráfico. Se puder, pese-se nas duas balanças no mesmo dia, uma vez."
+          },
+          {
+            "q": "Onde exatamente meço a cintura?",
+            "a": "Siga a instrução que o app mostra ao registrar e mantenha sempre o mesmo ponto. Protocolos oficiais usam marcos diferentes, e misturá-los produz uma variação que não existe. Se o seu profissional indicar outro ponto, use o dele sempre."
+          },
+          {
+            "q": "O app aceita libras e polegadas?",
+            "a": "Sim. Um único ajuste vale para peso e medidas: Ajustes › Conta & perfil › Unidades, “Métrico (kg, cm)” ou “Imperial (lb, in)”. O app guarda os registros em kg e cm e converte na tela, então trocar o ajuste muda a exibição de todo o histórico."
+          },
+          {
+            "q": "Posso mudar o dia do lembrete semanal?",
+            "a": "Sim. Em Ajustes › Notificações, “Dia da semana” muda o dia; segunda-feira é o padrão, não uma recomendação. Você também pode desligar o “Lembrete semanal”."
+          }
+        ]
+      },
+      "daily-wellbeing-check-in": {
+        "title": "Bem-estar diário: um toque por dia e o padrão depois de cada aplicação",
+        "metaTitle": "Bem-estar diário: uma nota por dia no Bymax Bio",
+        "metaDescription": "Como registrar o seu dia com cinco rostos, ler o padrão depois de cada aplicação e levá-lo à consulta. Não é teste nem escala validada.",
+        "summary": [
+          "No Bymax Bio, o bem-estar é <strong>uma nota por dia</strong>, escolhida entre cinco rostos, de “Muito mal” a “Muito bem”, sob a pergunta “Como foi hoje?”. Com algumas semanas de registros, o app mostra a média de cada dia depois da aplicação: um padrão que você pode mostrar ao profissional que acompanha o seu tratamento.",
+          "A nota é um registro pessoal, guardado no aparelho. Ela não mede depressão e não é uma escala validada, e o app não reage a ela nem avisa ninguém. Se você não estiver bem agora, comece pelo quadro logo abaixo."
+        ],
+        "sections": [
+          {
+            "heading": "Se você não estiver bem agora",
+            "paragraphs": [
+              "Se você está pensando em se machucar ou sente que não vai aguentar, fale com uma pessoa agora. O Bymax Bio <strong>não reage ao que você registra e não avisa ninguém</strong>: nenhuma nota, por pior que seja, chama ajuda. O app também não tem nenhum texto de crise; este quadro é o lugar dele.",
+              "<strong>No Brasil:</strong> Centro de Valorização da Vida (CVV), telefone 188, gratuito, 24 horas; também há chat no site do CVV. Em risco imediato de vida, ligue para o SAMU, 192.",
+              "Esses números valem no Brasil. Fora do Brasil, ligue para o número de emergência ou a linha de apoio emocional do seu país."
+            ]
+          },
+          {
+            "heading": "O que o registro de bem-estar guarda",
+            "paragraphs": [
+              "É uma nota de 1 a 5 para o dia como um todo, escolhida entre cinco rostos: Muito mal, Mal, Ok, Bem e Muito bem. Não existem campos separados de humor, energia ou sono. Se o sono ou a disposição pesaram no seu dia, deixe isso influenciar o rosto que você escolhe.",
+              "Dias sem nota ficam vazios. Eles <strong>não contam como dia ruim</strong>: um dia sem registro é só um dia sem registro.",
+              "É um registro pessoal, não um teste. A escala de cinco rostos não é o WHO-5 nem outro instrumento validado."
+            ],
+            "screenAlt": "Tela “Como foi hoje?” do Bymax Bio com cinco rostos, de Muito mal a Muito bem.",
+            "screenCaption": "A pergunta do dia e os cinco rostos. Uma escolha, uma nota."
+          },
+          {
+            "heading": "Como registrar o seu dia",
+            "paragraphs": [
+              "Você registra pelo cartão do Início ou pelo botão +. Depois que você registra, o cartão passa a mostrar o rosto escolhido e “Alterar”, que reabre a edição.",
+              "O cartão se esconde sozinho depois de 7 dias seguidos sem nota, e tudo bem parar. Numa revisão sobre eventos adversos do monitoramento de humor em pessoas com depressão ou transtorno bipolar, a prevalência combinada foi de 4% para sobrecarga ou estresse e de 2% para piora do humor, com forte subnotificação. Se registrar começar a pesar, pare; você pode voltar quando quiser."
+            ],
+            "steps": [
+              "Na aba Início, no cartão “Como foi hoje?”, toque no rosto que combina com o seu dia. Ele é salvo na hora.",
+              "Se preferir a folha do botão +, escolha “Bem-estar”, toque no rosto e em “Salvar”.",
+              "Para corrigir, toque no cartão (“Alterar”), escolha outro rosto e toque em “Alterar”.",
+              "Se o cartão tiver sumido, use esse mesmo caminho pelo botão +."
+            ],
+            "screenAlt": "Aba Início do Bymax Bio com o cartão “Como foi hoje?” do bem-estar do dia.",
+            "screenCaption": "O cartão do Início: toque no rosto e ele é salvo."
+          },
+          {
+            "heading": "Como ler o padrão depois de cada aplicação",
+            "paragraphs": [
+              "Na aba Progresso, em Análises avançadas, o gráfico “Bem-estar após aplicação (últimos 90 dias)” mostra a sua média de bem-estar em cada dia depois de uma aplicação, do “Dia da aplicação” até “6 dias depois”. Entram as aplicações de todos os medicamentos, inclusive os orais, dentro do período escolhido em Progresso.",
+              "O gráfico só aparece com dados suficientes. Antes disso, o app mostra “Registre bem-estar por pelo menos 3 semanas para ver a correlação.” A regra é por quantidade de dados, não por tempo: pelo menos 3 notas em pelo menos 3 dos 7 dias seguintes a aplicações. Assim, poucos dias não criam um padrão por acaso. Dias sem nota não entram na conta.",
+              "Leia o gráfico como descrição, não como causa. Ele pode mostrar, por exemplo, que os seus dias mais baixos costumam cair um ou dois dias depois da aplicação; isso é um padrão que vale mencionar, não prova de que o medicamento faz você se sentir pior. O registro diário tem a vantagem de capturar a variação ao longo do tempo, algo que a memória de uma consulta a outra costuma perder."
+            ]
+          },
+          {
+            "heading": "O que esta nota não é",
+            "paragraphs": [
+              "Ela não é um teste de saúde mental. O WHO-5, por exemplo, é um questionário de cinco itens sobre as últimas duas semanas, com escala de 6 pontos. O Bymax Bio usa um único item por dia, que não passou por validação, e por isso o app não oferece pontuação nem ponto de corte.",
+              "Registrar o humor também não é tratamento. Numa revisão de 8 ensaios clínicos (1.230 participantes), intervenções de monitoramento de humor não aumentaram nem diminuíram os sintomas de humor no transtorno bipolar, e não há evidência robusta desse efeito na depressão unipolar. Medidas desse tipo podem acrescentar detalhe e confirmação ao que o profissional avalia, mas nenhuma é robusta o bastante para substituir a avaliação clínica.",
+              "A nota é sobre o dia, não sobre o corpo. O estigma do peso pode causar dano físico e psicológico, e uma nota de bem-estar não precisa ser justificada por um número.",
+              "Se registrar começar a pesar, pare e conte ao profissional que acompanha o seu tratamento."
+            ]
+          },
+          {
+            "heading": "Como levar o padrão para a consulta",
+            "paragraphs": [
+              "Há duas formas. Na consulta, <strong>abra o gráfico na tela</strong> e mostre o padrão. Ou, ao exportar o relatório (Progresso › “Exportar relatório”), marque a seção “Bem-estar”. Ela vem desmarcada e só aparece enquanto o bem-estar está ligado. Marcada, o arquivo traz a nota de cada dia (data, nota de 1 a 5 e o rótulo do rosto), em ordem de data. O gráfico em si fica no app.",
+              "Cansaço é um efeito comum e tende a se concentrar no início. Na bula americana do semaglutida (Wegovy), fadiga, incluindo astenia, aparece em 11% das pessoas contra 5% no placebo. Na do liraglutida (Saxenda), astenia, fadiga e tontura foram relatadas principalmente nas primeiras 12 semanas, muitas vezes junto com sintomas gastrointestinais. Dias baixos que se agrupam depois das aplicações ou de uma mudança de dose são o tipo de padrão que vale mostrar ao prescritor. Se houver sintomas, registre-os também como efeitos no app; eles entram na exportação."
+            ]
+          },
+          {
+            "heading": "Humor e medicamentos GLP-1: o que os reguladores concluíram (situação em outubro de 2026)",
+            "paragraphs": [
+              "Em abril de 2024, o comitê de farmacovigilância da Agência Europeia de Medicamentos (PRAC) concluiu que as evidências disponíveis não sustentam uma associação causal entre agonistas de GLP-1 e pensamentos ou atos suicidas. Em 13 de janeiro de 2026, a FDA pediu a remoção da advertência de comportamento e ideação suicida das bulas de liraglutida (Saxenda), semaglutida (Wegovy) e tirzepatida (Zepbound), com base numa meta-análise de 91 ensaios e 107.910 pacientes que não mostrou aumento de risco. A FDA orienta que as pessoas continuem tomando o medicamento conforme prescrito. As bulas americanas atuais do Wegovy mostram a advertência como removida em 02/2026.",
+              "Os ensaios, em geral, tranquilizam, com limites. Numa análise post hoc dos ensaios STEP, a semaglutida não aumentou o risco de sintomas de depressão, e os autores acrescentam que pessoas com obesidade devem ser acompanhadas quanto à saúde mental. A análise do SURMOUNT mostra resultado semelhante para a tirzepatida. Numa meta-análise de 86 ensaios, o risco relativo foi de 0,88 para depressão e de 0,98 para distúrbios do sono. Esses ensaios incluíram pessoas sem psicopatologia maior conhecida, então não dizem o que acontece com quem a tem.",
+              "Há também um sinal contrário. Uma meta-análise de 2026 que mistura ensaios e estudos observacionais encontrou odds ratio de 1,49, com heterogeneidade muito alta (I² de 99%); os autores falam em possível associação. Em resumo: a maioria das análises grandes não encontrou aumento de risco, e a pesquisa continua. Se o seu humor mudar, conte ao profissional que acompanha o seu tratamento antes de decidir qualquer coisa sobre o medicamento."
+            ]
+          },
+          {
+            "heading": "Onde fica o registro",
+            "paragraphs": [
+              "Os registros de bem-estar ficam guardados no seu aparelho. O app não tem conta, e a nota não é um campo dos eventos de uso: ao salvar pela folha (botão + ou “Alterar”), o app gera só um evento de uso chamado <strong>wellbeing_logged</strong>, sem a nota; escolher o rosto direto no cartão do Início não gera evento.",
+              "Isso tem uma ressalva. Os eventos de uso e os relatórios de erro vêm ligados por padrão, com dois interruptores para desligar, e usam um identificador pseudônimo. Os relatórios de erro passam por um filtro de palavras-chave que ainda não foi conferido em produção. Por isso este guia não promete que ninguém pode ver a sua nota: o que ele afirma é onde ela fica e o que o app gera ao salvar. Se você exportar e compartilhar o arquivo, quem o receber vê o que está nele.",
+              "O app não faz backup e não tem conta: se você apagar o app ou trocar de aparelho, não conte com as notas de volta."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Esqueci de registrar alguns dias. Isso estraga o gráfico?",
+            "a": "Não. Dias sem nota ficam vazios e <strong>não contam como dia ruim</strong>. O gráfico só aparece quando há dados suficientes."
+          },
+          {
+            "q": "Por que o gráfico depois da aplicação ainda não aparece?",
+            "a": "O app só mostra o gráfico com dados pareados suficientes (pelo menos 3 notas em pelo menos 3 dos 7 dias seguintes a aplicações); a mensagem fala em 3 semanas, mas a regra é por quantidade de dados. Até lá, ele mostra a mensagem pedindo mais registros."
+          },
+          {
+            "q": "Alguém vê quando eu marco “Muito mal”?",
+            "a": "O app não reage à nota nem avisa ninguém. A nota fica no aparelho e não faz parte dos eventos de uso; o app só gera um evento sem a nota (e só ao salvar pela folha, não ao tocar no rosto do cartão), e os relatórios de erro passam por um filtro de palavras-chave ainda não conferido em produção. Se você precisar de ajuda agora, use o quadro no topo da página."
+          },
+          {
+            "q": "Dá para registrar humor, sono e energia separadamente?",
+            "a": "Não. É uma nota para o dia inteiro. Use o que pesou no dia, como sono, disposição ou sintomas, para escolher o rosto."
+          },
+          {
+            "q": "Parei de registrar e o cartão sumiu. E agora?",
+            "a": "O cartão se esconde depois de 7 dias seguidos sem nota. Você pode voltar pelo botão + quando quiser, ou simplesmente parar."
+          }
+        ]
+      },
+      "testosterone-trt-log": {
+        "title": "Como registrar a reposição de testosterona prescrita (TRT)",
+        "metaTitle": "Diário de TRT: registre a testosterona prescrita",
+        "metaDescription": "Como registrar no Bymax Bio cada aplicação de testosterona prescrita (produto, dose, data e local) e levar o histórico às consultas de acompanhamento.",
+        "summary": [
+          "No Bymax Bio, você registra cada aplicação de testosterona com o produto, a dose em mg como está na sua receita, a data, a hora, o local de aplicação, o lote (opcional) e uma nota. O catálogo traz Testosterona Cipionato, Testosterona Enantato e Testosterona Propionato; qualquer outro produto entra como medicamento personalizado.",
+          "O app registra, não prescreve: não sugere dose e nunca preenche a dose por você. Nos produtos do catálogo ele preenche uma frequência inicial editável, que não é recomendação e deve ser ajustada à sua receita. Este guia é para quem já faz reposição de testosterona com prescrição e quer levar um histórico datado às consultas de acompanhamento."
+        ],
+        "sections": [
+          {
+            "heading": "O que o diário de TRT registra",
+            "paragraphs": [
+              "Cada aplicação vira uma entrada com produto, dose, data e hora, local de aplicação, lote (opcional, até 40 caracteres) e nota (opcional, até 500 caracteres). A dose é um campo obrigatório que o app nunca preenche: você digita o valor, em mg, como está na receita. O botão “Usar última dose” repete o valor e a unidade da sua aplicação anterior, e o app não converte unidades.",
+              "O app não calcula intervalo, não indica quando aplicar e não confere se o valor digitado está certo: ele guarda o que você informa. Os registros ficam no aparelho, sem conta, e a tela de novo medicamento lembra: “Bymax Bio registra, não prescreve. Siga a orientação do seu médico.”"
+            ]
+          },
+          {
+            "heading": "Para quem o app foi feito",
+            "paragraphs": [
+              "O Bymax Bio serve a um tratamento já prescrito, com acompanhamento de profissional de saúde. Uso estético ou para melhorar desempenho esportivo fica fora do que este guia cobre, e o app não ajuda a decidir nada disso. As informações regulatórias abaixo estão com situação em outubro de 2026.",
+              "No Brasil, a testosterona é medicamento controlado: a dispensação exige retenção de receita (Lei 9.965/2000) e ela consta da Lista C5 da Portaria SVS/MS 344/1998, na atualização da RDC 970/2025. O CFM veda prescrevê-la com finalidade estética ou para melhora do desempenho esportivo (Resolução CFM 2.333/2023). Se você está em outro país, vale a regra do seu país. Diretrizes recentes também restringem a indicação: a EAU, na edição de 2026, diz para não usar terapia de testosterona em homens eugonádicos, e SBEM, SBU e ABEMSS publicaram em 2026 o primeiro posicionamento conjunto brasileiro sobre hipogonadismo masculino.",
+              "Se você compete em esporte com controle antidoping, a WADA proíbe a testosterona em qualquer momento e, na lista de 2026, deixou explícito que os ésteres também são proibidos. Converse com a sua federação sobre autorização de uso terapêutico."
+            ]
+          },
+          {
+            "heading": "Escolher o éster no catálogo",
+            "paragraphs": [
+              "Os três ésteres do catálogo, cipionato, enantato e propionato de testosterona, são de via intramuscular e usam a unidade mg. A bula de referência do cipionato descreve uso intramuscular profundo no músculo glúteo, com intervalo ajustado pelo médico, e o relatório da Conitec descreve cipionato, undecilato e a combinação de quatro ésteres como de via intramuscular. Este guia não ensina técnica de aplicação.",
+              "Atenção: a combinação de quatro ésteres não é enantato. Se o seu produto é essa combinação, não escolha Testosterona Enantato; registre-a como medicamento personalizado."
+            ],
+            "steps": [
+              "Em “Novo medicamento”, toque em “Escolher do catálogo”.",
+              "Busque por testosterona e escolha Testosterona Cipionato, Testosterona Enantato ou Testosterona Propionato, conforme a sua receita.",
+              "Confira a “Frequência” que o app preencheu. É um ponto de partida editável, não uma recomendação: ajuste-a à sua receita.",
+              "O “Habilitar lembrete” já vem ligado; desligue-o se não quiser aviso e toque em “Salvar”."
+            ],
+            "screenAlt": "Tela “Novo medicamento” com o aviso “Bymax Bio registra, não prescreve” e os botões “Escolher do catálogo” e “Adicionar personalizado”.",
+            "screenCaption": "A tela “Novo medicamento” oferece o catálogo ou a entrada personalizada."
+          },
+          {
+            "heading": "Se o seu produto não está no catálogo",
+            "paragraphs": [
+              "Undecilato de testosterona, a combinação de quatro ésteres e a testosterona subcutânea não estão no catálogo. Eles entram como medicamento personalizado, em que você informa nome, classe, via de administração (subcutânea, intramuscular, oral, transdérmica ou outra), unidade de dose (mg, mcg, UI ou mL), primeira aplicação e frequência. A opção “Habilitar rotação de locais de aplicação” só aparece para via subcutânea; para via intramuscular ela não existe.",
+              "Alguns produtos só são aplicados em serviço de saúde. A bula americana do undecanoato de testosterona injetável exige observação de 30 minutos após a aplicação, por risco de microembolia pulmonar oleosa e de anafilaxia, e o produto só é dispensado por um programa restrito (REMS). Nesse caso, registre a data depois da consulta."
+            ],
+            "steps": [
+              "Em “Novo medicamento”, toque em “Adicionar personalizado”.",
+              "Digite o “Nome” como na receita ou na embalagem e escolha a “Classe”.",
+              "Escolha a “Via de administração” e a “Unidade de dose” da sua receita.",
+              "Defina a “Primeira aplicação” e a “Frequência” e toque em “Salvar”."
+            ],
+            "screenAlt": "Formulário “Novo medicamento” com os campos Nome, Classe, Via de administração, Unidade de dose, Primeira aplicação e Frequência.",
+            "screenCaption": "O formulário personalizado, aqui com os campos de via e unidade que você ajusta à sua receita."
+          },
+          {
+            "heading": "Registrar uma aplicação",
+            "paragraphs": [
+              "Para medicamentos só intramusculares, o mapa corporal apenas registra o local: sem sugestão do próximo local, sem destaque do último e sem rodízio. Ele não restringe nem recomenda região, e uma aplicação tem um único local. As bulas de referência citam o glúteo no uso intramuscular, mas a escolha segue a orientação de quem prescreveu, não o app.",
+              "Um fabricante de autoinjetor subcutâneo de enantato de testosterona traz, nas instruções de uso, uma figura para anotar o local da injeção, e é essa a razão de registrar o local. O lote sai no PDF (coluna “Lote”) e no CSV, mas é só uma anotação: não autentica o produto."
+            ],
+            "steps": [
+              "Toque em “Aplicar” no menu “+” e escolha o medicamento.",
+              "Em “Dose”, digite o valor da sua receita, em mg, e confira a unidade ao lado do campo. O campo vem vazio de propósito.",
+              "Confira “Data e hora”: “Hoje”, “Ontem” ou “Outro...” para uma aplicação anterior.",
+              "Em “Local de aplicação”, marque no mapa onde a aplicação foi feita, conforme a orientação do prescritor. Se preferir, toque em “Não informar”.",
+              "Preencha “Lote (opcional)” e “Nota (opcional)” se quiser e toque em “Registrar”."
+            ]
+          },
+          {
+            "heading": "A frequência da sua receita e os lembretes",
+            "paragraphs": [
+              "O intervalo e a dose são os da sua prescrição. Nos produtos do catálogo, a frequência vem preenchida como ponto de partida, e você a ajusta em “Frequência”. Num medicamento personalizado, você define a recorrência por dias da semana ou “A cada X dias”.",
+              "O lembrete é por medicamento: “Lembrete ativado” e “Horário” (o padrão é 08:00), e depende de “Lembretes ativos” em Ajustes. As notificações são locais, geradas no aparelho. O app não orienta o que fazer se uma aplicação atrasar; isso é com quem prescreve."
+            ]
+          },
+          {
+            "heading": "Levar o histórico às consultas de acompanhamento",
+            "paragraphs": [
+              "A diretriz da Endocrine Society recomenda um plano padronizado de acompanhamento que avalia sintomas, efeitos adversos e adesão, além de testosterona e hematócrito. A diretriz da AUA mede a testosterona a cada 6 a 12 meses durante a terapia. Em fevereiro de 2025, a FDA mandou acrescentar às bulas da classe uma advertência de aumento da pressão arterial. Um histórico datado ajuda a responder a essas perguntas; quais exames fazer e quando é decisão do seu médico.",
+              "O arquivo é gerado no aparelho e vai para onde você o compartilhar. O PDF traz, por aplicação, Data, Medicamento, Dose, Local, Lote e Nota, e se identifica como documento gerado automaticamente, não como documento médico."
+            ],
+            "steps": [
+              "Em Progresso, toque em “Exportar relatório”.",
+              "Escolha o “Formato” (PDF ou ZIP CSV) e o “Período” (30 dias, 90 dias, 180 dias ou Personalizado).",
+              "Em “Incluir”, deixe “Aplicações” ligado e marque o que mais quiser levar.",
+              "Toque em “Gerar” e compartilhe o arquivo pela folha de compartilhar do sistema."
+            ],
+            "screenAlt": "Folha “Exportar” com formato PDF ou ZIP CSV, período, seções em “Incluir” e o botão “Gerar”.",
+            "screenCaption": "A folha “Exportar”: formato, período e seções."
+          },
+          {
+            "heading": "O que o app não mostra",
+            "paragraphs": [
+              "A “Atividade estimada”, desligada por padrão em Ajustes › Ferramentas, é um desenho feito a partir do seu registro; vale para os três ésteres do catálogo. Ela não é o nível de testosterona no sangue, não é uma medição e nenhum número do app serve para mudar dose. Nível no sangue só se conhece por exame pedido pelo seu médico."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Meu produto não aparece no catálogo. E agora?",
+            "a": "Crie um medicamento personalizado com o nome, a via e a unidade da sua receita."
+          },
+          {
+            "q": "Uso a combinação de quatro ésteres. Escolho “Testosterona Enantato”?",
+            "a": "Não. A combinação não é enantato. Registre-a como medicamento personalizado."
+          },
+          {
+            "q": "A aplicação é feita na clínica, a cada poucos meses. Faz sentido registrar?",
+            "a": "Sim. Registre a data depois da consulta para ter o histórico completo e anote na nota o que quiser lembrar."
+          },
+          {
+            "q": "O app não sugere um local para a minha injeção intramuscular. Está certo?",
+            "a": "Sim. Para medicamentos só intramusculares, o mapa só registra o local: sem sugestão, sem destaque do último local e sem rodízio. Marque o local onde a aplicação foi feita, conforme a orientação do prescritor."
+          },
+          {
+            "q": "O gráfico de atividade estimada mostra o meu nível de testosterona?",
+            "a": "Não. É um desenho feito a partir do seu registro e de médias publicadas. Exames de sangue são pedidos pelo seu médico."
+          }
+        ]
+      },
+      "injectable-vitamins-log": {
+        "title": "Como registrar aplicações de vitaminas injetáveis (B12 e outras)",
+        "metaTitle": "Vitaminas injetáveis: registre a B12 prescrita",
+        "metaDescription": "Como registrar no Bymax Bio aplicações de B12 e outras vitaminas injetáveis com a dose, a via e a frequência da receita, e levar o histórico à consulta.",
+        "summary": [
+          "No Bymax Bio, cada aplicação de vitamina injetável entra no histórico como qualquer outro medicamento: produto, dose e unidade da receita, data, hora, local, lote (opcional) e uma nota. O catálogo traz B12 (metilcobalamina, cianocobalamina e hidroxocobalamina), vitamina D3 injetável e MIC lipotrópico; qualquer outro produto entra como medicamento personalizado.",
+          "A frequência é a da sua prescrição. Nas entradas do catálogo, o app preenche uma frequência inicial que você pode editar; ela <strong>não é recomendação</strong> e deve ser ajustada à receita. O app guarda o histórico e avisa quando o lembrete está ativado (ele vem ativado). Não sugere vitamina, dose nem intervalo, e não registra soroterapia."
+        ],
+        "sections": [
+          {
+            "heading": "O que dá para registrar",
+            "paragraphs": [
+              "O catálogo tem cinco entradas na classe “Vitaminas injetáveis”, todas intramusculares: “B12 Metilcobalamina”, “B12 Cianocobalamina” e “B12 Hidroxocobalamina” (em mcg), “Vitamina D3 Injetável” (colecalciferol, em UI) e “MIC Lipotrópico” (em mL). Como todas são intramusculares, o mapa do corpo só anota o local da aplicação: não sugere um local, não mostra o “Último local” e não faz rodízio.",
+              "Produtos fora do catálogo, como uma fórmula manipulada ou outra vitamina, entram como medicamento personalizado. Em qualquer caso o app registra o que foi prescrito para você; ele não prescreve. Os registros ficam guardados no seu aparelho, sem conta."
+            ],
+            "steps": [
+              "Na tela “Novo medicamento”, escolha “Escolher do catálogo” (classe “Vitaminas injetáveis”) ou “Adicionar personalizado”.",
+              "No personalizado, preencha “Nome”, “Classe”, “Via de administração” e “Unidade de dose” (mg, mcg, UI ou mL) com o que a receita diz, e informe a “Primeira aplicação”.",
+              "Confira a “Frequência”. Nas entradas do catálogo ela já vem preenchida, mas é só um ponto de partida editável: ajuste-a à receita. Em qualquer medicamento, “Personalizada” aceita “Dias da semana” ou “A cada X dias”.",
+              "O lembrete já vem ativado. Para desligá-lo, use “Habilitar lembrete” antes de “Salvar” (no catálogo) ou “Lembrete ativado” na tela do medicamento.",
+              "A cada aplicação, abra “Registrar aplicação” e informe a dose da receita (obrigatória e maior que zero; o app não a preenche sozinho; só repete a última dose se você tocar em “Usar última dose”), a data, a hora, o local, o “Lote (opcional)” e uma nota."
+            ]
+          },
+          {
+            "heading": "B12 injetável: registre como foi prescrita",
+            "paragraphs": [
+              "A vitamina B12 injetável é um medicamento de prescrição, usado em deficiência diagnosticada, e a via de aplicação é definida pela bula. A bula da cianocobalamina injetável publicada pela FDA (EUA) a indica na deficiência por má absorção, por injeção intramuscular ou subcutânea profunda, e manda evitar a via intravenosa. A da hidroxocobalamina diz que ela deve ser aplicada somente por via intramuscular.",
+              "As três cobalaminas do catálogo vêm como intramusculares. Se a sua receita indicar outra via ou outra unidade, não force o catálogo: crie um medicamento personalizado com a via e a unidade que a receita traz.",
+              "As bulas também alertam para reações alérgicas graves, como a anafilaxia, e a da cianocobalamina adverte que a administração indiscriminada pode mascarar o diagnóstico verdadeiro. É um dos motivos pelos quais o app registra o que foi prescrito e não aconselha sobre vitamina, dose ou via."
+            ]
+          },
+          {
+            "heading": "A frequência da receita e os lembretes",
+            "paragraphs": [
+              "Com que frequência aplicar é decisão de quem prescreve, e o app não opina. Registre a frequência exatamente como está na receita e, se o valor que o catálogo preencheu for diferente, troque-o.",
+              "Erro de intervalo já causou dano. A AEMPS, agência de medicamentos da Espanha, documentou casos graves de hipercalcemia por sobredosagem de vitamina D, entre eles o de quem tomou todos os dias uma apresentação pensada para uso mensal. É um exemplo de frequência errada; não trata de B12 nem do app.",
+              "Algumas causas de deficiência pedem reposição por toda a vida. O NICE, do Reino Unido, recomenda reposição intramuscular de B12 por toda a vida na gastrite autoimune, na gastrectomia total e na ressecção completa do íleo, mesmo que os sintomas tenham melhorado. Para quem está nessa situação, um histórico longo e um lembrete ajudam a conversa com o profissional.",
+              "O lembrete vem ativado; confira “Lembrete ativado” na tela do medicamento (o horário vem do “Horário padrão” de Ajustes, 08:00 se você nunca o mudou, e pode ser alterado no campo “Horário” do medicamento) e deixe “Lembretes ativos” ligado em Ajustes. O lembrete é gerado no próprio aparelho."
+            ]
+          },
+          {
+            "heading": "Anote produto, concentração e farmácia",
+            "paragraphs": [
+              "O campo “Lote (opcional)” aceita até 40 caracteres, e a nota, até 500. Use a nota para o nome do produto, a concentração e a farmácia, sobretudo se a receita for de produto manipulado (farmácia de manipulação). Se algo mudar, isso ajuda a conversa com quem prescreve.",
+              "O motivo é prático. A FDA publicou o recall voluntário de produtos manipulados, entre eles uma hidroxocobalamina, por estarem fora de especificação, e explicou que a potência incorreta pode levar a dose insuficiente ou excessiva. O lote ajuda a cruzar o seu registro com um alerta como esse, mas não prova que o produto é autêntico, e o app não confere produto, concentração nem potência."
+            ],
+            "screenAlt": "Final do formulário “Registrar aplicação” no Bymax Bio, com o campo de nota e o botão de registrar, com dados fictícios.",
+            "screenCaption": "Fim do formulário de aplicação: a nota guarda produto, concentração e farmácia. Dados fictícios."
+          },
+          {
+            "heading": "Junto com o GLP-1, a metformina ou depois da bariátrica",
+            "paragraphs": [
+              "Um histórico único reúne a vitamina e o resto do tratamento: o GLP-1, a metformina ou o acompanhamento depois de uma cirurgia bariátrica ficam no mesmo app, e você leva o conjunto ao profissional.",
+              "O contexto clínico é este, e não é conselho. O NICE lista a metformina e muitas cirurgias bariátricas entre os fatores de risco para deficiência de B12, e as diretrizes da ADA de 2026 recomendam considerar a dosagem periódica de B12 em quem usa metformina há muito tempo. Quanto ao GLP-1, uma revisão de 2026 conclui que a causalidade entre o tratamento e as deficiências de micronutrientes não pode ser estabelecida de forma definitiva. Se um exame ou uma reposição faz sentido para você, quem decide é o seu profissional.",
+              "A via também é decisão clínica: a revisão Cochrane de 2018 encontrou efeito semelhante entre a B12 oral e a intramuscular na deficiência, com evidência de baixa qualidade, e o NICE prevê a via oral em vários casos. O app não compara vias nem diz qual é melhor.",
+              "Se o seu GLP-1 é manipulado e já traz B12 na fórmula, registre como um único medicamento personalizado, com o nome que está no rótulo. A ADA de 2026 aponta como preocupação os produtos manipulados de incretina que acrescentam ingredientes sem teste clínico na mistura, como as vitaminas B12 e B6. O app apenas registra; não endossa a fórmula."
+            ]
+          },
+          {
+            "heading": "D3, MIC e outras entradas",
+            "paragraphs": [
+              "A “Vitamina D3 Injetável” (em UI) e o “MIC Lipotrópico” (em mL) estão no catálogo. O app descreve o MIC só pela composição, “Combinação de metionina, inositol e colina.”, sem alegar benefício. Em consultas que fizemos às bases de bulas dos EUA e da Espanha (não exaustivas; situação em outubro de 2026), não encontramos bula aprovada de MIC nem de metilcobalamina injetável, e o colecalciferol injetável apareceu apenas em multivitamínicos parenterais e em produtos veterinários.",
+              "Isso não quer dizer que esses produtos funcionem ou deixem de funcionar. Quer dizer que este guia não tem bula para apoiar indicação nenhuma e, por isso, não promete benefício. Dose, unidade e frequência são as da sua receita, e o app não converte entre unidades. Qualquer outra vitamina ou fórmula entra como medicamento personalizado."
+            ]
+          },
+          {
+            "heading": "O app não registra soroterapia",
+            "paragraphs": [
+              "O Bymax Bio não tem registro de soro intravenoso nem de “soroterapia”, e este guia não trata de aplicação na veia. As próprias bulas da B12 mandam evitar a via intravenosa (cianocobalamina) ou limitam o uso à via intramuscular (hidroxocobalamina).",
+              "Em 14/07/2026, a ANVISA, agência sanitária do Brasil, afirmou que, para pessoas saudáveis, nenhuma evidência científica comprova os benefícios anunciados para a soroterapia, e citou riscos de infecção, alergia e hipervitaminose. Um parecer do CRM de Mato Grosso do Sul, regional e não uma resolução federal, reproduz a vedação do CFM a megadoses de vitaminas para prevenção (Resolução CFM 2.004/2012, art. 6º). Quem está em outro país deve seguir a autoridade sanitária do seu país. Situação em outubro de 2026."
+            ]
+          },
+          {
+            "heading": "Levar o histórico ao profissional",
+            "paragraphs": [
+              "Em “Exportar relatório”, na aba Progresso, escolha o período (30, 90, 180 dias ou personalizado), as seções e o formato: PDF ou um arquivo CSV por seção dentro de um ZIP. As seções de ciclo, bem-estar e atividade estimada começam desmarcadas. O arquivo só é gerado quando você exporta, e o compartilhamento é feito por você, pelo seu telefone.",
+              "O PDF traz o lote e a nota nas colunas “Lote” e “Nota”, ao lado da dose e do local de cada aplicação. Leve também a pergunta de sempre: qual frequência a sua receita manda seguir."
+            ],
+            "screenAlt": "Tela “Exportar” do Bymax Bio com o formato PDF ou ZIP CSV, o período de 30, 90 ou 180 dias, ou personalizado, e a escolha das seções.",
+            "screenCaption": "A exportação é iniciada por você: formato, período e seções. Dados fictícios."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Uso hidroxocobalamina. Ela está no catálogo?",
+            "a": "Sim, como “B12 Hidroxocobalamina”, intramuscular, em mcg. Ajuste a frequência à sua receita. Se o seu produto tiver outra via ou outra unidade, crie um medicamento personalizado com o que a receita diz."
+          },
+          {
+            "q": "Com que frequência devo aplicar a B12?",
+            "a": "A que estiver na sua prescrição. O app não recomenda frequência: ajuste a frequência e o lembrete do medicamento para o que o seu profissional indicou."
+          },
+          {
+            "q": "Minha receita é manipulada. O que anoto?",
+            "a": "Use o campo “Lote (opcional)” para o lote e a nota para o nome do produto, a concentração e a farmácia. Isso ajuda a conversa com quem prescreve se algo mudar."
+          },
+          {
+            "q": "Uso um GLP-1 manipulado que já vem com B12. Registro duas vezes?",
+            "a": "Não. Registre como um único medicamento personalizado, com o nome que está no rótulo."
+          },
+          {
+            "q": "Posso registrar soro de vitaminas na veia?",
+            "a": "Não. O app não tem esse registro. A ANVISA afirma que não há evidência científica de benefício da soroterapia em pessoas saudáveis."
+          }
+        ]
+      },
+      "menstrual-cycle-alongside-treatment": {
+        "title": "Ciclo menstrual e tratamento: o que o app registra e não prevê",
+        "metaTitle": "Ciclo menstrual junto com o tratamento no Bymax Bio",
+        "metaDescription": "Como registrar menstruação e sintomas ao lado das aplicações, ler fases como estimativa e o que o app não prevê. Não é rastreador de fertilidade.",
+        "summary": [
+          "No Bymax Bio, o registro do ciclo vem desligado e você o ativa em Ajustes › Saúde feminina. Com ele ligado, você marca o início e o fim da menstruação, registra seis sintomas com intensidade de 1 a 5 e compara peso (e bem-estar, se ele também estiver ligado) por fase. Serve para levar à consulta, à ginecologista ou a quem prescreve o tratamento, um histórico do que mudou ao lado das suas aplicações.",
+          "As fases e a previsão da próxima menstruação são <strong>estimativas de calendário</strong>: o app não é um rastreador de fertilidade e não localiza a ovulação. Os dados do ciclo ficam no aparelho e, em um arquivo exportado, só entram se você marcar a seção Ciclo menstrual, que vem desmarcada. Os eventos de uso não levam dados do ciclo, e os relatórios de erro passam por um filtro de palavras-chave que ainda não foi conferido em produção."
+        ],
+        "sections": [
+          {
+            "heading": "Ligar o registro do ciclo (vem desligado)",
+            "paragraphs": [
+              "Na instalação, o recurso está desligado. Ele fica em <strong>Ajustes › Saúde feminina</strong>, no interruptor \"Rastreio de ciclo menstrual\", com a descrição \"Acompanhe seu ciclo junto com seus medicamentos.\". Ao ligar, o app mostra um aviso que diz, entre outras coisas, que a ferramenta não é um rastreador de fertilidade.",
+              "Na mesma tela você ajusta as durações típicas: \"Duração padrão do ciclo\", de 21 a 45 dias (padrão 28), e \"Duração do período\", de 2 a 10 dias (padrão 5). Elas só servem de base para a previsão quando ainda há poucos registros. Não são uma referência do que seria normal para você."
+            ],
+            "steps": [
+              "Abra Ajustes e toque em Saúde feminina.",
+              "Ative o interruptor \"Rastreio de ciclo menstrual\" e leia o aviso.",
+              "Se quiser, ajuste \"Duração padrão do ciclo\" e \"Duração do período\".",
+              "Para desligar ou apagar depois, volte à mesma tela (veja a última seção)."
+            ],
+            "screenAlt": "Tela Saúde feminina, em Ajustes, com o interruptor Rastreio de ciclo menstrual, as durações padrão do ciclo e do período e a opção Limpar dados de ciclo.",
+            "screenCaption": "Ajustes › Saúde feminina: o recurso é opcional e vem desligado na instalação."
+          },
+          {
+            "heading": "Registrar início, fim e sintomas",
+            "paragraphs": [
+              "O calendário fica na aba Ciclo de Métricas. Em cada dia você pode marcar \"Início do período\" ou \"Fim do período\" e registrar sintomas. São seis: cólica, inchaço, alteração de humor, cansaço, dor de cabeça e sensibilidade mamária, cada um com intensidade de 1 a 5.",
+              "O app <strong>não tem campo de fluxo</strong>, nem temperatura basal, teste de LH ou lembrete de pílula. Se algo disso importa para a consulta, leve por outro meio.",
+              "Na tela de registro, o app avisa: \"Seus dados de ciclo ficam somente neste dispositivo, a menos que você os exporte e compartilhe.\". Leia isso junto com a ressalva da última seção: os eventos de uso não levam dados do ciclo, e os relatórios de erro passam por um filtro de palavras-chave que ainda não foi conferido em produção."
+            ],
+            "steps": [
+              "Abra Métricas e a aba Ciclo.",
+              "Toque no dia e escolha \"Início do período\" ou \"Fim do período\".",
+              "Para um sintoma, escolha \"Registrar sintoma\", o sintoma e a intensidade de 1 a 5.",
+              "Se errar, use \"Remover início do período\" ou \"Remover fim do período\"."
+            ]
+          },
+          {
+            "heading": "Calendário, fases e previsão: tudo estimado",
+            "paragraphs": [
+              "O app mostra a fase como, por exemplo, \"Lútea (estimada)\" e a legenda \"As fases são estimadas pelas datas do calendário, não medidas.\". As quatro fases (menstrual, folicular, ovulatória e lútea) saem de dias contados a partir do início registrado (a menstrual segue a duração do período configurada; as demais usam dias fixos), e a faixa ovulatória é sempre a mesma, dos dias 13 a 15. O cálculo não considera contracepção hormonal, que muda o que o sangramento significa, e a leitura das fases pode não descrever o seu caso.",
+              "A previsão, \"Próximo período em ~N dias\", é a média dos intervalos entre os inícios que você registrou. Sem registros suficientes, o app usa a duração padrão configurada. Mais ciclos registrados dão uma média melhor, mas ela continua sendo estimativa: <strong>o app não avisa de atraso e não indica janela fértil nem dias seguros</strong>.",
+              "Há motivo para essa cautela. Num estudo com 949 mulheres, 34% achavam ter ciclo de 28 dias, mas só 15% tinham, e a precisão dos aplicativos para prever a ovulação não passou de 21% (estudo financiado pela fabricante de testes de ovulação Clearblue). Em mais de 600 mil ciclos, a fase folicular variou de 10 a 30 dias (autores ligados a um app de contracepção). Entre 1,58 milhão de usuárias de um app, só 16,32% tinham mediana de 28 dias. Se o seu ciclo mudou, converse com um profissional de saúde."
+            ]
+          },
+          {
+            "heading": "Peso e bem-estar por fase",
+            "paragraphs": [
+              "Com o ciclo ligado, Progresso › Análises avançadas ganha gráficos descritivos (a seção vem recolhida por padrão): \"Peso por fase do ciclo (últimos 90 dias)\" e \"Bem-estar por fase do ciclo (últimos 90 dias)\". O de bem-estar só aparece com o registro de bem-estar também ligado e precisa de pelo menos 3 dias com nota de bem-estar em alguma fase.",
+              "A variação do peso em torno da menstruação é pequena. Num estudo, o peso ficou cerca de 0,45 kg mais alto durante a menstruação do que na primeira semana do ciclo, quase tudo água extracelular. Outro estudo, com e sem contraceptivo hormonal, encontrou só variações pequenas dentro da mesma pessoa. Por isso, compare dias parecidos do ciclo em vez de olhar uma pesagem isolada, e leia os gráficos como descrição do que você registrou, sem tirar conclusões sobre causa."
+            ]
+          },
+          {
+            "heading": "As datas de início e de aumento de dose no seu histórico",
+            "paragraphs": [
+              "Algumas bulas trazem orientação sobre anticoncepcionais orais (a pílula) nas primeiras semanas de tratamento e depois de cada aumento de dose. O assunto é de bula e de prescrição, não do app, e as fontes divergem (situação em outubro de 2026). A bula da tirzepatida nos EUA orienta trocar para um método não oral ou acrescentar método de barreira por 4 semanas após o início e após cada aumento de dose. A bula europeia considera a redução de exposição não clinicamente relevante. No Reino Unido, o órgão regulador (MHRA) também traz orientação para quem usa a pílula. Uma revisão encontrou redução significativa só com a tirzepatida, não com os outros GLP-1.",
+              "Este guia não diz o que fazer. Veja a bula do seu produto no Brasil e pergunte a quem prescreve ou ao farmacêutico o que vale para você. O que o app oferece é o histórico: ele guarda a data e a dose de cada aplicação, e é por elas que você enxerga o início e cada aumento, os marcos citados nas bulas, para tê-los à mão na hora dessa conversa."
+            ],
+            "screenAlt": "Tela de detalhe do medicamento com o histórico de aplicações, mostrando a dose e o local de cada aplicação.",
+            "screenCaption": "Detalhe do medicamento: cada aplicação com data, dose e local, para achar com facilidade as datas de início e de aumento."
+          },
+          {
+            "heading": "Levar o ciclo para a consulta",
+            "paragraphs": [
+              "Há dois caminhos. O mais simples é abrir o calendário do ciclo na consulta e mostrar a tela. O outro é exportar: no modal \"Exportar\" você escolhe PDF ou ZIP CSV, o período (30, 90 ou 180 dias, ou personalizado) e as seções. A seção \"Ciclo menstrual\" vem <strong>desmarcada</strong>; marque-a se quiser incluí-la.",
+              "Ela leva só o que você registrou (início, fim e sintomas, com data e intensidade) e nunca as fases estimadas. O modal avisa: \"Dado sensível. Sai deste aparelho só no arquivo que você compartilhar.\". A ressalva da última seção vale aqui também: os relatórios de erro passam por um filtro de palavras-chave ainda não conferido em produção. Depois de gerado, o arquivo vai para onde você o enviar, então escolha o destino com cuidado."
+            ],
+            "screenAlt": "Tela Exportar com a escolha de formato (PDF ou ZIP CSV), período e seções a incluir.",
+            "screenCaption": "Exportar: formato, período e seções. A seção Ciclo menstrual só aparece com o recurso ligado e vem desmarcada."
+          },
+          {
+            "heading": "Privacidade e como apagar os dados do ciclo",
+            "paragraphs": [
+              "O desenho do app segue a ordem inversa do que se vê em casos documentados: o recurso vem desligado, os dados do ciclo ficam no aparelho, o app não faz backup (no Android o backup automático está desativado; no iPhone o banco é marcado para ficar fora do backup, o que ainda não foi conferido em aparelho) e, por padrão, a seção do ciclo não entra no arquivo exportado. O app não aplica criptografia própria aos registros.",
+              "Dois limites precisam ficar claros. Primeiro, a telemetria vem ligada por padrão, com dois interruptores em Ajustes › Privacidade & dados: nenhum evento de uso leva datas, sintomas ou fases, mas abrir a aba Ciclo registra um evento de uso informando que a aba foi aberta. Segundo, os relatórios de erro passam por um filtro de palavras-chave que ainda não foi conferido em produção. Este guia não promete proteção jurídica nem que nada sai do aparelho.",
+              "Dado de ciclo é sensível. A FTC americana fechou acordo com um app de fertilidade que compartilhou dados de saúde com Facebook e Google. Numa revisão de escopo de apps de saúde da mulher, 87% compartilhavam dados com terceiros, e outra análise concluiu que os dados reprodutivos eram, na maioria dos casos, desconsiderados nas políticas de privacidade. No Brasil, a LGPD trata dado de saúde como dado pessoal sensível (art. 5º, II).",
+              "Para apagar só o ciclo, vá a Ajustes › Saúde feminina e toque em \"Limpar dados de ciclo\". O app pergunta \"Apagar todos os registros de ciclo? Esta ação não pode ser desfeita.\" e, ao confirmar, remove todos os registros de ciclo, desliga o registro do ciclo e devolve as durações padrão para 28 e 5 dias. Para voltar a usar, ative o interruptor de novo."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Meu ciclo é irregular. A previsão serve para mim?",
+            "a": "Ela é a média dos intervalos que você registrou, então pode errar bastante. Use-a como lembrete aproximado, não como data."
+          },
+          {
+            "q": "O app avisa se a menstruação atrasar?",
+            "a": "Não. Ele só estima a próxima data. Se o seu ciclo mudar, converse com um profissional de saúde."
+          },
+          {
+            "q": "Uso pílula. Faz sentido ligar o recurso?",
+            "a": "Você pode registrar o sangramento e os sintomas. As fases do calendário, porém, não descrevem um ciclo com contracepção hormonal."
+          },
+          {
+            "q": "Como mostro o ciclo à ginecologista?",
+            "a": "Abra o calendário na consulta, ou marque a seção Ciclo menstrual ao exportar. Ela vem desmarcada e leva só o que você registrou, sem as fases estimadas."
+          },
+          {
+            "q": "Quero apagar só os dados do ciclo.",
+            "a": "Em Ajustes › Saúde feminina, use \"Limpar dados de ciclo\" e confirme. A ação não pode ser desfeita e também desliga o registro do ciclo e devolve as durações padrão para 28 e 5 dias."
+          }
+        ]
+      },
+      "evaluate-health-app-privacy": {
+        "title": "Como avaliar a privacidade de um app de saúde",
+        "metaTitle": "Como avaliar a privacidade de um app de saúde",
+        "metaDescription": "Sete perguntas para saber onde ficam seus dados de saúde, quem mais os recebe, o que vem ligado e o que acontece ao apagar o app. Com as respostas do Bymax Bio.",
+        "summary": [
+          "Para avaliar a privacidade de um app de saúde, faça sete perguntas: onde ficam os registros e se há conta; quais serviços de terceiros recebem dados e com que conteúdo; se o identificador é anônimo ou só pseudônimo; o que vem ligado por padrão e como desligar; o que acontece se você apagar o app ou trocar de telefone; quem criptografa os dados; e o que sai quando você exporta um arquivo. Os rótulos das lojas ajudam pouco, porque são autodeclarações.",
+          "No Bymax Bio, os registros ficam no aparelho, sem conta, e o app desativa o backup deles. Os dados de uso e os relatórios de erro vêm ligados, são pseudônimos e podem ser desligados em <strong>Ajustes › Privacidade & dados</strong>; os eventos de uso não levam valores de saúde, e os relatórios de erro passam por um filtro de palavras-chave ainda não conferido no tráfego de produção. O RevenueCat e a verificação de atualizações também usam a rede, e esses interruptores não os desligam."
+        ],
+        "sections": [
+          {
+            "heading": "Por que a pergunta importa",
+            "paragraphs": [
+              "O vazamento típico de dados de saúde passa por serviços de terceiros embutidos no app, não pelo telefone em si. Em 24 apps Android ligados a medicamentos, 19 (79%) compartilhavam dados de usuário, recebidos ou processados por 55 entidades. Em 36 apps de depressão e de cessação do tabagismo, 92% transmitiam dados a terceiros, e só 43% dos que enviavam ao Google declaravam isso.",
+              "Os números pedem cuidado. Em 20.991 apps de saúde, 88% tinham código capaz de coletar dados, mas só 3,9% transmitiram dados no tráfego observado. Cada estudo vale para a sua amostra, não para todos os apps.",
+              "O caminho aparece em casos reais: a FTC, dos Estados Unidos, puniu um app de fertilidade que enviava dados de saúde como “app events” a ferramentas de análise e, em 2023, uma plataforma de descontos em medicamentos pagou US$ 1,5 milhão na primeira ação sob a Health Breach Notification Rule. Daí vem a pergunta central deste guia: o que os eventos de análise contêm?"
+            ]
+          },
+          {
+            "heading": "1. Onde ficam os registros, e existe conta?",
+            "paragraphs": [
+              "Descubra se os registros ficam no aparelho ou num servidor do desenvolvedor. Com conta, login e sincronização, existe uma cópia fora do seu telefone, sujeita às regras de quem a guarda. Sem conta e sem sincronização, essa cópia não existe, mas também não há como recuperar os registros pelo desenvolvedor.",
+              "Onde procurar: a descrição do app, a política de privacidade e a tela de cadastro. Um detalhe de vocabulário: nas regras da Apple, dado “processado apenas no aparelho” não conta como “coletado”. Por isso, um rótulo “sem coleta” não diz sozinho se há envio a serviços externos."
+            ]
+          },
+          {
+            "heading": "2. Quem mais recebe dados, e o que vai junto?",
+            "paragraphs": [
+              "Quase todo app usa serviços de terceiros para medir uso, relatar falhas, vender assinaturas ou exibir anúncios. Pergunte quais são e, principalmente, o que cada evento contém. Um evento “abriu a tela de peso” é diferente de um evento com o peso, o medicamento ou a dose.",
+              "Onde procurar: a lista de serviços na política de privacidade e as descrições dos interruptores nos ajustes. Se a política só diz “parceiros” sem dizer o que vai, trate isso como resposta incompleta. Lembre também que qualquer serviço na internet vê o endereço IP do aparelho."
+            ]
+          },
+          {
+            "heading": "3. “Anônimo” ou pseudônimo?",
+            "paragraphs": [
+              "Um identificador com hash continua ligando os eventos ao mesmo aparelho. Pelo RGPD (Considerando 26), dado pseudonimizado “deve ser considerado informação sobre uma pessoa singular identificável”. A LGPD (art. 13, § 4º) trata o dado pseudonimizado como aquele que só pode ser associado a alguém com informação adicional mantida à parte, e o tema pesa mais quando o dado é de saúde.",
+              "Desconfie, portanto, de “anônimo” sem explicação. A pergunta útil é: este identificador pode ser religado a mim, pelo aparelho, pela conta ou por outro serviço? “Pseudônimo” é uma resposta honesta; “anônimo” precisa ser demonstrado."
+            ]
+          },
+          {
+            "heading": "4. O que vem ligado, e como desligar?",
+            "paragraphs": [
+              "Veja o padrão antes de usar: muitos apps já começam com análise e relatórios de erro ligados. Procure interruptores nos ajustes, em seções como Privacidade ou Dados, e leia o que cada um diz que envia. Confira também, na política, qual base legal o app declara para tratar esses dados.",
+              "Note o que o interruptor não cobre: serviços necessários ao funcionamento, como compras ou verificação de atualizações, costumam ficar de fora dele. Pergunte se há um interruptor para cada coisa que sai e se desligar interrompe o envio na hora."
+            ],
+            "screenAlt": "Ajustes › Privacidade & dados do Bymax Bio, com os interruptores Dados de uso e Relatórios de erro e os links para a Política de Privacidade e os Termos de Uso.",
+            "screenCaption": "Exemplo do que procurar nos ajustes de um app: dois interruptores separados, com o que cada um envia. No Bymax Bio, a descrição dos relatórios de erro diz “Sem dados de saúde”, mas o filtro de palavras-chave que sustenta isso ainda não foi conferido no tráfego de produção."
+          },
+          {
+            "heading": "5. O que acontece se eu apagar o app ou trocar de telefone?",
+            "paragraphs": [
+              "Backup é uma troca. O backup do sistema pode trazer seus registros de volta e também os leva para fora do aparelho. No iPhone, o Backup do iCloud inclui os dados dos apps baixados. No Android 12 ou superior, desativar o backup automático sozinho pode não impedir a transferência direta entre aparelhos, e o comportamento final é do sistema do aparelho.",
+              "Pergunte duas coisas: o app entra no backup? E existe um jeito de apagar tudo de dentro do app, inclusive o que ainda não foi enviado? Se o app não tem backup, não conte com recuperar os registros depois de apagar o app ou perder o aparelho."
+            ]
+          },
+          {
+            "heading": "6. Quem criptografa os dados?",
+            "paragraphs": [
+              "Desconfie de “criptografia de nível militar” sem detalhe. Na prática, quase sempre é o sistema operacional que protege o armazenamento. No iPhone, a classe padrão de Proteção de Dados para apps de terceiros é “Protected Until First User Authentication”. Em aparelhos lançados com Android 10 ou mais recente, a criptografia baseada em arquivos é obrigatória.",
+              "Isso vale quando há bloqueio de tela, então definir um código ou PIN é a proteção mais importante que você controla. Um app que cita “criptografia” deveria dizer se a dele é do app ou do sistema, e se os dados também são criptografados em trânsito."
+            ]
+          },
+          {
+            "heading": "7. O que sai quando eu exporto?",
+            "paragraphs": [
+              "Exportar cria um arquivo que deixa de ser protegido pelo app. Depois que você o compartilha, ele segue as regras de quem o recebe: o e-mail, a mensagem, a nuvem ou o app de destino. Pergunte quais seções entram no arquivo, se você escolhe o que incluir e onde a cópia temporária fica salva.",
+              "No Android, o armazenamento compartilhado, como a pasta Downloads, sobrevive à desinstalação do app. Um arquivo salvo ali continua no aparelho até você apagá-lo."
+            ]
+          },
+          {
+            "heading": "Rótulos das lojas: um sinal, não uma prova",
+            "paragraphs": [
+              "O rótulo de privacidade da App Store e a seção equivalente do Google Play são preenchidos pelo próprio desenvolvedor. Servem como ponto de partida, mas não provam nada. Num estudo que comparou rótulos da Apple com as políticas dos apps, 97% dos apps marcados “Data Not Collected” tinham uma política que dizia outra coisa. Num estudo sobre a seção de segurança dos dados do Android, 81% dos apps analisados tinham divulgações incompletas.",
+              "A agência espanhola de proteção de dados (AEPD) pede informação clara e consistente tanto na loja quanto no próprio app. Use o rótulo como um sinal entre outros e confira os ajustes do app e a política. Aqui não mostramos capturas de rótulos de lojas."
+            ]
+          },
+          {
+            "heading": "O que a lei diz sobre dados de saúde (situação em outubro de 2026)",
+            "paragraphs": [
+              "<strong>Brasil:</strong> a LGPD classifica “dado referente à saúde” como dado pessoal sensível e limita as bases legais para tratá-lo (arts. 5º, II, e 11). <strong>União Europeia:</strong> o RGPD trata dados relativos à saúde como categoria especial (art. 9). <strong>Estados Unidos:</strong> o HHS diz que a HIPAA geralmente não protege informações que você insere em apps para uso pessoal.",
+              "Nenhuma dessas frases significa que um app específico esteja em conformidade, e nenhuma certificação aparece aqui: avalie comportamentos que você consegue verificar. Se você mora em outro país, procure a autoridade de proteção de dados do seu país. Este resumo não é aconselhamento jurídico."
+            ]
+          },
+          {
+            "heading": "A mesma lista aplicada ao Bymax Bio",
+            "paragraphs": [
+              "<strong>1. Registros e conta.</strong> Os registros de saúde ficam no aparelho, sem conta, sem sincronização em nuvem e sem importação ou restauração.",
+              "<strong>2. Quem mais recebe dados.</strong> Dados de uso e relatórios de erro (serviços de terceiros, ligados por padrão); verificação de atualizações da Expo, com dados técnicos do aparelho e da versão do app, sem dados de saúde; e, quando o build tem a chave de compras, o RevenueCat. Os arquivos que você exporta e compartilha também saem. Todo serviço vê o endereço IP.",
+              "<strong>3. Pseudônimo.</strong> Os dados de uso e os relatórios de erro usam um hash SHA-256 do identificador local: é pseudônimo, não anônimo. O RevenueCat recebe o identificador local original e, pelo próprio SDK, o tipo de aparelho e o sistema, a data do último uso e, depois de uma compra ou restauração, o recibo ou token da loja e o histórico de compras e assinaturas montado a partir dele.",
+              "<strong>4. Ligado por padrão.</strong> Dados de uso e relatórios de erro vêm ligados e têm dois interruptores em <strong>Ajustes › Privacidade & dados</strong>. Os eventos de uso vêm de uma lista fixa e não levam nomes de medicamentos nem valores de saúde, mas abrir a aba Ciclo é registrado como uso (sem dados de ciclo). Nos relatórios de erro, um filtro de palavras-chave tenta retirar trechos de saúde; ele ainda não foi conferido no tráfego de produção. O RevenueCat e a verificação de atualizações não são desligados por esses interruptores.",
+              "<strong>5. Backup e apagar.</strong> O app desativa o backup dos registros. No Android, as regras excluem os dados do backup em nuvem e da transferência entre aparelhos, e o app não participa da transferência para iPhone; o comportamento final é do aparelho. No iPhone, o banco é marcado para ficar fora do backup, o que ainda não foi conferido em aparelho físico. Não conte com recuperar os registros. Em <strong>Ajustes › Privacidade & dados</strong>, “Apagar todos os dados” pede uma palavra de confirmação e remove os registros, as preferências, a fila de telemetria ainda não enviada e os lembretes agendados; os dois interruptores voltam ligados, e são mantidos o identificador local (do qual se deriva o da telemetria) e a data da primeira instalação.",
+              "<strong>6. Criptografia.</strong> Só a do sistema operacional; o app não acrescenta criptografia própria nem tem bloqueio próprio.",
+              "<strong>7. Exportação.</strong> Só acontece quando você inicia, pela folha de compartilhamento do sistema. O app apaga a própria cópia 1 hora depois, se continuar aberto, ou na primeira abertura depois disso. O arquivo que você já compartilhou fica fora do controle do app."
+            ],
+            "screenAlt": "Ajustes › Privacidade & dados do Bymax Bio, com os interruptores Dados de uso e Relatórios de erro ligados e os links para a Política de Privacidade e os Termos de Uso.",
+            "screenCaption": "Os dois interruptores do Bymax Bio, ligados por padrão. A descrição dos relatórios de erro (“Sem dados de saúde”) tem a ressalva do filtro de palavras-chave ainda não conferido em produção."
+          }
+        ],
+        "faq": [
+          {
+            "q": "A política de privacidade é longa demais. O que procuro primeiro?",
+            "a": "Quais serviços de terceiros recebem dados, o que vai nos eventos, se há conta e como apagar tudo. Se essas quatro respostas não estão claras, o resto da política pesa menos."
+          },
+          {
+            "q": "O rótulo da loja diz que o app não coleta dados. Posso confiar?",
+            "a": "É uma declaração do próprio desenvolvedor, e estudos encontraram divergências frequentes entre rótulos e políticas. Confira também os ajustes do app e a política."
+          },
+          {
+            "q": "É melhor um app com backup ou sem backup?",
+            "a": "É uma troca. Com backup, você pode recuperar os registros, mas eles saem do aparelho. Sem backup, ficam no telefone, e você não deve contar com recuperá-los se apagar o app ou perder o aparelho."
+          },
+          {
+            "q": "No Bymax Bio, o que sai do meu telefone?",
+            "a": "Os eventos de uso, sem valores de saúde, e os relatórios de erro, com um filtro de palavras-chave ainda não conferido em produção, ambos pseudônimos, a menos que você desligue os dois em <strong>Ajustes › Privacidade & dados</strong>. Também saem os arquivos que você mesmo exportar, a consulta de atualizações e, quando o build tem a chave de compras, os dados enviados ao RevenueCat, que esses interruptores não desligam."
+          },
+          {
+            "q": "Como apago tudo no Bymax Bio?",
+            "a": "Em <strong>Ajustes › Privacidade & dados</strong>, use “Apagar todos os dados” e digite a palavra de confirmação. Saem os registros, as preferências, a fila de telemetria ainda não enviada e os lembretes agendados; os dois interruptores voltam ligados e são mantidos o identificador local (do qual se deriva o da telemetria) e a data da primeira instalação. A Bymax não tem cópia para recuperar."
+          }
+        ]
+      }
+    }
   }
 }

@@ -8,6 +8,7 @@ import { Container } from '@/components/ui/Container'
 import { CopyrightLine } from '@/components/ui/CopyrightLine'
 import { StoreBadge } from '@/components/ui/StoreBadge'
 import { STORE_URLS } from '@/lib/appStores'
+import { publishedGuides, publishedGuidesByGroup } from '@/lib/guides'
 import { SOCIAL_LINKS, type SocialNetwork } from '@/lib/seo'
 
 /** Human-readable text for one footer link, read from the catalog. */
@@ -90,8 +91,8 @@ function SocialRow() {
 /**
  * The footer's wide first column: logo and wordmark, the blurb and the two
  * app-store badges. The follow row is a sibling grid item rather than part of
- * this column, so the stacked mobile order can slot the product links between
- * the badges and it.
+ * this column, so the stacked mobile order can slot the product links and the
+ * guides column between the badges and it.
  *
  * The badges link straight to the store listings in {@link STORE_URLS}, the
  * same ones the `/app` short link picks between. The block carries the
@@ -127,16 +128,20 @@ function BrandColumn() {
  * @param props.column - the column's heading and ordered link labels.
  * @param props.columnIndex - its position, which selects the matching href row.
  * @param props.className - optional grid-placement classes for the column.
+ * @param props.onHome - false on pages other than the home page, where the
+ *   product anchors become `/#anchor` links back to it.
  * @returns the footer column.
  */
 function LinkColumn({
   column,
   columnIndex,
-  className
+  className,
+  onHome
 }: {
   column: FooterColumnText
   columnIndex: number
   className?: string
+  onHome: boolean
 }) {
   const linkClassName = 'text-sm text-body transition-colors duration-150 hover:text-ink'
 
@@ -147,7 +152,9 @@ function LinkColumn({
       </h3>
       <ul className="flex flex-col gap-2">
         {column.links.map((link, linkIndex) => {
-          const href = LINK_HREFS[columnIndex]?.[linkIndex] ?? '#'
+          const target = LINK_HREFS[columnIndex]?.[linkIndex] ?? '#'
+          // Off the home page an in-page anchor must lead back to it.
+          const href = !onHome && target.startsWith('#') ? `/${target}` : target
 
           return (
             <li key={link.label}>
@@ -169,18 +176,63 @@ function LinkColumn({
 }
 
 /**
- * Site footer — a Server Component reproducing the preview's `.footer`. A
- * three-column grid ({@link BrandColumn} + product + legal, with the follow row
- * wrapping under the brand column) collapses to a single stacked column below
- * 900px, reordered so the product links sit right under the store badges and
- * above the follow row: brand, product, follow, legal. Below the grid sit the
- * medical disclaimer and the bottom meta row. Column headings are mono uppercase.
+ * The guides column: the hub plus one link per hub group with its guide count,
+ * each landing on that group's section of the hub. Its height is fixed by the
+ * number of groups, not of guides, so the column stays as short as its
+ * neighbours however many guides are published; rendered only while at least
+ * one guide is, so the footer never links to a 404.
  *
+ * @returns the guides column, or nothing while no guide is published.
+ */
+function GuidesColumn() {
+  const t = useTranslations('guides')
+  const groups = publishedGuidesByGroup()
+  if (groups.length === 0) return null
+  const linkClassName = 'text-sm text-body transition-colors duration-150 hover:text-ink'
+
+  return (
+    <div>
+      <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[2px] text-mute">
+        {t('hub.eyebrow')}
+      </h3>
+      <ul className="flex flex-col gap-2">
+        <li>
+          <Link href="/guides" className={linkClassName}>
+            {t('ui.footerHub')}
+          </Link>
+        </li>
+        {groups.map(({ group, guides }) => (
+          <li key={group}>
+            <Link href={`/guides#group-${group}`} className={`${linkClassName} inline-flex gap-2`}>
+              {t(`hub.groups.${group}.title`)}
+              <span aria-hidden="true" className="font-mono text-xs tabular-nums text-subtle">
+                {guides.length}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/**
+ * Site footer — a Server Component reproducing the preview's `.footer`. A grid
+ * of {@link BrandColumn}, the product and legal columns and, once a guide is
+ * published, the guides column, with the follow row wrapping under the brand
+ * column, collapses to a single stacked column below 900px. The legal column
+ * moves last, so the order is brand, product, guides (when published), follow,
+ * legal. Below the grid sit the medical disclaimer and the bottom meta row.
+ * Column headings are mono uppercase.
+ *
+ * @param props.onHome - false on pages other than the home page, so the product
+ *   anchors lead back to it. Defaults to true.
  * @returns the site footer.
  */
-export function Footer() {
+export function Footer({ onHome = true }: { onHome?: boolean }) {
   const t = useTranslations('footer')
   const columns = t.raw('columns') as FooterColumnText[]
+  const hasGuides = publishedGuides().length > 0
 
   // Below 768px StickyCta is fixed to the bottom of the viewport, so the
   // footer's closing rows need clearance to stay readable beneath it. 112px
@@ -189,7 +241,11 @@ export function Footer() {
   return (
     <footer className="border-t border-hairline pt-16 pb-8 max-[768px]:pb-28">
       <Container>
-        <div className="grid grid-cols-[2fr_1fr_1fr] gap-8 max-[900px]:grid-cols-1 max-[900px]:gap-7">
+        <div
+          className={`grid gap-8 max-[900px]:grid-cols-1 max-[900px]:gap-7 ${
+            hasGuides ? 'grid-cols-[2fr_1fr_1fr_1fr]' : 'grid-cols-[2fr_1fr_1fr]'
+          }`}
+        >
           <BrandColumn />
 
           {columns.map((column, columnIndex) => (
@@ -197,12 +253,15 @@ export function Footer() {
               key={column.heading}
               column={column}
               columnIndex={columnIndex}
+              onHome={onHome}
               className={columnIndex === columns.length - 1 ? 'max-[900px]:order-last' : undefined}
             />
           ))}
 
-          {/* Fourth grid item: wraps under the brand column on desktop, sits
-              between the product links and the legal column when stacked. */}
+          {/* Fourth item of the first row once a guide is published. The follow
+              row after it is the item that wraps under the brand column; stacked,
+              the guides column follows the product links. */}
+          <GuidesColumn />
           <SocialRow />
         </div>
 

@@ -155,6 +155,93 @@ export const faqPageLd = (faqs: FaqItem[]): JsonLdNode => ({
   }))
 })
 
+/** One entry of a `BreadcrumbList`. */
+export type Crumb = { name: string; url: string }
+
+/**
+ * Builds the `BreadcrumbList` node for a page's trail.
+ *
+ * @param crumbs - the trail from the home page to the current page.
+ * @returns the schema.org `BreadcrumbList` node.
+ */
+export const breadcrumbLd = (crumbs: Crumb[]): JsonLdNode => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map(({ name, url }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    item: url
+  }))
+})
+
+/** What an `Article` node needs from one guide, resolved for one locale. */
+export interface ArticleLdInput {
+  headline: string
+  description: string
+  url: string
+  /** BCP 47 tag of the page language. */
+  inLanguage: string
+  /** ISO date the guide went live; omitted from the node while null. */
+  datePublished: string | null
+  /** ISO date facts and sources were last checked. */
+  dateModified: string
+  /** The sources this locale's version cites. */
+  citations: { citation: string; url: string }[]
+}
+
+/**
+ * Builds the `Article` node of one guide. The author and publisher are the
+ * Bymax organization; no person or reviewer is named. `citation` lists the
+ * sources the visible reference list shows.
+ *
+ * @param input - the guide resolved for one locale.
+ * @returns the schema.org `Article` node.
+ */
+export const articleLd = (input: ArticleLdInput): JsonLdNode => ({
+  '@type': 'Article',
+  headline: input.headline,
+  description: input.description,
+  url: input.url,
+  mainEntityOfPage: input.url,
+  inLanguage: input.inLanguage,
+  ...(input.datePublished === null ? {} : { datePublished: input.datePublished }),
+  dateModified: input.dateModified,
+  author: { '@id': ORGANIZATION_ID },
+  publisher: { '@id': ORGANIZATION_ID },
+  citation: input.citations.map(({ citation, url }) => ({
+    '@type': 'CreativeWork',
+    name: citation,
+    url
+  }))
+})
+
+/**
+ * Builds the `CollectionPage` node of the guides hub, listing the visible items.
+ *
+ * @param name - the hub title.
+ * @param url - the hub URL.
+ * @param items - the guides listed on the page, in order.
+ * @returns the schema.org `CollectionPage` node.
+ */
+export const collectionPageLd = (
+  name: string,
+  url: string,
+  items: { name: string; url: string }[]
+): JsonLdNode => ({
+  '@type': 'CollectionPage',
+  name,
+  url,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: item.url
+    }))
+  }
+})
+
 /**
  * Wraps the page's nodes in one `@graph` document sharing a single `@context`.
  *

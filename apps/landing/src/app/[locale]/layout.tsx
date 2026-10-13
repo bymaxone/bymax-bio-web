@@ -8,6 +8,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server'
 
 import { SkipLink } from '@/components/SkipLink'
 import { routing } from '@/i18n/routing'
+import { withoutGuideProse } from '@/lib/clientMessages'
 import {
   LOCALE_META,
   SITE_NAME,
@@ -111,7 +112,8 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
 
   setRequestLocale(locale)
-  const messages = await getMessages({ locale })
+  // Guide prose is read by server components only; keep it out of every client payload.
+  const messages = withoutGuideProse(await getMessages({ locale }))
 
   return (
     <html

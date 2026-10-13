@@ -17,8 +17,11 @@ import {
   buildLegalAlternates,
   buildLegalMetadata,
   buildOpenGraph,
+  buildPageMetadata,
   buildRobotsMeta,
   buildTwitter,
+  guidesHubUrl,
+  guideUrl,
   legalUrl,
   LEGAL_SLUGS,
   LOCALE_META,
@@ -311,5 +314,30 @@ describe('buildIconsMeta', () => {
     expect(icons.icon.map(entry => entry.url)).toContain('/favicon.ico')
     expect(icons.apple[0]?.url).toBe('/apple-touch-icon.png')
     expect(icons.other).toEqual([{ rel: 'manifest', url: '/manifest.json' }])
+  })
+})
+
+describe('buildPageMetadata', () => {
+  it.each(LOCALES)('builds a self-canonical page with reciprocal hreflang in %s', locale => {
+    /*
+     * Scenario: a guide page in each locale.
+     * Rule: canonical is the page's own URL, hreflang lists every locale plus
+     * x-default, and the social cards carry this page's title, not the home's.
+     */
+    const meta = buildPageMetadata(locale, loc => guideUrl(loc, 'demo'), 'Title', 'Description')
+    expect(meta.title).toBe('Title')
+    expect(meta.alternates?.canonical).toBe(guideUrl(locale, 'demo'))
+    expect(meta.alternates?.languages).toEqual(buildLanguages(loc => guideUrl(loc, 'demo')))
+    expect(meta.openGraph?.url).toBe(guideUrl(locale, 'demo'))
+    expect(meta.twitter?.title).toBe('Title')
+  })
+
+  it('serves the hub and the articles under one shared segment', () => {
+    /*
+     * Scenario: the hub and an article URL in the default and a prefixed locale.
+     * Rule: the segment never translates; only the locale prefix changes.
+     */
+    expect(guidesHubUrl('pt-BR')).toBe(`${SITE_URL}/guides`)
+    expect(guideUrl('en', 'doctor-report')).toBe(`${SITE_URL}/en/guides/doctor-report`)
   })
 })

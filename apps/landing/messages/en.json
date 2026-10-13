@@ -27,7 +27,8 @@
     },
     "cta": "Download",
     "stickyTagline": "Your biohacking protocol, live.",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "guides": "Guides"
   },
   "hero": {
     "eyebrow": "GLP-1 · Peptides · TRT · Vitamins",
@@ -834,5 +835,1803 @@
     "title": "This page does not exist.",
     "body": "The address may have changed, or the link that brought you here is out of date.",
     "cta": "Back to home"
+  },
+  "guides": {
+    "hub": {
+      "eyebrow": "Guides",
+      "title": "Bymax Bio guides",
+      "lead": "Practical answers on logging your injections, taking your history to an appointment and understanding where your data lives. Each guide explains what the app does and nothing more: Bymax Bio logs, it doesn't prescribe.",
+      "metaTitle": "Bymax Bio guides: logging, appointments and privacy",
+      "metaDescription": "Practical Bymax Bio guides: how to log injections, prepare the report for your appointment and understand where your data stays.",
+      "read": "Read the guide",
+      "groups": {
+        "register": {
+          "title": "Log",
+          "description": "What the diary keeps and how to use it day to day."
+        },
+        "appointment": {
+          "title": "Take it to your appointment",
+          "description": "From your history to the file you share."
+        },
+        "privacy": {
+          "title": "Privacy",
+          "description": "Where records live and what leaves the device."
+        }
+      }
+    },
+    "ui": {
+      "breadcrumbHome": "Home",
+      "breadcrumbGuides": "Guides",
+      "tocLabel": "In this guide",
+      "faqTitle": "FAQ",
+      "reviewedOn": "Facts and sources checked on",
+      "byline": "By Bymax",
+      "referencesTitle": "References",
+      "relatedTitle": "Related guides",
+      "downloadTitle": "See it on your phone",
+      "downloadBody": "Bymax Bio is free during launch and keeps your records on your device.",
+      "downloadCta": "Download the app",
+      "medicalNote": "Bymax Bio logs what you enter and doesn't give medical advice.",
+      "medicalLink": "Medical disclaimer",
+      "brandNote": "Ozempic®, Wegovy®, Victoza® and Saxenda® are registered trademarks of Novo Nordisk A/S; Mounjaro® and Zepbound® are registered trademarks of Eli Lilly and Company. They appear only to identify the active ingredient, with no affiliation with Bymax Bio.",
+      "screenFigure": "App screen",
+      "footerHub": "All guides"
+    },
+    "items": {
+      "glp-1-tracking": {
+        "title": "GLP-1 diary: injections, weight and symptoms",
+        "metaTitle": "GLP-1 diary: injections, weight and symptoms | Bymax Bio",
+        "metaDescription": "Log each injection with your prescribed dose, the site on a body map, weight, symptoms and fluids, all on your device, and take the history to your visit.",
+        "summary": [
+          "A GLP-1 diary is a dated record of what you took, where you injected it, what you weighed and how you felt. In Bymax Bio you log each dose with the amount your doctor prescribed (the app never fills it in), mark the site on a body map, and keep track of weight, measurements, symptoms, fluids, calories and protein, all stored on the phone itself. Decisions about dose, timing and whether to continue treatment stay with you and your healthcare professional."
+        ],
+        "sections": [
+          {
+            "heading": "What a GLP-1 diary records",
+            "paragraphs": [
+              "The diary brings together the injection (medication, date, dose and, if you like, a lot number and a note), the site on the body map, weight and measurements, symptoms with an intensity, and a daily nutrition line. Home sums up your week and shows your next application, based on the frequency you set.",
+              "Bymax Bio records; it does not prescribe. It never suggests a treatment, a dose or a time. The diary is there so you bring dates to the appointment instead of recollections."
+            ],
+            "screenAlt": "Bymax Bio home screen with the next Tirzepatide application and the weekly summary.",
+            "screenCaption": "Your next application comes from the frequency you set."
+          },
+          {
+            "heading": "Your medication: from the catalog or custom",
+            "paragraphs": [
+              "The catalog lists 26 medications in 6 classes. Under GLP-1 you'll find semaglutide (Ozempic®, Wegovy®), tirzepatide (Mounjaro®, Zepbound®), liraglutide (Saxenda®, Victoza®), retatrutide and orforglipron, the last two without a brand name. For a catalog entry, class, route and unit are locked and the suggested frequency is editable: US labels give semaglutide and tirzepatide weekly and liraglutide daily, but your prescription is what counts.",
+              "Dulaglutide is not in the catalog. For it, or anything else, use “Add custom” (name, class, route, unit, first application and frequency; notes come later, in the medication's details). Either way, the medication never stores a dose."
+            ]
+          },
+          {
+            "heading": "How to log an injection",
+            "paragraphs": [
+              "You always type the dose from your prescription: the field starts empty, reading “Dose prescribed by your doctor”.",
+              "European product information asks that the product name and batch number be recorded, and in the US the FDA has warned about counterfeit semaglutide (Ozempic®), including fakes carrying a lot number also found on genuine pens. A recorded lot helps you check official alerts, but it does not prove a pen is genuine."
+            ],
+            "steps": [
+              "Tap the + button in the middle of the bottom bar and choose “Log”. Check the “Medication” field at the top: the form opens with one of your active medications already selected.",
+              "Under “Date & time”, pick “Now”, “Yesterday” or “Other...”. You can go back 365 days and forward 7; more than 30 days back or more than 1 day ahead asks you to confirm.",
+              "Type the prescribed dose, or tap “Use last dose” to copy the value and unit from that medication's previous injection.",
+              "Mark the site on the body map, or tap “Skip site”.",
+              "Optionally fill in “Lot (optional)”, up to 40 characters, and a note. Tap “Log”."
+            ],
+            "screenAlt": "Log application form with Tirzepatide, the date shortcuts and an empty dose field.",
+            "screenCaption": "The dose is never pre-filled: you type your prescribed amount or copy the last one."
+          },
+          {
+            "heading": "Marking the injection site on the body map",
+            "paragraphs": [
+              "The map has 12 zones, front and back, and each injection gets one site or “Skip site”; oral medications don't ask for one. If your regimen calls for more than one injection at a time, mark one and list the others in the note.",
+              "Labels list the abdomen, thigh and upper arm, and Wegovy®'s says to “Rotate injection sites with each dose.” For tirzepatide, “another person should inject in the back of the upper arm.” The FITTER consensus links lipohypertrophy to not rotating, but its evidence comes from insulin, not from GLP-1 medicines.",
+              "When site rotation is on for the medication (“Enable injection site rotation”, already on for subcutaneous ones), the map shows the “Last site” and pulses the suggested zone, both counting injections from all your medications. The suggestion can point to a flank or glute, which GLP-1 labels don't list. Choose among the sites on your product's label."
+            ],
+            "screenAlt": "Front view of the body map with the Last site legend and the Skip site button.",
+            "screenCaption": "One site per injection; the valid sites are the ones on your product's label."
+          },
+          {
+            "heading": "Your injection history",
+            "paragraphs": [
+              "Each medication's details, opened from the medication name on the next-application card on Home or from Settings › Medications, show its “History” with the dose, site and lot of the 5 most recent injections; “See all” opens the full list. Tap a row to edit it, or swipe left to delete it (the app asks you to confirm).",
+              "Gaps show up too: in a cohort of 125,474 US adults, 64.8% of those without type 2 diabetes stopped their GLP-1 medicine within a year, and 36.3% of those restarted within a year."
+            ],
+            "screenAlt": "Tirzepatide details with the injection history, each entry showing dose and site.",
+            "screenCaption": "Tap an injection in the history to edit it."
+          },
+          {
+            "heading": "Reminders for the schedule you already have",
+            "paragraphs": [
+              "Reminders follow the frequency you set. Settings › Notifications holds “Reminders enabled” and the “Default time”, which starts at 08:00; in each medication's details, “Reminder enabled” and “Time” adjust that one alone. The “Weekly check-in”, on by default, prompts you to log weight and measurements on Mondays, and you can change the day.",
+              "These are local notifications with no snooze, and they depend on your device's permissions and settings. On Android 13 and later they stay off until you grant permission; on iOS you can change that authorization at any time."
+            ]
+          },
+          {
+            "heading": "Weight and measurements",
+            "paragraphs": [
+              "From the + button, “Weight” takes you to Metrics › Weight and opens the entry sheet, in the unit chosen in Settings (kg or lb), and “Measure” takes you to Metrics › Measurements, where you tap the waist, hip, chest or arm card to see a hint on where to place the tape. Under Metrics › Weight, the chart shows 30d, 90d, 180d or All; the list below holds up to 10 entries from the last 30 days.",
+              "The number is data, not a verdict. In behavioral programs without GLP-1 medicines, frequent digital self-monitoring was associated with weight loss (an association, not a cause), and across 17 studies regular self-weighing was not linked to depression or anxiety."
+            ],
+            "screenAlt": "Metrics on the Weight tab, with the chart, the 30d, 90d, 180d and All filters and the history.",
+            "screenCaption": "The chart switches periods; the list below shows the 10 most recent entries from the last 30 days."
+          },
+          {
+            "heading": "Symptoms and side effects",
+            "paragraphs": [
+              "From the + button, “Effect” takes you to Metrics › Side effects, which lists the 15 catalog effects with the average intensity and number of entries over the last 30 days; tap one (or “+ Add custom effect”) to open “Log effect”, with an intensity from “Mild” to “Severe” (1 to 5) and an optional medication (already filled in if you have only one active medication) and note. “Link to last application” uses the most recent injection from any medication, not necessarily the one you picked. The scale is personal: compare against your own entries.",
+              "In trials, gastrointestinal effects dominate: in STEP 1 (semaglutide), nausea and diarrhea were the most common, “typically transient and mild-to-moderate”; in SURMOUNT-1 (tirzepatide), they occurred “primarily during dose escalation.” The Wegovy® label lists nausea in 44% of patients (16% on placebo) and diarrhea in 30% (16%).",
+              "Logging is not reporting: for that, talk to your clinician or use your country's health authority channel. Seek care for severe symptoms."
+            ],
+            "screenAlt": "Log effect sheet with Moderate intensity and the Link to last application option.",
+            "screenCaption": "The link uses the most recent injection, from any medication."
+          },
+          {
+            "heading": "Fluids, calories and protein: the daily log",
+            "paragraphs": [
+              "The app doesn't tell you how much to drink or how much protein to eat. Metrics › Nutrition has one line per day with “Hydration” (ml), “Calories” (kcal), “Protein” (g) and “Note”; the +250, +500 and +1000 ml buttons add to the day's total and are not targets. “Hydration” is the fluid intake you logged, not how hydrated you are. There is no meal logging, target or water reminder.",
+              "The Wegovy® label says “It is important for you to drink fluids to help reduce your chance of dehydration,” without naming an amount, and asks patients to report persistent nausea, vomiting or diarrhea. A 2025 US joint Advisory recommends a registered dietitian and names dietary tracking as support, and a 2026 consensus calls for monitoring “adequate hydration… during the dose titration phase.” Targets are for your doctor or dietitian to set.",
+              "In an export, the CSV has one row per day, including the note, and the PDF shows only the three averages, each over just the days when that value was filled in, without the notes."
+            ],
+            "screenAlt": "Metrics on the Nutrition tab, with the weekly chart and today's fields.",
+            "screenCaption": "The ml buttons add to the day's total; the app sets no targets."
+          },
+          {
+            "heading": "Estimated activity: a drawing, not a measurement",
+            "paragraphs": [
+              "An optional feature, off by default: turn it on in Settings › Tools › “Estimated activity”, after a notice. It draws a relative curve from your injections and published averages, needs at least 3 injections, and works only for catalog entries given under the skin or into a muscle that have parameters recorded in the catalog (custom medications get no card, and orforglipron, which is oral, shows “No estimate is available for this medication.”).",
+              "The “High”, “Medium” or “Low” gauge shows where you are relative to the peak of your own logged pattern. It measures nothing in your blood, can't be compared across medications, and ignores weight, kidney function and injection site. For semaglutide, the drawing is consistent with the Ozempic® label, which places the peak 1 to 3 days after a dose, but it is still a population average.",
+              "It never suggests a time or a dose, and the app does not mark or announce when the curve gets low: it only shows in the drawing, which covers past and upcoming days. In the US, the FDA regulates software functions that calculate a dosage or create a dosage plan; Bymax Bio records, and dose and timing are your doctor's decisions."
+            ],
+            "screenAlt": "Tirzepatide Estimated activity card on Progress, with the High, Medium and Low gauge.",
+            "screenCaption": "Off when you install the app; here it was turned on in Settings › Tools."
+          },
+          {
+            "heading": "Taking your history to an appointment",
+            "paragraphs": [
+              "Under Progress › “Export report”, choose PDF or ZIP CSV (one CSV per section, up to 8), the period (30, 90 or 180 days, or “Custom”) and the sections; estimated activity, menstrual cycle and wellbeing appear only when the feature is on and start unchecked. “Generate” opens your phone's share sheet, and you decide whether the file goes to anyone.",
+              "A Cochrane review, not specific to GLP-1, found that feeding patient-reported measures back to clinicians “probably produces moderate improvements in communication.” The appointment report guide walks through the steps."
+            ],
+            "screenAlt": "Export screen with the PDF and ZIP CSV formats, the periods and the list of sections.",
+            "screenCaption": "You choose format, period and sections before generating the file."
+          },
+          {
+            "heading": "Where your records live",
+            "paragraphs": [
+              "There is no account. Health records stay on the phone, with no cloud and no backup, and the app cannot import or restore data: uninstalling deletes everything, and the records don't move to another phone (on Android, the app does not take part in transfers to an iPhone).",
+              "The network is used by the exports you share, RevenueCat (subscriptions), the update check, usage data and crash reports. Those last two are on by default, can be switched off in Settings › Privacy and use a pseudonymous identifier; usage events carry no medication names or health values, and the crash-report keyword filter has not yet been checked against production traffic. The on-device privacy guide covers each case."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Does the app tell me what dose to take, or what to do if I miss an injection?",
+            "a": "No. You always type the dose from your prescription, and the app gives no guidance on missed, late or rescheduled doses. That is in your product's label and with your healthcare professional."
+          },
+          {
+            "q": "My medication isn't in the catalog. Can I still log it?",
+            "a": "Yes, as a custom medication. Estimated activity does not apply to custom entries."
+          },
+          {
+            "q": "I forgot to log yesterday's injection. Can I add it now?",
+            "a": "Yes: pick “Yesterday” or “Other...”, up to 365 days back; dates more than 30 days old ask you to confirm. You can also edit or delete entries."
+          },
+          {
+            "q": "Will the app warn me if I'm drinking too little or eating too little protein?",
+            "a": "No. It adds up what you enter; targets and interpretation stay with your doctor or dietitian."
+          },
+          {
+            "q": "I take two medications. Do the records get mixed up?",
+            "a": "Each injection is tied to one medication, with its own history and reminder. Only the “Last site” marker, the map's suggestion and “Link to last application” look across all of them. The peptide tracking guide covers several products."
+          }
+        ]
+      },
+      "peptide-tracking": {
+        "title": "Peptide tracker: records and reminders",
+        "metaTitle": "Peptide tracker: records and reminders | Bymax Bio",
+        "metaDescription": "Keep separate records for each medication, from the catalog or custom, with the prescribed dose and unit, injection site and its own reminder, on your device.",
+        "summary": [
+          "A peptide tracker is a dated list of everything you take: which product, how much (in the unit on your prescription), when and where. In Bymax Bio, every medication, from the catalog or added as custom, has its own history, unit, frequency and reminder, plus site rotation if it is injected under the skin. Your records are stored on your device.",
+          "The app records what you enter: it does not recommend products, doses or schedules, and <strong>being in the catalog does not mean a product is approved</strong>. This guide covers both of the app's pillars, GLP-1 and peptides."
+        ],
+        "sections": [
+          {
+            "heading": "What a peptide tracker records",
+            "paragraphs": [
+              "“Peptide” names a class of molecules, not a kind of product: since insulin, more than 80 peptide drugs have reached the market (a 2021 count). If you use more than one injectable, you need a record that keeps them apart: medication, dose and unit as prescribed, date, time and site. The GLP-1 tracking guide follows one treatment; this one organizes several medications. The WHO recommends keeping <strong>a complete, up-to-date list of all your medications</strong>, and that is the list the app helps you build.",
+              "To start: Settings › Medications › “Add medication”. The “New medication” screen offers “Choose from catalog” or “Add custom”, with the note “Bymax Bio records, it does not prescribe. Follow your doctor's guidance.”"
+            ],
+            "screenAlt": "New medication screen with the Choose from catalog and Add custom buttons and the notice that Bymax Bio records and does not prescribe.",
+            "screenCaption": "Two ways to add a medication: from the catalog or as custom."
+          },
+          {
+            "heading": "Peptides and GLP-1: two pillars, different status",
+            "paragraphs": [
+              "The app serves people who log GLP-1 medications and peptides, but the two groups do not share the same regulatory status. Brazil's health regulator, ANVISA, names insulin and GLP-1 among the best-known peptides and states that semaglutide and tirzepatide are properly registered medicines. “Peptide” describes chemistry, not approval.",
+              "<strong>Status as of October 2026.</strong> In Brazil, ANVISA states that GHK-Cu, BPC-157, TB-500, CJC-1295 and ipamorelin are not registered, that no food supplement may be injected and that injectable cosmetics do not exist. In the United States, the FDA's page on Category 2 bulk substances for compounding (content current as of April 22, 2026) still shows the safety rationale for each; for BPC-157, the agency says it lacks sufficient information to know whether the drug would cause harm when administered to humans. The World Anti-Doping Agency's 2026 Prohibited List bans BPC-157, TB-500, CJC-1295, ipamorelin and GHRPs at all times. In Spain, the medicines agency AEMPS warns of a sharp rise in illegal GLP-1 products and notes that selling prescription medicines online is illegal there.",
+              "The app's catalog reflects what people log; it does not signal approval. Questions about a product, its source or its use belong with your doctor or pharmacist. In the US, the FDA states that compounded drugs are not FDA approved, warns against GLP-1 products falsely labeled “for research purposes”, and points to its BeSafeRx campaign: buy prescription medicines online only from state-licensed pharmacies. Outside the US, check with your country's health authority."
+            ]
+          },
+          {
+            "heading": "Choose from the catalog",
+            "paragraphs": [
+              "The catalog lists 26 medications in 6 classes: GLP-1 (semaglutide, tirzepatide, retatrutide, liraglutide and orforglipron); recovery peptides (BPC-157 and TB-500); GH peptides (CJC-1295, ipamorelin, hexarelin, GHK-Cu and epithalon); hormones; oral antidiabetics (metformin); and injectable vitamins (three forms of B12, vitamin D3 and MIC).",
+              "For a catalog item, class, route and unit are fixed (“Class, route and unit come from the catalog and cannot be changed.”); you set the frequency and the reminder. When you log a dose, the unit picker next to the dose starts on the catalog's unit but can be changed. If the catalog's unit is not the one on your prescription, talk to your prescriber or pharmacist before you log anything."
+            ],
+            "screenAlt": "Tirzepatide detail screen with the identity set by the catalog (class, route and unit), the schedule, site rotation, notes and the reminder.",
+            "screenCaption": "For a catalog medication, class, route and unit are fixed; the schedule and reminder are yours."
+          },
+          {
+            "heading": "Add a custom medication",
+            "paragraphs": [
+              "If your product is not in the catalog, tap “Add custom” and copy from your prescription or the label, not from memory: “Name”, “Class” (“Other” for anything that does not fit), “Administration route”, “Dose unit” (mg, mcg, IU or ml) and “Frequency” (from “Daily” to “Monthly”, or “Custom”). The form opens with class “Other”, route “Subcutaneous”, unit mg and frequency “Weekly”: check every field.",
+              "The route shapes how each dose is logged: oral, transdermal and “Other” have no site; intramuscular keeps the body map, with no suggestion; only subcutaneous gets “Enable injection site rotation”.",
+              "The Institute for Safe Medication Practices (ISMP), a US patient-safety organization, lists “U”, “IU” and “µg” among error-prone abbreviations and recommends “mcg” for microgram. The app shows microgram as mcg and international units as IU, so read that label as international units."
+            ],
+            "screenAlt": "Custom medication form with fields for name, class, administration route, dose unit, first application and frequency, plus the site rotation switch.",
+            "screenCaption": "For a custom medication, class, route, unit and frequency come from your prescription."
+          },
+          {
+            "heading": "Log a dose without mixing up products",
+            "paragraphs": [
+              "On the “Log application” screen, check the “Medication” first and only then type the dose: the form opens with one of your active medications already selected (or the one from the next-application card, if you came through its “Log now” button). The field is never prefilled (“Dose prescribed by your doctor”); “Use last dose”, which only appears once that medication has an earlier entry, copies the amount and unit from the previous entry and only makes sense if your prescription has not changed.",
+              "Why it matters: the US FDA received reports of patients who gave themselves 5 to 20 times the intended dose of compounded semaglutide; in one case the intended dose was 0.25 mg (5 units), but 25 units were prescribed instead. A US poison control center described tenfold errors, such as a patient who dosed in milliliters and units rather than milligrams. <strong>Logging the dose and unit exactly as prescribed helps you notice a discrepancy</strong>; measuring and preparing a dose is a question for your prescriber or pharmacist.",
+              "“Lot (optional)” stores the code printed on the pack, and you can edit or delete the entry later."
+            ],
+            "steps": [
+              "Tap + and then “Log”.",
+              "Check the medication and change it if needed.",
+              "Type the prescribed dose and check the unit.",
+              "Adjust the date and time and, if the route has a site, mark the site.",
+              "Tap “Log”."
+            ],
+            "screenAlt": "Log application form with Tirzepatide selected, the date and time, an empty dose field reading Dose prescribed by your doctor, the Use last dose shortcut and the unit picker.",
+            "screenCaption": "The dose is never prefilled; the shortcut copies the last one only when you tap it."
+          },
+          {
+            "heading": "Injection sites and rotation",
+            "paragraphs": [
+              "The body map has 12 zones, front and back (abdomen, arms, flanks, glutes and thighs). Each dose stores one site, or none, with “Skip site”.",
+              "Rotation is set per medication: the switch exists for subcutaneous medications, including catalog items whose route includes subcutaneous (such as BPC-157 and TB-500, which list subcutaneous and intramuscular). With it on (it starts on), the map marks the “Last site” and suggests the next one, <strong>based on doses of all your medications</strong>, because it is the same skin. For intramuscular-only medications, the map stays open, with no suggestion and no “Last site”.",
+              "The international FITTER consensus links proper rotation to preventing lipohypertrophy, with evidence that comes from insulin. Products without an approved label have no official site guidance: where to inject is your prescriber's call."
+            ],
+            "screenAlt": "Body map in back view, with the zones you can tap and the Skip site button.",
+            "screenCaption": "Front and back: 12 zones, one site per dose."
+          },
+          {
+            "heading": "Reminders per medication",
+            "paragraphs": [
+              "Every new medication starts with its reminder on, at the “Default time” (08:00 unless you changed it); on the “Reminder” card of its detail screen you can change the “Time” for that medication only. Settings › Notifications holds the main “Reminders enabled” switch and the “Per medication” list.",
+              "These are local notifications with no snooze option, and they depend on system permission: on Android 13 and later they stay off until you allow them; on iPhone you can change the authorization at any time. The app asks for permission when you save a catalog medication with its reminder on, or when you turn on “Reminders enabled”; it does not ask when you save a custom medication. Battery and low-power modes can also delay a reminder.",
+              "A meta-analysis of text-message reminders in chronic disease found an odds ratio of 2.11 for adherence, 1.68 after adjusting for publication bias; a Cochrane review describes adherence interventions as mostly complex and not very effective. A reminder helps you remember; it does not guarantee the dose."
+            ],
+            "screenAlt": "Notifications screen with the Reminders enabled switch, a default time of 08:00, the weekly check-in and the Per medication list showing Tirzepatide.",
+            "screenCaption": "Both the main switch and each medication's reminder need to be on."
+          },
+          {
+            "heading": "Observations and export",
+            "paragraphs": [
+              "Tap + and then “Effect” to open Metrics › Side effects, then pick an effect: there are 15 in the catalog, plus any you create, each with an intensity from 1 to 5, “Medication (optional)” and “Link to last application”. With more than one active medication, the “Medication (optional)” field starts empty, so the app does not guess the cause; with a single one, it comes filled in. That link goes to the most recent dose logged for any medication, not necessarily the medication you picked.",
+              "Export creates a PDF or a ZIP of CSV files for the period and sections you choose, with doses of all medications; each one shows the medication name, site and lot. The file leaves your device only when you share it. The guide on the doctor report covers the options."
+            ],
+            "screenAlt": "Log effect screen with Moderate intensity, the optional Medication field set to Tirzepatide, a note and the Link to last application option.",
+            "screenCaption": "The link goes to the most recent dose, of any medication."
+          },
+          {
+            "heading": "Several medications at once",
+            "paragraphs": [
+              "Every medication has its own page: “History” with the dose and site of the 5 most recent entries (“See all” opens the full list), “Identity” (class, route and unit), “Schedule”, rotation where it applies, “Notes” and “Reminder”.",
+              "When you stop a medication, prefer “Archive”: the history stays, reminders stop, and you can “Reactivate” it later. “Delete” removes the medication and all its entries.",
+              "A complete list helps the conversation with your clinician, especially for products that do not show up in other records they can see. The WHO notes that medication discrepancies affect almost every patient who moves between care settings."
+            ]
+          },
+          {
+            "heading": "No internet, no account",
+            "paragraphs": [
+              "There is no account. Records, history and reminders work offline and are stored on the device, with no cloud, backup or sync between devices.",
+              "These use the network: files you export and share; usage data and crash reports, which are pseudonymous, on by default and can be turned off in Settings › Privacy & data (the crash reports' keyword filter has not yet been verified in production); the purchase service; and the update check. The guide on on-device records explains each one."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Can I track several medications at the same time?",
+            "a": "Yes. Each has its own history, unit and reminder, while the site suggestion and the “Last site” look at doses of all of them. When logging, pick the medication before typing the dose."
+          },
+          {
+            "q": "The product I use is not in the catalog. What now?",
+            "a": "Add a custom medication with the name, route, unit and frequency from your prescription or the label; the “Other” class covers anything that does not fit."
+          },
+          {
+            "q": "The catalog's unit is not the one on my prescription. What now?",
+            "a": "Talk to your prescriber or pharmacist before logging, and record the dose in the prescribed unit rather than switching units on your own."
+          },
+          {
+            "q": "My reminder did not go off. What should I check?",
+            "a": "Whether that medication's reminder and “Reminders enabled” are on, and whether the system allows notifications from the app. Low-power modes can also delay a reminder."
+          }
+        ]
+      },
+      "doctor-report": {
+        "title": "How to prepare your report for an appointment",
+        "metaTitle": "How to prepare your report for an appointment | Bymax Bio",
+        "metaDescription": "Pick the period, sections and format (PDF or CSV), check the file and decide who receives the history you logged in Bymax Bio.",
+        "summary": [
+          "The report is a file Bymax Bio builds from what you logged. You pick the period (30, 90 or 180 days, or a custom range), the sections and the format: a <strong>PDF</strong> to read at the appointment, or a <strong>ZIP with one CSV per section</strong> for a spreadsheet. “Generate” creates the file on your phone and opens the system share sheet straight away; whether, how and with whom you share it is up to you.",
+          "It shows what you recorded between visits, and the PDF itself states that it is <strong>not a medical document</strong>. Ask your clinician how they would like to receive it."
+        ],
+        "sections": [
+          {
+            "heading": "What the report contains and who decides what goes in",
+            "paragraphs": [
+              "What you record outside the clinic, from symptoms to medication effects, has a name in the research literature: patient-generated health data. In a U.S. project, clinicians valued insight into a patient's health between visits; as one account put it, otherwise they only see weigh-ins every three months or so.",
+              "The report covers Applications, Weight, Measures, Effects and Nutrition, plus three optional sections: Wellbeing, which is there from the start, and Estimated activity and Menstrual cycle, which appear only while the feature is on (estimated activity starts off and is switched on in Settings › Tools; the cycle in Settings › Female health). <strong>You choose the period, sections, format and recipient</strong>; the app never sends the file anywhere on its own. And don't expect it to land in your health record by itself: a systematic review found clinical use of this kind of data still extremely limited."
+            ],
+            "screenAlt": "Bymax Bio Progress screen showing the daily adherence heatmap and the weight curve, filled with fictional data.",
+            "screenCaption": "Progress holds the history the report is built from."
+          },
+          {
+            "heading": "Before you export: what is worth bringing",
+            "paragraphs": [
+              "The report shows only what is in the app. The U.S. Agency for Healthcare Research and Quality (AHRQ) suggests bringing all the medicines you take, including vitamins and dietary or herbal supplements, and writing down your questions. In cancer care, prepared question lists increased patient participation and recall of information; that is an analogy, not proof that an app report does the same.",
+              "Medication reconciliation is a process clinicians carry out in partnership with patients; the WHO recommends keeping a complete list, on paper or in electronic form. The report is a dated list that supports the conversation without replacing it: a review found little or no evidence that electronic tools improve reconciliation by clinicians, although patients found them useful for communication. Tick only the sections that matter: summary reports read shortly before the appointment worked well within clinicians' existing workflows."
+            ]
+          },
+          {
+            "heading": "Exporting, step by step",
+            "paragraphs": [
+              "The button sits at the bottom of the Progress screen, below Advanced analytics, and appears only when the period selected at the top of the screen holds applications, weight, measurements or effects. If you can't find it, change that period.",
+              "There is no in-app step to view the file. To check it, save it somewhere of your own first and open it there before passing it on. If you close the sheet without picking anything, tap “Generate” again."
+            ],
+            "steps": [
+              "In <strong>Progress</strong>, scroll to the bottom and tap <strong>Export report</strong>.",
+              "Under <strong>Format</strong>, pick <strong>PDF</strong> (already selected) or <strong>ZIP CSV</strong>.",
+              "Under <strong>Period</strong>, tap 30 days, 90 days (the default), 180 days or Custom.",
+              "Under <strong>Include</strong>, switch sections on or off. Applications, Weight, Measures, Effects and Nutrition start on; Estimated activity, Wellbeing and Menstrual cycle, when shown, start off.",
+              "Tap <strong>Generate</strong> (the button reads “Generating…”) and choose a destination in the system share sheet."
+            ],
+            "screenAlt": "Export sheet with the PDF and ZIP CSV format chips, the 30, 90 and 180 days and Custom periods, and the list of sections under Include.",
+            "screenCaption": "The Export sheet runs in this order: format, period, sections, then Generate."
+          },
+          {
+            "heading": "Choosing the period",
+            "paragraphs": [
+              "Usually, pick the time since your last appointment: the between-visit stretch the clinicians in the study above said they valued. The 30, 90 and 180 day chips count back from the moment you tap “Generate”.",
+              "With <strong>Custom</strong>, the Custom range sheet asks for From and To dates; tap Confirm. The range can span up to 365 days and can't go past today. There is no “all history” option; the All filter at the top of Progress applies to that screen only."
+            ],
+            "screenAlt": "Custom range sheet with the From and To date pickers, open on top of the Export sheet.",
+            "screenCaption": "Custom opens a date picker; the range can span up to 365 days."
+          },
+          {
+            "heading": "PDF or CSV: which one to bring",
+            "paragraphs": [
+              "The <strong>PDF</strong> is for reading at the visit: the period, the generation date, a summary counting each ticked section's records (except estimated activity), then the sections as tables and averages, with no charts; Measures shows the latest value and the change over the period. In one study, a specialist said they wouldn't want reams of paper, preferring data displayed visually or numerically; but how much summarizing clinicians need remains unclear, and integration into health records is at an early stage. Ask yours.",
+              "The <strong>ZIP CSV</strong> holds one file per ticked section: applications.csv, weights.csv, body-measures.csv, side-effects.csv, nutrition.csv and, when included, wellbeing.csv and cycle.csv; medication-level.csv is created only if there is data. Headers are fixed in English (date, medication, dose, site, lot…), the separator is a comma and the files are UTF-8 with a BOM, following the format documented in RFC 4180, which is informational and does not specify an Internet standard. Dose, weight and measurements come out as text with the unit, and dates mix your language's format with YYYY-MM-DD.",
+              "According to Microsoft, the BOM is what lets Excel open UTF-8 characters correctly. If everything lands in one column, which is common when your system uses a decimal comma, as in many European settings, import the file through Excel's data menu, choosing UTF-8 and the comma as the delimiter."
+            ]
+          },
+          {
+            "heading": "A fictional sample",
+            "paragraphs": [
+              "<strong>Fictional sample</strong>, with made-up data, of how a PDF generated in English begins. The data belongs to no real person.",
+              "At the top: “Bymax Bio Report”, “Period: 07/09/2026 — 10/07/2026 (90 days)” and “Generated on 10/07/2026 at 11:11 AM”. Under “Summary”: “13 application(s)”, “12 weight record(s)”, “8 body measurement(s)”, “3 side effect(s)” and “41 day(s) with nutrition”.",
+              "Applications is a table with the columns Date, Medication, Dose, Site, Lot and Note; each row shows the date and time, “Tirzepatide”, the dose exactly as logged, a site such as “Left abdomen”, the lot (or a dash) and the note. Effects gives, per medication, a count (“4 rec.”) and the average intensity (“Avg. intensity: 2.3”). At the end: “Document generated automatically by Bymax Bio. Not a medical document.” and “UUID: ab12****ef34”, the first four and last four characters of the app's local identifier."
+            ]
+          },
+          {
+            "heading": "Empty sections and what the report leaves out",
+            "paragraphs": [
+              "Only what was logged in the period appears. A ticked section with no records shows “No records in this period.” in the PDF and a header-only CSV in the ZIP (estimated activity without enough data produces no CSV at all). Nutrition averages use only the days on which that value was logged (“Avg. hydration: … ml per logged day”), and the PDF leaves out nutrition notes.",
+              "Estimated activity is the model's estimate, not a measurement. In the PDF it appears as “Estimated medication activity”, with the caveat “Estimate based on average parameters. Consult your doctor.”; the CSV does not repeat the caveat and instead has the columns estimatedLevel and parameterBasis, the latter a sentence on where the parameters come from. From the cycle log, only recorded events are exported, never estimated phases. Effects carry no dates and are grouped by medication, from highest to lowest average intensity."
+            ]
+          },
+          {
+            "heading": "In-app analytics that help the conversation",
+            "paragraphs": [
+              "In Progress, <strong>Advanced analytics</strong> holds Dose × effects, your effects by intensity and, with the features on, wellbeing and cycle charts. None of it goes into the file; if it helps, show it on screen during the visit. Dose × effects places each effect's intensity next to the dose of the application before it, within a window of hours shown on the chart. A pattern on the chart does not prove the medication caused the effect."
+            ],
+            "screenAlt": "Advanced analytics expanded in Progress, showing the Dose × effects chart with dose on the X axis and intensity from 1 to 5 on the Y axis, using fictional data.",
+            "screenCaption": "Advanced analytics stay in the app; show them on screen if they help."
+          },
+          {
+            "heading": "Sharing: your call, then the recipient's rules apply",
+            "paragraphs": [
+              "The file leaves your phone when you pick a destination in the share sheet. The app deletes its own cached copy after 1 hour if it stays open, or the first time it opens after that. In every language, the file name starts with bymax-bio-relatorio (Portuguese for “report”).",
+              "Once sent, the file follows the recipient's rules, and Bymax Bio cannot delete it. The U.S. Department of Health and Human Services explains that once health information reaches an app not covered by HIPAA, it is no longer subject to the protections of the HIPAA Rules. Use the channel agreed with your clinic and delete copies you no longer need. The report is not a backup: the app cannot import files."
+            ]
+          },
+          {
+            "heading": "Logging an effect is not reporting it",
+            "paragraphs": [
+              "Logging a side effect in the app alerts no one, and a log entry is a suspicion, not proof that the medication caused it. Patient reports carry their own value: a systematic review found they describe the severity and impact of reactions on daily life, complementing what health care professionals report. To report a suspected reaction in the United States, use FDA's <strong>MedWatch</strong> (consumers use Form FDA 3500B); elsewhere, report it to your country's medicines regulator. And bring it up at your appointment."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Which period should I choose?",
+            "a": "Usually the time since your last appointment: 30, 90 or 180 days, or a custom range of up to 365 days. The export has no “all history” option."
+          },
+          {
+            "q": "PDF or CSV?",
+            "a": "The PDF for reading at the appointment; the ZIP CSV for a spreadsheet. If Excel puts everything in one column, import it through the data menu with UTF-8 and the comma as the delimiter."
+          },
+          {
+            "q": "Does the app keep a copy of the file?",
+            "a": "No. The app deletes its own copy after 1 hour if it stays open, or the first time it opens after that. A copy saved in another app stays wherever you saved it."
+          },
+          {
+            "q": "Are my cycle and wellbeing entries included?",
+            "a": "Only if you tick those sections, which start unticked. Menstrual cycle appears only while the feature is on; Wellbeing is listed from the start."
+          }
+        ]
+      },
+      "on-device-privacy": {
+        "title": "How Bymax Bio stores your records on your device",
+        "metaTitle": "How Bymax Bio stores your records on your device",
+        "metaDescription": "No account, no cloud: where your health records live, what leaves your phone, how to switch off usage data and what happens if you delete the app.",
+        "summary": [
+          "Bymax Bio has no account. Your health records are stored on the device, with no cloud sync, and Bymax holds no copy. There is no backup or restore either: the app keeps records out of the system backup, so do not count on recovering them if you delete the app or lose the phone.",
+          "Some things do leave the phone: pseudonymous usage data and crash reports (on by default, switchable in <strong>Settings › Privacy & data</strong>), the update check to Expo, purchase data sent to RevenueCat when the build has a purchases key, and any file you choose to export and share."
+        ],
+        "sections": [
+          {
+            "heading": "No account: your records stay on the device",
+            "paragraphs": [
+              "There is no sign-up or login. Records go into a local database on the device (SQLite) and preferences into local storage (MMKV); nothing syncs to a Bymax server, and the app does not import or restore records.",
+              "So Bymax cannot read your records, nor recover or delete them for you: you delete them yourself, in the app. Reminders are local notifications."
+            ],
+            "screenAlt": "Bymax Bio onboarding privacy screen headed “Your data is yours.”, with the text “Your health records stay on this device. No account, no server, no sync.”",
+            "screenCaption": "Onboarding: no account and no sync. The crash-report caveat explained below applies to this promise too."
+          },
+          {
+            "heading": "Why on-device storage matters",
+            "paragraphs": [
+              "Health apps often pass data to third parties, mostly through analytics and advertising SDKs. Of 24 medicines-related Android apps, 19 (79%) shared user data with 55 entities. Of 36 depression and smoking-cessation apps (2019), 33 (92%) sent data to third parties, and only 43% of those sending it to Google disclosed it.",
+              "Among 20,991 health apps, 88% had code able to collect user data, but only 3.9% transmitted it in the observed traffic. The US FTC alleged that the fertility app Flo passed health information to analytics tools as “app events”, and in 2023 fined GoodRx US$1.5 million in its first action under the Health Breach Notification Rule.",
+              "None of these studies tested Bymax Bio, which also uses third-party SDKs; the next section lists what each one receives."
+            ]
+          },
+          {
+            "heading": "What works without internet",
+            "paragraphs": [
+              "Logging, history, charts, reminders and reports work offline. Besides usage data and crash reports, these use the network:",
+              "<strong>Update check (Expo):</strong> at launch, and when you tap “Check for updates” in Settings › About & support, the app sends Expo technical data about the device and the installed version (platform, runtime version, update in use). No health data goes with it, and the privacy switches do not turn it off.",
+              "<strong>Purchases (RevenueCat):</strong> when the build has a purchases key, RevenueCat starts at every launch and receives the local identifier in its original form (not the hash the other services get) and, through its own SDK, the device type, operating system and time of last use. After a purchase or restore, it also receives the App Store or Google Play receipt or token and builds your purchase and subscription history from it. The privacy switches do not turn this off.",
+              "<strong>What you open:</strong> the online policies, the About & support links, the rating prompt and wherever you share a file. Every service also sees the device's IP address."
+            ]
+          },
+          {
+            "heading": "Health records vs usage data and crash reports",
+            "paragraphs": [
+              "Both are <strong>on by default</strong>, from first launch, before the onboarding question. <strong>Usage data</strong> are events from a fixed list about which screens you open and what you complete, such as logging a weight, without the value. They carry no medication names, doses, values, notes or injection sites, though opening the Cycle tab in Metrics is recorded.",
+              "<strong>Crash reports</strong> describe the failure and the device; under the same switch, a sample of launches also sends app start-up timings. A keyword filter tries to strip health-related fragments, email addresses and identifiers first, but it has not yet been checked against production traffic, so a fragment of a record could slip through. Keeping health data out is the goal, not a guarantee.",
+              "Both use a SHA-256 hash of the local identifier, not your name: <strong>pseudonymous, not anonymous</strong>, because the stable identifier ties the events to the device. GDPR Recital 26 treats pseudonymised data as information on an identifiable person."
+            ],
+            "steps": [
+              "Open <strong>Settings › Privacy & data</strong>.",
+              "Turn off <strong>Usage data</strong>, <strong>Crash reports</strong> or both; they are separate switches.",
+              "Sending stops at once, and anything pending is discarded, not sent."
+            ],
+            "screenAlt": "Bymax Bio Settings › Privacy & data, with the Usage data and Crash reports switches and links to the Privacy Policy and the Terms of Use.",
+            "screenCaption": "The same two switches also appear during onboarding."
+          },
+          {
+            "heading": "Encryption: the system's, not the app's",
+            "paragraphs": [
+              "Bymax Bio adds no encryption of its own; protection at rest comes from the operating system and depends on a screen lock. On iPhone, the default Data Protection class for third-party apps is “Protected Until First User Authentication”: after a restart, files stay protected until the first unlock. Android devices launching with Android 10 or later must use file-based encryption.",
+              "So set a passcode, PIN or password. The app has no lock of its own: whoever unlocks the phone can open it."
+            ]
+          },
+          {
+            "heading": "When a file leaves the device",
+            "paragraphs": [
+              "A report leaves only when you export it: the app builds the PDF or the ZIP of CSVs on the device and hands it to the system share sheet, and you choose the destination. The cycle, wellbeing and estimated activity sections start unchecked. The PDF carries the abbreviated local identifier in its footer (the first four and last four characters).",
+              "The app deletes its own copy one hour later if it stays open, or at the first launch after that. Copies you saved or sent follow the destination's rules; on Android, shared storage such as Downloads survives uninstalling. The app cannot import a report back, so it is not a backup."
+            ],
+            "screenAlt": "Bymax Bio Export screen with the format choice (PDF or ZIP of CSVs), the period and the report sections.",
+            "screenCaption": "The file is built on the device and only leaves when you share it."
+          },
+          {
+            "heading": "Delete all data",
+            "paragraphs": [
+              "It sits in <strong>Settings › Privacy & data</strong>, under Danger zone, and cannot be undone.",
+              "It erases all records, preferences, unsent usage data and scheduled reminders, and keeps the app's catalogs (medications, effects and symptoms), the local identifier (so purchases can be restored) and the first-install date (which backs the access of early installs). The identifier does not change, so neither does the telemetry ID hashed from it: what is sent afterwards still joins what was sent before. Both privacy switches come back on, even if you had turned them off, and onboarding asks again.",
+              "Neither this nor uninstalling removes what providers already received. For that, tap <strong>Support</strong> in Settings › About & support: the email carries your code for privacy requests, which does not identify you by name. Ask before uninstalling, because uninstalling erases the identifier, which exists only on your device."
+            ],
+            "steps": [
+              "In <strong>Settings › Privacy & data</strong>, tap <strong>Delete all data</strong>.",
+              "The warning offers <strong>Export first</strong> or <strong>Continue</strong>; an exported file cannot be imported back.",
+              "Type <strong>DELETE</strong> and tap <strong>Delete everything</strong>."
+            ],
+            "screenAlt": "Bymax Bio Settings › Privacy & data, showing the Terms of Use, the online versions of the policies and, under Danger zone, the Delete all data button.",
+            "screenCaption": "The confirmation asks you to type a word before anything is deleted."
+          },
+          {
+            "heading": "Uninstalling, switching or losing your phone",
+            "paragraphs": [
+              "The app leaves your records out of the system backup and has no restore. Deleting the app takes them with it, and a new or lost phone does not carry them. Do not count on a backup to recover them.",
+              "<strong>Android:</strong> backup is off (Auto Backup would include SQLite databases), and rules exclude the app's data from cloud backup and device-to-device transfer, since from Android 12 turning off backup alone may not stop that transfer. The app does not take part in transfer to an iPhone.",
+              "<strong>iPhone:</strong> iCloud Backup includes app data; the app marks its database and settings folders as excluded, but this has not yet been checked on a physical device, and Apple says such a mark is not a mechanism to guarantee a file never appears in a backup.",
+              "Exported files stay where you saved them. The app is free during launch (as of October 2026), and that access stays with the device: existing installs keep it there when paid plans start, but reinstalling or switching phones does not carry it over."
+            ]
+          },
+          {
+            "heading": "What Bymax receives, and your rights",
+            "paragraphs": [
+              "Through its providers, Bymax receives the transmissions above, but no copy of your records (the crash-report caveat still applies).",
+              "Under the GDPR, health data is a special category (Article 9) and you can ask the controller for erasure (Article 17). In the US, HHS notes that the HIPAA rules generally do not protect health information you enter into an app on your own phone.",
+              "You view, export and delete on-device records yourself; for what was sent, ask through Support or the address in the Privacy Policy. This guide describes behaviour, not a compliance certification."
+            ]
+          },
+          {
+            "heading": "App store privacy labels",
+            "paragraphs": [
+              "For Apple, data processed only on the device is not “collected”: a label covers what leaves the phone, which for Bymax Bio means the transmissions listed above.",
+              "Labels are self-declared: in a 2024 study of nearly 475,000 iOS apps, 97% of those labelled “Data Not Collected” had a privacy policy indicating otherwise. Check the policy and the in-app controls too.",
+              "The questions hold for any app: where data lives, what leaves and where to switch it off."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Can Bymax see my records?",
+            "a": "There is no account and no server copy. With the switches on, Bymax gets usage data without health values and crash reports whose filter is not yet verified in production; with a purchases key, RevenueCat also gets the data described above, which the switches do not turn off."
+          },
+          {
+            "q": "How do I turn off usage data and crash reports?",
+            "a": "In onboarding or in <strong>Settings › Privacy & data</strong>. After Delete all data, turn them off again."
+          },
+          {
+            "q": "I got a new phone. Do my records come with me?",
+            "a": "Do not count on it: there is no sync, backup or restore."
+          },
+          {
+            "q": "If I delete the app, do I lose everything?",
+            "a": "The records go with the app; do not count on getting them back. Exported files you saved elsewhere remain. Ask for deletion of what providers received before uninstalling."
+          },
+          {
+            "q": "What protects my records on the device the most?",
+            "a": "A screen lock: the app relies on the system's encryption, which builds on it."
+          }
+        ]
+      },
+      "dose-units-as-prescribed": {
+        "title": "mg, mcg, international units or mL: log your dose as prescribed",
+        "metaTitle": "mg, mcg, units or mL: log your dose as prescribed",
+        "metaDescription": "Why Bymax Bio never pre-fills or converts your dose, where the unit comes from (mg, mcg, international units or mL), and why frequency is part of it.",
+        "summary": [
+          "Log the dose and the unit exactly as they appear on your prescription or label: milligram (mg), microgram (mcg), international unit or milliliter (mL). In Bymax Bio the dose field starts empty and logging an application does not convert units. The app keeps what you type, and your prescription is the source.",
+          "Mixing up units is one of the best-documented medication errors. This page explains why, where each medication's unit comes from, and what logging does and does not do. Questions about a measurement, or about how a dose should be written, belong with your prescriber or pharmacist."
+        ],
+        "sections": [
+          {
+            "heading": "Why the unit matters",
+            "paragraphs": [
+              "Unit and measurement mistakes show up often in safety reports. In 2024 the U.S. Food and Drug Administration (FDA) recorded patients who received five to 20 times more than the intended dose of compounded semaglutide, and described a case in which the provider intended to dose 0.25 mg (described as 5 units) but prescribed 25 units instead. These are case reports, not an equivalence rule: this guide does not convert any unit.",
+              "A U.S. poison control center described tenfold errors with compounded semaglutide, and one patient reported dosing in milliliters and units rather than in milligrams. The Institute for Safe Medication Practices (ISMP) keeps a list of error-prone abbreviations: \"U\" can be misread as zero or 4, and \".5 mg\" without the leading zero can be read as 5 mg. It recommends writing \"unit(s)\" in full, using \"mcg\" instead of \"µg\", and keeping the leading zero.",
+              "The World Health Organization treats medication errors as an avoidable cause of harm in its \"Medication Without Harm\" global challenge. None of the sources reviewed shows that a logging app reduces these errors, and this guide does not claim it. What a log can do is keep what the prescription says and what you recorded in plain view, for you and for your clinician."
+            ]
+          },
+          {
+            "heading": "The four units in the app",
+            "paragraphs": [
+              "Bymax Bio records doses in four units: <strong>mg</strong> (milligram), <strong>mcg</strong> (microgram, always written that way and never as \"µg\"), <strong>international units</strong> (the app's screens label them \"IU\") and <strong>mL</strong> (milliliter). These are the four options in the unit selector, on the custom medication screen and when you log each application.",
+              "Write values below 1 with the leading zero, as in 0.25 mg, as the ISMP recommends to prevent misreading. The dose field accepts a value above zero and up to 10,000, and nothing more: the app cannot know whether the number you typed is the right one for you.",
+              "Each unit is a different kind of quantity. Milligrams and micrograms measure mass, international units measure the biological activity of a substance, and milliliters measure volume. That is why logging an application does not swap one for another."
+            ],
+            "screenAlt": "Bymax Bio custom medication screen with fields for name, class, route, dose unit and frequency, filled with fictional data.",
+            "screenCaption": "The \"Dose unit\" field on the custom medication screen: mg, mcg, international units or mL."
+          },
+          {
+            "heading": "Log it the way the prescription says",
+            "paragraphs": [
+              "The medication does not store a dose. When you log an application, the \"Dose\" field starts empty and reads \"Dose prescribed by your doctor\". That is by design: filling it in automatically could repeat a wrong or outdated value. The World Health Organization recommends that patients keep a complete, up-to-date list of their medicines, in paper or electronic form, and the app's history can be one way to do that.",
+              "Logging dose and unit as prescribed helps you and your clinician notice discrepancies. There is no automatic check: the app accepts whatever you type."
+            ],
+            "steps": [
+              "Open the \"Log application\" screen and choose the medication.",
+              "With your prescription or label in hand, type the value into the \"Dose\" field.",
+              "Check the unit next to the value. It starts as the medication's unit, and you can change it so it matches your prescription.",
+              "Use \"Use last dose\" only if your prescription has not changed since the previous application. The button shows the value and unit it will copy; check them against the prescription before going on.",
+              "If you like, add a \"Note (optional)\" of up to 500 characters.",
+              "Tap \"Log\". If you get the value or the unit wrong, open the entry in the medication's history and use \"Save changes\" or \"Delete record\"."
+            ],
+            "screenAlt": "Bymax Bio Log application screen with an empty Dose field reading \"Dose prescribed by your doctor\", the unit selector and the \"Use last dose\" button.",
+            "screenCaption": "When logging an application, the dose starts empty and the unit is chosen next to it."
+          },
+          {
+            "heading": "Where the unit comes from",
+            "paragraphs": [
+              "For a <strong>catalog</strong> medication, the unit comes from the catalog, like the class and route, and stays fixed in the medication's setup. The detail screen shows the \"Dose unit\" and says that class, route and unit come from the catalog and cannot be changed. Frequency can be edited. When you log each application, the unit field can be changed.",
+              "For a <strong>custom</strong> medication (\"Add custom\"), you pick the unit from your prescription, along with the name, class, route and frequency (notes are added later, on the medication's detail screen). The site rotation option exists only for subcutaneous medications.",
+              "If the catalog's unit does not match your prescription, talk to your prescriber or pharmacist before logging, to find out how the dose should be written. The catalog organizes the setup; it does not replace the prescription."
+            ],
+            "screenAlt": "Bymax Bio medication detail screen with the Identity card showing class, route and Dose unit, and a note that these come from the catalog.",
+            "screenCaption": "On a catalog medication's detail screen, class, route and unit come from the catalog."
+          },
+          {
+            "heading": "Frequency is part of the prescription too",
+            "paragraphs": [
+              "The unit is not the only thing that gets mixed up. Spain's medicines agency (AEMPS) published a note on severe hypercalcemia from vitamin D taken every day when the product was meant for monthly use. The example shows that value, unit and interval belong together.",
+              "When you set up a medication, the app's frequency should be the one on your prescription, not the one the catalog suggests. Frequency and dose come from your prescription; the catalog is not a recommendation. If you are unsure about the interval, ask your prescriber or pharmacist."
+            ]
+          },
+          {
+            "heading": "Why logging does not pre-fill or convert",
+            "paragraphs": [
+              "In the United States, the FDA's policy on device software functions separates software that supports medical decisions from software that only records and displays information. Bymax Bio aims to stay on the recording side: it keeps what the prescription says and does not fill in or suggest your dose. On Android, Settings › Tools also has a reconstitution calculator that converts a dose you already have into a volume and syringe units; it does not fill in the dose field.",
+              "The terms of use say that Bymax Bio \"does not auto-fill dose values and does not validate incorrect entries\". In other words, the app accepts what you type and does not judge whether a dose is high or low.",
+              "The scope is application logging, which neither fills in nor converts the dose. The app does not recommend treatment and does not replace the guidance of your prescriber or pharmacist."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Why is the dose field empty?",
+            "a": "Because the dose comes from your prescription, not from the app. Filling it in automatically could repeat a wrong or outdated value. The field reads \"Dose prescribed by your doctor\" until you type."
+          },
+          {
+            "q": "The catalog medication uses one unit, but my prescription uses another. What do I do?",
+            "a": "Before logging, confirm with your prescriber or pharmacist how the dose should be written. The unit can be changed when you log each application, but which one to use is a question for your prescription."
+          },
+          {
+            "q": "I got the unit or the value wrong on an older entry. Can I fix it?",
+            "a": "Yes. Open the entry in the medication's history and use \"Save changes\" to correct it or \"Delete record\" to remove it."
+          },
+          {
+            "q": "Is \"Use last dose\" safe?",
+            "a": "It is a shortcut that copies the value and unit from that medication's previous application. Use it only when your prescription has not changed since, and check it against the prescription before logging."
+          },
+          {
+            "q": "Does the app tell me if my dose is too high or too low?",
+            "a": "No. It records what you type, accepts a value above zero and up to 10,000, and does not assess the dose."
+          }
+        ]
+      },
+      "estimated-activity-explained": {
+        "title": "Estimated activity: what the chart shows and what it doesn't",
+        "metaTitle": "Estimated activity: what the chart shows and doesn't",
+        "metaDescription": "How to read High, Medium and Low, where the numbers come from, and why the curve is not a measurement or a dosing guide.",
+        "summary": [
+          "No, “High” is not the level of the medication in your blood. Estimated activity is a <strong>relative</strong> curve: the app calculates it from the applications you logged and from published average parameters, and it shows where you are within your own pattern. “High” means above 70% of that pattern's peak. The curve measures nothing in your blood or body, and it does not tell you when or how much to inject.",
+          "The feature is <strong>off</strong> by default. You turn it on in Settings › Tools, and it only estimates after three logged applications of a compatible injectable from the catalog (subcutaneous or intramuscular)."
+        ],
+        "sections": [
+          {
+            "heading": "A drawing, not a lab test",
+            "paragraphs": [
+              "Estimated activity shows up as a card on Home and as a section in Progress. It draws a curve from what you logged in the app. “Activity” is relative: the app compares where you are today with the peak of your own pattern of applications, and nothing more. The methodology sheet sums it up: “A relative estimate. Not a measurement.”",
+              "It is also not a blood test, not the concentration of the medication in your body and not a clinical result. When an estimate is available, the card on Home shows the percentage with its band (High, Medium or Low), a mini curve and the fixed notice “Estimate based on average parameters. Consult your doctor.”; in Progress you see the gauge and the 14-day curve."
+            ],
+            "screenAlt": "Bymax Bio Home screen with the Estimated activity card for tirzepatide, next to the day's wellbeing and the last 14 days.",
+            "screenCaption": "The card on Home, with fictional data. The feature is off after installation; it is on in this capture."
+          },
+          {
+            "heading": "Where to turn it on and when it appears",
+            "paragraphs": [
+              "The feature is optional and off by default. It only estimates for catalog items given under the skin or into a muscle that have recorded parameters: 18 of the catalog's 26 medications. Custom medications, oral or transdermal ones (such as orforglipron, oral estradiol, progesterone, metformin and the estradiol patch) and catalog items without a parameter basis get no estimate. Custom medications get no card; for oral, transdermal or no-basis catalog items, the card says “No estimate is available for this medication.”",
+              "Besides the three applications, the average interval between them has to be reasonable: records made seconds apart do not describe a pattern, and the app does not estimate from them."
+            ],
+            "steps": [
+              "Open Settings › Tools.",
+              "Turn on the “Estimated activity” switch. The description next to it reads: “Visual estimate of the medication's relative activity, from your records. Educational model.”",
+              "Read the notice the app shows when you turn it on: “This tool uses a simplified mathematical model to estimate the medication's relative activity from your records. It is not a measurement. It is educational and does not replace medical guidance.”",
+              "Log at least three applications of the same medication. Until then the card says “Log at least 3 applications to see the estimate.”",
+              "To turn it off, go back to the same switch in Settings › Tools."
+            ],
+            "screenAlt": "Bymax Bio Settings › Tools screen with the Estimated activity switch and the feature description.",
+            "screenCaption": "Settings › Tools. The switch is off after installation; it is on in this capture."
+          },
+          {
+            "heading": "How to read High, Medium and Low",
+            "paragraphs": [
+              "The gauge has three bands: <strong>High</strong> (above 70%), <strong>Medium</strong> (between 40% and 70%) and <strong>Low</strong> (below 40%). The percentage is the curve divided by the peak of a pattern simulated with your average dose and your average interval between applications. That is why 100% means “at the peak of your pattern”, not maximum concentration and not maximum effect.",
+              "Two practical consequences. First, the percentages of two different medications cannot be compared: each is measured against its own pattern. Second, if you change the dose or the interval, the 100% reference moves with it.",
+              "The app uses bands and does not show a “next trough”. That is a design choice: a moment when the curve reaches its bottom would be read as the time for the next dose. “Low” only describes a position on the curve; it is not a signal to do anything."
+            ],
+            "screenAlt": "Bymax Bio Progress screen with the tirzepatide estimated activity gauge and the 14-day curve.",
+            "screenCaption": "Progress: the gauge with its High, Medium and Low bands and the curve, with fictional data."
+          },
+          {
+            "heading": "The 14-day curve",
+            "paragraphs": [
+              "The chart runs from 7 days before to 7 days after today, and the card shows a mini curve of 3 days on each side. The stretch ahead assumes <strong>you will not make any new application</strong>. It is just the curve declining: not a forecast of what will happen and not a schedule.",
+              "“Peak” is the maximum concentration of the model, the highest point of the calculated curve, not a measured value.",
+              "With weekly applications, the curve climbs over the first weeks before levelling off. The prescribing information describes the same behavior: exposure reaches steady state in 4 to 5 weeks with semaglutide and in 4 weeks with tirzepatide."
+            ]
+          },
+          {
+            "heading": "Where the numbers come from",
+            "paragraphs": [
+              "The calculation runs on the device, from the records stored on it. The model has one compartment, with first-order absorption and elimination (the Bateman function). For each application, the app draws a curve scaled by the dose you logged, adds them all up and divides the total by the peak of your pattern. The result falls between 0 and 1. Half-life and absorption rate are averages from the app's catalog.",
+              "The structure is the same as the published population model for subcutaneous semaglutide. For tirzepatide the published model has two compartments, so the app's shape is a simplification. The Bateman function has a known limitation: it fails when the two rate constants are equal. In that case the app suspends the estimate.",
+              "For semaglutide, tirzepatide and liraglutide, the peak the model calculates falls inside the range the label publishes: 1 to 3 days after the dose for semaglutide (model: about 49 h), 8 to 72 h for tirzepatide (about 39 h) and 8 to 12 h for liraglutide (about 10 h). That <strong>does not hold for every item</strong>. Several have no published peak to check against, and the catalog marking only says a label exists, not that each number came from it. The screen does not tell the items checked value by value from the rest."
+            ],
+            "screenAlt": "Bymax Bio “How this estimate is calculated” sheet, with the parts on what the percentage means and where the numbers come from.",
+            "screenCaption": "The methodology sheet, opened from the “How this estimate is calculated” link."
+          },
+          {
+            "heading": "Where the estimate is fragile",
+            "paragraphs": [
+              "Real exposure varies between people. In the population analysis of subcutaneous semaglutide, compared with a reference person of 85 kg, people weighing 55 kg had on average 40% higher exposure, and people weighing 127 kg had 27% lower. The manufacturers concluded that no dose adjustment by body weight is needed. The point here is different: the app's curve treats everyone as the average person.",
+              "The app's own text lists what the model ignores: weight, kidney or liver function, food, injection site and rotation. And a logging mistake, such as a wrong dose typed in, changes the curve twice: in the application itself and in the 100% reference, which uses your average dose. Correcting the record corrects the curve.",
+              "Truly individualizing takes measuring. Individualized-dosing tools use drug concentrations measured in each patient, and the label of an injectable testosterone (enanthate) adjusts the dose from a concentration measured in the blood. The app measures nothing.",
+              "When a compound has no approved product label, the card carries a stronger notice: “This compound has no approved product label, so its parameters cannot be checked against one. Treat the estimate as far more uncertain.”"
+            ],
+            "screenAlt": "Bymax Bio methodology sheet, with the parts “Where the estimate is weakest” and “What this screen does not say”.",
+            "screenCaption": "The second part of the methodology sheet."
+          },
+          {
+            "heading": "What the curve does not say",
+            "paragraphs": [
+              "<strong>A higher point does not mean more effect that day.</strong> The slowing of gastric emptying caused by GLP-1 receptor agonists fades quickly, a phenomenon called tachyphylaxis. With semaglutide 2.4 mg, the European product information found no relevant effect on gastric emptying at week 20, probably due to a tolerance effect. For HbA1c response, the effect saturates with dose, and gastrointestinal effects increase with exposure but are counteracted by tolerance development.",
+              "That does not mean the curve has no relation to effect: an exposure-response relationship exists over weeks. The right phrase is “not one-to-one”. The curve is not a daily thermometer.",
+              "<strong>The curve does not indicate timing or dose.</strong> The app does not tell you when to inject or how much, and it does not judge efficacy or safety. In the United States, the FDA's device-software policy covers functions that calculate dosage or create a dosage plan, and in the European Union intended purpose can also be read from promotional statements. The app does not play that role: timing and dose come from your prescription and your doctor."
+            ]
+          },
+          {
+            "heading": "Estimated activity in your export",
+            "paragraphs": [
+              "On the “Export” screen, the “Estimated activity” section exists only while the feature is on, and it starts unchecked: you choose whether it goes in. With the feature off, it disappears from the export.",
+              "In the PDF the section is called “Estimated medication activity” and carries the notice “Estimate based on average parameters. Consult your doctor.” In the CSV, the file medication-level.csv has the columns estimatedLevel and parameterBasis (a sentence about where the parameters come from, with a stronger uncertainty notice when there is no approved label), and it <strong>does not carry the PDF notice</strong>. Whoever receives the CSV needs to hear from you that these are numbers from an estimate, not from a measurement."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Does “High” mean the medication is working harder right now?",
+            "a": "No. “High” means the curve is above 70% of the peak of your own logging pattern. Effect and curve do not move together day by day: some effects fade over time even when exposure stays steady."
+          },
+          {
+            "q": "Why is there no estimate for my medication?",
+            "a": "There are four cases: fewer than three logged applications; a custom medication; an oral or transdermal route; or a catalog item without a parameter basis. A custom medication gets no card; for an oral or transdermal route and for an item without a parameter basis, the card says no estimate is available. That describes the reach of the model, not the quality of the medication."
+          },
+          {
+            "q": "Can I use the chart to decide when to inject?",
+            "a": "No. The stretch ahead assumes you will not make a new application, and the app does not show a “trough” precisely so it does not suggest timing. Timing and dose come from your prescription and your doctor."
+          },
+          {
+            "q": "I logged a wrong dose. Does the curve change?",
+            "a": "Yes, twice: in the application and in the 100% reference, which uses your average dose. Correcting the record corrects the curve."
+          },
+          {
+            "q": "Can I turn it off later?",
+            "a": "Yes, in the same place, Settings › Tools. With the feature off, the estimated activity section also leaves the export."
+          }
+        ]
+      },
+      "log-and-report-side-effects": {
+        "title": "How to log side effects and report a suspected reaction",
+        "metaTitle": "Side effects: how to log them and report one",
+        "metaDescription": "Log side effects with a 1–5 intensity and a link to the application, and learn how to report a suspected reaction to your country's medicines regulator.",
+        "summary": [
+          "In Bymax Bio you log an effect from the <strong>+</strong> button › <strong>Effect</strong> (which takes you to the list in Metrics › Side effects): pick one of the 15 catalog effects or create a custom one, set an intensity from 1 to 5 and, if you want, link the entry to a medication and to the most recent application you logged. The history and the analyses under Progress help you tell your clinician what happened and when.",
+          "Logging in the app is a personal note: <strong>it is not a report to a regulator</strong>. The app sends nothing to a health authority or to the manufacturer. If you suspect a reaction to a medicine, you can report it yourself through your country's official channel (in the US, the FDA's MedWatch). That does not replace talking to your prescriber."
+        ],
+        "sections": [
+          {
+            "heading": "Why note the date and the intensity",
+            "paragraphs": [
+              "In the labels and trials of GLP-1 medicines, gastrointestinal effects predominate. In the adverse-reactions table of the US label for Wegovy (semaglutide), nausea appears in 44% of participants against 16% on placebo, diarrhea in 30% against 16% and vomiting in 24% against 6%. In STEP 1, with semaglutide, nausea and diarrhea were the most common events.",
+              "They also cluster around dose escalation: in SURMOUNT-1, with tirzepatide, gastrointestinal events occurred primarily during dose escalation. That is why the pattern over time is the useful information, and why it pays to note when an effect appeared and how strong it was.",
+              "Other effects also benefit from a dated entry. The US label for Saxenda (liraglutide) reports asthenia, fatigue and dizziness mainly within the first 12 weeks, often together with gastrointestinal events. The US label for Zepbound (tirzepatide) lists injection-site reactions in 6% to 8% of participants against 2% on placebo.",
+              "The app does not say an effect came from the medicine. It keeps what you noted, with the date, so you can show it to the clinician who follows your treatment."
+            ]
+          },
+          {
+            "heading": "Catalog effects and custom effects",
+            "paragraphs": [
+              "The catalog has 15 effects in six groups. <strong>Gastrointestinal</strong>: Nausea, Vomiting, Constipation, Diarrhea, Reflux and Bloating. <strong>Appetite</strong>: Food noise and Appetite loss. <strong>Neurological</strong>: Headache. <strong>Energy</strong>: Tiredness and Higher energy. <strong>Psychological</strong>: Low mood and Good mood. <strong>Sleep</strong>: Insomnia and Better sleep.",
+              "Some items are not complaints: Higher energy, Good mood and Better sleep are there so you can also note good days. They are only logging options and do not point to a treatment benefit.",
+              "Anything the catalog lacks becomes a <strong>custom effect</strong>, with a name of 2 to 60 characters, for example abdominal pain or redness where you injected. Use the note for detail, such as the injection site."
+            ],
+            "screenAlt": "List of catalog effects organized in groups such as Gastrointestinal, Appetite, Neurological, Energy, Psychological and Sleep.",
+            "screenCaption": "The catalog groups the 15 effects; anything missing goes in as a custom effect."
+          },
+          {
+            "heading": "How to log an effect",
+            "paragraphs": [
+              "The app stamps the entry with the date and time you save it, so log it close to when the effect happened. After saving, you can edit the intensity, the medication, the note and the link; the effect itself cannot change. You can also delete an entry, and the app asks you to confirm.",
+              "The <strong>Link to last application</strong> button ties the effect to the most recent application you logged, <strong>from any medication</strong>, not necessarily the one picked in the medication field. You cannot choose a different application. If you use more than one medication, check which one was last before linking.",
+              "Entries are stored on the device. The app has no account and no backup, so do not count on recovering them if you lose the phone or uninstall the app."
+            ],
+            "steps": [
+              "Tap the <strong>+</strong> button and choose <strong>Effect</strong>. It opens Metrics › Side effects, with the catalog list.",
+              "Tap the effect you want, or <strong>+ Add custom effect</strong> and type a name. The <strong>Log effect</strong> screen opens, where you can still switch between <strong>Catalog</strong> and <strong>Custom</strong>.",
+              "Set the <strong>Intensity</strong>, from 1 to 5. No value is preselected.",
+              "If you want, pick the <strong>Medication (optional)</strong> (with a single active medication, it is already selected) and, once at least one application is logged, tap <strong>Link to last application</strong>. To undo it, use <strong>Remove application link</strong>.",
+              "If you want, add a <strong>Note (optional)</strong> of up to 500 characters.",
+              "Tap <strong>Log effect</strong>."
+            ],
+            "screenAlt": "Log effect screen with the Catalog and Custom choice, the 1 to 5 intensity, the medication, the Link to last application button and the note.",
+            "screenCaption": "The Log effect screen gathers effect, intensity, medication, application link and note."
+          },
+          {
+            "heading": "What the 1 to 5 intensity means",
+            "paragraphs": [
+              "The five levels are called <strong>Mild, Light, Moderate, Strong and Severe</strong>. It is a personal score for comparing one day with another, not a validated clinical grade. There is no right answer: pick the number you would use to say today was stronger or weaker than yesterday.",
+              "That is why the app preselects nothing and does not interpret the score. It does not classify severity or say whether something is expected."
+            ]
+          },
+          {
+            "heading": "History and analyses",
+            "paragraphs": [
+              "The history lives in <strong>Metrics › Side effects</strong>. It shows, for the last 30 days only, a count for each effect and, under History, each entry with its date and intensity; when an entry is linked, the row shows the ↳ Application marker. Older entries do not appear in that list; the export uses the period you pick.",
+              "In <strong>Progress › Advanced analytics</strong>, the <strong>Dose × effects</strong> chart pairs each effect that has a medication with the latest application of that medication in the previous 24 hours (effects with no medication, or with no application in that window, are left out), and the <strong>Side effects</strong> panel groups entries by medication. Coincidence in time is not cause: these screens show what you noted, not what triggered a symptom.",
+              "Read with the date of each entry, they help answer what clinicians usually ask: when it started and how long after the application."
+            ],
+            "screenAlt": "Advanced analytics screen open on the Dose × effects chart, with logged effects shown next to the doses.",
+            "screenCaption": "Dose × effects shows when each effect coincided with a logged dose."
+          },
+          {
+            "heading": "What the labels ask you to tell a clinician",
+            "paragraphs": [
+              "The US label for Wegovy tells patients to promptly report persistent or extended nausea, vomiting and diarrhea to their health care provider, because they can lead to dehydration and, in some cases, acute kidney injury. This guide only cites that instruction: read the label of your own medicine, which carries other warnings that do not fit a summary.",
+              "For severe symptoms, seek urgent care through your country's emergency number. This guide does not say whether a symptom is normal, how long it should last or what to take for it. Treatment decisions, including dose escalation, belong to your prescriber."
+            ]
+          },
+          {
+            "heading": "Reporting a suspected reaction to a regulator",
+            "paragraphs": [
+              "<strong>Logging is not reporting.</strong> The entry in the app is your own note; reporting to a regulator is a step you take through the official channel. The app does not report to the FDA, to the manufacturer or to any other authority.",
+              "In the US, the FDA takes reports from consumers through <strong>MedWatch</strong>, and the consumer form is Form FDA 3500B. The FDA notes that your health care provider is not required to report, so your report does not depend on them. If you are in another country, report it to your country's medicines regulator.",
+              "What you report is a <strong>suspicion</strong>: whether the medicine is involved is for your clinician and the regulator to judge, not you or the app. Reports from patients add information, because they describe the severity and the impact of reactions on daily life.",
+              "This guide covers medicines with a marketing authorization. For a product without one, it points to no channel."
+            ]
+          },
+          {
+            "heading": "Taking the history to your appointment",
+            "paragraphs": [
+              "For the appointment, export a file: in <strong>Progress</strong>, scroll to the bottom and tap <strong>Export report</strong>. In the <strong>Export</strong> sheet the <strong>Effects</strong> section starts checked and goes into the PDF and into the ZIP with one CSV per section, for the period you pick (30, 90 or 180 days, or custom). Here “report” means this exported file, not a report to a regulator.",
+              "In the file, effects are grouped by medication, with the count and the average intensity of each, without the date of each entry. The dates stay in the app's history, which you can show at the appointment.",
+              "A Cochrane review of 116 trials concluded that feeding patient-reported measures back to clinicians probably produces moderate improvements in communication; the result is not specific to GLP-1. Filling in these reports also gives patients permission to raise issues with clinicians. The app sends the file to no one: you export it and choose who to share it with."
+            ],
+            "screenAlt": "Export sheet with the PDF or ZIP CSV format, the 30, 90 or 180 days or custom period and the list of sections, including Effects.",
+            "screenCaption": "In the Export sheet, the Effects section follows the period and format you choose."
+          }
+        ],
+        "faq": [
+          {
+            "q": "The effect I feel is not in the catalog, for example abdominal pain or redness at the site. What now?",
+            "a": "Create a custom effect with a name of 2 to 60 characters and use the note for detail. For the injection site, note where you injected."
+          },
+          {
+            "q": "Do I have to set the intensity?",
+            "a": "Yes, from 1 to 5, and no value is preselected. Pick the number you would use to compare with another day."
+          },
+          {
+            "q": "Is it worth linking the effect to the last application?",
+            "a": "The link is optional and shows in the history as “↳ Application”. It ties the effect to the most recent application you logged, from any medication. The Dose × effects chart does not use that link: it uses the medication picked in the entry and that medication's latest application in the previous 24 hours, and helps you see how long after the application the effect appeared. If you use more than one medication, check which one was last."
+          },
+          {
+            "q": "Does reporting to my country's regulator replace talking to my doctor?",
+            "a": "No, they are different paths. In the US you report through MedWatch; elsewhere, to your country's medicines regulator. For severe symptoms, seek urgent care."
+          },
+          {
+            "q": "Can I log a good day?",
+            "a": "Yes. The catalog includes Higher energy, Good mood and Better sleep. For a note about the day as a whole, the + menu has a Wellbeing option."
+          }
+        ]
+      },
+      "injection-site-rotation": {
+        "title": "Rotating injection sites with the body map",
+        "metaTitle": "Rotating injection sites with the body map",
+        "metaDescription": "For subcutaneous injections, log the site, see your last one and use the body map's suggestion, always within the sites your label lists.",
+        "summary": [
+          "When you log an injection in Bymax Bio, you mark the site on a body map with 12 zones, or tap “Skip site”. For subcutaneous medications with rotation switched on, the app shows your <strong>“Last site”</strong> and suggests a next site, using the injections of all your medications. Always choose among the sites your product's label lists and follow whoever prescribed it: the suggestion is a convenience, not clinical advice.",
+          "The map helps you follow an instruction that is already on the label: change the site with every injection. It does not teach injection technique, does not replace the product's instructions for use and does not prevent anything by itself. Your records stay on the device, with no account and no backup."
+        ],
+        "sections": [
+          {
+            "heading": "Why change the site with every injection",
+            "paragraphs": [
+              "Rotating is a label instruction, not an app invention. In the US, the Medication Guides for semaglutide (Ozempic®) and liraglutide (Saxenda®) say to change (rotate) the injection site with each injection. The tirzepatide (Mounjaro®) instructions for use say to rotate sites with each dose and tie rotation to reducing lipodystrophy and localized cutaneous amyloidosis. The Saxenda® label asks for rotation within the same region of the body.",
+              "The strongest evidence on what happens without rotation comes from insulin, not from GLP-1 medicines. The FITTER consensus, from 183 experts in 54 countries, says lipohypertrophy (a change in the tissue under the skin at injection sites) distorts insulin absorption and that correct site rotation will help prevent it; the FITTER Forward update came out in 2025. In 430 people injecting insulin, 64.4% had lipohypertrophy, against 5% of those who rotated correctly, but the design is cross-sectional, so it does not prove cause. A 2026 meta-analysis points to incorrect rotation as the strongest modifiable factor (pooled odds ratio 8.85).",
+              "Two limits: the evidence that education on injection technique improves outcomes comes down to 3 randomized trials of low certainty, and we found no study that measured lipohypertrophy in people using GLP-1 medicines. That is why this guide talks about following the label, not about promising protection."
+            ]
+          },
+          {
+            "heading": "The sites labels list",
+            "paragraphs": [
+              "The US labels for the GLP-1 medicines we reviewed list the abdomen, the thigh and the upper arm. For tirzepatide (Mounjaro®), the back of the upper arm is meant to be injected by another person; follow the instructions for use of your product.",
+              "Among those sites, the labels describe similar exposure: the Ozempic® label says similar exposure is achieved with subcutaneous administration in the abdomen, thigh or upper arm, and the Mounjaro® label says the same. With liraglutide (Victoza®), the thigh AUC was 22% lower, and the label still considers exposures comparable across sites.",
+              "So rotation is about looking after your skin, not about “picking the site that works best”."
+            ]
+          },
+          {
+            "heading": "The app's body map",
+            "paragraphs": [
+              "The map has 12 zones in two views. “Front”: left, right, upper and lower abdomen, plus left and right thigh. “Back”: left and right arm (labelled “Triceps”), left and right flank, and left and right glute. Each injection has a single site.",
+              "The map has more zones than the GLP-1 labels we reviewed list: flank and glute do not appear in them. The app does not filter zones by product, so choose the site your product's label or your prescriber indicates."
+            ],
+            "screenAlt": "Body map on the Back view, with the Triceps, Flank and Glute zones, while logging a tirzepatide injection.",
+            "screenCaption": "The Back view has zones the GLP-1 labels we reviewed do not mention."
+          },
+          {
+            "heading": "Log the site with an injection",
+            "paragraphs": [
+              "The site you pick shows as “Selected” on the map. With rotation on, the map also marks your “Last site”; with rotation off, it still accepts your taps and only stops showing the suggestion and the last-site marker. Medications with no injection site, such as oral ones and patches, do not show the map.",
+              "If your product's instructions call for more than one site in a single administration, the app stores one: mark one and write the others in “Note (optional)”."
+            ],
+            "steps": [
+              "Tap the + button in the middle of the bottom bar and choose “Log”.",
+              "Pick the medication and fill in the date and the dose from your prescription, as in any entry.",
+              "Under “Injection site”, tap a zone on the map. Switch between “Front” and “Back” to see the other zones.",
+              "If you would rather not record the site, tap “Skip site”.",
+              "Tap “Log”."
+            ],
+            "screenAlt": "Log application form with tirzepatide, the date shortcuts and the dose field reading “Dose prescribed by your doctor”.",
+            "screenCaption": "The site comes after the dose; the map sits just below it."
+          },
+          {
+            "heading": "The next-site suggestion",
+            "paragraphs": [
+              "With rotation on for a subcutaneous medication, the app suggests a next site on the map and opens the view (front or back) where it is. The calculation is a convenience: it uses the injections of <strong>all</strong> your medications, not only the current one; it ignores injections marked “Skip site”; and it favors zones you have never used or used longest ago, avoids your last three, and gives only a small bonus to the opposite side (left or right) of your last site within the same region.",
+              "The suggestion is not a recommendation for you. The algorithm knows the order of your history, not your label or your prescriber, and the map has zones the GLP-1 labels we reviewed do not mention. If the app suggests a zone your label does not list, pick another one from the label's list."
+            ],
+            "screenAlt": "Body map on the Front view, with the abdomen and thigh zones and the “Skip site” button.",
+            "screenCaption": "The Front view of the map, with the last site marked and the “Skip site” option."
+          },
+          {
+            "heading": "Switch rotation on or off per medication",
+            "paragraphs": [
+              "Rotation is a per-medication option: the “Enable injection site rotation” switch. It exists for subcutaneous medications and for catalog items whose routes include subcutaneous (including those that list both subcutaneous and intramuscular); for custom medications, only when the route you chose is subcutaneous. It does not exist for intramuscular-only, oral or transdermal medications.",
+              "The switch only affects the medication you changed, but the “Last site” and the suggestion look at the injections of all of them: skin you just used for one product counts for the other."
+            ],
+            "steps": [
+              "Open the medication's details, from the next-application card on Home or from Settings › Medications.",
+              "Turn “Enable injection site rotation” on or off."
+            ],
+            "screenAlt": "Tirzepatide medication details with the “Enable injection site rotation” switch.",
+            "screenCaption": "The rotation switch lives in each medication's details."
+          },
+          {
+            "heading": "See where you injected",
+            "paragraphs": [
+              "In each medication's details, the “History” shows the dose and site of the most recent injections (the last 5), and “See all” opens the full list. Tap a row to edit it, or swipe left to delete it. When you export, the site goes in the “Site” column of the PDF and in the site field of the CSV.",
+              "Writing the site down is not an app whim: the instructions for use of at least one injectable carry a figure titled “Record the abdomen injection site”. The history helps you follow the label, but it does not guarantee any result."
+            ],
+            "screenAlt": "Tirzepatide medication details with the injection History, each entry showing dose and site.",
+            "screenCaption": "Each History row shows the dose and the site."
+          },
+          {
+            "heading": "Intramuscular medications",
+            "paragraphs": [
+              "For intramuscular-only medications (for example the catalog's testosterone and injectable vitamins), the map only records where the injection was given: the app does not suggest a next site, does not mark a “Last site” and does not show the rotation switch. The map is open, with no zone filtering.",
+              "Record the site as your prescriber instructs. This guide does not cover intramuscular technique, which belongs to the label and the healthcare professional. The rotation advice cited above comes from subcutaneous products."
+            ]
+          },
+          {
+            "heading": "A reaction at the injection site",
+            "paragraphs": [
+              "Redness, a lump or pain at the site has no field on the map. When you log an effect, use “+ Add custom effect” and write the site in the entry's note, so the date and place are at hand at your appointment.",
+              "The app does not assess severity or diagnose. For a strong or worsening reaction, seek medical care."
+            ]
+          },
+          {
+            "heading": "Disposing of needles and pens",
+            "paragraphs": [
+              "Disposal is a local rule, and the app does not replace it. In the US, the FDA advises putting used needles and other sharps in a sharps disposal container, and the rules for getting rid of it vary by place. If you live elsewhere, follow the disposal rules of the health authority or waste service where you live."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "The app suggested the glute or flank, but my medication's label does not mention it. What do I do?",
+            "a": "Pick a site your label lists, for example the abdomen, thigh or upper arm for injectable GLP-1 medicines. The suggestion is only a convenience. The map does not filter zones by product: you choose the site, following the label and your prescriber."
+          },
+          {
+            "q": "I do not want to record where I injected. Is that a problem?",
+            "a": "No. Tap “Skip site”. The injection stays without a site in your history, and the app's suggestion ignores it and relies on earlier injections that have a site."
+          },
+          {
+            "q": "I use two injectable medications. Is rotation separate?",
+            "a": "Only the switch is: it turns on and off per medication. The “Last site” and the suggestion consider the injections of all your medications, so skin you just used for one product counts for the other."
+          },
+          {
+            "q": "Does changing sites change how the medicine works?",
+            "a": "Among the sites a label lists, the labels describe similar exposure. Rotation is about your skin, not about picking the site that works best."
+          },
+          {
+            "q": "My medication is intramuscular. Is the map useful?",
+            "a": "Yes, to mark where the injection was given, as your prescriber instructs. For intramuscular-only medications the app does not suggest the next site, does not highlight the last one and does not offer rotation."
+          }
+        ]
+      },
+      "medication-reminders": {
+        "title": "Medication reminders on Android and iPhone: setup and failures",
+        "metaTitle": "Medication reminders: setup and why they can fail",
+        "metaDescription": "How to turn on a reminder for each medication on Android and iPhone, and what to check when the notification doesn't arrive.",
+        "summary": [
+          "Bymax Bio creates reminders as <strong>local notifications</strong>, on the device itself, with no server and no email. Each medication has its own reminder with an on/off switch and a time. There is also a master switch and a weekly reminder to weigh and measure.",
+          "For the alert to arrive, the system has to allow notifications from the app, and battery or Focus settings can delay or hold it back. Android or iOS decides whether the alert shows. This guide shows where to turn on each reminder and a checklist for when one doesn't appear."
+        ],
+        "sections": [
+          {
+            "heading": "How the reminders work",
+            "paragraphs": [
+              "Bymax Bio reminders are notifications created on your device. No server sends alerts, there is no email, and nothing syncs to another device: the app has no account, and reminders stay where your records stay.",
+              "Tapping a notification opens the related screen. A medication reminder opens the new application form with that medication already selected; the weight reminder opens Metrics › Weight.",
+              "A reminder helps you remember <strong>your</strong> schedule; it does not set it. The time and the frequency come from your prescription, and the app has no option to postpone an alert."
+            ]
+          },
+          {
+            "heading": "Turn on a medication's reminder",
+            "paragraphs": [
+              "Each medication has its own reminder, with an on/off switch and a time. They are in the “Reminder” card on the medication's detail screen. If the master switch is off, the card says so: “Turn on reminders in Settings to use this.”",
+              "The “Default time” (08:00 to begin with) fills in for new medications, but it is only an editable starting point. Adjust it to your prescription. In the United States the FDA exercises enforcement discretion over software functions that keep track of medications and provide user-configured reminders; either way, the time is the user's choice, not the app's."
+            ],
+            "steps": [
+              "Open the medication's detail screen and find the “Reminder” card.",
+              "Turn on “Reminder enabled”.",
+              "Tap “Time” and, in the “Reminder time” window, pick the hour you agreed on with your healthcare professional.",
+              "If Bymax Bio notifications are not yet allowed, turn them on in system settings: the detail screen's card does not open the permission request."
+            ],
+            "screenAlt": "Medication detail screen in Bymax Bio, with the Reminder card, its switch and the alert time.",
+            "screenCaption": "The “Reminder” card on the medication detail screen. Fictional data."
+          },
+          {
+            "heading": "The master switch and default time",
+            "paragraphs": [
+              "Settings › Notifications holds the “Reminders enabled” switch and the “Default time”, plus the list of per-medication reminders. The default time (08:00 to begin with) is used for new medications and for the weekly check-in; changing it does not alter medications you have already set up.",
+              "Turning off “Reminders enabled” cancels every alert, including the weekly one, but keeps each medication's setup. When you turn it back on, that setup applies again."
+            ],
+            "screenAlt": "Settings › Notifications screen with Reminders enabled, Default time and Weekly check-in.",
+            "screenCaption": "Settings › Notifications: master switch, default time and weekly check-in. Fictional data."
+          },
+          {
+            "heading": "The weekly weight and measurements reminder",
+            "paragraphs": [
+              "The “Weekly check-in” is one reminder a week to record weight and measurements. Monday is the default day, and you can change the day on the same screen. The time follows the “Default time”.",
+              "The check-in day is just an app setting, not a recommendation: we found no source that defines how often to weigh yourself during treatment. Change the day, or turn the reminder off, if that suits you better."
+            ],
+            "screenAlt": "Weekly check-in section in Settings › Notifications, with the reminder's day of the week.",
+            "screenCaption": "The weekly check-in sits on the same notifications screen. Fictional data."
+          },
+          {
+            "heading": "The next application on Home",
+            "paragraphs": [
+              "The “Next application” card on Home shows a countdown to the expected date. The app works that date out from the last logged application (or the start date, if nothing has been logged yet) plus the interval of the frequency saved on the medication (or the next chosen weekday, for weekday-based frequencies).",
+              "It is arithmetic on the schedule you entered, not guidance. If the saved frequency is wrong, the date will be too: fix it on the medication."
+            ],
+            "screenAlt": "Bymax Bio Home screen with the Next application card and its countdown.",
+            "screenCaption": "The “Next application” card on Home. Fictional data."
+          },
+          {
+            "heading": "Permissions on Android and iPhone",
+            "paragraphs": [
+              "The app asks for notification permission at only two moments: when you save a catalog medication with its reminder on, and when you turn on “Reminders enabled”. It does not ask at first launch, when you create a custom medication or on the medication detail screen.",
+              "On Android 13 or later, an app's notifications are off until you grant the permission. On iPhone, people can change an app's authorization at any time, including after granting it.",
+              "If permission is denied, Settings › Notifications shows “Permission not granted” and an “Open system settings” button that takes you to Bymax Bio's notification settings on the device. You can allow it again there."
+            ]
+          },
+          {
+            "heading": "Why a reminder may not fire",
+            "paragraphs": [
+              "The operating system decides whether an alert shows. A reminder therefore depends on the device's permissions and settings, and the app cannot guarantee it sounds on time. Check in this order:",
+              "<strong>1. Permission.</strong> Are Bymax Bio notifications allowed in system settings? It is the simplest cause and the most common one for an alert that never arrives.",
+              "<strong>2. App settings.</strong> Are the medication's reminder and the master switch on, and is the time what you expect? After a time zone change, open the app or log something: the reminder follows local time, but is only rescheduled in the new zone on the next app open, log or edit.",
+              "<strong>3. Battery (Android).</strong> While the device sits idle, Doze defers ordinary alarms to the next maintenance window, and battery optimization can also delay alerts. On Android 12 or later the app's reminders are not exact alarms, so they may not land on the exact minute. Battery menu names vary by manufacturer.",
+              "<strong>4. Focus and Scheduled Summary (iPhone).</strong> Focus modes and the Scheduled Summary can hold notifications that are not marked Time Sensitive. Bymax Bio does not use that level, so check that your active Focus or the summary allows the app.",
+              "<strong>5. Device on.</strong> A device that is switched off at the scheduled time cannot show the alert."
+            ]
+          },
+          {
+            "heading": "What a reminder does not do",
+            "paragraphs": [
+              "A reminder does not guarantee the application happens. In studies, text-message reminders had an odds ratio of 2.11 for adherence, which fell to 1.68 after adjusting for publication bias, with self-reported measures and short trials. Reviews of apps and mobile health interventions found similar effects, but the Cochrane review concludes that adherence interventions are mostly complex and not very effective. The evidence is modest and heterogeneous.",
+              "None of these reviews covers weekly injectable dosing, and Bymax Bio has not been studied. Treat the reminder as a nudge to remember the schedule you already follow, nothing more.",
+              "It also does not set dose or timing. Missed dose: follow the package leaflet and your healthcare professional."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "My reminder didn't ring. Where do I start?",
+            "a": "Work through the checklist in order: (1) Bymax Bio notifications allowed in system settings; (2) the medication's reminder and “Reminders enabled” on in the app; (3) on Android, battery unrestricted for the app; (4) on iPhone, Focus and Scheduled Summary; (5) device on at the scheduled time."
+          },
+          {
+            "q": "I denied the permission by accident. How do I undo it?",
+            "a": "In Settings › Notifications the app shows “Permission not granted” and an “Open system settings” button, which takes you to Bymax Bio's notification settings on the device."
+          },
+          {
+            "q": "I changed time zones, or daylight saving time changed. Does the reminder follow?",
+            "a": "The reminder follows the device's local time, and daylight saving changes are handled. After changing time zones, open the app or log something so the reminders are rescheduled in the new zone."
+          },
+          {
+            "q": "I have two medications at different times. Is that possible?",
+            "a": "Yes. Each medication has its own reminder and its own time."
+          },
+          {
+            "q": "I turned off the master switch. Do the per-medication reminders disappear?",
+            "a": "The alerts stop, including the weekly check-in, but each medication's setup is kept and applies again when you turn “Reminders enabled” back on."
+          }
+        ]
+      },
+      "consistent-weight-and-measurements": {
+        "title": "Weight and body measurements: measuring the same way every time",
+        "metaTitle": "Weight and measurements: measure the same way",
+        "metaDescription": "Log weight, waist, hip, chest and arm in Bymax Bio and compare like with like, watching the trend over weeks rather than one day.",
+        "summary": [
+          "A single day's weight says little. What helps is comparing numbers taken the same way: same time of day, same scale, same tape measure and the same spot on the body. In Bymax Bio you log weight in kg or lb and four measurements (waist, hip, chest and arm) in cm or inches, and follow them in the chart, the history and the change over the period in Progress.",
+          "Look at the trend over weeks, not the day. What the numbers mean for your treatment is a conversation for your health professional: the app stores your entries and shows them clearly, and it does not interpret the result."
+        ],
+        "sections": [
+          {
+            "heading": "Why measure the same way every time",
+            "paragraphs": [
+              "When your weight goes up a kilo overnight, the natural question is whether it is real. From one day alone you can rarely tell: time of day, meals, hydration and the scale itself all move the number. Small short-term swings are expected, so a comparison only means something between measurements taken the same way.",
+              "The same goes for body measurements, and official protocols do not always agree. The World Health Organization (WHO) measures the waist at the midpoint between the last palpable rib and the top of the hip bone, at the end of a normal breath out, and the WHO itself notes that US studies such as NIH and NHANES use a different landmark. The US National Heart, Lung, and Blood Institute (NHLBI) says to measure just above the hip bones, right after breathing out. Mixing methods creates a difference that is not in the body. What matters is to pick one method and keep it."
+            ]
+          },
+          {
+            "heading": "Log your weight",
+            "paragraphs": [
+              "The unit comes from a single setting: Settings › Account & profile › Units, with the options “Metric (kg, cm)” and “Imperial (lb, in)”. The app stores everything in kg and cm and converts on screen, so changing the setting changes how the whole history is displayed, weight and measurements.",
+              "The optional note is for explaining an entry. Writing “new scale”, for example, later explains a step in the chart that does not come from your body.",
+              "The app accepts weights from 10 to 600 kg. Outside 20 to 500 kg it asks before saving (“Value outside expected range (20–500 kg). Confirm?”) and you can use “Confirm anyway”. It is only a typing check, to catch an extra zero: the app does not judge whether your weight is “normal”. Both messages quote kg even in the imperial system."
+            ],
+            "steps": [
+              "Tap the + button and choose <strong>Weight</strong>.",
+              "Enter the value, in kg or lb depending on your units setting.",
+              "If you like, write a note (the field says “Optional”).",
+              "Tap <strong>Save</strong>."
+            ],
+            "screenAlt": "The Log weight screen in Bymax Bio, with the value field and the optional note.",
+            "screenCaption": "Log weight: the value and, if you like, a note."
+          },
+          {
+            "heading": "The weight chart and history",
+            "paragraphs": [
+              "In Metrics › Weight, the chart shows the period you choose: 30d, 90d, 180d or All. Below it is the history for the last 30 days, with the 10 most recent entries and the date of each; tapping an entry opens it for editing.",
+              "One point weighs less than the direction of several weeks. That is why the 90d or 180d chart is usually more useful than the latest value for seeing what is going on. If something catches your eye, take the curve to your health professional instead of drawing conclusions alone."
+            ],
+            "screenAlt": "The Metrics › Weight screen, with the weight chart, the 30d, 90d, 180d and All periods and the entry history.",
+            "screenCaption": "The weight chart and history, with the 30d, 90d, 180d and All periods."
+          },
+          {
+            "heading": "The four measurements",
+            "paragraphs": [
+              "In Metrics › Measurements there are four cards: Waist, Hip, Chest and Arm. Values follow the same Units setting, in cm or inches.",
+              "Tap a card to open that measurement's history. On that screen, “New entry” starts a new entry (the button reads “Log”); tapping an existing entry opens it for editing, with “Save”, “Delete” and “View history”. Each entry accepts a note of up to 280 characters, handy for jotting down which tape you used or the time of day."
+            ],
+            "screenAlt": "The Metrics › Measurements screen, with the Waist, Hip, Chest and Arm cards.",
+            "screenCaption": "The four measurement cards: Waist, Hip, Chest and Arm."
+          },
+          {
+            "heading": "The measuring instructions in the app",
+            "paragraphs": [
+              "When you log a measurement, the app shows how to measure that spot on the body. The texts are these.",
+              "Waist: “Midway between your lowest rib and the top of your hip bone, standing, after breathing out normally.”",
+              "Hip: “Around the widest part of your buttocks, feet together.”",
+              "Chest: “At nipple level, tape parallel to the floor, after breathing out normally.”",
+              "Arm: “Right arm relaxed at your side, midway between shoulder and elbow.”",
+              "The waist instruction follows the midpoint in the WHO protocol; the NHLBI uses a different landmark. What matters is keeping the same one: always use the app's instruction or, if your health professional tells you a different spot, always use theirs. Do not compare a measurement taken at one landmark with one taken at another."
+            ]
+          },
+          {
+            "heading": "The history of each measurement",
+            "paragraphs": [
+              "Each measurement has its own list, with the date and value of every entry from the last 12 months. To open it, tap the measurement's card: the history opens directly. On that screen, the “New entry” button opens a new entry.",
+              "An entry typed wrongly can be deleted, and the action cannot be undone."
+            ],
+            "screenAlt": "The Waist history screen, with entries by date and the New entry button.",
+            "screenCaption": "The Waist history, with the “New entry” button."
+          },
+          {
+            "heading": "The change over the period, in Progress",
+            "paragraphs": [
+              "In the Progress tab, the Measurements section shows a 2×2 grid with Waist, Hip, Chest and Arm and the change (Δ) in each over the period you pick. In the weight chart, the “Change:” line summarizes the change over the same period. The periods are 30 days, 90 days, 180 days or Custom.",
+              "The change shows how much the number moved, not why it moved or whether that is good or bad. It is only as meaningful as the methods were alike: if you changed scales or tapes partway through the period, part of the change may be the switch."
+            ],
+            "screenAlt": "The Progress screen, with the 2×2 grid of measurements and the change in each over the period.",
+            "screenCaption": "Progress: measurements in a 2×2 grid and the change over the period."
+          },
+          {
+            "heading": "Reading the trend without judging the number",
+            "paragraphs": [
+              "The number on the scale is information, not a verdict on the person. The joint international consensus statement for ending the stigma of obesity records that weight stigma can cause physical and psychological harm. That is why this guide talks about people and trends, not blame.",
+              "Short swings are expected, including across the menstrual cycle. In one study, average weight was 0.45 kg higher during menstruation than in the first week of the cycle, almost all of it attributed to extracellular water. Another study, with or without hormonal contraception, found only small within-person variations in body composition estimates. If you menstruate, you can compare similar days of the cycle as well as watching the trend over weeks.",
+              "A scale also cannot tell fat from lean mass. In a DXA study of adults with obesity or overweight who used tirzepatide, fat mass fell 33.9% and lean mass 10.9%. Lean mass includes organs and water and does not always reflect changes in muscle mass, and the meaning of these findings is still debated. Your health professional is the one who can assess body composition in your case.",
+              "Logging weight is associated with weight loss in behavioral programs, but the evidence is observational, one review called it weak, and it does not come from people on GLP-1 treatment. Reviews of digital self-monitoring point to the same association, and a review of 17 studies did not link regular weighing to depression or anxiety. Bymax Bio does not promise that logging makes you lose weight: logging is for seeing the trend and showing it to your professional.",
+              "If your weight went up, that does not mean something is wrong. A swing of a few days can be water; talk to your health professional about the trend. With cycle tracking on and weights already classified by phase, Progress › Advanced analytics (a section that starts collapsed) also shows “Weight by cycle phase (last 90 days)”. With the cycle turned off, that chart does not appear."
+            ]
+          },
+          {
+            "heading": "The weekly reminder",
+            "paragraphs": [
+              "In Settings › Notifications, the “Weekly check-in” section has the “Weekly reminder”: one notice a week to record weight and measurements. The day is editable under “Day of the week”, with Monday as the default, and the time is the “Default time” for notifications. It depends on “Reminders enabled” being on.",
+              "Monday is only the app's default, not a recommendation. The app does not say how often to weigh yourself; if in doubt, ask your health professional. Change the day or turn the reminder off if you prefer."
+            ],
+            "screenAlt": "The Settings › Notifications screen, with reminders enabled, the default time and the weekly check-in section.",
+            "screenCaption": "Settings › Notifications: the weekly reminder for weight and measurements."
+          },
+          {
+            "heading": "Take it to your appointment",
+            "paragraphs": [
+              "In Export, the Weight and Measures sections go into the PDF or the ZIP CSV, for a period of 30 days, 90 days, 180 days or Custom. You choose the sections before generating the file.",
+              "In a Project HealthDesign study, clinicians were interested in frequent weigh-ins because they only see a person's weight about every three months. A history taken the same way every time helps fill that gap, but what to do with the numbers is the professional's decision. Your records stay on your device, and the exported file is shared only by you."
+            ],
+            "screenAlt": "The Export screen, with the PDF or ZIP CSV format, the period and the sections to include.",
+            "screenCaption": "Export: format, period and sections, including Weight and Measures."
+          }
+        ],
+        "faq": [
+          {
+            "q": "My weight went up 1 kg overnight. Is it fat?",
+            "a": "It is hard to tell from one day. Water, time of day and meals all change the scale. Compare similar days at the same time, and look at the trend over weeks in the 90d or 180d chart. If the worry stays, take the chart to your health professional."
+          },
+          {
+            "q": "I changed scales. Now what?",
+            "a": "Write it in the entry's note (for example, “new scale”) to explain a step in the chart. If you can, weigh yourself on both scales on the same day, once."
+          },
+          {
+            "q": "Where exactly do I measure my waist?",
+            "a": "Follow the instruction the app shows when you log, and always keep the same spot. Official protocols use different landmarks, and mixing them produces a change that is not real. If your health professional tells you a different spot, always use theirs."
+          },
+          {
+            "q": "Does the app support pounds and inches?",
+            "a": "Yes. One setting covers weight and measurements: Settings › Account & profile › Units, “Metric (kg, cm)” or “Imperial (lb, in)”. The app stores entries in kg and cm and converts on screen, so changing the setting changes how the whole history is displayed."
+          },
+          {
+            "q": "Can I change the day of the weekly reminder?",
+            "a": "Yes. In Settings › Notifications, “Day of the week” changes the day; Monday is the default, not a recommendation. You can also turn the “Weekly reminder” off."
+          }
+        ]
+      },
+      "daily-wellbeing-check-in": {
+        "title": "Daily wellbeing: one tap a day and the pattern after each application",
+        "metaTitle": "Daily wellbeing check-in in Bymax Bio",
+        "metaDescription": "How to rate your day with five faces, read the pattern after each application and bring it to your appointment. Not a test or a validated scale.",
+        "summary": [
+          "In Bymax Bio, wellbeing is <strong>one rating per day</strong>, picked from five faces, from “Very bad” to “Very good”, under the question “How was your day?”. After a few weeks of entries, the app shows your average for each day after an application: a pattern you can show to the clinician who follows your treatment.",
+          "The rating is a personal record kept on your device. It does not measure depression and is not a validated scale, and the app does not react to it or notify anyone. If you are not okay right now, start with the box just below."
+        ],
+        "sections": [
+          {
+            "heading": "If you are not okay right now",
+            "paragraphs": [
+              "If you are thinking about hurting yourself, or feel you cannot go on, talk to a person now. Bymax Bio <strong>does not react to what you log and does not notify anyone</strong>: no rating, however low, calls for help. The app also has no crisis text of its own; this box is where it lives.",
+              "<strong>In the United States:</strong> call or text 988, the 988 Suicide & Crisis Lifeline. There is also a chat on the Lifeline website, and text and chat are available in Spanish too. If someone is in immediate danger, call 911.",
+              "Those numbers work in the United States. Outside the United States, contact your local emergency number or crisis line."
+            ]
+          },
+          {
+            "heading": "What the check-in records",
+            "paragraphs": [
+              "It is a rating from 1 to 5 for the day as a whole, picked from five faces: Very bad, Bad, Ok, Good and Very good. There are no separate fields for mood, energy or sleep. If sleep or energy weighed on your day, let that shape the face you pick.",
+              "Days without a rating stay empty. They <strong>do not count as a bad day</strong>: a day with no entry is just a day with no entry.",
+              "It is a personal record, not a test. The five-face scale is not the WHO-5 or any other validated instrument."
+            ],
+            "screenAlt": "Bymax Bio “How was your day?” screen with five faces, from Very bad to Very good.",
+            "screenCaption": "The question of the day and the five faces. One choice, one rating."
+          },
+          {
+            "heading": "How to log your day",
+            "paragraphs": [
+              "You can log from the Home card or from the + button. Once you have logged, the card shows the face you chose and “Edit”, which reopens the rating.",
+              "The card hides itself after 7 days in a row without a rating, and stopping is fine. In a review of the adverse events of mood monitoring in people with depression or bipolar disorder, the pooled prevalence was 4% for burden or stress and 2% for worsened mood, with substantial under-reporting. If logging starts to weigh on you, stop; you can come back whenever you like."
+            ],
+            "steps": [
+              "On the Home tab, in the “How was your day?” card, tap the face that matches your day. It is saved right away.",
+              "If you prefer the + button's sheet, choose “Wellbeing”, tap a face and tap “Save”.",
+              "To fix it, tap the card (“Edit”), pick another face and tap “Edit”.",
+              "If the card has disappeared, use that same path through the + button."
+            ],
+            "screenAlt": "Bymax Bio Home tab with the “How was your day?” wellbeing card.",
+            "screenCaption": "The Home card: tap a face and it is saved."
+          },
+          {
+            "heading": "How to read the pattern after each application",
+            "paragraphs": [
+              "On the Progress tab, under Advanced analytics, the chart “Wellbeing after an application (last 90 days)” shows your average wellbeing on each day after an application, from “Application day” to “6 days after”. Applications of every medication count, oral ones included, within the period chosen in Progress.",
+              "The chart only appears once there is enough data. Before that, the app shows “Log wellbeing for at least 3 weeks to see the correlation.” The rule is about the amount of data, not time: at least 3 ratings on at least 3 of the 7 days after applications. That way a handful of days does not produce a pattern by chance. Days without a rating are left out of the average.",
+              "Read the chart as a description, not a cause. It might show, for example, that your lowest days tend to fall a day or two after an application; that is a pattern worth mentioning, not proof that the medication makes you feel worse. A daily record has one advantage: it captures how you vary over time, which memory from one appointment to the next tends to lose."
+            ]
+          },
+          {
+            "heading": "What this rating is not",
+            "paragraphs": [
+              "It is not a mental health test. The WHO-5, for instance, is a five-item questionnaire about the last two weeks, on a 6-point scale. Bymax Bio uses a single item a day that has not been validated, which is why the app offers no score and no cut-off.",
+              "Logging your mood is also not a treatment. In a review of 8 randomised trials (1,230 participants), mood-monitoring interventions did not increase or decrease mood symptoms in bipolar disorder, and there is no robust evidence of that effect in unipolar depression. Measures like this can add granularity and confirmation to what a clinician assesses, but none is robust enough yet to replace current outcome measures.",
+              "The rating is about the day, not your body. Weight stigma can cause physical and psychological harm, and a wellbeing rating does not need to be justified by a number.",
+              "If logging starts to weigh on you, stop and tell the clinician who follows your treatment."
+            ]
+          },
+          {
+            "heading": "How to bring the pattern to your appointment",
+            "paragraphs": [
+              "There are two ways. At the appointment, <strong>open the chart on screen</strong> and show the pattern. Or, when you export the report (Progress › “Export report”), tick the “Wellbeing” section. It starts unticked and only appears while wellbeing is switched on. Ticked, the file carries each day’s rating (date, a rating from 1 to 5 and the face label), in date order. The chart itself stays in the app.",
+              "Tiredness is a common effect and tends to cluster early on. In the US label for semaglutide (Wegovy), fatigue, including asthenia, appears in 11% of people against 5% on placebo. In the one for liraglutide (Saxenda), asthenia, fatigue and dizziness were reported mainly within the first 12 weeks and were often co-reported with gastrointestinal events. Low days that cluster after applications or after a dose change are the kind of pattern worth showing the prescriber. If you have symptoms, log them as effects in the app too; they go into the export."
+            ]
+          },
+          {
+            "heading": "Mood and GLP-1 medications: what regulators concluded (as of October 2026)",
+            "paragraphs": [
+              "In April 2024, the European Medicines Agency’s pharmacovigilance committee (PRAC) concluded that the available evidence does not support a causal association between GLP-1 receptor agonists and suicidal thoughts or actions. On 13 January 2026, the FDA asked to remove the suicidal behaviour and ideation warning from the labels of liraglutide (Saxenda), semaglutide (Wegovy) and tirzepatide (Zepbound), based on a meta-analysis of 91 trials and 107,910 patients that did not show an increased risk. The FDA advises people to continue taking their medication as prescribed. Current US Wegovy labelling shows the warning as removed in 02/2026.",
+              "The trials are mostly reassuring, with limits. In a post hoc analysis of the STEP trials, semaglutide did not increase the risk of developing symptoms of depression, and the authors add that people with obesity should be monitored for mental health concerns. The SURMOUNT analysis reports a similar result for tirzepatide. In a meta-analysis of 86 trials, the relative risk was 0.88 for depression and 0.98 for sleep disorders. Those trials included people without known major psychopathology, so they do not say what happens for people who have it.",
+              "There is also a signal pointing the other way. A 2026 meta-analysis that mixes trials and observational studies found an odds ratio of 1.49, with very high heterogeneity (I² of 99%); the authors speak of a possible association. In short: most large analyses did not find an increased risk, and research continues. If your mood changes, tell the clinician who follows your treatment before deciding anything about the medication."
+            ]
+          },
+          {
+            "heading": "Where the record is stored",
+            "paragraphs": [
+              "Your wellbeing entries are stored on your device. The app has no account, and the rating is not a field of the usage events: when you save from the sheet (the + button or “Edit”), the app generates only a usage event called <strong>wellbeing_logged</strong>, without the rating; picking a face directly on the Home card generates no event.",
+              "There is a caveat. Usage events and crash reports are on by default, with two switches to turn them off, and use a pseudonymous identifier. Crash reports pass through a keyword filter that has not yet been verified in production. That is why this guide does not promise that nobody can see your rating: what it states is where the rating lives and what the app generates when you save. If you export and share the file, whoever receives it sees what is in it.",
+              "The app does not back up and has no account: if you delete the app or switch devices, do not count on getting the ratings back."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "I forgot to log some days. Does that ruin the chart?",
+            "a": "No. Days without a rating stay empty and <strong>do not count as a bad day</strong>. The chart only appears once there is enough data."
+          },
+          {
+            "q": "Why is the chart after an application not showing yet?",
+            "a": "The app only shows the chart once it has enough paired data (at least 3 ratings on at least 3 of the 7 days after applications); the message says 3 weeks, but the rule is about the amount of data. Until then, it shows a message asking for more entries."
+          },
+          {
+            "q": "Does anyone see it when I pick “Very bad”?",
+            "a": "The app does not react to the rating or notify anyone. The rating stays on your device and is not part of the usage events; the app only generates an event without the rating (and only when saving from the sheet, not when tapping a face on the card), and crash reports pass through a keyword filter not yet verified in production. If you need help now, use the box at the top of the page."
+          },
+          {
+            "q": "Can I log mood, sleep and energy separately?",
+            "a": "No. It is one rating for the whole day. Use whatever weighed on the day, such as sleep, energy or symptoms, to pick the face."
+          },
+          {
+            "q": "I stopped logging and the card disappeared. Now what?",
+            "a": "The card hides after 7 days in a row without a rating. You can come back through the + button whenever you like, or simply stay away."
+          }
+        ]
+      },
+      "testosterone-trt-log": {
+        "title": "How to log prescribed testosterone replacement therapy (TRT)",
+        "metaTitle": "TRT log: record your prescribed testosterone",
+        "metaDescription": "How to log each prescribed testosterone application in Bymax Bio (product, dose, date and site) and bring the history to your follow-up visits.",
+        "summary": [
+          "In Bymax Bio you log each testosterone application with the product, the dose in mg exactly as written on your prescription, the date, the time, the injection site, the lot (optional) and a note. The catalog includes Testosterone Cypionate, Testosterone Enanthate and Testosterone Propionate; any other product goes in as a custom medication.",
+          "The app records, it does not prescribe: it never suggests a dose and never fills the dose in for you. For catalog products it pre-fills a starting frequency that you can edit; that is not a recommendation and should be changed to match your prescription. This guide is for people who already take prescribed testosterone replacement therapy and want to bring a dated history to follow-up visits."
+        ],
+        "sections": [
+          {
+            "heading": "What the TRT log records",
+            "paragraphs": [
+              "Each application becomes an entry with the product, dose, date and time, injection site, lot (optional, up to 40 characters) and note (optional, up to 500 characters). The dose is a required field that the app never fills in: you type the value, in mg, as it appears on your prescription. “Use last dose” repeats the value and unit from your previous application, and the app does not convert units.",
+              "The app does not calculate an interval, tell you when to inject or check that the number you typed is right; it stores what you enter. Records stay on your device, with no account, and the new-medication screen reminds you: “Bymax Bio records, it does not prescribe. Follow your doctor's guidance.”"
+            ]
+          },
+          {
+            "heading": "Who the app is for",
+            "paragraphs": [
+              "Bymax Bio supports treatment that has already been prescribed and is followed by a health professional. Cosmetic use or use to improve athletic performance is outside this guide, and the app does not help with those decisions. The regulatory notes below reflect the situation as of October 2026.",
+              "In the United States, testosterone is a Schedule III controlled substance, as the prescribing information for these products states. Rules differ by country, so check the one where you live. Recent guidelines also narrow the indication: the 2026 EAU guideline says not to use testosterone therapy in eugonadal men.",
+              "If you compete in a sport with anti-doping control, the World Anti-Doping Agency prohibits testosterone at all times, and its 2026 list spells out that the esters are prohibited too. Talk to your sport's governing body about a Therapeutic Use Exemption (TUE) before anything else."
+            ]
+          },
+          {
+            "heading": "Choose the ester from the catalog",
+            "paragraphs": [
+              "The three esters in the catalog, testosterone cypionate, enanthate and propionate, are intramuscular and use the unit mg. The cypionate prescribing information says “for intramuscular use only” and describes injection deep in the gluteal muscle, with intervals adjusted by the physician. This guide does not teach injection technique.",
+              "A four-ester blend is not enanthate. If your product is a blend of several esters, do not pick Testosterone Enanthate; log it as a custom medication."
+            ],
+            "steps": [
+              "In “New medication”, tap “Choose from catalog”.",
+              "Search for testosterone and pick Testosterone Cypionate, Testosterone Enanthate or Testosterone Propionate, whichever matches your prescription.",
+              "Check the “Frequency” the app filled in. It is an editable starting point, not a recommendation: change it to match your prescription.",
+              "“Enable reminder” is already on; turn it off if you do not want an alert, then tap “Save”."
+            ],
+            "screenAlt": "The “New medication” screen with the note “Bymax Bio records, it does not prescribe” and the buttons “Choose from catalog” and “Add custom”.",
+            "screenCaption": "The “New medication” screen offers the catalog or a custom entry."
+          },
+          {
+            "heading": "If your product is not in the catalog",
+            "paragraphs": [
+              "Testosterone undecanoate, a four-ester blend and subcutaneous testosterone are not in the catalog. They go in as a custom medication, where you enter the name, class, administration route (subcutaneous, intramuscular, oral, transdermal or other), dose unit (mg, mcg, IU or mL), first application and frequency. The “Enable injection site rotation” option appears only for subcutaneous routes; it does not exist for intramuscular ones.",
+              "Some products are given only in a health care setting. The US prescribing information for injectable testosterone undecanoate requires 30 minutes of observation after the injection, because of the risk of pulmonary oil microembolism and anaphylaxis, and the product is dispensed only through a restricted program (REMS). In that case, log the date after the visit."
+            ],
+            "steps": [
+              "In “New medication”, tap “Add custom”.",
+              "Type the “Name” as on your prescription or package and choose the “Class”.",
+              "Choose the “Administration route” and the “Dose unit” from your prescription.",
+              "Set the “First application” and the “Frequency”, then tap “Save”."
+            ],
+            "screenAlt": "The “New medication” form with Name, Class, Administration route, Dose unit, First application and Frequency fields.",
+            "screenCaption": "The custom form, here showing the route and unit fields you match to your prescription."
+          },
+          {
+            "heading": "Log an application",
+            "paragraphs": [
+              "For intramuscular-only medications the body map simply records the site: no next-site suggestion, no highlight of the last site and no rotation. It neither restricts nor recommends a region, and an application has a single site. Prescribing information for intramuscular testosterone mentions the gluteal muscle, but the choice follows your prescriber's instructions, not the app.",
+              "The maker of a subcutaneous testosterone enanthate auto-injector includes a figure in its instructions for recording the injection site, which is a good reason to keep the site in your log. The lot appears in the PDF (“Lot” column) and in the CSV, but it is only a note: it does not authenticate the product."
+            ],
+            "steps": [
+              "Tap “Log” in the “+” menu and choose the medication.",
+              "In “Dose”, type the value from your prescription, in mg, and check the unit next to the field. The field starts empty on purpose.",
+              "Check “Date & time”: “Now”, “Yesterday” or “Other...” for an earlier application.",
+              "Under “Injection site”, mark on the map where the injection was given, as your prescriber instructed. If you prefer, tap “Skip site”.",
+              "Fill in “Lot (optional)” and “Note (optional)” if you wish, then tap “Log”."
+            ]
+          },
+          {
+            "heading": "Your prescribed frequency and reminders",
+            "paragraphs": [
+              "The interval and the dose are the ones on your prescription. For catalog products the frequency arrives pre-filled as a starting point, and you adjust it in “Frequency”. For a custom medication you set the recurrence by days of the week or “Every X days”.",
+              "Reminders are per medication: “Reminder enabled” and “Time” (default 08:00), and they depend on “Reminders enabled” in Settings. Notifications are local, generated on your device. The app does not tell you what to do if an injection is late; that is a question for your prescriber."
+            ]
+          },
+          {
+            "heading": "Bring the history to follow-up visits",
+            "paragraphs": [
+              "The Endocrine Society guideline recommends a standardized follow-up plan that assesses symptoms, adverse effects and compliance, along with testosterone and hematocrit. The AUA guideline measures testosterone every 6 to 12 months during therapy. In February 2025 the FDA required a blood pressure increase warning in the labeling of testosterone products as a class. A dated history helps you answer those questions; which tests to run and when is your doctor's decision.",
+              "The file is generated on your device and goes wherever you share it. For each application the PDF shows Date, Medication, Dose, Site, Lot and Note, and it identifies itself as an automatically generated document, not a medical one."
+            ],
+            "steps": [
+              "In Progress, tap “Export report”.",
+              "Choose the “Format” (PDF or ZIP CSV) and the “Period” (30 days, 90 days, 180 days or Custom).",
+              "Under “Include”, keep “Applications” on and select anything else you want to bring.",
+              "Tap “Generate” and share the file through the system share sheet."
+            ],
+            "screenAlt": "The “Export” sheet with format PDF or ZIP CSV, period, sections under “Include” and the “Generate” button.",
+            "screenCaption": "The “Export” sheet: format, period and sections."
+          },
+          {
+            "heading": "What the app does not show",
+            "paragraphs": [
+              "“Estimated activity”, off by default in Settings › Tools, is a drawing built from your own log; it applies to the three catalog esters. It is not your blood testosterone level, it is not a measurement, and no number in the app is a reason to change a dose. Blood levels are known only from tests your doctor orders."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "My product is not in the catalog. What now?",
+            "a": "Create a custom medication with the name, route and unit from your prescription."
+          },
+          {
+            "q": "I use a four-ester blend. Should I pick “Testosterone Enanthate”?",
+            "a": "No. The blend is not enanthate. Log it as a custom medication."
+          },
+          {
+            "q": "My injection is given at the clinic every few months. Is it worth logging?",
+            "a": "Yes. Log the date after the visit so your history is complete, and use the note for anything you want to remember."
+          },
+          {
+            "q": "The app does not suggest a site for my intramuscular injection. Is that right?",
+            "a": "Yes. For intramuscular-only medications the map just records the site: no suggestion, no highlight of the last site and no rotation. Mark where the injection was given, as your prescriber instructed."
+          },
+          {
+            "q": "Does the estimated activity chart show my testosterone level?",
+            "a": "No. It is a drawing built from your log and published averages. Blood tests are ordered by your doctor."
+          }
+        ]
+      },
+      "injectable-vitamins-log": {
+        "title": "How to log injectable vitamin applications",
+        "metaTitle": "Injectable vitamins: log your prescribed B12",
+        "metaDescription": "How to log B12 and other injectable vitamin applications in Bymax Bio with the dose, route and frequency on your prescription, and share the history.",
+        "summary": [
+          "In Bymax Bio, each injectable vitamin application goes into your history like any other medication: product, dose and unit from your prescription, date, time, site, an optional lot and a note. The catalog includes B12 (methylcobalamin, cyanocobalamin and hydroxocobalamin), injectable vitamin D3 and lipotropic MIC; any other product is added as a custom medication.",
+          "The frequency is the one on your prescription. For catalog entries the app pre-fills a starting frequency you can edit; it is <strong>not a recommendation</strong> and should be adjusted to your prescription. The app keeps the history and reminds you when the reminder is enabled (it starts enabled). It does not suggest a vitamin, a dose or an interval, and it does not log IV vitamin therapy."
+        ],
+        "sections": [
+          {
+            "heading": "What you can log",
+            "paragraphs": [
+              "The catalog has five entries in the “Injectable vitamins” class, all intramuscular: “B12 Methylcobalamin”, “B12 Cyanocobalamin” and “B12 Hydroxocobalamin” (in mcg), “Vitamin D3 Injectable” (cholecalciferol, in IU) and “MIC Lipotropic” (in mL). Because all of them are intramuscular, the body map only records where you injected: it suggests no site, shows no “Last site” and does no rotation.",
+              "Products outside the catalog, such as a compounded formula or another vitamin, are added as a custom medication. Either way the app records what was prescribed to you; it does not prescribe. Your records are stored on your device, with no account."
+            ],
+            "steps": [
+              "On the “New medication” screen, choose “Choose from catalog” (class “Injectable vitamins”) or “Add custom”.",
+              "For a custom medication, fill in “Name”, “Class”, “Administration route” and “Dose unit” (mg, mcg, IU or mL) as your prescription says, and set the “First application”.",
+              "Check the “Frequency”. For catalog entries it is pre-filled, but only as an editable starting point: adjust it to your prescription. For any medication, “Custom” offers “Days of the week” or “Every X days”.",
+              "The reminder starts enabled. To turn it off, use “Enable reminder” before “Save” (catalog) or “Reminder enabled” on the medication screen.",
+              "For each application, open “Log application” and enter the dose from your prescription (required and above zero; the app does not fill it in on its own; it only repeats the last dose if you tap “Use last dose”), the date, the time, the site, the “Lot (optional)” and a note."
+            ]
+          },
+          {
+            "heading": "Injectable B12: log it as prescribed",
+            "paragraphs": [
+              "Injectable vitamin B12 is a prescription medicine used for diagnosed deficiency, and the route is set by the label. The FDA-published label for cyanocobalamin injection (US) lists deficiency due to malabsorption, given by intramuscular or deep subcutaneous injection, and says to avoid the intravenous route. The hydroxocobalamin label says it should be given only intramuscularly.",
+              "The three cobalamins in the catalog come as intramuscular. If your prescription lists a different route or unit, do not force the catalog: create a custom medication with the route and unit your prescription states.",
+              "The labels also warn about serious allergic reactions, including anaphylaxis, and the cyanocobalamin label cautions that indiscriminate administration may mask the true diagnosis. That is one reason the app records what was prescribed and gives no advice about vitamins, doses or routes."
+            ]
+          },
+          {
+            "heading": "The frequency on your prescription, and reminders",
+            "paragraphs": [
+              "How often to inject is your prescriber’s decision, and the app has no opinion. Enter the frequency exactly as it appears on your prescription and, if the value the catalog pre-filled is different, change it.",
+              "Interval mistakes have caused harm. Spain’s medicines agency, the AEMPS, documented severe hypercalcemia from vitamin D overdose, including people who took a presentation meant for monthly use every day. It is an example of a wrong frequency; it is not about B12 or about the app.",
+              "Some causes of deficiency call for lifelong replacement. The UK’s NICE recommends lifelong intramuscular B12 replacement for autoimmune gastritis, total gastrectomy and complete ileal resection, even if symptoms have improved. For people in that situation, a long history and a reminder help the conversation with their clinician.",
+              "The reminder starts enabled; check “Reminder enabled” on the medication screen (the time comes from the “Default time” in Settings, 08:00 if you never changed it, and can be changed in the medication’s “Time” field) and keep “Reminders enabled” on in Settings. The reminder is generated on the device itself."
+            ]
+          },
+          {
+            "heading": "Note the product, strength and pharmacy",
+            "paragraphs": [
+              "The “Lot (optional)” field takes up to 40 characters and the note up to 500. Use the note for the product name, the strength and the pharmacy, especially if your prescription is a compounded product. If something changes, it helps the conversation with your prescriber.",
+              "The reason is practical. The FDA published a voluntary recall of compounded products, including a hydroxocobalamin, because they were out of specification, and explained that incorrect potency may lead to insufficient or excessive dosing. The lot helps you match your record against an alert like that, but it does not prove the product is authentic, and the app does not check the product, strength or potency."
+            ],
+            "screenAlt": "End of the “Log application” form in Bymax Bio, showing the note field and the log button, with fictional data.",
+            "screenCaption": "End of the application form: the note holds the product, strength and pharmacy. Fictional data."
+          },
+          {
+            "heading": "Alongside GLP-1, metformin or after bariatric surgery",
+            "paragraphs": [
+              "One history keeps the vitamin together with the rest of your treatment: the GLP-1, metformin or follow-up after bariatric surgery live in the same app, and you bring the whole picture to your clinician.",
+              "The clinical background is this, and it is not advice. NICE lists metformin and many bariatric operations among the risk factors for B12 deficiency, and the 2026 ADA standards recommend considering periodic B12 measurement in people on long-term metformin. As for GLP-1 therapy, a 2026 review concludes that causality between the treatment and micronutrient deficiencies cannot be definitively established. Whether a blood test or replacement makes sense for you is for your clinician to decide.",
+              "The route is also a clinical decision: a 2018 Cochrane review found a similar effect between oral and intramuscular B12 for deficiency, on low-quality evidence, and NICE allows oral treatment in several cases. The app does not compare routes or say which is better.",
+              "If your GLP-1 is compounded and already contains B12, log it as a single custom medication, using the name on the label. The 2026 ADA standards flag as a concern compounded incretin products that add ingredients not clinically tested in the mixture, such as vitamins B12 and B6. The app only records; it does not endorse the formula."
+            ]
+          },
+          {
+            "heading": "D3, MIC and other entries",
+            "paragraphs": [
+              "“Vitamin D3 Injectable” (in IU) and “MIC Lipotropic” (in mL) are in the catalog. The app describes MIC by its composition only, “Blend of methionine, inositol and choline.”, with no benefit claim. In searches we ran of label databases in the US and Spain (not exhaustive; as of October 2026), we found no approved label for MIC or for injectable methylcobalamin, and injectable cholecalciferol appeared only in parenteral multivitamins and veterinary products.",
+              "That does not mean these products work or do not work. It means this guide has no label to support any indication and therefore promises no benefit. Dose, unit and frequency are the ones on your prescription, and the app does not convert between units. Any other vitamin or formula is added as a custom medication."
+            ]
+          },
+          {
+            "heading": "The app does not log IV vitamin therapy",
+            "paragraphs": [
+              "Bymax Bio has no record type for intravenous drips or “IV vitamin therapy”, and this guide does not cover injecting into a vein. The B12 labels themselves say to avoid the intravenous route (cyanocobalamin) or limit use to the intramuscular route (hydroxocobalamin).",
+              "Claims that B12 or vitamin drips boost energy, metabolism or immunity are not something this guide or the app supports. The labels cited here are US labels; in your country, the product leaflet and your national health authority are the reference. If you are unsure about a product you were offered, ask a licensed clinician before using it."
+            ]
+          },
+          {
+            "heading": "Bring the history to your clinician",
+            "paragraphs": [
+              "Under “Export report” on the Progress tab, choose the period (30, 90, 180 days or custom), the sections and the format: PDF, or one CSV file per section inside a ZIP. The cycle, wellbeing and estimated activity sections start unchecked. The file is only created when you export, and sharing is done by you, from your phone.",
+              "The PDF shows the lot and the note in the “Lot” and “Note” columns, next to the dose and site of each application. Bring the usual question too: which frequency your prescription says to follow."
+            ],
+            "screenAlt": "The “Export” screen in Bymax Bio with the PDF or ZIP CSV format, the 30, 90 or 180 day period or a custom one, and the section choices.",
+            "screenCaption": "You start the export: format, period and sections. Fictional data."
+          }
+        ],
+        "faq": [
+          {
+            "q": "I use hydroxocobalamin. Is it in the catalog?",
+            "a": "Yes, as “B12 Hydroxocobalamin”, intramuscular, in mcg. Adjust the frequency to your prescription. If your product has a different route or unit, create a custom medication with what your prescription says."
+          },
+          {
+            "q": "How often should I inject B12?",
+            "a": "As often as your prescription says. The app does not recommend a frequency: set the medication’s frequency and reminder to what your clinician indicated."
+          },
+          {
+            "q": "My prescription is compounded. What should I note?",
+            "a": "Use the “Lot (optional)” field for the lot and the note for the product name, the strength and the pharmacy. It helps the conversation with your prescriber if something changes."
+          },
+          {
+            "q": "I use a compounded GLP-1 that already contains B12. Do I log it twice?",
+            "a": "No. Log it as a single custom medication, using the name on the label."
+          },
+          {
+            "q": "Can I log IV vitamin drips?",
+            "a": "No. The app has no such record. The B12 labels say to avoid the intravenous route, and IV vitamin therapy is outside what this app logs."
+          }
+        ]
+      },
+      "menstrual-cycle-alongside-treatment": {
+        "title": "Your cycle alongside treatment: what the app logs and doesn't predict",
+        "metaTitle": "Your menstrual cycle alongside treatment",
+        "metaDescription": "How to log your period and symptoms next to your applications, read phases as estimates, and what Bymax Bio doesn't predict. Not a fertility tracker.",
+        "summary": [
+          "In Bymax Bio, menstrual cycle tracking is off by default and you turn it on in Settings › Female health. Once it is on, you mark when your period starts and ends, log six symptoms with an intensity from 1 to 5, and compare weight (and wellbeing, if it is also on) by phase. It gives you a record to bring to your gynecologist or prescriber, next to your applications.",
+          "The phases and the predicted next period are <strong>calendar estimates</strong>: the app is not a fertility tracker and does not locate ovulation. Cycle data stays on the device and, in an exported file, is included only if you tick the Menstrual cycle section, which starts unchecked. Usage events carry no cycle data, and error reports go through a keyword filter that has not yet been verified in production."
+        ],
+        "sections": [
+          {
+            "heading": "Turn on cycle tracking (it starts off)",
+            "paragraphs": [
+              "The feature is off after installation. It lives in <strong>Settings › Female health</strong>, under the \"Menstrual cycle tracking\" switch, described as \"Track your cycle alongside your medications.\" When you turn it on, the app shows a notice that says, among other things, that the tool is not a fertility tracker.",
+              "On the same screen you set typical lengths: \"Default cycle length\", from 21 to 45 days (default 28), and \"Period duration\", from 2 to 10 days (default 5). They only serve as a baseline for the prediction while there are few entries. They are not a statement of what is normal for you."
+            ],
+            "steps": [
+              "Open Settings and tap Female health.",
+              "Turn on the \"Menstrual cycle tracking\" switch and read the notice.",
+              "If you like, adjust \"Default cycle length\" and \"Period duration\".",
+              "To turn it off or erase data later, come back to the same screen (see the last section)."
+            ],
+            "screenAlt": "The Female health screen in Settings, with the Menstrual cycle tracking switch, the default cycle and period lengths, and the Clear cycle data option.",
+            "screenCaption": "Settings › Female health: the feature is optional and starts off after installation."
+          },
+          {
+            "heading": "Log period start, end and symptoms",
+            "paragraphs": [
+              "The calendar is on the Cycle tab under Metrics. For each day you can mark \"Period start\" or \"Period end\" and log symptoms. There are six: cramp, bloating, mood changes, tiredness, headache and breast tenderness, each with an intensity from 1 to 5.",
+              "The app has <strong>no flow field</strong>, and no basal temperature, LH test or pill reminder. If any of that matters for your appointment, bring it another way.",
+              "On the logging screen the app says: \"Your cycle data stays on this device unless you export and share it.\" Read that together with the caveat in the last section: usage events carry no cycle data, and error reports go through a keyword filter that has not yet been verified in production."
+            ],
+            "steps": [
+              "Open Metrics and the Cycle tab.",
+              "Tap the day and choose \"Period start\" or \"Period end\".",
+              "For a symptom, choose \"Log symptom\", then the symptom and an intensity from 1 to 5.",
+              "If you make a mistake, use \"Remove period start\" or \"Remove period end\"."
+            ]
+          },
+          {
+            "heading": "Calendar, phases and prediction: all estimated",
+            "paragraphs": [
+              "The app shows the phase as, for example, \"Luteal (estimated)\" with the caption \"Phases are estimated from your calendar dates, not measured.\" The four phases (menstrual, follicular, ovulatory and luteal) come from days counted from the period start you logged (the menstrual phase follows the period duration you set; the others use fixed days), and the ovulatory window is always the same, days 13 to 15. The calculation does not take hormonal contraception into account, which changes what bleeding means, so the phase view may not describe your case.",
+              "The prediction, \"Next period in ~N days\", is the average of the intervals between the starts you logged. With too few entries, the app falls back to the default length you set. More logged cycles give a better average, but it is still an estimate: <strong>the app does not warn you about a late period and does not show a fertile window or safe days</strong>.",
+              "There is a reason for the caution. In a study of 949 women, 34% believed they had a 28-day cycle but only 15% did, and the accuracy of apps at predicting ovulation was no better than 21% (the study was funded by Clearblue, an ovulation-test maker). Across more than 600,000 cycles, the follicular phase ranged from 10 to 30 days (authors affiliated with a contraception app). Among 1.58 million app users, only 16.32% had a median cycle of 28 days. If your cycle has changed, talk to a health professional."
+            ]
+          },
+          {
+            "heading": "Weight and wellbeing by phase",
+            "paragraphs": [
+              "With cycle tracking on, Progress › Advanced analytics adds descriptive charts (the section is collapsed by default): \"Weight by cycle phase (last 90 days)\" and \"Wellbeing by cycle phase (last 90 days)\". The wellbeing chart appears only when wellbeing logging is also on, and needs at least 3 days with a wellbeing score in some phase.",
+              "Weight varies only a little around menstruation. In one study, weight was about 0.45 kg higher during menstruation than in the first week of the cycle, almost all of it extracellular water. Another study, with and without hormonal contraception, found only small within-person variations. So compare similar days of the cycle rather than reading a single weigh-in, and treat the charts as a description of what you logged, not as a cause."
+            ]
+          },
+          {
+            "heading": "Dose start and escalation dates in your history",
+            "paragraphs": [
+              "Some labels carry guidance about oral contraceptives (the pill) in the first weeks of treatment and after each dose escalation. That is a matter for the label and the prescriber, not the app, and sources differ (status as of October 2026). The US tirzepatide label advises switching to a non-oral method or adding a barrier method for 4 weeks after initiation and after each dose escalation. The European label considers the reduction in exposure not clinically relevant. In the UK, the regulator (MHRA) also gives guidance to people who use the pill. One review found a significant reduction with tirzepatide only, not with the other GLP-1 medications.",
+              "This guide does not tell you what to do. Check the label of the product you were prescribed in your country and ask your prescriber or pharmacist what applies to you. What the app offers is the history: it keeps the date and dose of each application, which show the start and each escalation, the milestones those labels refer to, so you have them at hand for that conversation."
+            ],
+            "screenAlt": "Medication detail screen with the application history, showing the dose and injection site for each application.",
+            "screenCaption": "Medication detail: each application with its date, dose and site, so start and escalation dates are easy to find."
+          },
+          {
+            "heading": "Bring your cycle to the appointment",
+            "paragraphs": [
+              "There are two ways. The simplest is to open the cycle calendar during the appointment and show the screen. The other is to export: in the \"Export\" modal you choose PDF or ZIP CSV, the period (30, 90 or 180 days, or custom) and the sections. The \"Menstrual cycle\" section starts <strong>unchecked</strong>; tick it if you want it included.",
+              "It carries only what you logged (period start, end and symptoms, with date and intensity) and never the estimated phases. The modal says: \"Sensitive data. It leaves this device only in the file you share.\" The caveat in the last section applies here too: error reports go through a keyword filter that has not yet been verified in production. Once generated, the file goes wherever you send it, so choose the destination with care."
+            ],
+            "screenAlt": "The Export screen with the format choice (PDF or ZIP CSV), the period and the sections to include.",
+            "screenCaption": "Export: format, period and sections. The Menstrual cycle section appears only with the feature on, and starts unchecked."
+          },
+          {
+            "heading": "Privacy and how to erase your cycle data",
+            "paragraphs": [
+              "The app's design answers the documented cases: the feature starts off, cycle data stays on the device, the app does not back it up (on Android automatic backup is disabled; on iPhone the database is marked to stay out of backups, which has not yet been checked on a device), and by default the cycle section is left out of an exported file. The app adds no encryption of its own to the records.",
+              "Two limits should be clear. First, telemetry is on by default, with two switches in Settings › Privacy & data: no usage event carries dates, symptoms or phases, but opening the Cycle tab records a usage event saying the tab was opened. Second, error reports go through a keyword filter that has not yet been verified in production. This guide does not promise legal protection or that nothing ever leaves the device.",
+              "Cycle data is sensitive. The US FTC reached a settlement with a fertility app that shared health data with Facebook and Google. A scoping review found that 87% of women's health apps shared data with third parties, and another analysis found that reproductive data was, in most cases, completely disregarded in privacy policies.",
+              "To erase only the cycle, go to Settings › Female health and tap \"Clear cycle data\". The app asks \"Delete all cycle records? This action cannot be undone.\" and, once you confirm, removes every cycle record, turns cycle tracking off and resets the default lengths to 28 and 5 days. To use it again, turn the switch back on."
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "My cycle is irregular. Is the prediction useful for me?",
+            "a": "It is the average of the intervals you logged, so it can be quite wrong. Use it as a rough reminder, not as a date."
+          },
+          {
+            "q": "Does the app warn me if my period is late?",
+            "a": "No. It only estimates the next date. If your cycle changes, talk to a health professional."
+          },
+          {
+            "q": "I take the pill. Does it make sense to turn the feature on?",
+            "a": "You can log bleeding and symptoms. The calendar phases, however, do not describe a cycle with hormonal contraception."
+          },
+          {
+            "q": "How do I show my cycle to my gynecologist?",
+            "a": "Open the calendar during the appointment, or tick the Menstrual cycle section when you export. It starts unchecked and carries only what you logged, without the estimated phases."
+          },
+          {
+            "q": "I only want to erase the cycle data.",
+            "a": "In Settings › Female health, use \"Clear cycle data\" and confirm. This cannot be undone, and it also turns cycle tracking off and resets the default lengths to 28 and 5 days."
+          }
+        ]
+      },
+      "evaluate-health-app-privacy": {
+        "title": "How to evaluate a health app's privacy",
+        "metaTitle": "How to evaluate a health app's privacy",
+        "metaDescription": "Seven questions to find out where your health data lives, who else receives it, what is on by default and what happens when you delete the app.",
+        "summary": [
+          "To evaluate a health app's privacy, ask seven questions: where the records live and whether there is an account; which third-party services receive data and with what content; whether the identifier is anonymous or only pseudonymous; what is on by default and how to switch it off; what happens if you delete the app or change phones; who encrypts the data; and what leaves when you export a file. Store labels help only a little, because they are self-declared.",
+          "In Bymax Bio, the records stay on the device, with no account, and the app turns off their backup. Usage data and crash reports are on by default, are pseudonymous and can be switched off in <strong>Settings › Privacy & data</strong>; usage events carry no health values, and crash reports go through a keyword filter that has not yet been checked against production traffic. RevenueCat and the update check also use the network, and those switches do not turn them off."
+        ],
+        "sections": [
+          {
+            "heading": "Why the question matters",
+            "paragraphs": [
+              "The typical leak of health data goes through third-party services built into the app, not through the phone itself. Of 24 Android apps related to medicines, 19 (79%) shared user data, received or processed by 55 entities. Of 36 apps for depression and smoking cessation, 92% transmitted data to third parties, and only 43% of those sending data to Google disclosed it.",
+              "Handle the numbers with care. Among 20,991 health apps, 88% contained code capable of collecting data, but only 3.9% transmitted data in the observed traffic. Each study applies to its own sample, not to all apps.",
+              "Real cases show the path: the US Federal Trade Commission took action against a fertility app that sent health data to analytics tools as “app events”, and in 2023 a prescription-discount platform paid $1.5 million in the first action under the Health Breach Notification Rule. That is where this guide's central question comes from: what do the analytics events contain?"
+            ]
+          },
+          {
+            "heading": "1. Where do the records live, and is there an account?",
+            "paragraphs": [
+              "Find out whether the records stay on the device or on the developer's server. With an account, login and sync, a copy exists outside your phone, subject to the rules of whoever holds it. With no account and no sync, that copy does not exist, but the developer cannot recover your records either.",
+              "Where to look: the app description, the privacy policy and the sign-up screen. A point of vocabulary: under Apple's rules, data “processed only on device” is not counted as “collected”. A “no data collected” label alone therefore does not say whether anything is sent to outside services."
+            ]
+          },
+          {
+            "heading": "2. Who else receives data, and what goes with it?",
+            "paragraphs": [
+              "Almost every app uses third-party services to measure usage, report crashes, sell subscriptions or show ads. Ask which ones, and above all what each event contains. An event saying “opened the weight screen” is different from one carrying the weight, the medication or the dose.",
+              "Where to look: the list of services in the privacy policy and the descriptions of the switches in settings. If the policy only says “partners” without saying what is sent, treat that as an incomplete answer. Remember too that any internet service sees the device's IP address."
+            ]
+          },
+          {
+            "heading": "3. “Anonymous” or pseudonymous?",
+            "paragraphs": [
+              "A hashed identifier still ties events to the same device. Under the GDPR (Recital 26), pseudonymised data “should be considered to be information on an identifiable natural person”. Brazil's LGPD (art. 13, § 4) treats pseudonymised data as data that can be linked to someone only with additional information kept separately, and the topic weighs more when the data concerns health.",
+              "So be wary of “anonymous” with no explanation. The useful question is: can this identifier be linked back to me, through the device, the account or another service? “Pseudonymous” is an honest answer; “anonymous” has to be demonstrated."
+            ]
+          },
+          {
+            "heading": "4. What is on by default, and how do I switch it off?",
+            "paragraphs": [
+              "Look at the default before you use the app: many apps start with analytics and crash reporting already on. Look for switches in settings, in sections such as Privacy or Data, and read what each one says it sends. In the policy, also check which legal basis the app declares for processing that data.",
+              "Note what a switch does not cover: services needed for the app to work, such as purchases or update checks, are often outside it. Ask whether there is a switch for everything that leaves the device and whether switching off stops sending right away."
+            ],
+            "screenAlt": "Settings › Privacy & data in Bymax Bio, with the Usage data and Crash reports switches and the links to the Privacy Policy and the Terms of Use.",
+            "screenCaption": "An example of what to look for in an app's settings: two separate switches, each with what it sends. In Bymax Bio, the crash-report description says “No health data”, but the keyword filter behind that has not yet been checked against production traffic."
+          },
+          {
+            "heading": "5. What happens if I delete the app or change phones?",
+            "paragraphs": [
+              "Backup is a trade-off. A system backup can bring your records back, and it also carries them off the device. On iPhone, iCloud Backup includes the app data of downloaded apps. On Android 12 or later, turning off automatic backup alone may not stop direct device-to-device transfer, and the final behavior belongs to the device's system.",
+              "Ask two things: does the app go into the backup? And is there a way to erase everything from inside the app, including what has not yet been sent? If the app has no backup, do not count on recovering the records after you delete the app or lose the device."
+            ]
+          },
+          {
+            "heading": "6. Who encrypts the data?",
+            "paragraphs": [
+              "Be wary of “military-grade encryption” with no detail. In practice it is almost always the operating system that protects the storage. On iPhone, the default Data Protection class for third-party app data is “Protected Until First User Authentication”. On devices launching with Android 10 or later, file-based encryption is required.",
+              "That holds when there is a screen lock, so setting a passcode or PIN is the most important protection you control. An app that mentions “encryption” should say whether it is the app's own or the system's, and whether data is also encrypted in transit."
+            ]
+          },
+          {
+            "heading": "7. What leaves when I export?",
+            "paragraphs": [
+              "Exporting creates a file that the app no longer protects. Once you share it, it follows the rules of whoever receives it: the email, the message, the cloud or the destination app. Ask which sections go into the file, whether you choose what to include and where the temporary copy is stored.",
+              "On Android, shared storage such as the Downloads folder survives uninstalling the app. A file saved there stays on the device until you delete it."
+            ]
+          },
+          {
+            "heading": "Store labels: a signal, not proof",
+            "paragraphs": [
+              "The App Store privacy label and Google Play's Data safety section are filled in by the developer. They are a starting point, but they prove nothing. In a study comparing Apple's labels with apps' privacy policies, 97% of the apps labelled “Data Not Collected” had a policy that said something different. In a study of Android's Data safety section, 81% of the apps analysed had incomplete disclosures.",
+              "Use the label as one signal among others, and check the app's settings and the policy. We show no screenshots of store labels here."
+            ]
+          },
+          {
+            "heading": "What the law says about health data (as of October 2026)",
+            "paragraphs": [
+              "<strong>United States:</strong> the Department of Health and Human Services says HIPAA generally does not protect information you enter into apps for personal use, so do not assume it applies to a consumer app. <strong>European Union:</strong> the GDPR treats data concerning health as a special category (art. 9). <strong>Brazil:</strong> the LGPD classes health data as sensitive personal data and limits the legal bases for processing it (arts. 5 II and 11).",
+              "None of these sentences means that a particular app complies, and no certification is implied: judge behaviors you can verify. If you live elsewhere, look up your own country's data protection authority. This summary is not legal advice."
+            ]
+          },
+          {
+            "heading": "The same list applied to Bymax Bio",
+            "paragraphs": [
+              "<strong>1. Records and account.</strong> Health records stay on the device, with no account, no cloud sync and no import or restore.",
+              "<strong>2. Who else receives data.</strong> Usage data and crash reports (third-party services, on by default); the Expo update check, with technical details about the device and app version and no health data; and, when the build has a purchases key, RevenueCat. Files you export and share also leave. Every service sees the IP address.",
+              "<strong>3. Pseudonym.</strong> Usage data and crash reports use a SHA-256 hash of the local identifier: it is pseudonymous, not anonymous. RevenueCat receives the original local identifier and, through its own SDK, the device type and operating system, the last-use date and, after a purchase or restore, the store receipt or token and the purchase and subscription history built from it.",
+              "<strong>4. On by default.</strong> Usage data and crash reports are on and have two switches in <strong>Settings › Privacy & data</strong>. Usage events come from a fixed list and carry no medication names or health values, but opening the Cycle tab is recorded as usage (with no cycle data). In crash reports, a keyword filter tries to strip health-related snippets; it has not yet been checked against production traffic. RevenueCat and the update check are not turned off by these switches.",
+              "<strong>5. Backup and deletion.</strong> The app turns off backup of the records. On Android, the rules exclude the data from cloud backup and device-to-device transfer, and the app does not take part in the transfer to iPhone; the final behavior belongs to the device. On iPhone, the database is marked to stay out of backup, which has not yet been checked on a physical device. Do not count on recovering the records. In <strong>Settings › Privacy & data</strong>, “Delete all data” asks for a confirmation word and removes the records, the preferences, the unsent telemetry queue and the scheduled reminders; both telemetry switches go back on, and the local identifier (from which the telemetry one is derived) and the first-install date are kept.",
+              "<strong>6. Encryption.</strong> Only the operating system's; the app adds no encryption of its own and has no lock of its own.",
+              "<strong>7. Export.</strong> It happens only when you start it, through the system share sheet. The app deletes its own copy 1 hour later if it stays open, or the first time it opens after that. A file you have already shared is outside the app's control."
+            ],
+            "screenAlt": "Settings › Privacy & data in Bymax Bio, with the Usage data and Crash reports switches on and the links to the Privacy Policy and the Terms of Use.",
+            "screenCaption": "Bymax Bio's two switches, on by default. The crash-report description (“No health data”) carries the caveat that the keyword filter has not yet been checked in production."
+          }
+        ],
+        "faq": [
+          {
+            "q": "The privacy policy is too long. What do I look for first?",
+            "a": "Which third-party services receive data, what goes in the events, whether there is an account and how to erase everything. If those four answers are unclear, the rest of the policy matters less."
+          },
+          {
+            "q": "The store label says the app collects no data. Can I trust it?",
+            "a": "It is the developer's own declaration, and studies have found frequent mismatches between labels and policies. Also check the app's settings and the policy."
+          },
+          {
+            "q": "Is an app with backup or without backup better?",
+            "a": "It is a trade-off. With backup, you can recover the records, but they leave the device. Without backup, they stay on the phone, and you should not count on recovering them if you delete the app or lose the device."
+          },
+          {
+            "q": "In Bymax Bio, what leaves my phone?",
+            "a": "Usage events, with no health values, and crash reports, with a keyword filter not yet checked in production, both pseudonymous unless you switch both off in <strong>Settings › Privacy & data</strong>. Files you export yourself also leave, as does the update check and, when the build has a purchases key, the data sent to RevenueCat, which those switches do not turn off."
+          },
+          {
+            "q": "How do I erase everything in Bymax Bio?",
+            "a": "In <strong>Settings › Privacy & data</strong>, use “Delete all data” and type the confirmation word. The records, preferences, unsent telemetry queue and scheduled reminders go; both telemetry switches return to on and the local identifier (from which the telemetry one is derived) and the first-install date are kept. Bymax holds no copy to recover."
+          }
+        ]
+      }
+    }
   }
 }
