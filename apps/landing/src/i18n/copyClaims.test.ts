@@ -186,9 +186,10 @@ describe('site copy claims', () => {
 
 /** Phrases saying usage data and crash reports start on, per locale. */
 const DEFAULT_ON: Record<Locale, RegExp> = {
-  'pt-BR': /começam ligad|vêm ligad|ativos por padrão|estado inicial, ligad/i,
-  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b/i,
-  es: /empiezan activad|vienen activad|activos por defecto|estado inicial, activad/i
+  'pt-BR':
+    /começam ligad|vêm ligad|ativos por padrão|estado inicial, ligad|instalação nova — ligad/i,
+  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b|new install — on\b/i,
+  es: /empiezan activad|vienen activad|activos por defecto|estado inicial, activad|instalación nueva — activad/i
 }
 
 /** How a string names the regions where both start off instead, per locale. */
