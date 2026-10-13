@@ -371,7 +371,7 @@
       },
       {
         "q": "Is my data safe?",
-        "a": "Your health records stay on your device and leave it when you export and share a file. No sign-up or login is required, and the app works offline. Usage data and crash reports are enabled by default and use a pseudonymous identifier per installation: usage events carry no health values, and crash reports pass a keyword filter not yet verified in production. You can turn each option off in Settings › Privacy. RevenueCat (subscriptions) receives the local identifier, the device type and OS and, after a purchase, the store receipt and purchase history; the app also checks for updates. Deleting local data does not erase telemetry already sent; see the Privacy Policy to request its deletion."
+        "a": "Your health records stay on your device and leave it when you export and share a file. No sign-up or login is required, and the app works offline. Usage data and crash reports are enabled by default — except in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom, where they stay off until you turn them on — and use a pseudonymous identifier per installation: usage events carry no health values, and crash reports pass a keyword filter not yet verified in production. You can turn each option on or off in Settings › Privacy. RevenueCat (subscriptions) receives the local identifier, the device type and OS and, after a purchase, the store receipt and purchase history; the app also checks for updates. Deleting local data does not erase telemetry already sent; see the Privacy Policy to request its deletion."
       },
       {
         "q": "Does Bymax Bio give medical advice?",
@@ -559,7 +559,7 @@
           "title": "Data retention",
           "paragraphs": [
             "<p>We retain your data for as long as needed to provide the service and meet legal obligations. Purchase records are kept for the applicable tax and contractual periods.</p>",
-            "<p>Deleting all data in Settings removes your health records from the device but keeps the local identifier and the first-install date, so your purchases can be restored. Both privacy options return to their initial state, on, as on a new install — even if you had turned one off — and the app asks the question again; you can turn them off there or in Settings › Privacy.</p>",
+            "<p>Deleting all data in Settings removes your health records from the device but keeps the local identifier and the first-install date, so your purchases can be restored. Both privacy options return to their initial state, as on a new install — on, or off in the regions listed under Legal basis — even if you had changed one, and the app asks the question again; you can change them there or in Settings › Privacy.</p>",
             "<p>Uninstalling the app removes everything held on the device, the identifier included. Neither action removes anything already sent to a provider while an option was on — that takes a deletion request: tap Support in Settings › About, and the email already carries your code for privacy requests, which does not identify you by name. Make the request before uninstalling: only uninstalling erases the identifier that lets us locate those records, and it exists only on your device.</p>"
           ]
         },

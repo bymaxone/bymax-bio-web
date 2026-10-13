@@ -183,3 +183,78 @@ describe('site copy claims', () => {
     expect(found).toEqual([])
   })
 })
+
+/** Phrases saying usage data and crash reports start on, per locale. */
+const DEFAULT_ON: Record<Locale, RegExp> = {
+  'pt-BR': /começam ligad|vêm ligad|ativos por padrão|estado inicial, ligad/i,
+  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b/i,
+  es: /empiezan activad|vienen activad|activos por defecto|estado inicial, activad/i
+}
+
+/** How a string names the regions where both start off instead, per locale. */
+const CONSENT_REGIONS: Record<Locale, RegExp> = {
+  'pt-BR': /União Europeia|regiões indicadas/i,
+  en: /European Union|EU, the EEA|regions listed/i,
+  es: /Unión Europea|regiones indicadas/i
+}
+
+/**
+ * Lists every string that says telemetry starts on without naming the regions
+ * where it starts off.
+ *
+ * @param texts - `[where, text]` pairs to scan.
+ * @param locale - which locale's phrasing applies.
+ * @returns one `where` per unqualified claim.
+ */
+function unqualifiedDefaults(texts: [string, string][], locale: Locale): string[] {
+  return texts
+    .filter(([, text]) => DEFAULT_ON[locale].test(text) && !CONSENT_REGIONS[locale].test(text))
+    .map(([where]) => where)
+}
+
+describe('the telemetry default stated with its regional exception', () => {
+  it.each(LOCALES)('names the consent regions wherever %s says telemetry starts on', locale => {
+    /*
+     * Scenario: any string in one locale's catalog — the policy, its retention
+     * section, the home page summary and the FAQ, which also feeds the FAQPage
+     * JSON-LD and /llms.txt.
+     * Rule: in the EU, the EEA and the UK the app starts usage data and crash
+     * reports off, and a wipe returns them to off there. A string that says
+     * they start on, or return to on, without naming that exception is false
+     * for the readers the exception exists for.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const found = unqualifiedDefaults(leaves(catalog), locale)
+
+    // Assert
+    expect(found).toEqual([])
+  })
+
+  it('names the consent regions in the prose /llms.txt', () => {
+    /*
+     * Scenario: the hard-coded summary paragraph of /llms.txt.
+     * Rule: the same exception holds for text written in code, which the
+     * catalog scan cannot see.
+     */
+    // Arrange
+    const body = buildLlmsTxt({
+      definition: LOCALE_META.en.definition,
+      features: [],
+      faq: [],
+      localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
+      legalTitles: { privacidade: 'Privacy', termos: 'Terms', 'aviso-medico': 'Disclaimer' }
+    })
+
+    // Act
+    const found = unqualifiedDefaults(
+      body.split('\n').map((line, i): [string, string] => [`llms.txt:${i + 1}`, line]),
+      'en'
+    )
+
+    // Assert
+    expect(found).toEqual([])
+  })
+})
