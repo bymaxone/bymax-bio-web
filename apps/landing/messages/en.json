@@ -244,7 +244,7 @@
   "privacy": {
     "eyebrow": "No account",
     "title": "Your health records stay on your device.",
-    "body": "There's no account to create. Records live in a local database and leave your device when you export and share them. Usage data and crash reports start on, and you can turn them off.",
+    "body": "There's no account to create. Records live in a local database and leave your device when you export and share them. Usage data and crash reports start on, and you can turn them off. In the European Union, Norway, Iceland, Liechtenstein and the United Kingdom they start off until you turn them on.",
     "onboardingLabel": "Onboarding · no “create account” screen",
     "cards": [
       {
@@ -478,13 +478,13 @@
       "metaTitle": "Privacy Policy — Bymax Bio",
       "metaDescription": "How Bymax Bio handles your data: health records stored on your device, no sign-up, and which services use the network. LGPD and GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Last updated: October 9, 2026",
+      "lastUpdated": "Last updated: October 13, 2026",
       "intro": "Bymax Bio is a personal health-tracking app maintained by the Bymax team. This policy explains how we handle your personal data and is aligned with Brazil's General Data Protection Law (LGPD, Law 13,709/2018) and the European Union's General Data Protection Regulation (GDPR). It also lists every network service the app uses and what each one receives.",
       "cards": [
         {
           "title": "Who we are",
           "paragraphs": [
-            "<p>Bymax Bio is maintained by the Bymax team. We act as the controller of the personal data processed by the app.</p>",
+            "<p>Bymax Bio is maintained by Bymax One LTDA, a company registered in Brazil. We act as the controller of the personal data processed by the app.</p>",
             "<p>To reach our privacy team, write to <mail>support@bymax.one</mail>.</p>"
           ]
         },
@@ -500,7 +500,7 @@
           "title": "How we use your data",
           "paragraphs": [
             "<p>To provide and operate the app, personalize your experience, calculate charts and indicators and meet legal obligations.</p>",
-            "<p>While usage data is on — and it starts on — we process pseudonymous events to understand which features are used and improve the product. Pseudonymous is not anonymous: the identifier is stable per installation, so the events form a continuous series tied to your device.</p>",
+            "<p>While usage data is on — and it starts on, except in the regions listed under Legal basis — we process pseudonymous events to understand which features are used and improve the product. Pseudonymous is not anonymous: the identifier is stable per installation, so the events form a continuous series tied to your device.</p>",
             "<p>We do not use your health data for advertising, nor do we sell it to third parties.</p>"
           ]
         },
@@ -509,6 +509,7 @@
           "paragraphs": [
             "<p>We process your personal data on the basis of our legitimate interest in operating and improving the product (Art. 7, IX of the LGPD; Art. 6(1)(f) of the GDPR), our legal obligations and, where applicable, your consent.</p>",
             "<p>Usage data and crash reports rest on our legitimate interest in keeping the app working and improving it (Art. 7, IX of the LGPD; Art. 6(1)(f) of the GDPR), not on your consent: both services start the first time you open the app, before you are asked. Turning either one off, on the screen that asks or in Settings › Privacy, is your objection to that processing, and sending stops immediately.</p>",
+            "<p>In the European Union, Norway, Iceland, Liechtenstein and the United Kingdom — as set by your device's region or time zone — usage data and crash reports start off and are sent only if you turn them on. There the basis is your consent (Art. 6(1)(a) of the GDPR), which you can withdraw at any time in Settings › Privacy, and sending stops immediately.</p>",
             "<p>Sensitive health data (including menstrual cycle records) is stored on your device, and you can erase it at any time. It is not part of usage events, and it leaves the device only if you export it yourself and share the file. Crash reports go through a filter meant to strip health information before they are sent, but that filter has not yet been verified against real production traffic (see Telemetry and crash reports).</p>"
           ]
         },
@@ -525,7 +526,7 @@
         {
           "title": "Telemetry and crash reports",
           "paragraphs": [
-            "<p>Usage data and crash reports are two separate options, and both start on: the services start the first time you open the app, before the question. On a new install that question shows both on and lets you turn either off; if you had already turned one off, it appears off and can be turned back on there. You can turn each on or off at any time in Settings › Privacy; turning one off stops it there and then, and anything still pending is discarded rather than sent.</p>",
+            "<p>Usage data and crash reports are two separate options, and both start on: the services start the first time you open the app, before the question. On a new install that question shows both on and lets you turn either off; if you had already turned one off, it appears off and can be turned back on there. In the regions listed under Legal basis, both start off instead: nothing is sent until you turn one on, and the question shows both off. You can turn each on or off at any time in Settings › Privacy; turning one off stops it there and then, and anything still pending is discarded rather than sent.</p>",
             "<p>Usage events follow a predefined list and carry no health values: no dose, medication name, note, weight or measurement value, symptom severity, injection site or menstrual cycle data. They record how features are used — for example, that a weight or an application was logged, without the value, or that the Cycle tab was opened in Metrics.</p>",
             "<p>Crash reports describe the failure and the device it happened on. Before sending, a keyword filter strips fields and fragments related to health, along with email addresses and identifiers. That filter has not yet been verified against real production traffic, so keeping health information out of these reports is the goal, not a guarantee.</p>"
           ]

@@ -244,7 +244,7 @@
   "privacy": {
     "eyebrow": "Sem conta",
     "title": "Seus registros de saúde ficam no seu aparelho.",
-    "body": "Não existe conta pra criar. Os registros ficam num banco local e saem do aparelho quando você exporta e compartilha. Dados de uso e relatórios de erro vêm ligados, e você pode desligá-los.",
+    "body": "Não existe conta pra criar. Os registros ficam num banco local e saem do aparelho quando você exporta e compartilha. Dados de uso e relatórios de erro vêm ligados, e você pode desligá-los. Na União Europeia, na Noruega, na Islândia, em Liechtenstein e no Reino Unido eles vêm desligados até você ligar.",
     "onboardingLabel": "Onboarding · sem tela de “criar conta”",
     "cards": [
       {
@@ -478,13 +478,13 @@
       "metaTitle": "Política de Privacidade — Bymax Bio",
       "metaDescription": "Como a Bymax Bio trata seus dados: registros de saúde guardados no aparelho, sem cadastro, e quais serviços usam a rede. LGPD e GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Última atualização: 9 de outubro de 2026",
+      "lastUpdated": "Última atualização: 13 de outubro de 2026",
       "intro": "A Bymax Bio é um aplicativo de acompanhamento de saúde pessoal mantido pelo time Bymax. Esta política descreve como tratamos seus dados pessoais e está alinhada à Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018) do Brasil e ao Regulamento Geral de Proteção de Dados (GDPR) da União Europeia. Ela também lista cada serviço de rede que o aplicativo usa e o que cada um recebe.",
       "cards": [
         {
           "title": "Quem somos",
           "paragraphs": [
-            "<p>A Bymax Bio é mantida pelo time Bymax. Atuamos como controlador dos dados pessoais tratados pelo aplicativo.</p>",
+            "<p>A Bymax Bio é mantida pela Bymax One LTDA, empresa registrada no Brasil. Atuamos como controlador dos dados pessoais tratados pelo aplicativo.</p>",
             "<p>Para falar com nosso time de privacidade, escreva para <mail>support@bymax.one</mail>.</p>"
           ]
         },
@@ -500,7 +500,7 @@
           "title": "Como usamos seus dados",
           "paragraphs": [
             "<p>Fornecer e operar o aplicativo, personalizar a experiência, calcular gráficos e indicadores e cumprir obrigações legais.</p>",
-            "<p>Enquanto os dados de uso estiverem ligados — e eles começam ligados —, processamos eventos pseudonimizados para entender quais recursos são usados e melhorar o produto. Pseudonimizado não é anônimo: o identificador é estável por instalação, então os eventos formam uma série contínua ligada ao seu aparelho.</p>",
+            "<p>Enquanto os dados de uso estiverem ligados — e eles começam ligados, exceto nas regiões indicadas em Base legal —, processamos eventos pseudonimizados para entender quais recursos são usados e melhorar o produto. Pseudonimizado não é anônimo: o identificador é estável por instalação, então os eventos formam uma série contínua ligada ao seu aparelho.</p>",
             "<p>Não usamos seus dados de saúde para publicidade nem os vendemos a terceiros.</p>"
           ]
         },
@@ -509,6 +509,7 @@
           "paragraphs": [
             "<p>Tratamos seus dados pessoais com base no legítimo interesse na operação e melhoria do produto (Art. 7º, IX da LGPD; Art. 6(1)(f) do GDPR), no cumprimento de obrigações legais e, quando aplicável, no seu consentimento.</p>",
             "<p>Os dados de uso e os relatórios de erro são tratados com base no nosso legítimo interesse em manter o aplicativo funcionando e melhorá-lo (Art. 7º, IX da LGPD; Art. 6(1)(f) do GDPR), não no seu consentimento: os dois serviços são iniciados na primeira abertura, antes de você ser perguntado. Desligar cada um, na tela que faz a pergunta ou em Ajustes › Privacidade, é a sua oposição a esse tratamento, e o envio para na hora.</p>",
+            "<p>Na União Europeia, na Noruega, na Islândia, em Liechtenstein e no Reino Unido — conforme a região ou o fuso horário do seu aparelho —, os dados de uso e os relatórios de erro começam desligados e só são enviados se você os ligar. Nessas regiões a base é o seu consentimento (Art. 6(1)(a) do GDPR), que você pode revogar a qualquer momento em Ajustes › Privacidade, e o envio para na hora.</p>",
             "<p>Os dados de saúde sensíveis (incluindo registros de ciclo menstrual) ficam armazenados no seu aparelho e podem ser apagados por você a qualquer momento. Eles não entram nos eventos de uso e só saem do aparelho se você mesmo os exportar e compartilhar o arquivo gerado. Os relatórios de erro passam por um filtro que busca retirar informações de saúde antes do envio, mas esse filtro ainda não foi verificado contra o tráfego real de produção (veja Telemetria e relatórios de erro).</p>"
           ]
         },
@@ -525,7 +526,7 @@
         {
           "title": "Telemetria e relatórios de erro",
           "paragraphs": [
-            "<p>Os dados de uso e os relatórios de erro são duas opções separadas, e as duas começam ligadas: os serviços são iniciados na primeira abertura, antes da pergunta. Numa instalação nova essa pergunta mostra as duas ligadas e deixa desligar qualquer uma; se você já tiver desligado alguma, ela aparece desligada e pode ser ligada de novo ali. Você pode ligar ou desligar cada uma a qualquer momento em Ajustes › Privacidade; ao desligar, o envio para naquele momento e o que estiver pendente é descartado, não enviado.</p>",
+            "<p>Os dados de uso e os relatórios de erro são duas opções separadas, e as duas começam ligadas: os serviços são iniciados na primeira abertura, antes da pergunta. Numa instalação nova essa pergunta mostra as duas ligadas e deixa desligar qualquer uma; se você já tiver desligado alguma, ela aparece desligada e pode ser ligada de novo ali. Nas regiões indicadas em Base legal, as duas começam desligadas: nada é enviado até você ligar alguma, e a pergunta mostra as duas desligadas. Você pode ligar ou desligar cada uma a qualquer momento em Ajustes › Privacidade; ao desligar, o envio para naquele momento e o que estiver pendente é descartado, não enviado.</p>",
             "<p>Os eventos de uso seguem uma lista pré-definida e não carregam valores de saúde: nenhuma dose, nome de medicamento, anotação, valor de peso ou medida, intensidade de sintoma, local de aplicação ou dado de ciclo menstrual. Eles registram o uso dos recursos — por exemplo, que um peso ou uma aplicação foi registrado, sem o valor, ou que a aba Ciclo foi aberta em Métricas.</p>",
             "<p>Os relatórios de erro descrevem a falha e o aparelho em que ela aconteceu. Antes do envio, um filtro por palavras-chave retira campos e trechos ligados a saúde, além de e-mails e identificadores. Esse filtro ainda não foi verificado contra o tráfego real de produção, por isso a ausência de informações de saúde nesses relatórios é o objetivo, não uma garantia.</p>"
           ]
