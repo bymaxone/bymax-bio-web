@@ -183,3 +183,177 @@ describe('site copy claims', () => {
     expect(found).toEqual([])
   })
 })
+
+/** Phrases saying usage data and crash reports start on, per locale. */
+const DEFAULT_ON: Record<Locale, RegExp> = {
+  'pt-BR':
+    /começam ligad|vêm ligad|ativos por padrão|estado inicial, ligad|instalação nova — ligad/i,
+  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b|new install — on\b/i,
+  es: /empiezan activad|vienen activad|activos por defecto|estado inicial, activad|instalación nueva — activad/i
+}
+
+/** The five regions where both start off instead, as each locale names them. */
+const CONSENT_REGION_NAMES: Record<Locale, readonly string[]> = {
+  'pt-BR': ['União Europeia', 'Noruega', 'Islândia', 'Liechtenstein', 'Reino Unido'],
+  en: ['European Union', 'Norway', 'Iceland', 'Liechtenstein', 'United Kingdom'],
+  es: ['Unión Europea', 'Noruega', 'Islandia', 'Liechtenstein', 'Reino Unido']
+}
+
+/** How a string points at the list in the legal-basis section instead. */
+const LEGAL_BASIS_REFERENCE: Record<Locale, RegExp> = {
+  'pt-BR': /regiões indicadas em Base legal/i,
+  en: /regions listed under Legal basis/i,
+  es: /regiones indicadas en Base legal/i
+}
+
+/**
+ * Whether a string names all five consent regions.
+ *
+ * @param text - the string to check.
+ * @param locale - which locale's names apply.
+ * @returns true when every region name appears in `text`.
+ */
+function namesEveryRegion(text: string, locale: Locale): boolean {
+  return CONSENT_REGION_NAMES[locale].every(name => text.includes(name))
+}
+
+/**
+ * Whether a string states the regional exception: all five regions by name, or
+ * a pointer to the legal-basis list, which is itself held to all five.
+ *
+ * @param text - the string to check.
+ * @param locale - which locale's phrasing applies.
+ * @returns true when the exception is stated in full.
+ */
+function statesRegionalException(text: string, locale: Locale): boolean {
+  return namesEveryRegion(text, locale) || LEGAL_BASIS_REFERENCE[locale].test(text)
+}
+
+/**
+ * Lists every string that says telemetry starts on without naming the regions
+ * where it starts off.
+ *
+ * @param texts - `[where, text]` pairs to scan.
+ * @param locale - which locale's phrasing applies.
+ * @returns one `where` per unqualified claim.
+ */
+function unqualifiedDefaults(texts: [string, string][], locale: Locale): string[] {
+  return texts
+    .filter(([, text]) => DEFAULT_ON[locale].test(text) && !statesRegionalException(text, locale))
+    .map(([where]) => where)
+}
+
+describe('the telemetry default stated with its regional exception', () => {
+  it.each(LOCALES)('names the consent regions wherever %s says telemetry starts on', locale => {
+    /*
+     * Scenario: any string in one locale's catalog — the policy, its retention
+     * section, the home page summary and the FAQ, which also feeds the FAQPage
+     * JSON-LD and /llms.txt.
+     * Rule: in the EU, the EEA and the UK the app starts usage data and crash
+     * reports off, and a wipe returns them to off there. A string that says
+     * they start on, or return to on, without naming that exception is false
+     * for the readers the exception exists for.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const found = unqualifiedDefaults(leaves(catalog), locale)
+
+    // Assert
+    expect(found).toEqual([])
+  })
+
+  it('names the consent regions in the prose /llms.txt', () => {
+    /*
+     * Scenario: the hard-coded summary paragraph of /llms.txt.
+     * Rule: the same exception holds for text written in code, which the
+     * catalog scan cannot see.
+     */
+    // Arrange
+    const body = buildLlmsTxt({
+      definition: LOCALE_META.en.definition,
+      features: [],
+      faq: [],
+      localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
+      legalTitles: { privacidade: 'Privacy', termos: 'Terms', 'aviso-medico': 'Disclaimer' }
+    })
+
+    // Act
+    const found = unqualifiedDefaults(
+      body.split('\n').map((line, i): [string, string] => [`llms.txt:${i + 1}`, line]),
+      'en'
+    )
+
+    // Assert
+    expect(found).toEqual([])
+  })
+})
+
+/** The legitimate-interest sentence per locale, and how it must open. */
+const LEGITIMATE_INTEREST: Record<Locale, { notConsent: RegExp; scoped: RegExp }> = {
+  'pt-BR': { notConsent: /não no seu consentimento/i, scoped: /^(<p>)?Fora d/ },
+  en: { notConsent: /not on your consent/i, scoped: /^(<p>)?Outside / },
+  es: { notConsent: /no en tu consentimiento/i, scoped: /^(<p>)?Fuera d/ }
+}
+
+describe('the legitimate-interest basis scoped to where it applies', () => {
+  it.each(LOCALES)(
+    'opens the %s "not on your consent" paragraph with the regions it covers',
+    locale => {
+      /*
+       * Scenario: a reader in the EU reads the legal basis of the policy.
+       * Rule: the paragraph saying telemetry rests on legitimate interest, not
+       * consent, names the regions it covers. Unscoped, it contradicts the
+       * consent paragraph after it for exactly the readers that paragraph is
+       * about.
+       */
+      // Arrange
+      const catalog: unknown = JSON.parse(
+        readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8')
+      )
+      const { notConsent, scoped } = LEGITIMATE_INTEREST[locale]
+
+      // Act
+      const paragraphs = leaves(catalog).filter(([, text]) => notConsent.test(text))
+
+      // Assert
+      expect(paragraphs.length).toBeGreaterThan(0)
+      expect(
+        paragraphs
+          .filter(([, text]) => !scoped.test(text) || !namesEveryRegion(text, locale))
+          .map(([where]) => where)
+      ).toEqual([])
+    }
+  )
+})
+
+/** How each locale cites consent as the basis in the consent regions. */
+const CONSENT_BASIS: Record<Locale, RegExp> = {
+  'pt-BR': /Art\. 6\(1\)\(a\)/,
+  en: /Art\. 6\(1\)\(a\)/,
+  es: /Art\. 6\.1\.a/
+}
+
+describe('the legal-basis list every reference points to', () => {
+  it.each(LOCALES)('names all five consent regions where %s states the consent basis', locale => {
+    /*
+     * Scenario: the policy's other sections say "the regions listed under
+     * Legal basis" instead of naming them, so this paragraph is the list.
+     * Rule: every paragraph citing consent as the basis there names all five
+     * regions. Dropping one leaves every reference pointing at a shorter list
+     * than the app applies.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const paragraphs = leaves(catalog).filter(([, text]) => CONSENT_BASIS[locale].test(text))
+
+    // Assert
+    expect(paragraphs.length).toBeGreaterThan(0)
+    expect(
+      paragraphs.filter(([, text]) => !namesEveryRegion(text, locale)).map(([where]) => where)
+    ).toEqual([])
+  })
+})

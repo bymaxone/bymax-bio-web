@@ -244,7 +244,7 @@
   "privacy": {
     "eyebrow": "Sin cuenta",
     "title": "Tus registros de salud se quedan en tu dispositivo.",
-    "body": "No hay cuenta que crear. Los registros viven en una base local y salen del dispositivo cuando los exportas y compartes. Los datos de uso y los reportes de error vienen activados, y puedes desactivarlos.",
+    "body": "No hay cuenta que crear. Los registros viven en una base local y salen del dispositivo cuando los exportas y compartes. Los datos de uso y los reportes de error vienen activados, y puedes desactivarlos. En la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido vienen desactivados hasta que los actives.",
     "onboardingLabel": "Onboarding · sin pantalla de “crear cuenta”",
     "cards": [
       {
@@ -371,7 +371,7 @@
       },
       {
         "q": "¿Mis datos están seguros?",
-        "a": "Tus registros de salud se quedan en el dispositivo y salen cuando exportas y compartes un archivo. No se requiere registro ni inicio de sesión, y la app funciona sin conexión. Los datos de uso y los reportes de error están activos por defecto y usan un identificador seudónimo por instalación: los eventos de uso no llevan valores de salud, y los reportes de error pasan por un filtro de palabras clave aún no verificado en producción. Puedes desactivar cada opción en Ajustes › Privacidad. RevenueCat (suscripciones) recibe el identificador local, el tipo de dispositivo y el sistema y, si hay compra, el recibo y el historial de compras; la app también busca actualizaciones. Borrar los datos locales no elimina la telemetría ya enviada; consulta la Política de Privacidad para solicitar su eliminación."
+        "a": "Tus registros de salud se quedan en el dispositivo y salen cuando exportas y compartes un archivo. No se requiere registro ni inicio de sesión, y la app funciona sin conexión. Los datos de uso y los reportes de error están activos por defecto — salvo en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, donde quedan desactivados hasta que los actives — y usan un identificador seudónimo por instalación: los eventos de uso no llevan valores de salud, y los reportes de error pasan por un filtro de palabras clave aún no verificado en producción. Puedes activar o desactivar cada opción en Ajustes › Privacidad. RevenueCat (suscripciones) recibe el identificador local, el tipo de dispositivo y el sistema y, si hay compra, el recibo y el historial de compras; la app también busca actualizaciones. Borrar los datos locales no elimina la telemetría ya enviada; consulta la Política de Privacidad para solicitar su eliminación."
       },
       {
         "q": "¿Bymax Bio da consejo médico?",
@@ -478,13 +478,13 @@
       "metaTitle": "Política de Privacidad — Bymax Bio",
       "metaDescription": "Cómo Bymax Bio trata tus datos: registros de salud guardados en tu dispositivo, sin registro, y qué servicios usan la red. LGPD y GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Última actualización: 9 de octubre de 2026",
+      "lastUpdated": "Última actualización: 13 de octubre de 2026",
       "intro": "Bymax Bio es una aplicación de seguimiento de salud personal mantenida por el equipo Bymax. Esta política describe cómo tratamos tus datos personales y está alineada con la Ley General de Protección de Datos (LGPD, Ley 13.709/2018) de Brasil y con el Reglamento General de Protección de Datos (GDPR) de la Unión Europea. También enumera cada servicio de red que usa la aplicación y lo que recibe cada uno.",
       "cards": [
         {
           "title": "Quiénes somos",
           "paragraphs": [
-            "<p>Bymax Bio es mantenida por el equipo Bymax. Actuamos como responsable de los datos personales tratados por la aplicación.</p>",
+            "<p>Bymax Bio es mantenida por Bymax One LTDA, empresa registrada en Brasil. Actuamos como responsable de los datos personales tratados por la aplicación.</p>",
             "<p>Para hablar con nuestro equipo de privacidad, escribe a <mail>support@bymax.one</mail>.</p>"
           ]
         },
@@ -500,7 +500,7 @@
           "title": "Cómo usamos tus datos",
           "paragraphs": [
             "<p>Proporcionar y operar la aplicación, personalizar la experiencia, calcular gráficos e indicadores y cumplir obligaciones legales.</p>",
-            "<p>Mientras los datos de uso estén activados — y empiezan activados —, procesamos eventos seudonimizados para entender qué funciones se usan y mejorar el producto. Seudonimizado no es anónimo: el identificador es estable por instalación, así que los eventos forman una serie continua ligada a tu dispositivo.</p>",
+            "<p>Mientras los datos de uso estén activados — y empiezan activados, salvo en las regiones indicadas en Base legal —, procesamos eventos seudonimizados para entender qué funciones se usan y mejorar el producto. Seudonimizado no es anónimo: el identificador es estable por instalación, así que los eventos forman una serie continua ligada a tu dispositivo.</p>",
             "<p>No usamos tus datos de salud para publicidad ni los vendemos a terceros.</p>"
           ]
         },
@@ -508,7 +508,8 @@
           "title": "Base legal",
           "paragraphs": [
             "<p>Tratamos tus datos personales con base en nuestro interés legítimo en la operación y mejora del producto (Art. 7.º, IX de la LGPD; Art. 6.1.f del GDPR), en el cumplimiento de obligaciones legales y, cuando aplique, en tu consentimiento.</p>",
-            "<p>Los datos de uso y los reportes de error se basan en nuestro interés legítimo en mantener la aplicación funcionando y mejorarla (Art. 7.º, IX de la LGPD; Art. 6.1.f del GDPR), no en tu consentimiento: ambos servicios se inician la primera vez que abres la aplicación, antes de que se te pregunte. Desactivar cualquiera de ellos, en la pantalla que pregunta o en Ajustes › Privacidad, es tu oposición a ese tratamiento, y el envío se detiene en ese momento.</p>",
+            "<p>Fuera de la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, los datos de uso y los reportes de error se basan en nuestro interés legítimo en mantener la aplicación funcionando y mejorarla (Art. 7.º, IX de la LGPD; Art. 6.1.f del GDPR), no en tu consentimiento: ambos servicios se inician la primera vez que abres la aplicación, antes de que se te pregunte. Desactivar cualquiera de ellos, en la pantalla que pregunta o en Ajustes › Privacidad, es tu oposición a ese tratamiento, y el envío se detiene en ese momento.</p>",
+            "<p>En la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido — según la región o la zona horaria de tu dispositivo —, los datos de uso y los reportes de error empiezan desactivados y solo se envían si los activas. Allí la base es tu consentimiento (Art. 6.1.a del GDPR), que puedes retirar en cualquier momento en Ajustes › Privacidad, y el envío se detiene en ese momento.</p>",
             "<p>Los datos de salud sensibles (incluidos los registros del ciclo menstrual) se almacenan en tu dispositivo y puedes borrarlos en cualquier momento. No forman parte de los eventos de uso y solo salen del dispositivo si tú mismo los exportas y compartes el archivo generado. Los reportes de error pasan por un filtro pensado para quitar la información de salud antes del envío, pero ese filtro aún no se ha verificado con el tráfico real de producción (ver Telemetría y reportes de error).</p>"
           ]
         },
@@ -525,7 +526,7 @@
         {
           "title": "Telemetría y reportes de error",
           "paragraphs": [
-            "<p>Los datos de uso y los reportes de error son dos opciones separadas, y ambas empiezan activadas: los servicios se inician la primera vez que abres la aplicación, antes de la pregunta. En una instalación nueva esa pregunta muestra las dos activadas y permite desactivar cualquiera; si ya habías desactivado alguna, aparece desactivada y puedes volver a activarla ahí. Puedes activar o desactivar cada una en cualquier momento en Ajustes › Privacidad; al desactivarla, el envío se detiene en ese momento y lo que esté pendiente se descarta, no se envía.</p>",
+            "<p>Los datos de uso y los reportes de error son dos opciones separadas, y ambas empiezan activadas: los servicios se inician la primera vez que abres la aplicación, antes de la pregunta. En una instalación nueva esa pregunta muestra las dos activadas y permite desactivar cualquiera; si ya habías desactivado alguna, aparece desactivada y puedes volver a activarla ahí. En las regiones indicadas en Base legal, las dos empiezan desactivadas: no se envía nada hasta que actives alguna, y la pregunta muestra las dos desactivadas. Puedes activar o desactivar cada una en cualquier momento en Ajustes › Privacidad; al desactivarla, el envío se detiene en ese momento y lo que esté pendiente se descarta, no se envía.</p>",
             "<p>Los eventos de uso siguen una lista predefinida y no llevan valores de salud: ninguna dosis, nombre de medicamento, nota, valor de peso o medida, intensidad de síntoma, zona de aplicación ni dato del ciclo menstrual. Registran cómo se usan las funciones — por ejemplo, que se registró un peso o una aplicación, sin el valor, o que se abrió la pestaña Ciclo en Métricas.</p>",
             "<p>Los reportes de error describen el fallo y el dispositivo en que ocurrió. Antes del envío, un filtro por palabras clave quita campos y fragmentos relacionados con la salud, además de correos e identificadores. Ese filtro aún no se ha verificado con el tráfico real de producción, así que mantener la información de salud fuera de estos reportes es el objetivo, no una garantía.</p>"
           ]
@@ -558,7 +559,7 @@
           "title": "Retención de datos",
           "paragraphs": [
             "<p>Conservamos tus datos por el tiempo necesario para prestar el servicio y cumplir obligaciones legales. Los registros de compra se conservan por los plazos fiscales y contractuales aplicables.</p>",
-            "<p>Borrar todos los datos en Ajustes elimina tus registros de salud del dispositivo, pero conserva el identificador local y la fecha de primera instalación, para que tus compras puedan restaurarse. Las dos opciones de privacidad vuelven a su estado inicial, activadas, como en una instalación nueva — aunque hubieras desactivado alguna —, y la aplicación vuelve a hacer la pregunta; puedes desactivarlas ahí o en Ajustes › Privacidad.</p>",
+            "<p>Borrar todos los datos en Ajustes elimina tus registros de salud del dispositivo, pero conserva el identificador local y la fecha de primera instalación, para que tus compras puedan restaurarse. Las dos opciones de privacidad vuelven al estado inicial de una instalación nueva — activadas, o desactivadas en las regiones indicadas en Base legal —, aunque hubieras cambiado alguna, y la aplicación vuelve a hacer la pregunta; puedes cambiarlas ahí o en Ajustes › Privacidad.</p>",
             "<p>Desinstalar la aplicación elimina todo lo que está en el dispositivo, incluido el identificador. Ninguna de las dos acciones elimina lo que ya se haya enviado a un proveedor mientras una opción estaba activa — para eso hace falta una solicitud de eliminación: toca Soporte en Ajustes › Acerca de, y el correo ya sale con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Haz la solicitud antes de desinstalar: solo la desinstalación borra el identificador que nos permite localizar esos registros, y ese identificador existe únicamente en tu dispositivo.</p>"
           ]
         },
