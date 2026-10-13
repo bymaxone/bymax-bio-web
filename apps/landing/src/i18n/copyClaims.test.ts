@@ -192,11 +192,41 @@ const DEFAULT_ON: Record<Locale, RegExp> = {
   es: /empiezan activad|vienen activad|activos por defecto|estado inicial, activad|instalación nueva — activad/i
 }
 
-/** How a string names the regions where both start off instead, per locale. */
-const CONSENT_REGIONS: Record<Locale, RegExp> = {
-  'pt-BR': /União Europeia|regiões indicadas/i,
-  en: /European Union|EU, the EEA|regions listed/i,
-  es: /Unión Europea|regiones indicadas/i
+/** The five regions where both start off instead, as each locale names them. */
+const CONSENT_REGION_NAMES: Record<Locale, readonly string[]> = {
+  'pt-BR': ['União Europeia', 'Noruega', 'Islândia', 'Liechtenstein', 'Reino Unido'],
+  en: ['European Union', 'Norway', 'Iceland', 'Liechtenstein', 'United Kingdom'],
+  es: ['Unión Europea', 'Noruega', 'Islandia', 'Liechtenstein', 'Reino Unido']
+}
+
+/** How a string points at the list in the legal-basis section instead. */
+const LEGAL_BASIS_REFERENCE: Record<Locale, RegExp> = {
+  'pt-BR': /regiões indicadas em Base legal/i,
+  en: /regions listed under Legal basis/i,
+  es: /regiones indicadas en Base legal/i
+}
+
+/**
+ * Whether a string names all five consent regions.
+ *
+ * @param text - the string to check.
+ * @param locale - which locale's names apply.
+ * @returns true when every region name appears in `text`.
+ */
+function namesEveryRegion(text: string, locale: Locale): boolean {
+  return CONSENT_REGION_NAMES[locale].every(name => text.includes(name))
+}
+
+/**
+ * Whether a string states the regional exception: all five regions by name, or
+ * a pointer to the legal-basis list, which is itself held to all five.
+ *
+ * @param text - the string to check.
+ * @param locale - which locale's phrasing applies.
+ * @returns true when the exception is stated in full.
+ */
+function statesRegionalException(text: string, locale: Locale): boolean {
+  return namesEveryRegion(text, locale) || LEGAL_BASIS_REFERENCE[locale].test(text)
 }
 
 /**
@@ -209,7 +239,7 @@ const CONSENT_REGIONS: Record<Locale, RegExp> = {
  */
 function unqualifiedDefaults(texts: [string, string][], locale: Locale): string[] {
   return texts
-    .filter(([, text]) => DEFAULT_ON[locale].test(text) && !CONSENT_REGIONS[locale].test(text))
+    .filter(([, text]) => DEFAULT_ON[locale].test(text) && !statesRegionalException(text, locale))
     .map(([where]) => where)
 }
 
@@ -289,9 +319,41 @@ describe('the legitimate-interest basis scoped to where it applies', () => {
 
       // Assert
       expect(paragraphs.length).toBeGreaterThan(0)
-      expect(paragraphs.filter(([, text]) => !scoped.test(text)).map(([where]) => where)).toEqual(
-        []
-      )
+      expect(
+        paragraphs
+          .filter(([, text]) => !scoped.test(text) || !namesEveryRegion(text, locale))
+          .map(([where]) => where)
+      ).toEqual([])
     }
   )
+})
+
+/** How each locale cites consent as the basis in the consent regions. */
+const CONSENT_BASIS: Record<Locale, RegExp> = {
+  'pt-BR': /Art\. 6\(1\)\(a\)/,
+  en: /Art\. 6\(1\)\(a\)/,
+  es: /Art\. 6\.1\.a/
+}
+
+describe('the legal-basis list every reference points to', () => {
+  it.each(LOCALES)('names all five consent regions where %s states the consent basis', locale => {
+    /*
+     * Scenario: the policy's other sections say "the regions listed under
+     * Legal basis" instead of naming them, so this paragraph is the list.
+     * Rule: every paragraph citing consent as the basis there names all five
+     * regions. Dropping one leaves every reference pointing at a shorter list
+     * than the app applies.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const paragraphs = leaves(catalog).filter(([, text]) => CONSENT_BASIS[locale].test(text))
+
+    // Assert
+    expect(paragraphs.length).toBeGreaterThan(0)
+    expect(
+      paragraphs.filter(([, text]) => !namesEveryRegion(text, locale)).map(([where]) => where)
+    ).toEqual([])
+  })
 })
