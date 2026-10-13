@@ -258,3 +258,39 @@ describe('the telemetry default stated with its regional exception', () => {
     expect(found).toEqual([])
   })
 })
+
+/** The legitimate-interest sentence per locale, and how it must open. */
+const LEGITIMATE_INTEREST: Record<Locale, { notConsent: RegExp; scoped: RegExp }> = {
+  'pt-BR': { notConsent: /não no seu consentimento/i, scoped: /^(<p>)?Fora d/ },
+  en: { notConsent: /not on your consent/i, scoped: /^(<p>)?Outside / },
+  es: { notConsent: /no en tu consentimiento/i, scoped: /^(<p>)?Fuera d/ }
+}
+
+describe('the legitimate-interest basis scoped to where it applies', () => {
+  it.each(LOCALES)(
+    'opens the %s "not on your consent" paragraph with the regions it covers',
+    locale => {
+      /*
+       * Scenario: a reader in the EU reads the legal basis of the policy.
+       * Rule: the paragraph saying telemetry rests on legitimate interest, not
+       * consent, names the regions it covers. Unscoped, it contradicts the
+       * consent paragraph after it for exactly the readers that paragraph is
+       * about.
+       */
+      // Arrange
+      const catalog: unknown = JSON.parse(
+        readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8')
+      )
+      const { notConsent, scoped } = LEGITIMATE_INTEREST[locale]
+
+      // Act
+      const paragraphs = leaves(catalog).filter(([, text]) => notConsent.test(text))
+
+      // Assert
+      expect(paragraphs.length).toBeGreaterThan(0)
+      expect(paragraphs.filter(([, text]) => !scoped.test(text)).map(([where]) => where)).toEqual(
+        []
+      )
+    }
+  )
+})
