@@ -30,7 +30,8 @@ const INPUT: LlmsTxtInput = {
   legalTitles: {
     privacidade: 'Privacy Policy',
     termos: 'Terms of Use',
-    'aviso-medico': 'Medical disclaimer'
+    'aviso-medico': 'Medical disclaimer',
+    suporte: 'Support'
   }
 }
 
@@ -61,6 +62,7 @@ describe('buildLlmsTxt', () => {
     expect(text).toContain(`- [Home (English)](${SITE_URL}/en)`)
     expect(text).toContain(`- [Privacy Policy](${SITE_URL}/en/privacidade)`)
     expect(text).toContain(`- [Medical disclaimer](${SITE_URL}/en/aviso-medico)`)
+    expect(text).toContain(`- [Support](${SITE_URL}/en/suporte)`)
   })
 
   it('names the publisher and ends with a trailing newline', () => {

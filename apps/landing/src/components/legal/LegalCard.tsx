@@ -36,8 +36,10 @@ const VARIANT_ICON: Record<LegalCardVariant, IconComponent> = {
  * `globals.css` rule): paragraphs (15px/1.65 body), `<strong>` → ink/600, links
  * → soft-lime (lime on hover), bullet lists with a lime `•` marker, and the
  * optional inline `<code>` chip. `space-y-3` reproduces `.legal-card > * + *`.
+ * Exported for the support page, whose answers are the same catalog prose
+ * outside a card.
  */
-const LEGAL_PROSE = cn(
+export const LEGAL_PROSE = cn(
   'space-y-3',
   '[&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.65] [&_p]:text-body',
   '[&_strong]:font-semibold [&_strong]:text-ink',

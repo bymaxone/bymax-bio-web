@@ -176,7 +176,12 @@ describe('site copy claims', () => {
       features: [],
       faq: [],
       localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
-      legalTitles: { privacidade: 'Privacy', termos: 'Terms', 'aviso-medico': 'Disclaimer' }
+      legalTitles: {
+        privacidade: 'Privacy',
+        termos: 'Terms',
+        'aviso-medico': 'Disclaimer',
+        suporte: 'Support'
+      }
     })
     const meta = LOCALES.flatMap(locale =>
       violations(
@@ -196,12 +201,29 @@ describe('site copy claims', () => {
   })
 })
 
-/** Phrases saying usage data and crash reports start on, per locale. */
+/**
+ * The phrasings, per locale, that say something starts on, returns to on after
+ * a wipe, or is on unless the reader turns it off. Each alternative is a shape
+ * found in the catalogs, pt-BR and es inflections included ("ligados por
+ * padrão", "vuelven a estar activados"); a new phrasing needs its own entry.
+ */
 const DEFAULT_ON: Record<Locale, RegExp> = {
   'pt-BR':
-    /começam ligad|vêm ligad|ativos por padrão|estado inicial, ligad|instalação nova — ligad/i,
-  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b|new install — on\b/i,
-  es: /empiezan activad|vienen activad|activos por defecto|estado inicial, activad|instalación nueva — activad/i
+    /começam ligad|vêm ligad|vem ligad|ligad[ao]s? por padrão|ativ[ao]s? por padrão|estado inicial, ligad|instalação nova — ligad|voltam? ligad|voltam? a (ficar )?ligad|se você não (os )?desligar|a menos que você (os )?deslig/i,
+  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b|new install — on\b|come back on|go(es)? back on|returns? to on\b|unless you (switch|turn) (them |both |it )?off/i,
+  es: /empiezan activad|vienen? activad|activad[ao]s? por defecto|activ[ao]s? por defecto|estado inicial, activad|instalación nueva — activad|vuelven? a (estar )?activad|vuelven? a activarse|si no (los )?desactivas|a menos que (los )?desactiv/i
+}
+
+/**
+ * Words that make a default-on phrase about telemetry. Other switches start on
+ * too — the weekly check-in reminder, the report's sections, the injection-site
+ * map — and the regional exception does not apply to them, so a string counts
+ * only when it also names usage data, crash reports, telemetry or their switches.
+ */
+const TELEMETRY_CONTEXT: Record<Locale, RegExp> = {
+  'pt-BR': /dados de uso|eventos de uso|relatórios? de erro|telemetria|interruptores/i,
+  en: /usage (data|events?)|crash.reports?|error reports?|telemetry|switches/i,
+  es: /datos de uso|eventos de uso|informes? de errore?s?|reportes? de error|telemetría|interruptores/i
 }
 
 /** The five regions where both start off instead, as each locale names them. */
@@ -251,7 +273,12 @@ function statesRegionalException(text: string, locale: Locale): boolean {
  */
 function unqualifiedDefaults(texts: [string, string][], locale: Locale): string[] {
   return texts
-    .filter(([, text]) => DEFAULT_ON[locale].test(text) && !statesRegionalException(text, locale))
+    .filter(
+      ([, text]) =>
+        DEFAULT_ON[locale].test(text) &&
+        TELEMETRY_CONTEXT[locale].test(text) &&
+        !statesRegionalException(text, locale)
+    )
     .map(([where]) => where)
 }
 
@@ -288,7 +315,12 @@ describe('the telemetry default stated with its regional exception', () => {
       features: [],
       faq: [],
       localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
-      legalTitles: { privacidade: 'Privacy', termos: 'Terms', 'aviso-medico': 'Disclaimer' }
+      legalTitles: {
+        privacidade: 'Privacy',
+        termos: 'Terms',
+        'aviso-medico': 'Disclaimer',
+        suporte: 'Support'
+      }
     })
 
     // Act

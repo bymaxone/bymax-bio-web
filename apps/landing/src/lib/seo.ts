@@ -128,11 +128,13 @@ export const SOCIAL_LINKS = {
 export type SocialNetwork = keyof typeof SOCIAL_LINKS
 
 /**
- * Route segments of the three legal pages, in footer order. The sitemap and the
- * per-page `generateMetadata` both derive their URLs from this list, so a new
- * legal page is indexed and gets hreflang by adding one entry.
+ * Route segments of the pages under the `(legal)` route group — the three legal
+ * pages and the support page that shares their chrome — in footer order. The
+ * sitemap, `/llms.txt` and the per-page `generateMetadata` all derive their URLs
+ * from this list, so a new page in the group is indexed and gets hreflang by
+ * adding one entry.
  */
-export const LEGAL_SLUGS = ['privacidade', 'termos', 'aviso-medico'] as const
+export const LEGAL_SLUGS = ['privacidade', 'termos', 'aviso-medico', 'suporte'] as const
 
 /** One legal page's route segment. */
 export type LegalSlug = (typeof LEGAL_SLUGS)[number]

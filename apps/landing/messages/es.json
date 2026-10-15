@@ -431,6 +431,9 @@
           },
           {
             "label": "Aviso Médico"
+          },
+          {
+            "label": "Soporte"
           }
         ]
       }
@@ -469,7 +472,8 @@
       "links": {
         "privacy": "Privacidad",
         "terms": "Términos de Uso",
-        "disclaimer": "Aviso Médico"
+        "disclaimer": "Aviso Médico",
+        "support": "Soporte"
       },
       "copyright": "© {year} Bymax Bio"
     },
@@ -827,6 +831,93 @@
           ]
         }
       ]
+    },
+    "support": {
+      "eyebrow": "Soporte",
+      "title": "¿Cómo podemos ayudarte?",
+      "metaTitle": "Soporte — Bymax Bio",
+      "metaDescription": "Respuestas para exportar y borrar tus datos y ajustar la telemetría en Bymax Bio, y cómo escribir al soporte en support@bymax.one.",
+      "intro": "La mayoría de las respuestas están en esta página y se leen en un minuto. Si la tuya no está, al final te explicamos cómo escribirnos.",
+      "direct": "¿Prefieres ir directo? <contact>Contacta al soporte</contact>",
+      "indexTitle": "Preguntas comunes",
+      "pathLabel": "En la app",
+      "topics": {
+        "records": {
+          "question": "¿Dónde se guardan mis registros?",
+          "body": [
+            "<p>En tu dispositivo. Bymax Bio no tiene cuenta ni inicio de sesión, y no hay una copia de tus registros en la nube para restaurar.</p>",
+            "<p>Por eso, si la app se desinstala o pierdes el dispositivo, los registros no se pueden recuperar — ni siquiera nosotros podemos. Exportar en PDF o CSV, por tu cuenta, es la forma de guardar una copia fuera del dispositivo.</p>"
+          ]
+        },
+        "export": {
+          "question": "¿Cómo exporto mis registros?",
+          "path": ["Progreso", "Exportar informe"],
+          "body": [
+            "<p>Elige el período, las secciones y el formato — PDF, para llevar a la consulta, o archivos CSV en un ZIP, para abrir en una hoja de cálculo — y comparte el archivo por donde prefieras.</p>",
+            "<p>El archivo sale del dispositivo solo cuando lo compartes, y desde ese momento queda en tus manos.</p>"
+          ]
+        },
+        "erase": {
+          "question": "¿Cómo borro todos mis datos?",
+          "path": ["Ajustes", "Privacidad & datos", "Borrar todos los datos"],
+          "body": [
+            "<p>Antes de borrar, la app te ofrece exportar una copia y te pide que escribas <strong>BORRAR</strong> para confirmar. No hay vuelta atrás: los registros no se pueden recuperar después.</p>",
+            "<p>Esto elimina los registros del dispositivo. Lo que ya se haya enviado como datos de uso o informes de error solo se elimina con una <request>solicitud de privacidad</request>.</p>"
+          ]
+        },
+        "telemetry": {
+          "question": "¿Cómo desactivo los datos de uso y los informes de error?",
+          "path": ["Ajustes", "Privacidad & datos"],
+          "body": [
+            "<p>Esa pantalla tiene dos interruptores independientes, <strong>Datos de uso</strong> e <strong>Informes de error</strong>. Desactiva cualquiera de los dos en cualquier momento, y el envío se detiene en ese instante.</p>",
+            "<p>En la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, ambos empiezan desactivados y no envían nada hasta que los actives. Lo que recopila cada uno está en la <privacy>Política de Privacidad</privacy>.</p>"
+          ]
+        },
+        "privacy": {
+          "question": "¿Cómo hago una solicitud de privacidad?",
+          "path": ["Ajustes", "Acerca & soporte", "Soporte"],
+          "body": [
+            "<p>Para acceder, corregir o eliminar tus datos — incluido lo que ya se haya enviado como datos de uso o informes de error —, escribe a <mail>support@bymax.one</mail>.</p>",
+            "<p>El camino más simple es desde la app: el correo sale ya dirigido y con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Haz la solicitud antes de desinstalar: el código depende de un identificador que existe solo en tu dispositivo y se borra junto con la app.</p>",
+            "<p>Tus derechos están descritos en la <privacy>Política de Privacidad</privacy>.</p>"
+          ]
+        },
+        "medical": {
+          "question": "¿Puedo consultar sobre dosis o tratamiento?",
+          "body": [
+            "<p>No. Bymax Bio registra, no prescribe: el soporte no orienta sobre dosis, medicamentos ni resultados de exámenes. Para eso, habla con tu médico.</p>",
+            "<p>El <disclaimer>Aviso Médico</disclaimer> explica qué hace la app y qué no hace.</p>"
+          ]
+        }
+      },
+      "contact": {
+        "title": "¿No encontraste tu respuesta?",
+        "lede": "Escríbenos — respondemos por correo.",
+        "emailCta": "Escribir un correo",
+        "copyCta": "Copiar dirección",
+        "copied": "Dirección copiada",
+        "copyFailed": "No se pudo copiar. Selecciona la dirección de arriba.",
+        "includeTitle": "Para agilizar, incluye",
+        "include": [
+          "La versión de la app y el build, en <strong>Ajustes › Acerca & soporte</strong>",
+          "El modelo del dispositivo y su versión de iOS o Android",
+          "Qué pasó y qué hiciste justo antes"
+        ],
+        "shortcut": "Es más rápido desde la app: en <strong>Ajustes › Acerca & soporte</strong>, toca <strong>Soporte</strong> y el correo sale ya dirigido, con tu código para solicitudes de privacidad.",
+        "noHealthData": "No envíes registros de salud, dosis, diagnósticos, exámenes, notas, recibos de compra ni documentos de identidad: no los necesitamos para ayudarte."
+      },
+      "mail": {
+        "subject": "Soporte Bymax Bio",
+        "body": "Qué pasó:\n\n\n—\nVersión de la app y build:\nDispositivo y sistema (iOS o Android):\n"
+      },
+      "more": {
+        "title": "Más respuestas",
+        "faq": "Preguntas frecuentes",
+        "guides": "Guías",
+        "terms": "Términos de Uso",
+        "privacy": "Política de Privacidad",
+        "disclaimer": "Aviso Médico"
+      }
     }
   },
   "notFound": {
@@ -996,7 +1087,7 @@
             "heading": "Dónde se guardan tus registros",
             "paragraphs": [
               "No hay cuenta. Los registros de salud se guardan en el dispositivo, sin nube ni copia de seguridad, y la app no importa ni restaura datos: desinstalarla lo borra todo, y los registros no pasan a otro dispositivo (en Android, la app no participa en la transferencia a un iPhone).",
-              "Usan la red las exportaciones que compartes, RevenueCat (suscripciones), la comprobación de actualizaciones, los datos de uso y los informes de error. Estos dos vienen activados, se pueden desactivar en Ajustes › Privacidad y usan un identificador seudónimo; los eventos de uso no llevan nombres de medicamentos ni valores de salud, y el filtro de palabras clave de los informes de error aún no se ha comprobado con el tráfico real de producción. La guía sobre privacidad en el dispositivo detalla cada caso."
+              "Usan la red las exportaciones que compartes, RevenueCat (suscripciones), la comprobación de actualizaciones, los datos de uso y los informes de error. Estos dos vienen activados (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), se pueden desactivar en Ajustes › Privacidad y usan un identificador seudónimo; los eventos de uso no llevan nombres de medicamentos ni valores de salud, y el filtro de palabras clave de los informes de error aún no se ha comprobado con el tráfico real de producción. La guía sobre privacidad en el dispositivo detalla cada caso."
             ]
           }
         ],
@@ -1126,7 +1217,7 @@
             "heading": "Sin internet y sin cuenta",
             "paragraphs": [
               "No hay cuenta. Registros, historial y recordatorios funcionan sin internet y se guardan en el dispositivo, sin nube, copia de seguridad ni sincronización entre dispositivos.",
-              "Usan la red: los archivos que exportas y compartes; los datos de uso y los informes de error, seudónimos, activados por defecto y desactivables en Ajustes › Privacidad & datos (el filtro de palabras clave de los informes de error aún no se ha comprobado en producción); el servicio de compras; y la comprobación de actualizaciones. La guía sobre los registros en el dispositivo explica cada uno."
+              "Usan la red: los archivos que exportas y compartes; los datos de uso y los informes de error, seudónimos, activados por defecto (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido) y desactivables en Ajustes › Privacidad & datos (el filtro de palabras clave de los informes de error aún no se ha comprobado en producción); el servicio de compras; y la comprobación de actualizaciones. La guía sobre los registros en el dispositivo explica cada uno."
             ]
           }
         ],
@@ -1269,7 +1360,7 @@
         "metaDescription": "Sin cuenta ni nube: dónde quedan tus registros de salud, qué sale del teléfono, cómo desactivar los datos de uso y qué pasa si borras la app.",
         "summary": [
           "Bymax Bio no tiene cuenta. Tus registros de salud se guardan en el dispositivo, sin sincronización en la nube, y Bymax no tiene copia. Tampoco hay copia de seguridad ni restauración: la app deja los registros fuera de la copia del sistema, así que no cuentes con recuperarlos si borras la app o pierdes el teléfono.",
-          "Algunas cosas sí salen del teléfono: datos de uso e informes de error seudonimizados (activados por defecto y desactivables en <strong>Ajustes › Privacidad & datos</strong>), la consulta de actualizaciones a Expo, los datos de compras que recibe RevenueCat cuando la versión tiene la clave de compras y los archivos que decides exportar y compartir."
+          "Algunas cosas sí salen del teléfono: datos de uso e informes de error seudonimizados (activados por defecto salvo en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, y desactivables en <strong>Ajustes › Privacidad & datos</strong>), la consulta de actualizaciones a Expo, los datos de compras que recibe RevenueCat cuando la versión tiene la clave de compras y los archivos que decides exportar y compartir."
         ],
         "sections": [
           {
@@ -1301,7 +1392,7 @@
           {
             "heading": "Registros de salud frente a datos de uso e informes de error",
             "paragraphs": [
-              "Los dos vienen <strong>activados por defecto</strong>, desde la primera apertura, antes de la pregunta del onboarding. Los <strong>datos de uso</strong> son eventos de una lista fija sobre pantallas abiertas y acciones completadas, como registrar un peso, sin el valor. No llevan nombres de medicamentos, dosis, valores, notas ni zonas de aplicación, aunque abrir la pestaña Ciclo en Métricas sí queda registrado.",
+              "Fuera de la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, los dos vienen <strong>activados por defecto</strong>, desde la primera apertura, antes de la pregunta del onboarding; en esas regiones empiezan desactivados y no envían nada hasta que los actives. Los <strong>datos de uso</strong> son eventos de una lista fija sobre pantallas abiertas y acciones completadas, como registrar un peso, sin el valor. No llevan nombres de medicamentos, dosis, valores, notas ni zonas de aplicación, aunque abrir la pestaña Ciclo en Métricas sí queda registrado.",
               "Los <strong>informes de error</strong> describen el fallo y el dispositivo; con el mismo interruptor, una muestra de las aperturas envía también tiempos de arranque de la app. Un filtro por palabras clave intenta retirar antes fragmentos relacionados con la salud, correos e identificadores, pero aún no se ha comprobado con el tráfico de producción, así que un fragmento de un registro podría colarse. Dejar fuera los datos de salud es el objetivo, no una garantía.",
               "Ambos usan un hash SHA-256 del identificador local, no tu nombre: es <strong>seudonimizado, no anónimo</strong>, porque el identificador estable liga los eventos al dispositivo. Según el considerando 26 del RGPD, siguen siendo información sobre una persona identificable; según la LGPD brasileña (art. 13, § 4), solo pueden asociarse a alguien con información adicional guardada aparte."
             ],
@@ -1333,7 +1424,7 @@
             "heading": "Borrar todos los datos",
             "paragraphs": [
               "Está en <strong>Ajustes › Privacidad & datos</strong>, en Zona de riesgo, y no tiene vuelta atrás.",
-              "Borra todos los registros, las preferencias, los datos de uso no enviados y los recordatorios programados, y conserva los catálogos de la app (medicamentos, efectos y síntomas), el identificador local (para que las compras puedan restaurarse) y la fecha de la primera instalación (que sostiene el acceso de quien instaló pronto). Como el identificador no cambia, tampoco cambia el código de telemetría que sale de su hash: lo que se envíe después sigue ligado a lo enviado antes. Los dos interruptores de privacidad vuelven a activarse, aunque los hubieras desactivado, y el onboarding vuelve a preguntar.",
+              "Borra todos los registros, las preferencias, los datos de uso no enviados y los recordatorios programados, y conserva los catálogos de la app (medicamentos, efectos y síntomas), el identificador local (para que las compras puedan restaurarse) y la fecha de la primera instalación (que sostiene el acceso de quien instaló pronto). Como el identificador no cambia, tampoco cambia el código de telemetría que sale de su hash: lo que se envíe después sigue ligado a lo enviado antes. Los dos interruptores de privacidad vuelven a activarse, aunque los hubieras desactivado (en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido vuelven desactivados), y el onboarding vuelve a preguntar.",
               "Ni esto ni desinstalar elimina lo que los proveedores ya recibieron. Para eso, toca <strong>Soporte</strong> en Ajustes › Acerca & soporte: el correo sale con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Pídelo antes de desinstalar, porque la desinstalación borra el identificador, que solo existe en tu dispositivo."
             ],
             "steps": [
@@ -1373,11 +1464,11 @@
         "faq": [
           {
             "q": "¿Bymax puede ver mis registros?",
-            "a": "No hay cuenta ni copia en un servidor. Si no desactivas los interruptores, Bymax recibe datos de uso sin valores de salud e informes de error con un filtro aún no comprobado en producción; con la clave de compras, RevenueCat recibe además los datos descritos arriba, que los interruptores no desactivan."
+            "a": "No hay cuenta ni copia en un servidor. Con los interruptores activados, Bymax recibe datos de uso sin valores de salud e informes de error con un filtro aún no comprobado en producción; con la clave de compras, RevenueCat recibe además los datos descritos arriba, que los interruptores no desactivan."
           },
           {
             "q": "¿Cómo desactivo los datos de uso y los informes de error?",
-            "a": "En el onboarding o en <strong>Ajustes › Privacidad & datos</strong>. Después de Borrar todos los datos, vuelve a desactivarlos."
+            "a": "En el onboarding o en <strong>Ajustes › Privacidad & datos</strong>. Después de Borrar todos los datos vuelven al estado de una instalación nueva (activados, o desactivados en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido); revísalos de nuevo."
           },
           {
             "q": "Cambié de teléfono. ¿Mis registros vienen conmigo?",
@@ -2155,7 +2246,7 @@
             "heading": "Dónde se guarda el registro",
             "paragraphs": [
               "Tus registros de bienestar se guardan en tu dispositivo. La app no tiene cuenta, y la nota no es un campo de los eventos de uso: al guardar desde la hoja (botón + o “Editar”), la app genera solo un evento de uso llamado <strong>wellbeing_logged</strong>, sin la nota; elegir la cara directamente en la tarjeta de Inicio no genera ningún evento.",
-              "Hay una salvedad. Los eventos de uso y los informes de errores vienen activados por defecto, con dos interruptores para desactivarlos, y usan un identificador seudónimo. Los informes de errores pasan por un filtro de palabras clave que todavía no se ha comprobado en producción. Por eso esta guía no promete que nadie pueda ver tu nota: lo que afirma es dónde está y qué genera la app al guardar. Si exportas y compartes el archivo, quien lo reciba ve lo que contiene.",
+              "Hay una salvedad. Los eventos de uso y los informes de errores vienen activados por defecto (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), con dos interruptores para desactivarlos, y usan un identificador seudónimo. Los informes de errores pasan por un filtro de palabras clave que todavía no se ha comprobado en producción. Por eso esta guía no promete que nadie pueda ver tu nota: lo que afirma es dónde está y qué genera la app al guardar. Si exportas y compartes el archivo, quien lo reciba ve lo que contiene.",
               "La app no hace copia de seguridad y no tiene cuenta: si borras la app o cambias de dispositivo, no cuentes con recuperar las notas."
             ]
           }
@@ -2483,7 +2574,7 @@
             "heading": "Privacidad y cómo borrar los datos del ciclo",
             "paragraphs": [
               "El diseño de la app responde a casos documentados: la función viene desactivada, los datos del ciclo se quedan en el dispositivo, la app no hace copia de seguridad (en Android la copia automática está desactivada; en iPhone la base de datos se marca para quedar fuera de la copia, algo que aún no se ha comprobado en un dispositivo) y, por defecto, la sección del ciclo no entra en el archivo exportado. La app no añade cifrado propio a los registros.",
-              "Quedan dos límites claros. Primero, la telemetría viene activada por defecto, con dos interruptores en Ajustes › Privacidad & datos: ningún evento de uso lleva fechas, síntomas ni fases, pero abrir la pestaña Ciclo registra un evento de uso que indica que se abrió la pestaña. Segundo, los informes de errores pasan por un filtro de palabras clave que aún no se ha comprobado en producción. Esta guía no promete protección jurídica ni que nada salga nunca del dispositivo.",
+              "Quedan dos límites claros. Primero, la telemetría viene activada por defecto (desactivada hasta que la actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), con dos interruptores en Ajustes › Privacidad & datos: ningún evento de uso lleva fechas, síntomas ni fases, pero abrir la pestaña Ciclo registra un evento de uso que indica que se abrió la pestaña. Segundo, los informes de errores pasan por un filtro de palabras clave que aún no se ha comprobado en producción. Esta guía no promete protección jurídica ni que nada salga nunca del dispositivo.",
               "Los datos del ciclo son sensibles. La FTC de EE. UU. cerró un acuerdo con una app de fertilidad que compartió datos de salud con Facebook y Google. Una revisión de alcance halló que el 87% de las apps de salud de la mujer compartía datos con terceros, y otro análisis concluyó que los datos reproductivos eran, en la mayoría de los casos, completamente ignorados en las políticas de privacidad.",
               "Para borrar solo el ciclo, ve a Ajustes › Salud femenina y toca \"Borrar datos del ciclo\". La app pregunta \"¿Eliminar todos los registros del ciclo? Esta acción no se puede deshacer.\" y, al confirmar, elimina todos los registros del ciclo, desactiva el seguimiento del ciclo y devuelve las duraciones predeterminadas a 28 y 5 días. Para volver a usarlo, activa el interruptor de nuevo."
             ]
@@ -2518,7 +2609,7 @@
         "metaDescription": "Siete preguntas para saber dónde quedan tus datos de salud, quién los recibe, qué viene activado y qué pasa al borrar la app. Con las respuestas de Bymax Bio.",
         "summary": [
           "Para evaluar la privacidad de una app de salud, hazte siete preguntas: dónde quedan los registros y si hay cuenta; qué servicios de terceros reciben datos y con qué contenido; si el identificador es anónimo o solo seudónimo; qué viene activado por defecto y cómo desactivarlo; qué pasa si borras la app o cambias de teléfono; quién cifra los datos; y qué sale cuando exportas un archivo. Las etiquetas de las tiendas ayudan poco, porque son autodeclaraciones.",
-          "En Bymax Bio, los registros quedan en el dispositivo, sin cuenta, y la app desactiva su copia de seguridad. Los datos de uso y los informes de error vienen activados, son seudónimos y se pueden desactivar en <strong>Ajustes › Privacidad & datos</strong>; los eventos de uso no llevan valores de salud, y los informes de error pasan por un filtro de palabras clave que todavía no se ha comprobado en el tráfico de producción. RevenueCat y la comprobación de actualizaciones también usan la red, y esos interruptores no las desactivan."
+          "En Bymax Bio, los registros quedan en el dispositivo, sin cuenta, y la app desactiva su copia de seguridad. Los datos de uso y los informes de error vienen activados (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), son seudónimos y se pueden desactivar en <strong>Ajustes › Privacidad & datos</strong>; los eventos de uso no llevan valores de salud, y los informes de error pasan por un filtro de palabras clave que todavía no se ha comprobado en el tráfico de producción. RevenueCat y la comprobación de actualizaciones también usan la red, y esos interruptores no las desactivan."
         ],
         "sections": [
           {
@@ -2598,15 +2689,15 @@
             "heading": "La misma lista aplicada a Bymax Bio",
             "paragraphs": [
               "<strong>1. Registros y cuenta.</strong> Los registros de salud quedan en el dispositivo, sin cuenta, sin sincronización en la nube y sin importación ni restauración.",
-              "<strong>2. Quién más recibe datos.</strong> Datos de uso e informes de error (servicios de terceros, activados por defecto); la comprobación de actualizaciones de Expo, con datos técnicos del dispositivo y de la versión de la app, sin datos de salud; y, cuando la compilación tiene la clave de compras, RevenueCat. Los archivos que exportas y compartes también salen. Todo servicio ve la dirección IP.",
+              "<strong>2. Quién más recibe datos.</strong> Datos de uso e informes de error (servicios de terceros, activados por defecto salvo en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido); la comprobación de actualizaciones de Expo, con datos técnicos del dispositivo y de la versión de la app, sin datos de salud; y, cuando la compilación tiene la clave de compras, RevenueCat. Los archivos que exportas y compartes también salen. Todo servicio ve la dirección IP.",
               "<strong>3. Seudónimo.</strong> Los datos de uso y los informes de error usan un hash SHA-256 del identificador local: es seudónimo, no anónimo. RevenueCat recibe el identificador local original y, mediante su propio SDK, el tipo de dispositivo y el sistema, la fecha del último uso y, tras una compra o restauración, el recibo o token de la tienda y el historial de compras y suscripciones que se construye a partir de él.",
-              "<strong>4. Activado por defecto.</strong> Los datos de uso y los informes de error vienen activados y tienen dos interruptores en <strong>Ajustes › Privacidad & datos</strong>. Los eventos de uso salen de una lista fija y no llevan nombres de medicamentos ni valores de salud, pero abrir la pestaña Ciclo se registra como uso (sin datos del ciclo). En los informes de error, un filtro de palabras clave intenta retirar fragmentos de salud; todavía no se ha comprobado en el tráfico de producción. RevenueCat y la comprobación de actualizaciones no se desactivan con esos interruptores.",
-              "<strong>5. Copia de seguridad y borrado.</strong> La app desactiva la copia de seguridad de los registros. En Android, las reglas excluyen los datos de la copia en la nube y de la transferencia entre dispositivos, y la app no participa en la transferencia a iPhone; el comportamiento final es del dispositivo. En iPhone, la base de datos se marca para quedar fuera de la copia, algo que aún no se ha comprobado en un dispositivo físico. No cuentes con recuperar los registros. En <strong>Ajustes › Privacidad & datos</strong>, “Borrar todos los datos” pide una palabra de confirmación y elimina los registros, las preferencias, la cola de telemetría aún sin enviar y los recordatorios programados; los dos interruptores de telemetría vuelven a estar activados y se conservan el identificador local (del que deriva el de la telemetría) y la fecha de la primera instalación.",
+              "<strong>4. Activado por defecto.</strong> Los datos de uso y los informes de error vienen activados (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido) y tienen dos interruptores en <strong>Ajustes › Privacidad & datos</strong>. Los eventos de uso salen de una lista fija y no llevan nombres de medicamentos ni valores de salud, pero abrir la pestaña Ciclo se registra como uso (sin datos del ciclo). En los informes de error, un filtro de palabras clave intenta retirar fragmentos de salud; todavía no se ha comprobado en el tráfico de producción. RevenueCat y la comprobación de actualizaciones no se desactivan con esos interruptores.",
+              "<strong>5. Copia de seguridad y borrado.</strong> La app desactiva la copia de seguridad de los registros. En Android, las reglas excluyen los datos de la copia en la nube y de la transferencia entre dispositivos, y la app no participa en la transferencia a iPhone; el comportamiento final es del dispositivo. En iPhone, la base de datos se marca para quedar fuera de la copia, algo que aún no se ha comprobado en un dispositivo físico. No cuentes con recuperar los registros. En <strong>Ajustes › Privacidad & datos</strong>, “Borrar todos los datos” pide una palabra de confirmación y elimina los registros, las preferencias, la cola de telemetría aún sin enviar y los recordatorios programados; los dos interruptores de telemetría vuelven a estar activados (desactivados en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido) y se conservan el identificador local (del que deriva el de la telemetría) y la fecha de la primera instalación.",
               "<strong>6. Cifrado.</strong> Solo el del sistema operativo; la app no añade cifrado propio ni tiene bloqueo propio.",
               "<strong>7. Exportación.</strong> Solo ocurre cuando tú la inicias, mediante la hoja de compartir del sistema. La app borra su propia copia 1 hora después, si sigue abierta, o la primera vez que se abre después de ese plazo. El archivo que ya compartiste queda fuera del control de la app."
             ],
             "screenAlt": "Ajustes › Privacidad & datos de Bymax Bio, con los interruptores Datos de uso e Informes de error activados y los enlaces a la Política de Privacidad y los Términos de Uso.",
-            "screenCaption": "Los dos interruptores de Bymax Bio, activados por defecto. La descripción de los informes de error (“Sin datos de salud”) lleva la salvedad del filtro de palabras clave aún no comprobado en producción."
+            "screenCaption": "Los dos interruptores de Bymax Bio, activados por defecto fuera de la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido. La descripción de los informes de error (“Sin datos de salud”) lleva la salvedad del filtro de palabras clave aún no comprobado en producción."
           }
         ],
         "faq": [
@@ -2624,11 +2715,11 @@
           },
           {
             "q": "En Bymax Bio, ¿qué sale de mi teléfono?",
-            "a": "Los eventos de uso, sin valores de salud, y los informes de error, con un filtro de palabras clave aún no comprobado en producción, ambos seudónimos, a menos que desactives los dos en <strong>Ajustes › Privacidad & datos</strong>. También salen los archivos que tú exportes, la comprobación de actualizaciones y, cuando la compilación tiene la clave de compras, los datos enviados a RevenueCat, que esos interruptores no desactivan."
+            "a": "Los eventos de uso, sin valores de salud, y los informes de error, con un filtro de palabras clave aún no comprobado en producción, ambos seudónimos, mientras sus interruptores en <strong>Ajustes › Privacidad & datos</strong> estén activados; en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido empiezan desactivados. También salen los archivos que tú exportes, la comprobación de actualizaciones y, cuando la compilación tiene la clave de compras, los datos enviados a RevenueCat, que esos interruptores no desactivan."
           },
           {
             "q": "¿Cómo borro todo en Bymax Bio?",
-            "a": "En <strong>Ajustes › Privacidad & datos</strong>, usa “Borrar todos los datos” y escribe la palabra de confirmación. Se eliminan los registros, las preferencias, la cola de telemetría sin enviar y los recordatorios programados; los dos interruptores de telemetría vuelven a estar activados y se conservan el identificador local (del que deriva el de la telemetría) y la fecha de la primera instalación. Bymax no tiene ninguna copia que recuperar."
+            "a": "En <strong>Ajustes › Privacidad & datos</strong>, usa “Borrar todos los datos” y escribe la palabra de confirmación. Se eliminan los registros, las preferencias, la cola de telemetría sin enviar y los recordatorios programados; los dos interruptores de telemetría vuelven a estar activados (desactivados en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido) y se conservan el identificador local (del que deriva el de la telemetría) y la fecha de la primera instalación. Bymax no tiene ninguna copia que recuperar."
           }
         ]
       }
