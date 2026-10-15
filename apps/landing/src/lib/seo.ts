@@ -134,7 +134,7 @@ export type SocialNetwork = keyof typeof SOCIAL_LINKS
  * from this list, so a new page in the group is indexed and gets hreflang by
  * adding one entry.
  */
-export const LEGAL_SLUGS = ['privacidade', 'termos', 'aviso-medico', 'suporte'] as const
+export const LEGAL_SLUGS = ['privacy', 'terms', 'disclaimer', 'support'] as const
 
 /** One legal page's route segment. */
 export type LegalSlug = (typeof LEGAL_SLUGS)[number]

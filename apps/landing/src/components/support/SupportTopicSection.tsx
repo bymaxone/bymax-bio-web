@@ -24,8 +24,8 @@ export const SUPPORT_RICH_TAGS = {
   p: (chunks: ReactNode) => <p>{chunks}</p>,
   strong: (chunks: ReactNode) => <strong>{chunks}</strong>,
   mail: (chunks: ReactNode) => <a href={`mailto:${SUPPORT_EMAIL}`}>{chunks}</a>,
-  privacy: (chunks: ReactNode) => <Link href="/privacidade">{chunks}</Link>,
-  disclaimer: (chunks: ReactNode) => <Link href="/aviso-medico">{chunks}</Link>,
+  privacy: (chunks: ReactNode) => <Link href="/privacy">{chunks}</Link>,
+  disclaimer: (chunks: ReactNode) => <Link href="/disclaimer">{chunks}</Link>,
   request: (chunks: ReactNode) => <a href="#privacy">{chunks}</a>,
   contact: (chunks: ReactNode) => <a href={`#${CONTACT_ANCHOR}`}>{chunks}</a>
 }

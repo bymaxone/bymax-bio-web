@@ -111,7 +111,7 @@ Setas "→ Gxx" para guias ainda não publicados só viram link depois que o gui
 - `doctor-report` (G03) — seção `#exporting-and-sharing`
 - `glp-1-tracking` (G01) e `peptide-tracking` (G02) — pilares
 - `evaluate-health-app-privacy` (G15) — só quando publicado
-- Legais: `/privacidade` (obrigatório, na resposta direta e em `#what-bymax-receives`), `/termos`, `/aviso-medico` (rodapé)
+- Legais: `/privacy` (obrigatório, na resposta direta e em `#what-bymax-receives`), `/terms`, `/disclaimer` (rodapé)
 
 ## Metadados (rascunho)
 

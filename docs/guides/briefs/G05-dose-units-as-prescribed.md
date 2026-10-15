@@ -95,7 +95,7 @@ Usar vírgula decimal e zero à esquerda em pt-BR e es (0,25 mg) e ponto em en (
 - `peptide-tracking` (G02) — seções `#add-a-custom-medication` e `#log-an-application`
 - `doctor-report` (G03) — a lista de doses vai para o relatório
 - `injectable-vitamins-log` (G13), `testosterone-trt-log` (G12) — só quando publicados
-- Legais: `/aviso-medico` (perto da resposta direta), `/termos` (cláusula da dose, citada no idioma de cada versão: pt-BR "não autopreenche valores de dose", en "does not auto-fill dose values", es "no autocompleta valores de dosis")
+- Legais: `/disclaimer` (perto da resposta direta), `/terms` (cláusula da dose, citada no idioma de cada versão: pt-BR "não autopreenche valores de dose", en "does not auto-fill dose values", es "no autocompleta valores de dosis")
 
 ## Metadados (rascunho)
 

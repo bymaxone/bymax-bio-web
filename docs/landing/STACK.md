@@ -7,7 +7,7 @@
 > Este STACK.md é mantido **apenas como referência de tokens e metas de performance**. NÃO siga as seções de
 > estrutura de pastas, libs de animação, ícones, TS ou o "comando único" — elas precedem as decisões oficiais:
 > **sem motion/lenis/lucide/three/lottie (nativo: CSS + IntersectionObserver + rAF)**, **monorepo `apps/landing`**
-> (não single-package), **TypeScript 5.9** (não 6.0.3), **rotas em PT** (`/privacidade`, `/termos`, `/aviso-medico`),
+> (não single-package), **TypeScript 5.9** (não 6.0.3), **rotas legais em inglês, iguais nos três idiomas** (`/privacy`, `/terms`, `/disclaimer`, `/support`; os slugs em português de antes de 2026-10-15 continuam respondendo — ver `apps/landing/src/lib/redirects.ts`),
 > e os efeitos reais estão em `docs/landing/preview/` (fonte da verdade).
 
 > ⚠️ **Antes de instalar**: aplica-se a regra dos 7 dias do projeto (CLAUDE.md). Verifica
@@ -174,9 +174,11 @@ bymax-bio-web/                      # raiz do monorepo
             │       ├── layout.tsx          # root layout + metadata (sem provider de Lenis)
             │       ├── page.tsx            # landing (compõe as seções)
             │       ├── globals.css         # Tailwind v4 + @theme tokens + @keyframes
-            │       ├── privacidade/page.tsx   # Política de Privacidade
-            │       ├── termos/page.tsx        # Termos de Uso
-            │       └── aviso-medico/page.tsx  # Aviso médico (disclaimer)
+            │       └── (legal)/
+            │           ├── privacy/page.tsx     # Política de Privacidade
+            │           ├── terms/page.tsx       # Termos de Uso
+            │           ├── disclaimer/page.tsx  # Aviso médico
+            │           └── support/page.tsx     # Suporte
             │
             ├── components/
             │   ├── ui/             # primitivos (button, card, pill, eyebrow, reveal, glass-hud, ...)

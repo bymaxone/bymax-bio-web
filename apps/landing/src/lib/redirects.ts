@@ -2,13 +2,12 @@
  * @file Permanent redirects — the URL contracts this site keeps with things
  * that link to it by a fixed address.
  *
- * The mobile app links to `bymax.bio/privacy` and `bymax.bio/terms` from
- * Settings, and those links are compiled into builds already installed on
- * users' devices. The site serves the Portuguese slugs its routes are named
- * after (`/privacidade`, `/termos`, `/aviso-medico`), so without these
- * redirects every installed build sends the user to a 404. They are permanent
- * because the Portuguese slug is the canonical one, and they keep working for
- * old builds long after the app itself is updated.
+ * The legal and support pages were first served at Portuguese slugs
+ * (`/privacidade`, `/termos`, `/aviso-medico`, `/suporte`) and now live at the
+ * English ones, identical in every locale. The old addresses are indexed,
+ * registered in the app stores and shared, so each one keeps answering: the
+ * unprefixed pt-BR one with a permanent redirect, the prefixed ones with the
+ * page itself (see {@link buildLegalRewrites} for why not a redirect).
  *
  * Imports here are relative rather than `@/`-aliased on purpose: this module is
  * evaluated by `next.config.ts`, which resolves neither tsconfig path aliases
@@ -20,16 +19,16 @@
 import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales'
 
 /**
- * English slug, mapped to the route segment this site actually serves under
- * `app/[locale]/(legal)`. The first three are the slugs the mobile app links
- * to; `support` is the support page's English name, for links written in
- * English. A page anything links to by an English name needs its pair here.
+ * Retired Portuguese slug, mapped to the English route segment this site now
+ * serves under `app/[locale]/(legal)`. Renaming one of those pages again means
+ * adding its old slug here, so every address it was ever published at keeps
+ * answering.
  */
-export const LEGAL_SLUG_ALIASES: Readonly<Record<string, string>> = {
-  privacy: 'privacidade',
-  terms: 'termos',
-  disclaimer: 'aviso-medico',
-  support: 'suporte'
+export const RETIRED_LEGAL_SLUGS: Readonly<Record<string, string>> = {
+  privacidade: 'privacy',
+  termos: 'terms',
+  'aviso-medico': 'disclaimer',
+  suporte: 'support'
 }
 
 /**
@@ -60,7 +59,7 @@ export type SiteRedirect = {
 /**
  * Builds the locale prefix for a locale under `localePrefix: 'as-needed'`:
  * empty for the default locale, `/<locale>` for the others. Shared with the
- * middleware, which builds the same paths for the alias it negotiates.
+ * middleware, which builds the same paths for the `/app` short link.
  *
  * @param locale - one of {@link LOCALES}.
  * @returns the path prefix, possibly empty.
@@ -68,25 +67,47 @@ export type SiteRedirect = {
 export const prefixFor = (locale: string): string => (locale === DEFAULT_LOCALE ? '' : `/${locale}`)
 
 /**
- * Expands {@link LEGAL_SLUG_ALIASES} across the locales that name themselves in
- * the URL.
+ * Answers the default locale's retired slugs (`/privacidade` and the rest)
+ * with a permanent redirect to the English page. Before the rename the reverse
+ * edge, `/privacy` to `/privacidade`, was the middleware's 307, which no
+ * browser keeps, so a 308 here cannot meet a cached one and loop.
  *
- * The unprefixed alias — the one the mobile app's compiled-in links actually
- * use — is deliberately absent. Next resolves `redirects()` before the
- * middleware runs, so an entry here would answer `/privacy` first and the
- * middleware could never negotiate it; and a request-header redirect does not
- * belong in this table anyway, since `redirects()` cannot rank the header's
- * `q` weights and its 308 would cache one visitor's language for good. The
- * middleware owns that path, default locale included.
- *
- * @returns one permanent redirect per prefixed locale × alias.
+ * @returns one permanent redirect per retired slug.
  */
 export function buildLegalRedirects(): SiteRedirect[] {
-  return Object.entries(LEGAL_SLUG_ALIASES).flatMap(([alias, slug]) =>
+  return Object.entries(RETIRED_LEGAL_SLUGS).map(([retired, slug]) => ({
+    source: `${prefixFor(DEFAULT_LOCALE)}/${retired}`,
+    destination: `${prefixFor(DEFAULT_LOCALE)}/${slug}`,
+    permanent: true
+  }))
+}
+
+/** One entry of the Next.js `rewrites()` table. */
+export type SiteRewrite = {
+  /** Incoming path, locale prefix included. */
+  source: string
+  /** The path that is rendered in its place, same locale prefix. */
+  destination: string
+}
+
+/**
+ * Serves the prefixed retired slugs (`/en/privacidade`, `/es/termos`, …) as
+ * the English page instead of redirecting them.
+ *
+ * Before the rename, production answered `/en/privacy` with a 308 to
+ * `/en/privacidade`, and browsers keep a 308 indefinitely. A redirect back
+ * from `/en/privacidade` would loop for every visitor holding that entry, and
+ * nothing on the server can evict it. Rendering the page breaks the cycle;
+ * its canonical names the English URL, so search engines still consolidate
+ * on it.
+ *
+ * @returns one rewrite per prefixed locale × retired slug.
+ */
+export function buildLegalRewrites(): SiteRewrite[] {
+  return Object.entries(RETIRED_LEGAL_SLUGS).flatMap(([retired, slug]) =>
     LOCALES.filter(locale => locale !== DEFAULT_LOCALE).map(locale => ({
-      source: `${prefixFor(locale)}/${alias}`,
-      destination: `${prefixFor(locale)}/${slug}`,
-      permanent: true
+      source: `${prefixFor(locale)}/${retired}`,
+      destination: `${prefixFor(locale)}/${slug}`
     }))
   )
 }

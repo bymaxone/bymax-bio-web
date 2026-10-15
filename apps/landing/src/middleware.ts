@@ -3,15 +3,12 @@
  * locale and applies the `as-needed` prefix before routes render; the only
  * piece of i18n wiring that runs on every matched request.
  *
- * It also answers two fixed addresses that carry no locale. The first is the
- * `/app` short link, which sends a phone to its own store and anything else to
- * the site's store badges in the visitor's language. The second is the mobile
- * app's unprefixed legal links. Those URLs are
- * compiled into installed builds and carry no locale, and site-wide locale
- * detection is off (see `i18n/routing.ts`), so without this they would all land
- * on Portuguese. `next.config.ts` cannot do it: `redirects()` matches a header
- * with a plain regex, which can neither rank the `q` weights that decide an
- * `Accept-Language` header nor honour a `q=0` refusal.
+ * It also answers the `/app` short link, a fixed address that carries no
+ * locale: a phone goes to its own store and anything else to the site's store
+ * badges in the visitor's language. Site-wide locale detection is off (see
+ * `i18n/routing.ts`), and `next.config.ts` cannot do it: `redirects()` matches
+ * a header with a plain regex, which can neither rank the `q` weights that
+ * decide an `Accept-Language` header nor honour a `q=0` refusal.
  *
  * This is deliberately the `middleware.ts` convention, not Next 16's newer
  * `proxy.ts`. The two differ in runtime: `proxy.ts` always runs on Node.js,
@@ -34,7 +31,7 @@ import { DEFAULT_LOCALE, LOCALES } from './i18n/locales'
 import { routing } from './i18n/routing'
 import { pickLanguage } from './lib/acceptLanguage'
 import { APP_LINK_PATH, STORE_URLS, storeForUserAgent } from './lib/appStores'
-import { LEGAL_SLUG_ALIASES, prefixFor } from './lib/redirects'
+import { prefixFor } from './lib/redirects'
 
 /**
  * Locale-negotiation middleware. Rewrites and redirects requests to the
@@ -72,32 +69,11 @@ function negotiateLocale(request: NextRequest): string {
 }
 
 /**
- * Answers an unprefixed legal alias in the visitor's own language.
- *
- * The response is a 307: the destination depends on a request header, and a
- * permanent redirect is cached by URL alone, which would freeze whichever
- * language the first visitor arrived with into that browser.
- *
- * @param request - the incoming request.
- * @returns the redirect, or `undefined` when the path is not one of the aliases.
- */
-function redirectLegalAlias(request: NextRequest): NextResponse | undefined {
-  const slug = LEGAL_SLUG_ALIASES[request.nextUrl.pathname.slice(1)]
-
-  if (slug === undefined) return undefined
-
-  const destination = new URL(`${prefixFor(negotiateLocale(request))}/${slug}`, request.url)
-
-  destination.search = request.nextUrl.search
-  return NextResponse.redirect(destination, 307)
-}
-
-/**
  * Answers the `/app` short link: a phone goes to the store it installs from,
  * anything else to the store badges on the home page, in its own language.
  *
- * A 307 for the same reason as the legal aliases — the destination depends on
- * request headers, so it must never be cached by URL. The query string follows
+ * A 307, not a 308: the destination depends on request headers, so it must
+ * never be cached by URL. The query string follows
  * the visitor to the site, where campaign parameters are read; a store listing
  * is left with its own URL, since neither store documents a meaning for one.
  *
@@ -119,14 +95,14 @@ function redirectAppLink(request: NextRequest): NextResponse | undefined {
 }
 
 /**
- * Edge entry point: the short link and the legal aliases first, then the
- * locale layer for everything else.
+ * Edge entry point: the short link first, then the locale layer for
+ * everything else.
  *
  * @param request - the incoming request.
  * @returns the middleware response.
  */
 export default function middleware(request: NextRequest) {
-  return redirectAppLink(request) ?? redirectLegalAlias(request) ?? handleLocale(request)
+  return redirectAppLink(request) ?? handleLocale(request)
 }
 
 /**

@@ -102,7 +102,7 @@ O quadro de apoio deve aparecer **no topo**, não no fim. Repetir uma versão cu
 - `/guides/doctor-report` (G03): o que entra no relatório e o que é melhor mostrar na tela.
 - `/guides/on-device-privacy` (G04): onde o registro fica.
 - `/guides/glp-1-tracking` (G01).
-- Páginas legais: `/privacidade`, `/aviso-medico`.
+- Páginas legais: `/privacy`, `/disclaimer`.
 
 ## Metadados (rascunho)
 

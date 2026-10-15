@@ -299,7 +299,7 @@ The legal catalogs identify pseudonymous data but still use anonymous/aggregate 
 **Files to create / modify**
 
 - ✎ apps/landing/messages/pt-BR.json; en.json; es.json
-- ✎ apps/landing/src/app/[locale]/(legal)/privacidade/page.tsx; termos/page.tsx; aviso-medico/page.tsx
+- ✎ apps/landing/src/app/[locale]/(legal)/privacy/page.tsx; terms/page.tsx; disclaimer/page.tsx (English slugs since 2026-10-15; the Portuguese ones keep answering, see src/lib/redirects.ts)
 - ✎ apps/landing/src/components/legal/LegalNav.tsx; LegalFooter.tsx
 - ✎ apps/landing/src/components/sections/Footer.tsx
 - ✚ apps/landing/src/app/[locale]/(legal)/support/page.tsx

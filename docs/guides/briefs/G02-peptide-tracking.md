@@ -115,7 +115,7 @@ Setas "→ Gxx" para guias ainda não publicados só viram link depois que o gui
 - `on-device-privacy` (G04) — seção `#offline-and-privacy`
 - `dose-units-as-prescribed` (G05) — seção `#log-an-application` (só depois de publicado; até lá, sem link)
 - `injection-site-rotation` (G08), `medication-reminders` (G09), `log-and-report-side-effects` (G07) — só quando publicados
-- Legais: `/aviso-medico` (perto do H2 de status regulatório), `/termos`, `/privacidade`
+- Legais: `/disclaimer` (perto do H2 de status regulatório), `/terms`, `/privacy`
 
 ## Metadados (rascunho)
 

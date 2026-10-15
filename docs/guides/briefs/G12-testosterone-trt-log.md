@@ -107,7 +107,7 @@ Evitar gíria de academia nos três idiomas: ciclo, blast/cruise, TPC/PCT, stack
 - `/guides/estimated-activity-explained` (G06): o que o gráfico mostra e o que não mostra.
 - `/guides/log-and-report-side-effects` (G07): registrar efeitos e notificar uma suspeita.
 - `/guides/on-device-privacy` (G04).
-- Páginas legais: `/termos`, `/aviso-medico`.
+- Páginas legais: `/terms`, `/disclaimer`.
 
 ## Metadados (rascunho)
 

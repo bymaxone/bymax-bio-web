@@ -110,7 +110,7 @@ No Bymax Bio, você registra cada aplicação de vitamina injetável como qualqu
 - `/guides/glp-1-tracking` (G01): o histórico conjunto com o GLP-1.
 - `/guides/log-and-report-side-effects` (G07): registrar uma reação e notificar uma suspeita.
 - `/guides/on-device-privacy` (G04).
-- Páginas legais: `/aviso-medico`, `/termos`.
+- Páginas legais: `/disclaimer`, `/terms`.
 
 ## Metadados (rascunho)
 

@@ -254,6 +254,16 @@ number (`days`, `%`) is catalog text, never a literal in a component — `metric
 because `" dias"` shipped in English. The dev server caches the catalog; after editing a message
 file, restart it before believing the preview.
 
+### A route segment is English, and an old address keeps answering
+
+Every route segment is an English word, identical in all three locales: `/privacy`, `/en/privacy`,
+`/es/privacy`, as `/guides` already was. Only the locale prefix changes between languages. A
+renamed route keeps every address it was published at: add its old segment to
+`RETIRED_LEGAL_SLUGS` (or the next table like it) in `src/lib/redirects.ts`. App store listings,
+the mobile app and search engines hold those URLs long after the rename. Before choosing a
+redirect for an old address, check whether production ever sent a 308 **to** it: browsers keep a
+308 indefinitely, so redirecting it back loops, and that address must serve the page instead.
+
 ### The download path ends at the store badges, and nowhere else
 
 Every download call to action points at `#download`, the badge block in the footer. The badges
@@ -359,7 +369,7 @@ receive the locale as a prop rather than re-reading it.
   never requested, but `loading="lazy"` inside a `display:none` ancestor **is** still fetched —
   which is why the helix backdrop, hidden under 640px, gates its sources on width instead. And
   the preload that `priority` emits carries no `media`, so it fetches on every phone regardless.
-- **Redirects:** legal slug aliases are generated in `src/lib/redirects.ts` from the locale list,
+- **Redirects:** the retired legal slugs' redirects and rewrites are generated in `src/lib/redirects.ts` from the locale list,
   imported relatively because `next.config.ts` cannot resolve path aliases.
 - **Design language:** the device frame is reserved for the product "in hand" (hero, register,
   carousel); documentary galleries stay unframed with the frame's screen radius. Numbered markers
