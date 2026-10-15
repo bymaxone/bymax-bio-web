@@ -28,8 +28,8 @@ const shortCode = (locale: string) => locale.slice(0, 2).toUpperCase()
  * Functional language switcher that replaces the nav's former static "PT" badge.
  * It lists the three configured locales (single-sourced from {@link routing}) and
  * switches between them while preserving the current path and query — so
- * `/precos` → English becomes `/en/precos`, and `/en/faq` → Portuguese becomes
- * `/faq` (the default locale drops its prefix under `localePrefix: 'as-needed'`).
+ * `/support` → English becomes `/en/support`, and `/en/terms` → Portuguese becomes
+ * `/terms` (the default locale drops its prefix under `localePrefix: 'as-needed'`).
  *
  * It is a disclosure button revealing a short list of locale options — a plain
  * list of buttons, deliberately NOT a `menu`/`listbox`, so no roving-tabindex or

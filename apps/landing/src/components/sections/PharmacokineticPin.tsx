@@ -16,7 +16,7 @@ type PinFrame = {
 }
 
 /**
- * Pharmacokinetic sticky-pin section (`#nivel`). A 300vh scroll stage whose
+ * Pharmacokinetic sticky-pin section (`#activity`). A 300vh scroll stage whose
  * inner frame pins below the nav (`top: --nav-offset`, the same offset the nav
  * uses) while three narration frames cross-fade and a three-step progress
  * indicator advances in lockstep with scroll. The steps are buttons: clicking
@@ -44,7 +44,7 @@ export function PharmacokineticPin() {
   const frames = t.raw('frames') as PinFrame[]
 
   return (
-    <section id="nivel" className="relative h-[300vh] max-[1024px]:h-auto">
+    <section id="activity" className="relative h-[300vh] max-[1024px]:h-auto">
       <div className="sticky top-(--nav-offset) mx-auto grid h-[calc(100vh-var(--nav-offset))] max-w-(--container) grid-cols-2 items-center gap-16 px-12 max-[1024px]:static max-[1024px]:top-0 max-[1024px]:h-auto max-[1024px]:max-w-none max-[1024px]:grid-cols-1 max-[1024px]:gap-8 max-[1024px]:px-4">
         <div className="relative">
           <PkChart />

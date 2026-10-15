@@ -67,7 +67,7 @@ async function buildStructuredData(locale: Locale): Promise<string> {
 /**
  * Landing home route. Composes the page in scroll order: the shell (sticky nav,
  * hero, brand marquee, problem grid, footer, mobile sticky CTA) plus the four
- * signature data sections — the pharmacokinetic sticky-pin (`#nivel`), the
+ * signature data sections — the pharmacokinetic sticky-pin (`#activity`), the
  * register section, the adherence heatmap, and the PDF-for-doctor mock — fenced
  * by the lime dividers that border them in the preview.
  *
@@ -75,8 +75,8 @@ async function buildStructuredData(locale: Locale): Promise<string> {
  * inside them (`PinScrollSync`, the heatmap fill, the count-up metrics, the
  * carousel tablist) are `'use client'`. The conversion half follows the PDF
  * mock in preview order — the app-tour carousel, the privacy section
- * (`#privacidade`) and its trailing lime divider, the comparison table, the
- * pricing cards (`#precos`), the FAQ (`#faq`), and the closing CTA banner — so
+ * (`#privacy`) and its trailing lime divider, the comparison table, the
+ * pricing cards (`#pricing`), the FAQ (`#faq`), and the closing CTA banner — so
  * every nav link and CTA hash resolves to a real section; the 66px scroll offset
  * comes from the global `scroll-padding-top`.
  *

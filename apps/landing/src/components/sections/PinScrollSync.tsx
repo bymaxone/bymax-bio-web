@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { computePinIndex, pinScrollTarget } from '@/lib/pinProgress'
 
 /** The id of the pharmacokinetic section this island syncs to (also the nav anchor). */
-const PIN_SECTION_ID = 'nivel'
+const PIN_SECTION_ID = 'activity'
 
 type PinScrollSyncProps = {
   /** Number of stacked text frames (and progress dots) to switch between. */

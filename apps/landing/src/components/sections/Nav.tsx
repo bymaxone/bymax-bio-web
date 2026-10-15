@@ -8,7 +8,7 @@ import { Container } from '@/components/ui/Container'
 import { publishedGuides } from '@/lib/guides'
 
 /** In-page anchor targets for the primary nav links, paired by index to `nav.links`. */
-const NAV_HREFS: readonly string[] = ['#recursos', '#nivel', '#privacidade', '#precos', '#faq']
+const NAV_HREFS: readonly string[] = ['#features', '#activity', '#privacy', '#pricing', '#faq']
 
 /**
  * The centre link row: the five in-page anchors, then the guides route once a
