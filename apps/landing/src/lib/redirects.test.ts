@@ -17,8 +17,8 @@ import {
   prefixFor
 } from '@/lib/redirects'
 
-/** The three legal aliases external links point at. */
-const ALIAS_COUNT = 3
+/** The four aliases external links point at: the app's three legal slugs and `support`. */
+const ALIAS_COUNT = 4
 
 describe('buildLegalRedirects', () => {
   /**
@@ -63,6 +63,10 @@ describe('buildLegalRedirects', () => {
     expect(bySource.get('/en/privacy')).toBe('/en/privacidade')
     expect(bySource.get('/en/terms')).toBe('/en/termos')
     expect(bySource.get('/en/disclaimer')).toBe('/en/aviso-medico')
+    // The store-readiness contract (docs/tasks/phase-11-store-readiness.md)
+    // documents `/support`; the page is served at `/suporte`.
+    expect(bySource.get('/en/support')).toBe('/en/suporte')
+    expect(bySource.get('/es/support')).toBe('/es/suporte')
   })
 
   /**
