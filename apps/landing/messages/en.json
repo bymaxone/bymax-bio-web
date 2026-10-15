@@ -1087,7 +1087,7 @@
             "heading": "Where your records live",
             "paragraphs": [
               "There is no account. Health records stay on the phone, with no cloud and no backup, and the app cannot import or restore data: uninstalling deletes everything, and the records don't move to another phone (on Android, the app does not take part in transfers to an iPhone).",
-              "The network is used by the exports you share, RevenueCat (subscriptions), the update check, usage data and crash reports. Those last two are on by default, can be switched off in Settings › Privacy and use a pseudonymous identifier; usage events carry no medication names or health values, and the crash-report keyword filter has not yet been checked against production traffic. The on-device privacy guide covers each case."
+              "The network is used by the exports you share, RevenueCat (subscriptions), the update check, usage data and crash reports. Those last two are on by default (off until you turn them on in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom), can be switched off in Settings › Privacy and use a pseudonymous identifier; usage events carry no medication names or health values, and the crash-report keyword filter has not yet been checked against production traffic. The on-device privacy guide covers each case."
             ]
           }
         ],
@@ -1217,7 +1217,7 @@
             "heading": "No internet, no account",
             "paragraphs": [
               "There is no account. Records, history and reminders work offline and are stored on the device, with no cloud, backup or sync between devices.",
-              "These use the network: files you export and share; usage data and crash reports, which are pseudonymous, on by default and can be turned off in Settings › Privacy & data (the crash reports' keyword filter has not yet been verified in production); the purchase service; and the update check. The guide on on-device records explains each one."
+              "These use the network: files you export and share; usage data and crash reports, which are pseudonymous, on by default (off until you turn them on in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom) and can be turned off in Settings › Privacy & data (the crash reports' keyword filter has not yet been verified in production); the purchase service; and the update check. The guide on on-device records explains each one."
             ]
           }
         ],
@@ -1360,7 +1360,7 @@
         "metaDescription": "No account, no cloud: where your health records live, what leaves your phone, how to switch off usage data and what happens if you delete the app.",
         "summary": [
           "Bymax Bio has no account. Your health records are stored on the device, with no cloud sync, and Bymax holds no copy. There is no backup or restore either: the app keeps records out of the system backup, so do not count on recovering them if you delete the app or lose the phone.",
-          "Some things do leave the phone: pseudonymous usage data and crash reports (on by default, switchable in <strong>Settings › Privacy & data</strong>), the update check to Expo, purchase data sent to RevenueCat when the build has a purchases key, and any file you choose to export and share."
+          "Some things do leave the phone: pseudonymous usage data and crash reports (on by default except in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom, switchable in <strong>Settings › Privacy & data</strong>), the update check to Expo, purchase data sent to RevenueCat when the build has a purchases key, and any file you choose to export and share."
         ],
         "sections": [
           {
@@ -1392,7 +1392,7 @@
           {
             "heading": "Health records vs usage data and crash reports",
             "paragraphs": [
-              "Both are <strong>on by default</strong>, from first launch, before the onboarding question. <strong>Usage data</strong> are events from a fixed list about which screens you open and what you complete, such as logging a weight, without the value. They carry no medication names, doses, values, notes or injection sites, though opening the Cycle tab in Metrics is recorded.",
+              "Outside the European Union, Norway, Iceland, Liechtenstein and the United Kingdom, both are <strong>on by default</strong>, from first launch, before the onboarding question; in those regions they start off and send nothing until you turn them on. <strong>Usage data</strong> are events from a fixed list about which screens you open and what you complete, such as logging a weight, without the value. They carry no medication names, doses, values, notes or injection sites, though opening the Cycle tab in Metrics is recorded.",
               "<strong>Crash reports</strong> describe the failure and the device; under the same switch, a sample of launches also sends app start-up timings. A keyword filter tries to strip health-related fragments, email addresses and identifiers first, but it has not yet been checked against production traffic, so a fragment of a record could slip through. Keeping health data out is the goal, not a guarantee.",
               "Both use a SHA-256 hash of the local identifier, not your name: <strong>pseudonymous, not anonymous</strong>, because the stable identifier ties the events to the device. GDPR Recital 26 treats pseudonymised data as information on an identifiable person."
             ],
@@ -2246,7 +2246,7 @@
             "heading": "Where the record is stored",
             "paragraphs": [
               "Your wellbeing entries are stored on your device. The app has no account, and the rating is not a field of the usage events: when you save from the sheet (the + button or “Edit”), the app generates only a usage event called <strong>wellbeing_logged</strong>, without the rating; picking a face directly on the Home card generates no event.",
-              "There is a caveat. Usage events and crash reports are on by default, with two switches to turn them off, and use a pseudonymous identifier. Crash reports pass through a keyword filter that has not yet been verified in production. That is why this guide does not promise that nobody can see your rating: what it states is where the rating lives and what the app generates when you save. If you export and share the file, whoever receives it sees what is in it.",
+              "There is a caveat. Usage events and crash reports are on by default (off until you turn them on in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom), with two switches to turn them off, and use a pseudonymous identifier. Crash reports pass through a keyword filter that has not yet been verified in production. That is why this guide does not promise that nobody can see your rating: what it states is where the rating lives and what the app generates when you save. If you export and share the file, whoever receives it sees what is in it.",
               "The app does not back up and has no account: if you delete the app or switch devices, do not count on getting the ratings back."
             ]
           }
@@ -2574,7 +2574,7 @@
             "heading": "Privacy and how to erase your cycle data",
             "paragraphs": [
               "The app's design answers the documented cases: the feature starts off, cycle data stays on the device, the app does not back it up (on Android automatic backup is disabled; on iPhone the database is marked to stay out of backups, which has not yet been checked on a device), and by default the cycle section is left out of an exported file. The app adds no encryption of its own to the records.",
-              "Two limits should be clear. First, telemetry is on by default, with two switches in Settings › Privacy & data: no usage event carries dates, symptoms or phases, but opening the Cycle tab records a usage event saying the tab was opened. Second, error reports go through a keyword filter that has not yet been verified in production. This guide does not promise legal protection or that nothing ever leaves the device.",
+              "Two limits should be clear. First, telemetry is on by default (off until you turn it on in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom), with two switches in Settings › Privacy & data: no usage event carries dates, symptoms or phases, but opening the Cycle tab records a usage event saying the tab was opened. Second, error reports go through a keyword filter that has not yet been verified in production. This guide does not promise legal protection or that nothing ever leaves the device.",
               "Cycle data is sensitive. The US FTC reached a settlement with a fertility app that shared health data with Facebook and Google. A scoping review found that 87% of women's health apps shared data with third parties, and another analysis found that reproductive data was, in most cases, completely disregarded in privacy policies.",
               "To erase only the cycle, go to Settings › Female health and tap \"Clear cycle data\". The app asks \"Delete all cycle records? This action cannot be undone.\" and, once you confirm, removes every cycle record, turns cycle tracking off and resets the default lengths to 28 and 5 days. To use it again, turn the switch back on."
             ]
@@ -2609,7 +2609,7 @@
         "metaDescription": "Seven questions to find out where your health data lives, who else receives it, what is on by default and what happens when you delete the app.",
         "summary": [
           "To evaluate a health app's privacy, ask seven questions: where the records live and whether there is an account; which third-party services receive data and with what content; whether the identifier is anonymous or only pseudonymous; what is on by default and how to switch it off; what happens if you delete the app or change phones; who encrypts the data; and what leaves when you export a file. Store labels help only a little, because they are self-declared.",
-          "In Bymax Bio, the records stay on the device, with no account, and the app turns off their backup. Usage data and crash reports are on by default, are pseudonymous and can be switched off in <strong>Settings › Privacy & data</strong>; usage events carry no health values, and crash reports go through a keyword filter that has not yet been checked against production traffic. RevenueCat and the update check also use the network, and those switches do not turn them off."
+          "In Bymax Bio, the records stay on the device, with no account, and the app turns off their backup. Usage data and crash reports are on by default (off until you turn them on in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom), are pseudonymous and can be switched off in <strong>Settings › Privacy & data</strong>; usage events carry no health values, and crash reports go through a keyword filter that has not yet been checked against production traffic. RevenueCat and the update check also use the network, and those switches do not turn them off."
         ],
         "sections": [
           {
@@ -2689,15 +2689,15 @@
             "heading": "The same list applied to Bymax Bio",
             "paragraphs": [
               "<strong>1. Records and account.</strong> Health records stay on the device, with no account, no cloud sync and no import or restore.",
-              "<strong>2. Who else receives data.</strong> Usage data and crash reports (third-party services, on by default); the Expo update check, with technical details about the device and app version and no health data; and, when the build has a purchases key, RevenueCat. Files you export and share also leave. Every service sees the IP address.",
+              "<strong>2. Who else receives data.</strong> Usage data and crash reports (third-party services, on by default except in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom); the Expo update check, with technical details about the device and app version and no health data; and, when the build has a purchases key, RevenueCat. Files you export and share also leave. Every service sees the IP address.",
               "<strong>3. Pseudonym.</strong> Usage data and crash reports use a SHA-256 hash of the local identifier: it is pseudonymous, not anonymous. RevenueCat receives the original local identifier and, through its own SDK, the device type and operating system, the last-use date and, after a purchase or restore, the store receipt or token and the purchase and subscription history built from it.",
-              "<strong>4. On by default.</strong> Usage data and crash reports are on and have two switches in <strong>Settings › Privacy & data</strong>. Usage events come from a fixed list and carry no medication names or health values, but opening the Cycle tab is recorded as usage (with no cycle data). In crash reports, a keyword filter tries to strip health-related snippets; it has not yet been checked against production traffic. RevenueCat and the update check are not turned off by these switches.",
+              "<strong>4. On by default.</strong> Usage data and crash reports are on (off until you turn them on in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom) and have two switches in <strong>Settings › Privacy & data</strong>. Usage events come from a fixed list and carry no medication names or health values, but opening the Cycle tab is recorded as usage (with no cycle data). In crash reports, a keyword filter tries to strip health-related snippets; it has not yet been checked against production traffic. RevenueCat and the update check are not turned off by these switches.",
               "<strong>5. Backup and deletion.</strong> The app turns off backup of the records. On Android, the rules exclude the data from cloud backup and device-to-device transfer, and the app does not take part in the transfer to iPhone; the final behavior belongs to the device. On iPhone, the database is marked to stay out of backup, which has not yet been checked on a physical device. Do not count on recovering the records. In <strong>Settings › Privacy & data</strong>, “Delete all data” asks for a confirmation word and removes the records, the preferences, the unsent telemetry queue and the scheduled reminders; both telemetry switches go back on, and the local identifier (from which the telemetry one is derived) and the first-install date are kept.",
               "<strong>6. Encryption.</strong> Only the operating system's; the app adds no encryption of its own and has no lock of its own.",
               "<strong>7. Export.</strong> It happens only when you start it, through the system share sheet. The app deletes its own copy 1 hour later if it stays open, or the first time it opens after that. A file you have already shared is outside the app's control."
             ],
             "screenAlt": "Settings › Privacy & data in Bymax Bio, with the Usage data and Crash reports switches on and the links to the Privacy Policy and the Terms of Use.",
-            "screenCaption": "Bymax Bio's two switches, on by default. The crash-report description (“No health data”) carries the caveat that the keyword filter has not yet been checked in production."
+            "screenCaption": "Bymax Bio's two switches, on by default outside the European Union, Norway, Iceland, Liechtenstein and the United Kingdom. The crash-report description (“No health data”) carries the caveat that the keyword filter has not yet been checked in production."
           }
         ],
         "faq": [

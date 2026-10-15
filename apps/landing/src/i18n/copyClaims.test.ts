@@ -201,12 +201,29 @@ describe('site copy claims', () => {
   })
 })
 
-/** Phrases saying usage data and crash reports start on, per locale. */
+/**
+ * Phrases saying something starts on, per locale. The pt-BR and es lists name
+ * the inflected forms the guides use ("ligados por padrão", "viene activada por
+ * defecto"); without them those locales could repeat a claim the English scan
+ * catches.
+ */
 const DEFAULT_ON: Record<Locale, RegExp> = {
   'pt-BR':
-    /começam ligad|vêm ligad|ativos por padrão|estado inicial, ligad|instalação nova — ligad/i,
+    /começam ligad|vêm ligad|vem ligad|ligad[ao]s? por padrão|ativ[ao]s? por padrão|estado inicial, ligad|instalação nova — ligad/i,
   en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b|new install — on\b/i,
-  es: /empiezan activad|vienen activad|activos por defecto|estado inicial, activad|instalación nueva — activad/i
+  es: /empiezan activad|vienen? activad|activad[ao]s? por defecto|activ[ao]s? por defecto|estado inicial, activad|instalación nueva — activad/i
+}
+
+/**
+ * Words that make a default-on phrase about telemetry. Other switches start on
+ * too — the weekly check-in reminder, the report's sections, the injection-site
+ * map — and the regional exception does not apply to them, so a string counts
+ * only when it also names usage data, crash reports, telemetry or their switches.
+ */
+const TELEMETRY_CONTEXT: Record<Locale, RegExp> = {
+  'pt-BR': /dados de uso|eventos de uso|relatórios? de erro|telemetria|interruptores/i,
+  en: /usage (data|events?)|crash.reports?|error reports?|telemetry|switches/i,
+  es: /datos de uso|eventos de uso|informes? de errore?s?|reportes? de error|telemetría|interruptores/i
 }
 
 /** The five regions where both start off instead, as each locale names them. */
@@ -256,7 +273,12 @@ function statesRegionalException(text: string, locale: Locale): boolean {
  */
 function unqualifiedDefaults(texts: [string, string][], locale: Locale): string[] {
   return texts
-    .filter(([, text]) => DEFAULT_ON[locale].test(text) && !statesRegionalException(text, locale))
+    .filter(
+      ([, text]) =>
+        DEFAULT_ON[locale].test(text) &&
+        TELEMETRY_CONTEXT[locale].test(text) &&
+        !statesRegionalException(text, locale)
+    )
     .map(([where]) => where)
 }
 
