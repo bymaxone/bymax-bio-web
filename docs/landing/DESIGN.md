@@ -1012,7 +1012,7 @@ The landing is the protagonist, but the site needs supporting pages. Each follow
 
 ### Legal pages — `/privacy`, `/terms`, `/disclaimer`, `/support`
 
-> (English slugs, identical in every locale, since 2026-10-15; the original Portuguese slugs `/privacidade`, `/termos`, `/aviso-medico` and `/suporte` answer with a permanent redirect. Translated to en/es in P7; `/support` added on 2026-10-15 with the same chrome.)
+> (English slugs, identical in every locale, since 2026-10-15; the original Portuguese slugs `/privacidade`, `/termos`, `/aviso-medico` and `/suporte` keep answering (see `apps/landing/src/lib/redirects.ts`). Translated to en/es in P7; `/support` added on 2026-10-15 with the same chrome.)
 
 | Element                 | Spec                                                                                                                                                                                                                                 |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

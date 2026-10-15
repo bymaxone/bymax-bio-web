@@ -7,7 +7,7 @@
 > Este STACK.md é mantido **apenas como referência de tokens e metas de performance**. NÃO siga as seções de
 > estrutura de pastas, libs de animação, ícones, TS ou o "comando único" — elas precedem as decisões oficiais:
 > **sem motion/lenis/lucide/three/lottie (nativo: CSS + IntersectionObserver + rAF)**, **monorepo `apps/landing`**
-> (não single-package), **TypeScript 5.9** (não 6.0.3), **rotas legais em inglês, iguais nos três idiomas** (`/privacy`, `/terms`, `/disclaimer`, `/support`; os slugs em português de antes de 2026-10-15 redirecionam com 308),
+> (não single-package), **TypeScript 5.9** (não 6.0.3), **rotas legais em inglês, iguais nos três idiomas** (`/privacy`, `/terms`, `/disclaimer`, `/support`; os slugs em português de antes de 2026-10-15 continuam respondendo — ver `apps/landing/src/lib/redirects.ts`),
 > e os efeitos reais estão em `docs/landing/preview/` (fonte da verdade).
 
 > ⚠️ **Antes de instalar**: aplica-se a regra dos 7 dias do projeto (CLAUDE.md). Verifica
