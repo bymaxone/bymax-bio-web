@@ -15,6 +15,11 @@ overrides:
   source-map-js: 1.2.2
   undici@7: 7.29.1
 
+patchedDependencies:
+  '@opennextjs/cloudflare@1.20.9':
+    hash: 3e34eb4e8a7cd90387ccc41f549fb0e641c9b2e949e9ef5ba615bd072ac934b7
+    path: patches/@opennextjs__cloudflare@1.20.9.patch
+
 importers:
 
   .:
@@ -103,7 +108,7 @@ importers:
     devDependencies:
       '@opennextjs/cloudflare':
         specifier: 1.20.9
-        version: 1.20.9(next@16.4.0(@babel/core@7.29.7)(@types/node@26.6.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(wrangler@4.148.0(@types/node@26.6.4))
+        version: 1.20.9(patch_hash=3e34eb4e8a7cd90387ccc41f549fb0e641c9b2e949e9ef5ba615bd072ac934b7)(next@16.4.0(@babel/core@7.29.7)(@types/node@26.6.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(wrangler@4.148.0(@types/node@26.6.4))
       '@tailwindcss/postcss':
         specifier: 4.3.3
         version: 4.3.3
@@ -5676,7 +5681,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@opennextjs/cloudflare@1.20.9(next@16.4.0(@babel/core@7.29.7)(@types/node@26.6.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(wrangler@4.148.0(@types/node@26.6.4))':
+  '@opennextjs/cloudflare@1.20.9(patch_hash=3e34eb4e8a7cd90387ccc41f549fb0e641c9b2e949e9ef5ba615bd072ac934b7)(next@16.4.0(@babel/core@7.29.7)(@types/node@26.6.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(wrangler@4.148.0(@types/node@26.6.4))':
     dependencies:
       '@ast-grep/napi': 0.40.5
       '@dotenvx/dotenvx': 1.31.0
