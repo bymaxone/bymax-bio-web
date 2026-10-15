@@ -51,7 +51,13 @@ overrides:
   # buffer overflow and an out-of-bounds read when decoding crafted HEIF input.
   # Reached through miniflare, which wrangler pulls for the local Workers
   # runtime; next's own copy already resolves to the patched release.
-  sharp: 0.35.4
+  # Later: GHSA-wq5f-xc86-pv6w (CVE-2026-96889) in the bundled librsvg, reached
+  # through next and miniflare alike; 0.35.5 is the first release to close it.
+  sharp: 0.35.5
+  # GHSA-68fv-2mgg-jv7q — event-loop denial of service through indexed
+  # source-map section offsets. Reached through @tailwindcss/node, which
+  # @tailwindcss/postcss pulls; 1.2.2 is the first patched release.
+  source-map-js: 1.2.2
   # Ten advisories on the 7.x line (two high, five moderate, three low), among
   # them a process crash from a malformed DEFLATE block in WebSocket
   # permessage-deflate decompression; 7.29.1 is the first release to close all
