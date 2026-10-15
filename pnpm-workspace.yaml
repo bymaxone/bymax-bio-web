@@ -1,66 +1,22 @@
-# pnpm workspace — declares the two package roots for the Bymax Bio monorepo.
-# apps/*     → applications (the landing app lives in apps/landing)
-# packages/* → shared packages (none yet — components are landing-scoped per the roadmap)
 packages:
-  - 'apps/*'
-  - 'packages/*'
+  - apps/*
+  - packages/*
 
-# Security overrides — every entry forces a patched version of a package this
-# workspace only reaches transitively, and every one closes a specific open
-# Dependabot advisory. They are patched rather than dismissed as "dev only",
-# because a scanner told to skip dev dependencies stays blind after the advisory
-# is gone.
-#
-# The advisory pins below, other than the two js-yaml ranges, are EXACT on
-# purpose. A caret would resolve to whatever npm published most recently, which
-# repeatedly lands a release younger than the 7-day minimum age this project
-# installs under; an exact pin is both reproducible and auditable against that
-# rule. Each pin is the first patched
-# release for its advisory, so raising one is a deliberate edit here, reviewed
-# like any other dependency change.
 overrides:
-  # GHSA-5p4m-2wfm-xmqj (CVSS 7.5) — quadratic CPU while resolving !!omap.
-  # CVE-2026-84375 (4.x only) — `maxTotalMergeKeys` counts merged keys, so empty
-  # merge sources pass the cap while still costing CPU. Only the 4.x line is
-  # affected; the 3.x pin above stays where the first advisory put it.
-  'js-yaml@3': '^3.15.1'
-  'js-yaml@4': '^4.3.2'
-  # Path traversal in previous-source-map auto-loading (sourceMappingURL) reads
-  # arbitrary .map files when `from` is unset, plus the incomplete-fix follow-up
-  # of GHSA-6g55-p6wh-862q. Reached through next's own PostCSS pipeline.
-  postcss: 8.5.23
-  # Two DoS advisories on the 1.x line: unbounded expansion length, then the
-  # unbounded intermediate arrays that bypassed the first mitigation. Only the
-  # 1.x line is affected — the 5.x copy in the tree needs no override.
-  # Later: stack exhaustion through uncontrolled recursion (nested brace groups
-  # and parseCommaParts) and quadratic-time expansion of `{a},b}`; 1.1.21 is
-  # the first release to close all three.
-  'brace-expansion@1': 1.1.21
-  # Host confusion and SSRF via percent-encoded scheme normalization, malformed
-  # IPv6 normalization, repeated hostname percent-decoding, and skipped IDN
-  # canonicalization. Reached through ajv, via commitlint's config validator.
-  # Later: host confusion via an unbalanced authority bracket, authority
-  # injection via an unvalidated port in serialize, and inconsistent host case
-  # normalization via percent-encoded octets; 3.1.8 is the first release to
-  # close all three.
-  fast-uri: 3.1.8
-  # Unbounded memory growth (no cache eviction) across distinct query results,
-  # leading to eventual OOM. Reached through the build's browser-target lookup.
+  brace-expansion@1: 1.1.21
   browserslist: 4.28.7
-  # GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545 in the bundled libheif: a heap
-  # buffer overflow and an out-of-bounds read when decoding crafted HEIF input.
-  # Reached through miniflare, which wrangler pulls for the local Workers
-  # runtime; next's own copy already resolves to the patched release.
-  # Later: GHSA-wq5f-xc86-pv6w (CVE-2026-96889) in the bundled librsvg, reached
-  # through next and miniflare alike; 0.35.5 is the first release to close it.
+  fast-uri: 3.1.8
+  js-yaml@3: ^3.15.1
+  js-yaml@4: ^4.3.2
+  postcss: 8.5.23
   sharp: 0.35.5
-  # GHSA-68fv-2mgg-jv7q — event-loop denial of service through indexed
-  # source-map section offsets. Reached through @tailwindcss/node, which
-  # @tailwindcss/postcss pulls; 1.2.2 is the first patched release.
   source-map-js: 1.2.2
-  # Ten advisories on the 7.x line (two high, five moderate, three low), among
-  # them a process crash from a malformed DEFLATE block in WebSocket
-  # permessage-deflate decompression; 7.29.1 is the first release to close all
-  # ten. Reached through miniflare, which wrangler pulls for the local Workers
-  # runtime.
-  'undici@7': 7.29.1
+  undici@7: 7.29.1
+
+# Backport of opennextjs-cloudflare#1356, released in 1.20.12: the adapter did
+# not inline `.next/server/preview-props.json`, which Next 16.4 loads on every
+# dynamic render, so every unknown path answered 500 in the Worker instead of
+# the localized 404. Drop this patch when the adapter moves to 1.20.12 or later
+# (2026-10-22 at the earliest, under the seven-day minimum age).
+patchedDependencies:
+  '@opennextjs/cloudflare@1.20.9': patches/@opennextjs__cloudflare@1.20.9.patch

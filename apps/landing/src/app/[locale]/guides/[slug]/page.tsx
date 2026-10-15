@@ -19,8 +19,12 @@ import { articleLd, breadcrumbLd, jsonLdGraph, organizationLd, serializeJsonLd }
 import { buildPageMetadata, guideUrl, guidesHubUrl, localeUrl } from '@/lib/seo'
 import type { Locale } from '@/lib/seo'
 
-/** Only the statically generated guide paths exist; anything else is a 404. */
-export const dynamicParams = false
+/*
+ * `dynamicParams` stays at its default on purpose. An unknown slug has to reach
+ * the page, whose `notFound()` renders the localized `not-found.tsx`: with
+ * `dynamicParams = false`, the Cloudflare adapter answers it with Next's
+ * generic English 404 instead.
+ */
 
 /**
  * Pre-renders one page per published guide and locale.
