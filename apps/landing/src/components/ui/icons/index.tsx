@@ -312,3 +312,33 @@ export function InfoCircleIcon(props: IconProps) {
     </IconBase>
   )
 }
+
+/**
+ * Envelope — the write-to-support action on the support page (stroke 1.8).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function MailIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.8} {...props}>
+      <path d="M3 5h18v14H3z" />
+      <path d="M3 6l9 7 9-7" />
+    </IconBase>
+  )
+}
+
+/**
+ * Two stacked sheets — the copy-the-address action on the support page (stroke 1.8).
+ *
+ * @param props - {@link IconProps}; pass `title` to make it meaningful (adds `<title>` + `role="img"`), else decorative (`aria-hidden`).
+ * @returns the `<svg>` glyph.
+ */
+export function CopyIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={1.8} {...props}>
+      <path d="M9 9h11v11H9z" />
+      <path d="M5 15H4V4h11v1" />
+    </IconBase>
+  )
+}

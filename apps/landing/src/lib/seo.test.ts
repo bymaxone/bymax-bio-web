@@ -88,7 +88,7 @@ describe('legalUrl', () => {
      *       entry would publish a sitemap URL that 404s, and a missing one would
      *       leave a real page unindexed and without hreflang.
      */
-    expect([...LEGAL_SLUGS]).toEqual(['privacidade', 'termos', 'aviso-medico'])
+    expect([...LEGAL_SLUGS]).toEqual(['privacidade', 'termos', 'aviso-medico', 'suporte'])
   })
 })
 

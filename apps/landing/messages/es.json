@@ -431,6 +431,9 @@
           },
           {
             "label": "Aviso Médico"
+          },
+          {
+            "label": "Soporte"
           }
         ]
       }
@@ -469,7 +472,8 @@
       "links": {
         "privacy": "Privacidad",
         "terms": "Términos de Uso",
-        "disclaimer": "Aviso Médico"
+        "disclaimer": "Aviso Médico",
+        "support": "Soporte"
       },
       "copyright": "© {year} Bymax Bio"
     },
@@ -827,6 +831,93 @@
           ]
         }
       ]
+    },
+    "support": {
+      "eyebrow": "Soporte",
+      "title": "¿Cómo podemos ayudarte?",
+      "metaTitle": "Soporte — Bymax Bio",
+      "metaDescription": "Respuestas para exportar y borrar tus datos y ajustar la telemetría en Bymax Bio, y cómo escribir al soporte en support@bymax.one.",
+      "intro": "La mayoría de las respuestas están en esta página y se leen en un minuto. Si la tuya no está, al final te explicamos cómo escribirnos.",
+      "direct": "¿Prefieres ir directo? <contact>Contacta al soporte</contact>",
+      "indexTitle": "Preguntas comunes",
+      "pathLabel": "En la app",
+      "topics": {
+        "records": {
+          "question": "¿Dónde se guardan mis registros?",
+          "body": [
+            "<p>En tu dispositivo. Bymax Bio no tiene cuenta ni inicio de sesión, y no hay una copia de tus registros en la nube para restaurar.</p>",
+            "<p>Por eso, si la app se desinstala o pierdes el dispositivo, los registros no se pueden recuperar — ni siquiera nosotros podemos. Exportar en PDF o CSV, por tu cuenta, es la forma de guardar una copia fuera del dispositivo.</p>"
+          ]
+        },
+        "export": {
+          "question": "¿Cómo exporto mis registros?",
+          "path": ["Progreso", "Exportar informe"],
+          "body": [
+            "<p>Elige el período, las secciones y el formato — PDF, para llevar a la consulta, o archivos CSV en un ZIP, para abrir en una hoja de cálculo — y comparte el archivo por donde prefieras.</p>",
+            "<p>El archivo sale del dispositivo solo cuando lo compartes, y desde ese momento queda en tus manos.</p>"
+          ]
+        },
+        "erase": {
+          "question": "¿Cómo borro todos mis datos?",
+          "path": ["Ajustes", "Privacidad & datos", "Borrar todos los datos"],
+          "body": [
+            "<p>Antes de borrar, la app te ofrece exportar una copia y te pide que escribas <strong>BORRAR</strong> para confirmar. No hay vuelta atrás: los registros no se pueden recuperar después.</p>",
+            "<p>Esto elimina los registros del dispositivo. Lo que ya se haya enviado como datos de uso o informes de error solo se elimina con una <request>solicitud de privacidad</request>.</p>"
+          ]
+        },
+        "telemetry": {
+          "question": "¿Cómo desactivo los datos de uso y los informes de error?",
+          "path": ["Ajustes", "Privacidad & datos"],
+          "body": [
+            "<p>Esa pantalla tiene dos interruptores independientes, <strong>Datos de uso</strong> e <strong>Informes de error</strong>. Desactiva cualquiera de los dos en cualquier momento, y el envío se detiene en ese instante.</p>",
+            "<p>En la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, ambos empiezan desactivados y no envían nada hasta que los actives. Lo que recopila cada uno está en la <privacy>Política de Privacidad</privacy>.</p>"
+          ]
+        },
+        "privacy": {
+          "question": "¿Cómo hago una solicitud de privacidad?",
+          "path": ["Ajustes", "Acerca & soporte", "Soporte"],
+          "body": [
+            "<p>Para acceder, corregir o eliminar tus datos — incluido lo que ya se haya enviado como datos de uso o informes de error —, escribe a <mail>support@bymax.one</mail>.</p>",
+            "<p>El camino más simple es desde la app: el correo sale ya dirigido y con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Haz la solicitud antes de desinstalar: el código depende de un identificador que existe solo en tu dispositivo y se borra junto con la app.</p>",
+            "<p>Tus derechos están descritos en la <privacy>Política de Privacidad</privacy>.</p>"
+          ]
+        },
+        "medical": {
+          "question": "¿Puedo consultar sobre dosis o tratamiento?",
+          "body": [
+            "<p>No. Bymax Bio registra, no prescribe: el soporte no orienta sobre dosis, medicamentos ni resultados de exámenes. Para eso, habla con tu médico.</p>",
+            "<p>El <disclaimer>Aviso Médico</disclaimer> explica qué hace la app y qué no hace.</p>"
+          ]
+        }
+      },
+      "contact": {
+        "title": "¿No encontraste tu respuesta?",
+        "lede": "Escríbenos — respondemos por correo.",
+        "emailCta": "Escribir un correo",
+        "copyCta": "Copiar dirección",
+        "copied": "Dirección copiada",
+        "copyFailed": "No se pudo copiar. Selecciona la dirección de arriba.",
+        "includeTitle": "Para agilizar, incluye",
+        "include": [
+          "La versión de la app y el build, en <strong>Ajustes › Acerca & soporte</strong>",
+          "El modelo del dispositivo y su versión de iOS o Android",
+          "Qué pasó y qué hiciste justo antes"
+        ],
+        "shortcut": "Es más rápido desde la app: en <strong>Ajustes › Acerca & soporte</strong>, toca <strong>Soporte</strong> y el correo sale ya dirigido, con tu código para solicitudes de privacidad.",
+        "noHealthData": "No envíes registros de salud, dosis ni exámenes: no los necesitamos para ayudarte."
+      },
+      "mail": {
+        "subject": "Soporte Bymax Bio",
+        "body": "Qué pasó:\n\n\n—\nVersión de la app y build:\nDispositivo y sistema (iOS o Android):\n"
+      },
+      "more": {
+        "title": "Más respuestas",
+        "faq": "Preguntas frecuentes",
+        "guides": "Guías",
+        "terms": "Términos de Uso",
+        "privacy": "Política de Privacidad",
+        "disclaimer": "Aviso Médico"
+      }
     }
   },
   "notFound": {
