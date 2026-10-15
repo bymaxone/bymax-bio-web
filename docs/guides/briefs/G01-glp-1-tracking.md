@@ -130,7 +130,7 @@ Evitar "canetas emagrecedoras" (gíria de imprensa que embute promessa de eficá
 - `dose-units-as-prescribed` (G05) — no passo da dose (só depois de publicado; até lá, sem link)
 - `estimated-activity-explained` (G06) — seção `#estimated-activity` (só depois de publicado)
 - `log-and-report-side-effects` (G07), `injection-site-rotation` (G08), `medication-reminders` (G09), `consistent-weight-and-measurements` (G10) — só quando publicados; até lá, sem link
-- Legais: `/aviso-medico` (perto da resposta direta e do FAQ de dose), `/privacidade` (seção de privacidade), `/termos`
+- Legais: `/disclaimer` (perto da resposta direta e do FAQ de dose), `/privacy` (seção de privacidade), `/terms`
 
 ## Metadados (rascunho)
 

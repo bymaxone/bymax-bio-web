@@ -177,10 +177,10 @@ describe('site copy claims', () => {
       faq: [],
       localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
       legalTitles: {
-        privacidade: 'Privacy',
-        termos: 'Terms',
-        'aviso-medico': 'Disclaimer',
-        suporte: 'Support'
+        privacy: 'Privacy',
+        terms: 'Terms',
+        disclaimer: 'Disclaimer',
+        support: 'Support'
       }
     })
     const meta = LOCALES.flatMap(locale =>
@@ -316,10 +316,10 @@ describe('the telemetry default stated with its regional exception', () => {
       faq: [],
       localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
       legalTitles: {
-        privacidade: 'Privacy',
-        termos: 'Terms',
-        'aviso-medico': 'Disclaimer',
-        suporte: 'Support'
+        privacy: 'Privacy',
+        terms: 'Terms',
+        disclaimer: 'Disclaimer',
+        support: 'Support'
       }
     })
 

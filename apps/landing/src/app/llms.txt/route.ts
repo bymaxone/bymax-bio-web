@@ -38,11 +38,11 @@ export async function GET(): Promise<Response> {
     faq: parseFaqItems(faq.raw('items')),
     localeNames: parseLocaleNames(nav.raw('localeNames')),
     legalTitles: {
-      privacidade: legal('privacy.title'),
-      termos: legal('terms.title'),
-      'aviso-medico': legal('disclaimer.title'),
+      privacy: legal('privacy.title'),
+      terms: legal('terms.title'),
+      disclaimer: legal('disclaimer.title'),
       // The page's own title is a question; the link reads better as its name.
-      suporte: legal('footer.links.support')
+      support: legal('footer.links.support')
     },
     guidesTitle: guidesCatalog('hub.title'),
     guides: publishedGuides().map(guide => ({

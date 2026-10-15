@@ -1,5 +1,5 @@
 /**
- * @file `/suporte`, the support page: metadata, the question index, the
+ * @file `/support`, the support page: metadata, the question index, the
  * answers, the contact panel and the closing links, in the `(legal)` chrome.
  * Layer: route (Server Component).
  */
@@ -32,16 +32,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'legal.support' })
-  return buildLegalMetadata(locale as Locale, 'suporte', t('metaTitle'), t('metaDescription'))
+  return buildLegalMetadata(locale as Locale, 'support', t('metaTitle'), t('metaDescription'))
 }
 
 /** The closing link list, in the order a visitor is likeliest to need them. */
 const MORE_LINKS = [
   { key: 'faq', href: '/#faq' },
   { key: 'guides', href: '/guides' },
-  { key: 'privacy', href: '/privacidade' },
-  { key: 'terms', href: '/termos' },
-  { key: 'disclaimer', href: '/aviso-medico' }
+  { key: 'privacy', href: '/privacy' },
+  { key: 'terms', href: '/terms' },
+  { key: 'disclaimer', href: '/disclaimer' }
 ] as const
 
 /**
@@ -77,7 +77,7 @@ function MoreAnswers() {
 }
 
 /**
- * `/suporte` — the support page, the address the stores list as the app's
+ * `/support` — the support page, the address the stores list as the app's
  * support URL. Self-service first: a question index, the answers (each with the
  * path to it inside the app), then the contact panel as the close. The site
  * sends no email, so there is no form; contact is the address itself.
@@ -88,11 +88,11 @@ function MoreAnswers() {
  * @param props.params - resolved route params carrying the `[locale]` segment.
  * @returns the support page.
  */
-export default async function SuportePage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function SupportPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  return <SuporteContent />
+  return <SupportContent />
 }
 
 /**
@@ -101,7 +101,7 @@ export default async function SuportePage({ params }: { params: Promise<{ locale
  *
  * @returns the support page's `<main>` and footer.
  */
-function SuporteContent() {
+function SupportContent() {
   const t = useTranslations('legal.support')
 
   return (

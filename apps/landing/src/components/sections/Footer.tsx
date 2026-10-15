@@ -29,7 +29,7 @@ type FooterColumnText = { heading: string; links: FooterLinkText[] }
  */
 const LINK_HREFS: ReadonlyArray<readonly string[]> = [
   ['#recursos', '#nivel', '#privacidade', '#precos', '#faq'],
-  ['/privacidade', '/termos', '/aviso-medico', '/suporte']
+  ['/privacy', '/terms', '/disclaimer', '/support']
 ]
 
 /** Brand glyph per social network, keyed to {@link SOCIAL_LINKS}. */

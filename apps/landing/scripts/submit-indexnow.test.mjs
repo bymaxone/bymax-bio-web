@@ -20,13 +20,13 @@ describe('parseSitemapUrls', () => {
     const xml = `<urlset>
       <url><loc>https://bymax.bio</loc></url>
       <url><loc>https://bymax.bio/en</loc></url>
-      <url><loc>https://bymax.bio/termos</loc></url>
+      <url><loc>https://bymax.bio/terms</loc></url>
     </urlset>`
 
     expect(parseSitemapUrls(xml)).toEqual([
       'https://bymax.bio',
       'https://bymax.bio/en',
-      'https://bymax.bio/termos'
+      'https://bymax.bio/terms'
     ])
   })
 

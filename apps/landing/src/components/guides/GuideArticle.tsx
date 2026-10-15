@@ -323,7 +323,7 @@ function ClosingNotes({ mentionsBrands }: { mentionsBrands: boolean }) {
   return (
     <p className="border-t border-hairline pt-4 text-[13px] text-mute">
       {t('medicalNote')}{' '}
-      <Link href="/aviso-medico" className="text-primary-soft hover:text-primary">
+      <Link href="/disclaimer" className="text-primary-soft hover:text-primary">
         {t('medicalLink')}
       </Link>
       {mentionsBrands ? <span className="mt-2 block">{t('brandNote')}</span> : null}

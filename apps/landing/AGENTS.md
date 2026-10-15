@@ -254,6 +254,15 @@ number (`days`, `%`) is catalog text, never a literal in a component — `metric
 because `" dias"` shipped in English. The dev server caches the catalog; after editing a message
 file, restart it before believing the preview.
 
+### A route segment is English, and an old address keeps answering
+
+Every route segment is an English word, identical in all three locales: `/privacy`, `/en/privacy`,
+`/es/privacy`, as `/guides` already was. Only the locale prefix changes between languages. A
+renamed route keeps every address it was published at: add its old segment to
+`RETIRED_LEGAL_SLUGS` (or the next table like it) in `src/lib/redirects.ts`, which answers it with
+a permanent redirect in every locale. App store listings, the mobile app and search engines hold
+those URLs long after the rename.
+
 ### The download path ends at the store badges, and nowhere else
 
 Every download call to action points at `#download`, the badge block in the footer. The badges

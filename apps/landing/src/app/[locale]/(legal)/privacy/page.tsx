@@ -24,7 +24,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'legal.privacy' })
-  return buildLegalMetadata(locale as Locale, 'privacidade', t('metaTitle'), t('metaDescription'))
+  return buildLegalMetadata(locale as Locale, 'privacy', t('metaTitle'), t('metaDescription'))
 }
 
 /** One privacy card as stored in the `legal.privacy.cards` catalog array. */
@@ -36,7 +36,7 @@ type PrivacyCard = {
 }
 
 /**
- * `/privacidade` — the privacy-policy page. A static Server Component composing
+ * `/privacy` — the privacy-policy page. A static Server Component composing
  * the `(legal)` chrome: the legal head (eyebrow + serif title + the
  * `Privacy-first` success pill and last-updated meta), the intro, the 14
  * verbatim privacy cards (read from the `legal.privacy` catalog, in order), and
@@ -46,11 +46,11 @@ type PrivacyCard = {
  * @param props.params - resolved route params carrying the `[locale]` segment.
  * @returns the privacy-policy page.
  */
-export default async function PrivacidadePage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  return <PrivacidadeContent />
+  return <PrivacyContent />
 }
 
 /**
@@ -62,7 +62,7 @@ export default async function PrivacidadePage({ params }: { params: Promise<{ lo
  *
  * @returns the privacy page's translated `<main>` and footer.
  */
-function PrivacidadeContent() {
+function PrivacyContent() {
   const t = useTranslations('legal')
   const cards = t.raw('privacy.cards') as PrivacyCard[]
 

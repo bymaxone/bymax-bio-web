@@ -114,7 +114,7 @@ Formato sugerido: as sete perguntas numeradas como H2 curtos, cada um com "por q
 - `/guides/on-device-privacy` (G04): o detalhe de como o Bymax Bio guarda os registros. Link forte, nos dois sentidos.
 - `/guides/doctor-report` (G03): o que sai quando você exporta.
 - `/guides/menstrual-cycle-alongside-treatment` (G14): dado de ciclo como caso sensível.
-- Páginas legais: `/privacidade`, `/termos`.
+- Páginas legais: `/privacy`, `/terms`.
 
 ## Metadados (rascunho)
 

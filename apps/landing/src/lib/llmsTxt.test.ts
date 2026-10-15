@@ -28,10 +28,10 @@ const INPUT: LlmsTxtInput = {
   faq: [{ q: 'Is it free?', a: 'Yes.' }],
   localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
   legalTitles: {
-    privacidade: 'Privacy Policy',
-    termos: 'Terms of Use',
-    'aviso-medico': 'Medical disclaimer',
-    suporte: 'Support'
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Use',
+    disclaimer: 'Medical disclaimer',
+    support: 'Support'
   }
 }
 
@@ -60,9 +60,9 @@ describe('buildLlmsTxt', () => {
     expect(text).toContain('**Q: Is it free?**\nA: Yes.')
     expect(text).toContain(`- [Home (Português)](${SITE_URL})`)
     expect(text).toContain(`- [Home (English)](${SITE_URL}/en)`)
-    expect(text).toContain(`- [Privacy Policy](${SITE_URL}/en/privacidade)`)
-    expect(text).toContain(`- [Medical disclaimer](${SITE_URL}/en/aviso-medico)`)
-    expect(text).toContain(`- [Support](${SITE_URL}/en/suporte)`)
+    expect(text).toContain(`- [Privacy Policy](${SITE_URL}/en/privacy)`)
+    expect(text).toContain(`- [Medical disclaimer](${SITE_URL}/en/disclaimer)`)
+    expect(text).toContain(`- [Support](${SITE_URL}/en/support)`)
   })
 
   it('names the publisher and ends with a trailing newline', () => {

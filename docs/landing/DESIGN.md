@@ -1010,9 +1010,9 @@ The landing should compose from these patterns. Avoid inventing new section type
 
 The landing is the protagonist, but the site needs supporting pages. Each follows the same design system — surface ladder, lime accent, typography hierarchy — but adapts the section composition to its purpose.
 
-### Legal pages — `/privacidade`, `/termos`, `/aviso-medico`
+### Legal pages — `/privacy`, `/terms`, `/disclaimer`, `/support`
 
-> (plan-authoritative PT routes; `/support` dropped — no preview source; translated to en/es in P7.)
+> (English slugs, identical in every locale, since 2026-10-15; the original Portuguese slugs `/privacidade`, `/termos`, `/aviso-medico` and `/suporte` answer with a permanent redirect. Translated to en/es in P7; `/support` added on 2026-10-15 with the same chrome.)
 
 | Element                 | Spec                                                                                                                                                                                                                                 |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

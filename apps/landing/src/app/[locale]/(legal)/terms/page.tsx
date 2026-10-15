@@ -5,16 +5,17 @@ import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { LegalCard, LegalFooter } from '@/components/legal'
+import { Link } from '@/components/ui/AppLink'
 import { Eyebrow } from '@/components/ui/Eyebrow'
-import { buildLegalMetadata, SUPPORT_EMAIL } from '@/lib/seo'
 import type { Locale } from '@/lib/seo'
+import { buildLegalMetadata, SUPPORT_EMAIL } from '@/lib/seo'
 
 /**
- * Per-locale page metadata (title, description, canonical, social cards) read from the `legal.disclaimer`
+ * Per-locale page metadata (title, description, canonical, social cards) read from the `legal.terms`
  * catalog, so the browser tab and SEO snippet are localized for each locale.
  *
  * @param props.params - resolved route params carrying the `[locale]` segment.
- * @returns the localized metadata for the medical-disclaimer page.
+ * @returns the localized metadata for the terms-of-use page.
  */
 export async function generateMetadata({
   params
@@ -22,12 +23,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'legal.disclaimer' })
-  return buildLegalMetadata(locale as Locale, 'aviso-medico', t('metaTitle'), t('metaDescription'))
+  const t = await getTranslations({ locale, namespace: 'legal.terms' })
+  return buildLegalMetadata(locale as Locale, 'terms', t('metaTitle'), t('metaDescription'))
 }
 
-/** One disclaimer card as stored in the `legal.disclaimer.cards` catalog array. */
-type DisclaimerCard = {
+/** One terms card as stored in the `legal.terms.cards` catalog array. */
+type TermsCard = {
   /** Uppercase card heading. */
   title: string
   /** Ordered prose blocks; each carries its own `<p>` wrapper. */
@@ -35,59 +36,63 @@ type DisclaimerCard = {
 }
 
 /**
- * `/aviso-medico` — the medical-disclaimer page. A static Server Component
- * composing the `(legal)` chrome: the legal head (eyebrow + serif title +
- * last-updated meta), the intro, the 13 verbatim disclaimer cards (read from the
- * `legal.disclaimer` catalog, in order, with the `alert` info-circle glyph), and
- * the legal footer with the disclaimer link active. Safety-critical copy (e.g.
- * the SAMU 192 line) is reproduced verbatim from the catalog.
+ * `/terms` — the terms-of-use page. A static Server Component composing the
+ * `(legal)` chrome: the legal head (eyebrow + serif title + last-updated meta,
+ * no pill), the intro (with the inline `<Link>` to `/privacy`), the 16
+ * verbatim terms cards (read from the `legal.terms` catalog, in order, with the
+ * document glyph), and the legal footer with the terms link active.
+ *
+ * `setRequestLocale` runs before the body's locale-aware `<Link>` so the page
+ * stays statically rendered (SSG) instead of reading request headers.
  *
  * @param props.params - resolved route params carrying the `[locale]` segment.
- * @returns the medical-disclaimer page.
+ * @returns the terms-of-use page.
  */
-export default async function AvisoMedicoPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  return <AvisoMedicoContent />
+  return <TermsContent />
 }
 
 /**
- * Renders the translated body of the disclaimer page. Split out so the page's
+ * Renders the translated body of the terms page. Split out so the page's
  * `async`/`setRequestLocale` shell stays separate from the synchronous
- * `useTranslations` reads. Each card block is rendered through `t.rich` so the
- * inline `<strong>` runs and the `<mail>` support address are reproduced as real
- * DOM, byte-identical to the source copy.
+ * `useTranslations` reads. The intro and each card block are rendered through
+ * `t.rich` so the inline `<link>` to `/privacy`, `<strong>` runs and the
+ * `<mail>` support address are reproduced as real DOM, byte-identical.
  *
- * @returns the disclaimer page's translated `<main>` and footer.
+ * @returns the terms page's translated `<main>` and footer.
  */
-function AvisoMedicoContent() {
+function TermsContent() {
   const t = useTranslations('legal')
-  const cards = t.raw('disclaimer.cards') as DisclaimerCard[]
+  const cards = t.raw('terms.cards') as TermsCard[]
 
   return (
     <>
       <main id="main" className="mx-auto w-full max-w-200 px-4 pt-24 pb-16">
         <header className="mb-8 text-center">
-          <Eyebrow className="mb-4 block">{t('disclaimer.eyebrow')}</Eyebrow>
+          <Eyebrow className="mb-4 block">{t('terms.eyebrow')}</Eyebrow>
           <h1 className="mb-3 text-balance font-display text-[clamp(40px,7vw,64px)] font-normal leading-[1.05] tracking-[-0.03em] text-ink-strong">
-            {t('disclaimer.title')}
+            {t('terms.title')}
           </h1>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[12.5px] text-mute">
-            <span>{t('disclaimer.lastUpdated')}</span>
+            <span>{t('terms.lastUpdated')}</span>
           </div>
         </header>
 
         <p className="mx-auto mb-8 max-w-180 text-[17px] leading-[1.65] text-body [&_a]:text-primary-soft [&_strong]:text-ink">
-          {t('disclaimer.intro')}
+          {t.rich('terms.intro', {
+            link: chunks => <Link href="/privacy">{chunks}</Link>
+          })}
         </p>
 
         <div className="flex flex-col gap-4">
           {cards.map((card, index) => (
-            <LegalCard key={card.title} title={card.title} variant="alert">
+            <LegalCard key={card.title} title={card.title} variant="document">
               {card.paragraphs.map((_, paragraphIndex) => (
                 <Fragment key={paragraphIndex}>
-                  {t.rich(`disclaimer.cards.${index}.paragraphs.${paragraphIndex}`, {
+                  {t.rich(`terms.cards.${index}.paragraphs.${paragraphIndex}`, {
                     p: chunks => <p>{chunks}</p>,
                     strong: chunks => <strong>{chunks}</strong>,
                     mail: chunks => <a href={`mailto:${SUPPORT_EMAIL}`}>{chunks}</a>
@@ -99,7 +104,7 @@ function AvisoMedicoContent() {
         </div>
       </main>
 
-      <LegalFooter current="disclaimer" />
+      <LegalFooter current="terms" />
     </>
   )
 }

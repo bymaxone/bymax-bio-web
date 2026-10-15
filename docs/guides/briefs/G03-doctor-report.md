@@ -116,7 +116,7 @@ Setas "→ Gxx" para guias ainda não publicados só viram link depois que o gui
 - `glp-1-tracking` (G01) e `peptide-tracking` (G02) — "o que registrar antes"
 - `on-device-privacy` (G04) — seção `#sharing`
 - `log-and-report-side-effects` (G07), `consistent-weight-and-measurements` (G10), `estimated-activity-explained` (G06) — só quando publicados
-- Legais: `/privacidade` (seção de compartilhamento), `/aviso-medico` (perto de "não é documento médico"), `/termos`
+- Legais: `/privacy` (seção de compartilhamento), `/disclaimer` (perto de "não é documento médico"), `/terms`
 
 ## Metadados (rascunho)
 

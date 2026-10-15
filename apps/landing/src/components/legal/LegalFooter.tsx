@@ -19,10 +19,10 @@ type LegalFooterProps = {
 /** One legal-footer link: its page key, `legal.footer.links` key, and route.
  *  Kept in a single typed array so the link set never drifts between pages. */
 const LEGAL_LINKS: ReadonlyArray<{ page: LegalPage; labelKey: LegalPage; href: string }> = [
-  { page: 'privacy', labelKey: 'privacy', href: '/privacidade' },
-  { page: 'terms', labelKey: 'terms', href: '/termos' },
-  { page: 'disclaimer', labelKey: 'disclaimer', href: '/aviso-medico' },
-  { page: 'support', labelKey: 'support', href: '/suporte' }
+  { page: 'privacy', labelKey: 'privacy', href: '/privacy' },
+  { page: 'terms', labelKey: 'terms', href: '/terms' },
+  { page: 'disclaimer', labelKey: 'disclaimer', href: '/disclaimer' },
+  { page: 'support', labelKey: 'support', href: '/support' }
 ]
 
 /**

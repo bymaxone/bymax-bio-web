@@ -76,9 +76,9 @@ describe('legalUrl', () => {
      *       unprefixed and the others keep /en and /es — the same 'as-needed' rule
      *       the rest of the site follows.
      */
-    expect(legalUrl('pt-BR', 'privacidade')).toBe(`${SITE_URL}/privacidade`)
-    expect(legalUrl('en', 'privacidade')).toBe(`${SITE_URL}/en/privacidade`)
-    expect(legalUrl('es', 'termos')).toBe(`${SITE_URL}/es/termos`)
+    expect(legalUrl('pt-BR', 'privacy')).toBe(`${SITE_URL}/privacy`)
+    expect(legalUrl('en', 'privacy')).toBe(`${SITE_URL}/en/privacy`)
+    expect(legalUrl('es', 'terms')).toBe(`${SITE_URL}/es/terms`)
   })
 
   it('covers the three legal routes the site actually serves', () => {
@@ -88,7 +88,7 @@ describe('legalUrl', () => {
      *       entry would publish a sitemap URL that 404s, and a missing one would
      *       leave a real page unindexed and without hreflang.
      */
-    expect([...LEGAL_SLUGS]).toEqual(['privacidade', 'termos', 'aviso-medico', 'suporte'])
+    expect([...LEGAL_SLUGS]).toEqual(['privacy', 'terms', 'disclaimer', 'support'])
   })
 })
 
@@ -114,10 +114,10 @@ describe('buildLanguages', () => {
      * Rule: the map is built from the caller's URL function, so each entry names
      *       the same page in another locale — never the home page.
      */
-    const languages = buildLanguages(loc => legalUrl(loc, 'termos'))
+    const languages = buildLanguages(loc => legalUrl(loc, 'terms'))
 
-    expect(languages.es).toBe(`${SITE_URL}/es/termos`)
-    expect(languages['x-default']).toBe(`${SITE_URL}/termos`)
+    expect(languages.es).toBe(`${SITE_URL}/es/terms`)
+    expect(languages['x-default']).toBe(`${SITE_URL}/terms`)
   })
 })
 
@@ -129,14 +129,14 @@ describe('buildLegalAlternates', () => {
      *       duplicates; without the full hreflang map a visitor searching in their
      *       own language is sent to the wrong translation. Both come from here.
      */
-    const alternates = buildLegalAlternates('es', 'termos')
+    const alternates = buildLegalAlternates('es', 'terms')
 
-    expect(alternates.canonical).toBe(`${SITE_URL}/es/termos`)
+    expect(alternates.canonical).toBe(`${SITE_URL}/es/terms`)
     expect(alternates.languages).toEqual({
-      'pt-BR': `${SITE_URL}/termos`,
-      en: `${SITE_URL}/en/termos`,
-      es: `${SITE_URL}/es/termos`,
-      'x-default': `${SITE_URL}/termos`
+      'pt-BR': `${SITE_URL}/terms`,
+      en: `${SITE_URL}/en/terms`,
+      es: `${SITE_URL}/es/terms`,
+      'x-default': `${SITE_URL}/terms`
     })
   })
 
@@ -146,7 +146,7 @@ describe('buildLegalAlternates', () => {
      * Rule: hreflang must be self-referential — a map that omits the current locale
      *       is rejected by search engines as an incomplete cluster.
      */
-    const alternates = buildLegalAlternates('pt-BR', 'aviso-medico')
+    const alternates = buildLegalAlternates('pt-BR', 'disclaimer')
 
     expect(alternates.languages['pt-BR']).toBe(alternates.canonical)
   })
@@ -160,12 +160,12 @@ describe('buildLegalMetadata', () => {
      *       title — the bug this builder exists to prevent is a legal page
      *       shipping the home page's card through top-level metadata merging.
      */
-    const meta = buildLegalMetadata('en', 'privacidade', 'Privacy Policy — Bymax Bio', 'Desc')
+    const meta = buildLegalMetadata('en', 'privacy', 'Privacy Policy — Bymax Bio', 'Desc')
     const openGraph = meta.openGraph as { url: string; title: string }
     const twitter = meta.twitter as { title: string }
 
     expect(meta.title).toBe('Privacy Policy — Bymax Bio')
-    expect(meta.alternates?.canonical).toBe(`${SITE_URL}/en/privacidade`)
+    expect(meta.alternates?.canonical).toBe(`${SITE_URL}/en/privacy`)
     expect(openGraph.url).toBe(meta.alternates?.canonical)
     expect(openGraph.title).toBe('Privacy Policy — Bymax Bio')
     expect(twitter.title).toBe('Privacy Policy — Bymax Bio')
