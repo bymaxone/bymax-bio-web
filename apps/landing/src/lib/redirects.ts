@@ -22,8 +22,8 @@ import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales'
 /**
  * English slug, mapped to the route segment this site actually serves under
  * `app/[locale]/(legal)`. The first three are the slugs the mobile app links
- * to; `support` is the one the store-readiness contract documents. Adding a
- * page that anything links to by an English name means adding its pair here.
+ * to; `support` is the support page's English name, for links written in
+ * English. A page anything links to by an English name needs its pair here.
  */
 export const LEGAL_SLUG_ALIASES: Readonly<Record<string, string>> = {
   privacy: 'privacidade',

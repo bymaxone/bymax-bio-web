@@ -904,7 +904,7 @@
           "O que aconteceu e o que você fez logo antes"
         ],
         "shortcut": "Pelo app é mais rápido: em <strong>Ajustes › Sobre & suporte</strong>, toque em <strong>Suporte</strong> e o e-mail já sai endereçado, com o seu código para pedidos de privacidade.",
-        "noHealthData": "Não envie registros de saúde, doses ou exames: não precisamos deles para ajudar."
+        "noHealthData": "Não envie registros de saúde, doses, diagnósticos, exames, anotações, recibos de compra ou documentos de identificação: não precisamos deles para ajudar."
       },
       "mail": {
         "subject": "Suporte Bymax Bio",

@@ -63,8 +63,8 @@ describe('buildLegalRedirects', () => {
     expect(bySource.get('/en/privacy')).toBe('/en/privacidade')
     expect(bySource.get('/en/terms')).toBe('/en/termos')
     expect(bySource.get('/en/disclaimer')).toBe('/en/aviso-medico')
-    // The store-readiness contract (docs/tasks/phase-11-store-readiness.md)
-    // documents `/support`; the page is served at `/suporte`.
+    // `support` is the support page's English name, for links written in
+    // English; the page itself is served at `/suporte`.
     expect(bySource.get('/en/support')).toBe('/en/suporte')
     expect(bySource.get('/es/support')).toBe('/es/suporte')
   })

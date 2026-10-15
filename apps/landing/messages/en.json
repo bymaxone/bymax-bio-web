@@ -904,7 +904,7 @@
           "What happened, and what you did just before"
         ],
         "shortcut": "It's faster from the app: in <strong>Settings › About & support</strong>, tap <strong>Support</strong> and the email opens already addressed, with your code for privacy requests.",
-        "noHealthData": "Don't send health records, doses or lab results — we don't need them to help."
+        "noHealthData": "Don't send health records, doses, diagnoses, lab results, notes, purchase receipts or ID documents — we don't need them to help."
       },
       "mail": {
         "subject": "Bymax Bio support",
