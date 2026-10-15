@@ -1,10 +1,36 @@
+import { locale as rootLocale } from 'next/root-params'
+
 import type { Metadata } from 'next'
-import { useLocale, useTranslations } from 'next-intl'
+import { hasLocale, useLocale, useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 
 import { LegalFooter, LegalNav } from '@/components/legal'
 import { Button } from '@/components/ui/Button'
 import { Pill } from '@/components/ui/Pill'
 import { routing } from '@/i18n/routing'
+
+/**
+ * The 404's title in the visitor's language, and a robots block that never
+ * lets it be indexed. Next.js already injects `noindex` on every not-found
+ * render; declaring it here as well replaces the layout's `index, follow`
+ * block, so the document carries one robots directive.
+ *
+ * The title has to be set here: a page that calls `notFound()` (the
+ * catch-all, an unknown guide slug) renders this boundary, and that page's own
+ * metadata does not reach the document. The locale comes from `next/root-params`
+ * because this function receives no params, and resolving it from request
+ * headers turns the statically generated guide route dynamic at runtime, which
+ * Next answers with a 500.
+ *
+ * @returns the not-found metadata.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const requested = await rootLocale()
+  const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
+  const t = await getTranslations({ locale, namespace: 'notFound' })
+
+  return { title: t('metaTitle'), robots: { index: false, follow: false } }
+}
 
 /**
  * Localized 404 page for everything under `[locale]`.
@@ -21,13 +47,6 @@ import { routing } from '@/i18n/routing'
  *
  * @returns the branded not-found page.
  */
-/**
- * The 404 must never be indexed. Next.js already injects `noindex` on every
- * not-found render; declaring it here as well replaces the layout's
- * `index, follow` block, so the document carries one robots directive.
- */
-export const metadata: Metadata = { robots: { index: false, follow: false } }
-
 export default function NotFound() {
   const t = useTranslations('notFound')
   const locale = useLocale()
