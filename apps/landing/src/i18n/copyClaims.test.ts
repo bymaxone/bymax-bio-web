@@ -202,16 +202,16 @@ describe('site copy claims', () => {
 })
 
 /**
- * Phrases saying something starts on, per locale. The pt-BR and es lists name
- * the inflected forms the guides use ("ligados por padrão", "viene activada por
- * defecto"); without them those locales could repeat a claim the English scan
- * catches.
+ * Phrases saying something starts on, returns to on after a wipe, or is on
+ * unless turned off, per locale. The pt-BR and es lists name the inflected
+ * forms the guides use ("ligados por padrão", "vuelven a estar activados");
+ * without them those locales could repeat a claim the English scan catches.
  */
 const DEFAULT_ON: Record<Locale, RegExp> = {
   'pt-BR':
-    /começam ligad|vêm ligad|vem ligad|ligad[ao]s? por padrão|ativ[ao]s? por padrão|estado inicial, ligad|instalação nova — ligad/i,
-  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b|new install — on\b/i,
-  es: /empiezan activad|vienen? activad|activad[ao]s? por defecto|activ[ao]s? por defecto|estado inicial, activad|instalación nueva — activad/i
+    /começam ligad|vêm ligad|vem ligad|ligad[ao]s? por padrão|ativ[ao]s? por padrão|estado inicial, ligad|instalação nova — ligad|voltam? ligad|voltam? a (ficar )?ligad|se você não (os )?desligar/i,
+  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b|new install — on\b|come back on|go(es)? back on|returns? to on\b/i,
+  es: /empiezan activad|vienen? activad|activad[ao]s? por defecto|activ[ao]s? por defecto|estado inicial, activad|instalación nueva — activad|vuelven? a (estar )?activad|vuelven? a activarse|si no (los )?desactivas/i
 }
 
 /**
