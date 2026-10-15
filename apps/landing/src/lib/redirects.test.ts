@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales'
 import {
   buildLegalRedirects,
+  buildLegalRewrites,
   buildRedirects,
   buildRetiredFileRedirects,
   prefixFor,
@@ -33,14 +34,15 @@ const RETIRED_COUNT = 4
 
 describe('buildLegalRedirects', () => {
   /**
-   * Coverage of the locale × retired-slug matrix.
-   *
-   * A missing locale is the failure this guards: an old link would 404 for the
-   * readers of exactly that language, silently, because nothing else in the
-   * build references these paths.
+   * The default locale's old addresses are the ones redirected: one per
+   * retired slug, nothing for the prefixed locales, which buildLegalRewrites
+   * answers instead.
    */
-  it('emits one redirect per locale for each retired slug', () => {
-    expect(buildLegalRedirects()).toHaveLength(RETIRED_COUNT * LOCALES.length)
+  it('emits one redirect per retired slug, in the default locale only', () => {
+    const redirects = buildLegalRedirects()
+
+    expect(redirects).toHaveLength(RETIRED_COUNT)
+    expect(redirects.every(entry => entry.source.split('/').length === 2)).toBe(true)
   })
 
   /**
@@ -56,9 +58,8 @@ describe('buildLegalRedirects', () => {
   })
 
   /**
-   * The old Portuguese addresses — indexed, registered in the app stores and
-   * linked by the app — land on the English pages, the default locale's
-   * unprefixed ones included.
+   * The old pt-BR addresses — indexed, registered in the app stores and linked
+   * by the app — land on the English pages.
    */
   it('maps every retired slug to the English slug the site serves', () => {
     const bySource = new Map(buildLegalRedirects().map(entry => [entry.source, entry.destination]))
@@ -67,8 +68,7 @@ describe('buildLegalRedirects', () => {
     expect(bySource.get('/termos')).toBe('/terms')
     expect(bySource.get('/aviso-medico')).toBe('/disclaimer')
     expect(bySource.get('/suporte')).toBe('/support')
-    expect(bySource.get('/en/privacidade')).toBe('/en/privacy')
-    expect(bySource.get('/es/suporte')).toBe('/es/support')
+    expect(bySource.has(`/${DEFAULT_LOCALE}/termos`)).toBe(false)
   })
 
   /**
@@ -84,22 +84,42 @@ describe('buildLegalRedirects', () => {
       expect(SERVED_SLUGS).not.toContain(retired)
     }
   })
+})
 
+describe('buildLegalRewrites', () => {
   /**
-   * Every locale keeps its own prefix on both sides.
-   *
-   * Redirecting `/en/termos` to the unprefixed `/terms` would silently switch
-   * the visitor's language.
+   * Every prefixed locale's old address renders its English page in the same
+   * locale: `/en/termos` must never show the pt-BR `/terms`.
    */
-  it('preserves the locale prefix on both sides', () => {
-    const redirects = buildLegalRedirects()
+  it('serves every prefixed retired slug as the English page in the same locale', () => {
+    const prefixed = LOCALES.filter(candidate => candidate !== DEFAULT_LOCALE)
+    const bySource = new Map(buildLegalRewrites().map(entry => [entry.source, entry.destination]))
 
-    for (const locale of LOCALES) {
-      const entry = redirects.find(candidate => candidate.source === `${prefixFor(locale)}/termos`)
-
-      expect(entry?.destination).toBe(`${prefixFor(locale)}/terms`)
+    expect(bySource.size).toBe(RETIRED_COUNT * prefixed.length)
+    for (const locale of prefixed) {
+      for (const [retired, slug] of Object.entries(RETIRED_LEGAL_SLUGS)) {
+        expect(bySource.get(`/${locale}/${retired}`)).toBe(`/${locale}/${slug}`)
+      }
     }
-    expect(redirects.map(entry => entry.source)).not.toContain(`/${DEFAULT_LOCALE}/termos`)
+  })
+})
+
+describe('the retired slugs that were once 308 destinations', () => {
+  /**
+   * Before the rename, production answered `/en/privacy` with a permanent 308
+   * to `/en/privacidade` (and so for every prefixed locale and page). Browsers
+   * keep such a 308 indefinitely, so a redirect from `/en/privacidade` back to
+   * `/en/privacy` would loop for anyone who followed the old one. Those
+   * addresses must answer with the page, never with a redirect.
+   */
+  it('never redirects a prefixed retired slug', () => {
+    const sources = buildLegalRedirects().map(entry => entry.source)
+
+    for (const locale of LOCALES.filter(candidate => candidate !== DEFAULT_LOCALE)) {
+      for (const retired of Object.keys(RETIRED_LEGAL_SLUGS)) {
+        expect(sources).not.toContain(`/${locale}/${retired}`)
+      }
+    }
   })
 })
 

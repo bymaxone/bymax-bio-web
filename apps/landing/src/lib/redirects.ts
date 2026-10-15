@@ -5,8 +5,9 @@
  * The legal and support pages were first served at Portuguese slugs
  * (`/privacidade`, `/termos`, `/aviso-medico`, `/suporte`) and now live at the
  * English ones, identical in every locale. The old addresses are indexed,
- * registered in the app stores and shared, so each one answers with a
- * permanent redirect to its English page, in every locale.
+ * registered in the app stores and shared, so each one keeps answering: the
+ * unprefixed pt-BR one with a permanent redirect, the prefixed ones with the
+ * page itself (see {@link buildLegalRewrites} for why not a redirect).
  *
  * Imports here are relative rather than `@/`-aliased on purpose: this module is
  * evaluated by `next.config.ts`, which resolves neither tsconfig path aliases
@@ -66,18 +67,47 @@ export type SiteRedirect = {
 export const prefixFor = (locale: string): string => (locale === DEFAULT_LOCALE ? '' : `/${locale}`)
 
 /**
- * Expands {@link RETIRED_LEGAL_SLUGS} across every locale, the unprefixed
- * default one included: each old address had a single language, so its
- * redirect keeps that language and depends on nothing in the request.
+ * Answers the default locale's retired slugs (`/privacidade` and the rest)
+ * with a permanent redirect to the English page. Before the rename the reverse
+ * edge, `/privacy` to `/privacidade`, was the middleware's 307, which no
+ * browser keeps, so a 308 here cannot meet a cached one and loop.
  *
- * @returns one permanent redirect per locale × retired slug.
+ * @returns one permanent redirect per retired slug.
  */
 export function buildLegalRedirects(): SiteRedirect[] {
+  return Object.entries(RETIRED_LEGAL_SLUGS).map(([retired, slug]) => ({
+    source: `${prefixFor(DEFAULT_LOCALE)}/${retired}`,
+    destination: `${prefixFor(DEFAULT_LOCALE)}/${slug}`,
+    permanent: true
+  }))
+}
+
+/** One entry of the Next.js `rewrites()` table. */
+export type SiteRewrite = {
+  /** Incoming path, locale prefix included. */
+  source: string
+  /** The path that is rendered in its place, same locale prefix. */
+  destination: string
+}
+
+/**
+ * Serves the prefixed retired slugs (`/en/privacidade`, `/es/termos`, …) as
+ * the English page instead of redirecting them.
+ *
+ * Before the rename, production answered `/en/privacy` with a 308 to
+ * `/en/privacidade`, and browsers keep a 308 indefinitely. A redirect back
+ * from `/en/privacidade` would loop for every visitor holding that entry, and
+ * nothing on the server can evict it. Rendering the page breaks the cycle;
+ * its canonical names the English URL, so search engines still consolidate
+ * on it.
+ *
+ * @returns one rewrite per prefixed locale × retired slug.
+ */
+export function buildLegalRewrites(): SiteRewrite[] {
   return Object.entries(RETIRED_LEGAL_SLUGS).flatMap(([retired, slug]) =>
-    LOCALES.map(locale => ({
+    LOCALES.filter(locale => locale !== DEFAULT_LOCALE).map(locale => ({
       source: `${prefixFor(locale)}/${retired}`,
-      destination: `${prefixFor(locale)}/${slug}`,
-      permanent: true
+      destination: `${prefixFor(locale)}/${slug}`
     }))
   )
 }
