@@ -43,7 +43,7 @@ export function HeroCopy() {
         <Button variant="primary" size="lg" href="#download">
           {t('ctaPrimary')}
         </Button>
-        <Button variant="secondary" size="lg" href="#recursos">
+        <Button variant="secondary" size="lg" href="#features">
           {t('ctaSecondary')}
           <DownArrowIcon />
         </Button>

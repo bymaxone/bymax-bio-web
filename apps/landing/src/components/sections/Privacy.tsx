@@ -88,7 +88,7 @@ function OnboardingGallery() {
 }
 
 /**
- * The privacy section (`#privacidade`, Server Component). A centered head
+ * The privacy section (`#privacy`, Server Component). A centered head
  * introduces three icon cards (no account /
  * local-only / wipe) and an onboarding panel holding the seven-screen
  * onboarding gallery. Fully static; each block fades up on scroll via the
@@ -102,7 +102,7 @@ export function Privacy() {
   const cards = t.raw('cards') as PrivacyCardCopy[]
 
   return (
-    <Section id="privacidade">
+    <Section id="privacy">
       <Container>
         <Reveal>
           <SectionHead center eyebrow={t('eyebrow')} title={t('title')} body={t('body')} />

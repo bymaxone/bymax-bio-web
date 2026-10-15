@@ -28,7 +28,7 @@ type FooterColumnText = { heading: string; links: FooterLinkText[] }
  * entry at an inert `#`.
  */
 const LINK_HREFS: ReadonlyArray<readonly string[]> = [
-  ['#recursos', '#nivel', '#privacidade', '#precos', '#faq'],
+  ['#features', '#activity', '#privacy', '#pricing', '#faq'],
   ['/privacy', '/terms', '/disclaimer', '/support']
 ]
 

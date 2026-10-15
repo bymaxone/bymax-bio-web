@@ -106,7 +106,7 @@ function PremiumPlanCard() {
 }
 
 /**
- * The pricing section (`#precos`, Server Component): the section head over the
+ * The pricing section (`#pricing`, Server Component): the section head over the
  * two plan cards, each fading up on scroll via `Reveal`. The cards themselves
  * are {@link FreePlanCard} and {@link PremiumPlanCard}. Fully static.
  *
@@ -120,7 +120,7 @@ export function Pricing() {
   const t = useTranslations('pricing')
 
   return (
-    <Section id="precos">
+    <Section id="pricing">
       <Container>
         <Reveal>
           <SectionHead center eyebrow={t('eyebrow')} title={t('title')} body={t('body')} />

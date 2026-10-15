@@ -27,10 +27,10 @@ const CARD_META: ReadonlyArray<{ num: string; delay: RevealDelay }> = [
 
 /**
  * Problem / agitation section — a Server Component reproducing the preview's
- * `<section id="recursos">`. A revealed section head (mono eyebrow + display
+ * `<section id="features">`. A revealed section head (mono eyebrow + display
  * headline + lead) introduces a responsive grid (3 → 2 → 1 columns) of six
  * cards: the five numbered problem cards plus an emphasized bridge card holding
- * the italic pay-off line. The `recursos` id is the nav "Recursos" anchor and
+ * the italic pay-off line. The `features` id is the nav "Recursos" anchor and
  * the secondary hero CTA target.
  *
  * The section head is composed inline (rather than via `SectionHead`) so the
@@ -45,7 +45,7 @@ export function Problem() {
   const cards = t.raw('cards') as ProblemCardText[]
 
   return (
-    <Section id="recursos">
+    <Section id="features">
       <Container>
         <Reveal className="mb-12 max-w-180">
           <Eyebrow className="mb-4 block">{t('eyebrow')}</Eyebrow>
