@@ -18,9 +18,9 @@ import { routing } from '@/i18n/routing'
  * The title has to be set here: a page that calls `notFound()` (the
  * catch-all, an unknown guide slug) renders this boundary, and that page's own
  * metadata does not reach the document. The locale comes from `next/root-params`
- * because this function receives no params, and resolving it from request
- * headers turns the statically generated guide route dynamic at runtime, which
- * Next answers with a 500.
+ * because Next does not document params for a not-found file's metadata, and
+ * resolving it from request headers turns the statically generated guide route
+ * dynamic at runtime, which Next answers with a 500.
  *
  * @returns the not-found metadata.
  */
