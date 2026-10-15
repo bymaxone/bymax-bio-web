@@ -1,3 +1,9 @@
+/**
+ * @file The support page's contact panel: the address, the pre-written
+ * `mailto:`, the copy-address control and what to include in a message.
+ * Layer: UI (Server Component, with one client island).
+ */
+
 import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/Button'

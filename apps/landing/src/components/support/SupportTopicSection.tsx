@@ -1,3 +1,9 @@
+/**
+ * @file One answered question on the support page, with the in-app path to
+ * it, and the rich-text tags the support catalog may use.
+ * Layer: UI (Server Component).
+ */
+
 import { Fragment, type ReactNode } from 'react'
 
 import { useTranslations } from 'next-intl'

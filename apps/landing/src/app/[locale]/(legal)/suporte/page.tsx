@@ -1,3 +1,9 @@
+/**
+ * @file `/suporte`, the support page: metadata, the question index, the
+ * answers, the contact panel and the closing links, in the `(legal)` chrome.
+ * Layer: route (Server Component).
+ */
+
 import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'

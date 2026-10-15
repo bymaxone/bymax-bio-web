@@ -1,3 +1,9 @@
+/**
+ * @file The support page's question index, linking each question to its
+ * answer further down the page.
+ * Layer: UI (Server Component).
+ */
+
 import { useTranslations } from 'next-intl'
 
 import { DownArrowIcon } from '@/components/ui/icons'
