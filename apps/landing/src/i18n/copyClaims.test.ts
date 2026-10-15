@@ -202,16 +202,16 @@ describe('site copy claims', () => {
 })
 
 /**
- * Phrases saying something starts on, returns to on after a wipe, or is on
- * unless turned off, per locale. The pt-BR and es lists name the inflected
- * forms the guides use ("ligados por padrão", "vuelven a estar activados");
- * without them those locales could repeat a claim the English scan catches.
+ * The phrasings, per locale, that say something starts on, returns to on after
+ * a wipe, or is on unless the reader turns it off. Each alternative is a shape
+ * found in the catalogs, pt-BR and es inflections included ("ligados por
+ * padrão", "vuelven a estar activados"); a new phrasing needs its own entry.
  */
 const DEFAULT_ON: Record<Locale, RegExp> = {
   'pt-BR':
-    /começam ligad|vêm ligad|vem ligad|ligad[ao]s? por padrão|ativ[ao]s? por padrão|estado inicial, ligad|instalação nova — ligad|voltam? ligad|voltam? a (ficar )?ligad|se você não (os )?desligar/i,
-  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b|new install — on\b|come back on|go(es)? back on|returns? to on\b/i,
-  es: /empiezan activad|vienen? activad|activad[ao]s? por defecto|activ[ao]s? por defecto|estado inicial, activad|instalación nueva — activad|vuelven? a (estar )?activad|vuelven? a activarse|si no (los )?desactivas/i
+    /começam ligad|vêm ligad|vem ligad|ligad[ao]s? por padrão|ativ[ao]s? por padrão|estado inicial, ligad|instalação nova — ligad|voltam? ligad|voltam? a (ficar )?ligad|se você não (os )?desligar|a menos que você (os )?deslig/i,
+  en: /\bstarts? on\b|enabled by default|on by default|initial state, on\b|new install — on\b|come back on|go(es)? back on|returns? to on\b|unless you (switch|turn) (them |both |it )?off/i,
+  es: /empiezan activad|vienen? activad|activad[ao]s? por defecto|activ[ao]s? por defecto|estado inicial, activad|instalación nueva — activad|vuelven? a (estar )?activad|vuelven? a activarse|si no (los )?desactivas|a menos que (los )?desactiv/i
 }
 
 /**

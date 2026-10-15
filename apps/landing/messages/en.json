@@ -1468,7 +1468,7 @@
           },
           {
             "q": "How do I turn off usage data and crash reports?",
-            "a": "In onboarding or in <strong>Settings › Privacy & data</strong>. After Delete all data, turn them off again."
+            "a": "In onboarding or in <strong>Settings › Privacy & data</strong>. After Delete all data they return to their first-install state (on, or off in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom), so check them again."
           },
           {
             "q": "I got a new phone. Do my records come with me?",
@@ -2715,7 +2715,7 @@
           },
           {
             "q": "In Bymax Bio, what leaves my phone?",
-            "a": "Usage events, with no health values, and crash reports, with a keyword filter not yet checked in production, both pseudonymous unless you switch both off in <strong>Settings › Privacy & data</strong>. Files you export yourself also leave, as does the update check and, when the build has a purchases key, the data sent to RevenueCat, which those switches do not turn off."
+            "a": "Usage events, with no health values, and crash reports, with a keyword filter not yet checked in production, both pseudonymous, while their switches in <strong>Settings › Privacy & data</strong> are on; in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom they start off. Files you export yourself also leave, as does the update check and, when the build has a purchases key, the data sent to RevenueCat, which those switches do not turn off."
           },
           {
             "q": "How do I erase everything in Bymax Bio?",

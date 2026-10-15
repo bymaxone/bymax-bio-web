@@ -1468,7 +1468,7 @@
           },
           {
             "q": "Como desligo os dados de uso e os relatórios de erro?",
-            "a": "No onboarding ou em <strong>Ajustes › Privacidade & dados</strong>. Depois de Apagar todos os dados, desligue de novo."
+            "a": "No onboarding ou em <strong>Ajustes › Privacidade & dados</strong>. Depois de Apagar todos os dados, eles voltam ao estado de uma instalação nova (ligados, ou desligados na União Europeia, na Noruega, na Islândia, em Liechtenstein e no Reino Unido); confira de novo."
           },
           {
             "q": "Troquei de celular. Meus registros vêm junto?",
@@ -2715,7 +2715,7 @@
           },
           {
             "q": "No Bymax Bio, o que sai do meu telefone?",
-            "a": "Os eventos de uso, sem valores de saúde, e os relatórios de erro, com um filtro de palavras-chave ainda não conferido em produção, ambos pseudônimos, a menos que você desligue os dois em <strong>Ajustes › Privacidade & dados</strong>. Também saem os arquivos que você mesmo exportar, a consulta de atualizações e, quando o build tem a chave de compras, os dados enviados ao RevenueCat, que esses interruptores não desligam."
+            "a": "Os eventos de uso, sem valores de saúde, e os relatórios de erro, com um filtro de palavras-chave ainda não conferido em produção, ambos pseudônimos, enquanto os interruptores em <strong>Ajustes › Privacidade & dados</strong> estiverem ligados; na União Europeia, na Noruega, na Islândia, em Liechtenstein e no Reino Unido, eles começam desligados. Também saem os arquivos que você mesmo exportar, a consulta de atualizações e, quando o build tem a chave de compras, os dados enviados ao RevenueCat, que esses interruptores não desligam."
           },
           {
             "q": "Como apago tudo no Bymax Bio?",

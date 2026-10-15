@@ -1468,7 +1468,7 @@
           },
           {
             "q": "¿Cómo desactivo los datos de uso y los informes de error?",
-            "a": "En el onboarding o en <strong>Ajustes › Privacidad & datos</strong>. Después de Borrar todos los datos, vuelve a desactivarlos."
+            "a": "En el onboarding o en <strong>Ajustes › Privacidad & datos</strong>. Después de Borrar todos los datos vuelven al estado de una instalación nueva (activados, o desactivados en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido); revísalos de nuevo."
           },
           {
             "q": "Cambié de teléfono. ¿Mis registros vienen conmigo?",
@@ -2715,7 +2715,7 @@
           },
           {
             "q": "En Bymax Bio, ¿qué sale de mi teléfono?",
-            "a": "Los eventos de uso, sin valores de salud, y los informes de error, con un filtro de palabras clave aún no comprobado en producción, ambos seudónimos, a menos que desactives los dos en <strong>Ajustes › Privacidad & datos</strong>. También salen los archivos que tú exportes, la comprobación de actualizaciones y, cuando la compilación tiene la clave de compras, los datos enviados a RevenueCat, que esos interruptores no desactivan."
+            "a": "Los eventos de uso, sin valores de salud, y los informes de error, con un filtro de palabras clave aún no comprobado en producción, ambos seudónimos, mientras sus interruptores en <strong>Ajustes › Privacidad & datos</strong> estén activados; en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido empiezan desactivados. También salen los archivos que tú exportes, la comprobación de actualizaciones y, cuando la compilación tiene la clave de compras, los datos enviados a RevenueCat, que esos interruptores no desactivan."
           },
           {
             "q": "¿Cómo borro todo en Bymax Bio?",
