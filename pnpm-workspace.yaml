@@ -58,6 +58,11 @@ overrides:
   # source-map section offsets. Reached through @tailwindcss/node, which
   # @tailwindcss/postcss pulls; 1.2.2 is the first patched release.
   source-map-js: 1.2.2
+  # GHSA-5j98-mcp5-4vw2 (high) — command injection through the glob CLI's
+  # -c/--cmd flag. Reached through @node-minify/core 9.0.2, which pins glob
+  # 10.3.3 exactly and comes in through the OpenNext adapter's @opennextjs/aws;
+  # 10.5.0 is the first patched release on the 10.x line.
+  'glob@10': 10.5.0
   # Ten advisories on the 7.x line (two high, five moderate, three low), among
   # them a process crash from a malformed DEFLATE block in WebSocket
   # permessage-deflate decompression; 7.29.1 is the first release to close all
