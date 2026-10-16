@@ -427,24 +427,26 @@ describe('the legal-basis list every reference points to', () => {
 
 /** Says a service receives no health data at all, in any locale. */
 const NO_HEALTH_DATA =
-  /no health data|sem dados de saúde|nenhum dado de saúde|sin datos de salud|ningún dato de salud|no va ningún dato de salud/i
+  /no health data|sem dados de saúde|nenhum dado de saúde|sin datos de salud|ningún dato de salud|no lleva datos de salud/i
 
 /**
- * Splits a catalog string into the clauses a claim can sit in: list items,
- * sentences and semicolon-separated parts.
+ * Splits a catalog string into the units a claim about one service sits in:
+ * each list item, or the whole string when it has none. Splitting further, by
+ * sentence, would part "Expo receives X." from "No health data goes with it."
+ * and let the claim through.
  *
  * @param text - one catalog string.
- * @returns its clauses.
+ * @returns its list items, or the string itself.
  */
-function clauses(text: string): string[] {
-  return text.split(/<\/item>|;|\.\s/)
+function serviceUnits(text: string): string[] {
+  return text.split('</item>')
 }
 
 describe('what the Expo update check receives', () => {
   it.each(LOCALES)('never says the update check carries no health data in %s', locale => {
     /*
-     * Scenario: every clause that names Expo, in the policy, the guides and
-     * the support page.
+     * Scenario: every list item or paragraph that names Expo, in the policy,
+     * the guides and the support page.
      * Rule: Expo also receives its own installation identifier and, after a
      * crashed launch, a description of the crash, so the copy promises only
      * that the user's health records do not go with it. "No health data" is
@@ -455,9 +457,9 @@ describe('what the Expo update check receives', () => {
 
     // Act
     const found = leaves(catalog).flatMap(([where, text]) =>
-      clauses(text)
-        .filter(clause => clause.includes('Expo') && NO_HEALTH_DATA.test(clause))
-        .map(clause => `${where}: ${clause.trim()}`)
+      serviceUnits(text)
+        .filter(unit => unit.includes('Expo') && NO_HEALTH_DATA.test(unit))
+        .map(unit => `${where}: ${unit.trim()}`)
     )
 
     // Assert
