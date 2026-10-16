@@ -9,7 +9,7 @@ Os textos aqui valem como **referência canônica** — qualquer alteração em 
 | Arquivo                                        | Status MVP                                                   | Publicação                     |
 | ---------------------------------------------- | ------------------------------------------------------------ | ------------------------------ |
 | [privacy-policy.md](privacy-policy.md) | Espelho do texto publicado em pt-BR; o texto vive em `apps/landing/messages/*.json` (`legal.privacy`) | `bymax.bio/privacy`, `/en/privacy`, `/es/privacy` |
-| [terms-of-use.md](terms-of-use.md)             | Stub — texto base em `knowledge-base/15-security-privacy.md` | `bymax.bio/terms` (Fase 22)    |
+| [terms-of-use.md](terms-of-use.md) | Espelho do texto publicado em pt-BR; o texto vive em `apps/landing/messages/*.json` (`legal.terms`) | `bymax.bio/terms`, `/en/terms`, `/es/terms` |
 | [medical-disclaimer.md](medical-disclaimer.md) | Texto canônico PT/EN/ES                                      | In-app (onboarding + settings) |
 
 ## Quando atualizar
