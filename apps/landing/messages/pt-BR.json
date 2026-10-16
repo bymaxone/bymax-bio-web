@@ -2262,7 +2262,7 @@
           },
           {
             "q": "Alguém vê quando eu marco “Muito mal”?",
-            "a": "O app não reage à nota nem avisa ninguém. A nota fica no aparelho e não faz parte dos eventos de uso; o app só gera um evento sem a nota (e só ao salvar pela folha, não ao tocar no rosto do cartão), e os relatórios de erro passam por um filtro de palavras-chave ainda não conferido em produção. Se você precisar de ajuda agora, use o quadro no topo da página."
+            "a": "O app não reage à nota nem avisa ninguém. A nota fica no aparelho, a menos que você marque a seção “Bem-estar” numa exportação e compartilhe o arquivo, e não faz parte dos eventos de uso; o app só gera um evento sem a nota (e só ao salvar pela folha, não ao tocar no rosto do cartão), e os relatórios de erro passam por um filtro de palavras-chave ainda não conferido em produção. Se você precisar de ajuda agora, use o quadro no topo da página."
           },
           {
             "q": "Dá para registrar humor, sono e energia separadamente?",

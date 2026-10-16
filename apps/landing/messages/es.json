@@ -2262,7 +2262,7 @@
           },
           {
             "q": "¿Alguien lo ve cuando marco “Muy mal”?",
-            "a": "La app no reacciona a la nota ni avisa a nadie. La nota se queda en tu dispositivo y no forma parte de los eventos de uso; la app solo genera un evento sin la nota (y solo al guardar desde la hoja, no al tocar una cara en la tarjeta), y los informes de errores pasan por un filtro de palabras clave aún no comprobado en producción. Si necesitas ayuda ahora, usa el recuadro de arriba."
+            "a": "La app no reacciona a la nota ni avisa a nadie. La nota se queda en tu dispositivo, salvo que marques la sección “Bienestar” en una exportación y compartas el archivo, y no forma parte de los eventos de uso; la app solo genera un evento sin la nota (y solo al guardar desde la hoja, no al tocar una cara en la tarjeta), y los informes de errores pasan por un filtro de palabras clave aún no comprobado en producción. Si necesitas ayuda ahora, usa el recuadro de arriba."
           },
           {
             "q": "¿Puedo registrar estado de ánimo, sueño y energía por separado?",

@@ -2262,7 +2262,7 @@
           },
           {
             "q": "Does anyone see it when I pick “Very bad”?",
-            "a": "The app does not react to the rating or notify anyone. The rating stays on your device and is not part of the usage events; the app only generates an event without the rating (and only when saving from the sheet, not when tapping a face on the card), and crash reports pass through a keyword filter not yet verified in production. If you need help now, use the box at the top of the page."
+            "a": "The app does not react to the rating or notify anyone. The rating stays on your device unless you tick the “Wellbeing” section in an export and share the file, and it is not part of the usage events; the app only generates an event without the rating (and only when saving from the sheet, not when tapping a face on the card), and crash reports pass through a keyword filter not yet verified in production. If you need help now, use the box at the top of the page."
           },
           {
             "q": "Can I log mood, sleep and energy separately?",
