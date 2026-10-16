@@ -7,7 +7,10 @@
  * while exports, crash reports, RevenueCat and the update check use the
  * network; an estimated activity curve presented as a measurement or a timing
  * aid; a catalog count, export options and a gauge label the app does not
- * have; and an unconditional "free". The key-parity gate cannot see any of
+ * have; an unconditional "free"; a local identifier said to exist only on the
+ * device, while RevenueCat receives it in its original form; and a promise to
+ * announce policy changes in the app before they take effect, which the app
+ * has no way to do. The key-parity gate cannot see any of
  * this, because the keys stay the same while the words change.
  * Mocks: `@/i18n/routing`, whose next-intl navigation cannot load outside Next
  * (needed to build the llms.txt body, which carries hard-coded prose).
@@ -50,6 +53,10 @@ const GAUGE = 'the app gauge reads High / Alta, not "at peak"'
 const PRICE =
   'price: free during launch, early-adopter access stays on that device, no promise that export never sits behind a paywall'
 const REMINDERS = 'reminders are local notifications; connectivity does not affect them'
+const IDENTIFIER =
+  'the local identifier also reaches RevenueCat in its original form; uninstalling erases only the copy the privacy-request code is computed from'
+const CHANGES =
+  'policy changes are announced in the app or the store listing, not ahead of time; the date shows the version in force'
 
 /** The claims each locale may not make, written in that locale's words. */
 const FORBIDDEN: Record<Locale, ForbiddenClaim[]> = {
@@ -70,7 +77,12 @@ const FORBIDDEN: Record<Locale, ForbiddenClaim[]> = {
     { pattern: /\b25 medicamentos/i, rule: CATALOG },
     { pattern: /\bno pico\b/i, rule: GAUGE },
     { pattern: /sem paywall|baixar grátis|enquanto usar o app/i, rule: PRICE },
-    { pattern: /ausência de conexão/i, rule: REMINDERS }
+    { pattern: /ausência de conexão/i, rule: REMINDERS },
+    {
+      pattern: /(só|apenas) existe no seu aparelho|existe (só|apenas) no seu aparelho/i,
+      rule: IDENTIFIER
+    },
+    { pattern: /antes de entrarem em vigor/i, rule: CHANGES }
   ],
   en: [
     { pattern: /never leaves?|every health record stays/i, rule: PRIVACY },
@@ -89,7 +101,12 @@ const FORBIDDEN: Record<Locale, ForbiddenClaim[]> = {
     { pattern: /\b25 (curated )?medications/i, rule: CATALOG },
     { pattern: /\bat peak\b/i, rule: GAUGE },
     { pattern: /no paywall|download free|for as long as they use the app/i, rule: PRICE },
-    { pattern: /lack of connectivity/i, rule: REMINDERS }
+    { pattern: /lack of connectivity/i, rule: REMINDERS },
+    {
+      pattern: /exists only on (your|the) device|only exists on (your|the) device/i,
+      rule: IDENTIFIER
+    },
+    { pattern: /before (they|it) takes? effect/i, rule: CHANGES }
   ],
   es: [
     { pattern: /nunca salen/i, rule: PRIVACY },
@@ -108,7 +125,13 @@ const FORBIDDEN: Record<Locale, ForbiddenClaim[]> = {
     { pattern: /\b25 medicamentos/i, rule: CATALOG },
     { pattern: /\ben el pico\b/i, rule: GAUGE },
     { pattern: /sin paywall|descargar gratis|mientras use la app/i, rule: PRICE },
-    { pattern: /falta de conexión/i, rule: REMINDERS }
+    { pattern: /falta de conexión/i, rule: REMINDERS },
+    {
+      pattern:
+        /(solo|únicamente) existe en tu dispositivo|existe (solo|únicamente) en tu dispositivo/i,
+      rule: IDENTIFIER
+    },
+    { pattern: /antes de entrar en vigor/i, rule: CHANGES }
   ]
 }
 
@@ -376,7 +399,7 @@ describe('the legitimate-interest basis scoped to where it applies', () => {
 const CONSENT_BASIS: Record<Locale, RegExp> = {
   'pt-BR': /Art\. 6\(1\)\(a\)/,
   en: /Art\. 6\(1\)\(a\)/,
-  es: /Art\. 6\.1\.a/
+  es: /Art\. 6\(1\)\(a\)/
 }
 
 describe('the legal-basis list every reference points to', () => {
@@ -399,5 +422,47 @@ describe('the legal-basis list every reference points to', () => {
     expect(
       paragraphs.filter(([, text]) => !namesEveryRegion(text, locale)).map(([where]) => where)
     ).toEqual([])
+  })
+})
+
+/** Says a service receives no health data at all, in any locale. */
+const NO_HEALTH_DATA =
+  /no health data|sem dados de saúde|nenhum dado de saúde|sin datos de salud|ningún dato de salud|no lleva datos de salud/i
+
+/**
+ * Splits a catalog string into the units a claim about one service sits in:
+ * each list item, or the whole string when it has none. Splitting further, by
+ * sentence, would part "Expo receives X." from "No health data goes with it."
+ * and let the claim through.
+ *
+ * @param text - one catalog string.
+ * @returns its list items, or the string itself.
+ */
+function serviceUnits(text: string): string[] {
+  return text.split('</item>')
+}
+
+describe('what the Expo update check receives', () => {
+  it.each(LOCALES)('never says the update check carries no health data in %s', locale => {
+    /*
+     * Scenario: every list item or paragraph that names Expo, in the policy,
+     * the guides and the support page.
+     * Rule: Expo also receives its own installation identifier and, after a
+     * crashed launch, a description of the crash, so the copy promises only
+     * that the user's health records do not go with it. "No health data" is
+     * the claim the policy dropped.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const found = leaves(catalog).flatMap(([where, text]) =>
+      serviceUnits(text)
+        .filter(unit => unit.includes('Expo') && NO_HEALTH_DATA.test(unit))
+        .map(unit => `${where}: ${unit.trim()}`)
+    )
+
+    // Assert
+    expect(found).toEqual([])
   })
 })
