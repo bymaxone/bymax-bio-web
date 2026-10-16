@@ -64,13 +64,3 @@ overrides:
   # ten. Reached through miniflare, which wrangler pulls for the local Workers
   # runtime.
   'undici@7': 7.29.1
-
-# Backport of opennextjs-cloudflare#1356, released in 1.20.12: the adapter did
-# not inline `.next/server/preview-props.json`, which Next 16.4 loads on every
-# dynamic render, so every unknown path answered 500 in the Worker instead of
-# the localized 404. Drop this patch when the adapter moves to 1.20.12 or later
-# (2026-10-22 at the earliest, under the seven-day minimum age).
-# `pnpm patch-commit` rewrites this whole file and drops every comment above;
-# re-add the entry by hand instead.
-patchedDependencies:
-  '@opennextjs/cloudflare@1.20.9': patches/@opennextjs__cloudflare@1.20.9.patch
