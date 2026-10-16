@@ -424,3 +424,43 @@ describe('the legal-basis list every reference points to', () => {
     ).toEqual([])
   })
 })
+
+/** Says a service receives no health data at all, in any locale. */
+const NO_HEALTH_DATA =
+  /no health data|sem dados de saúde|nenhum dado de saúde|sin datos de salud|ningún dato de salud|no va ningún dato de salud/i
+
+/**
+ * Splits a catalog string into the clauses a claim can sit in: list items,
+ * sentences and semicolon-separated parts.
+ *
+ * @param text - one catalog string.
+ * @returns its clauses.
+ */
+function clauses(text: string): string[] {
+  return text.split(/<\/item>|;|\.\s/)
+}
+
+describe('what the Expo update check receives', () => {
+  it.each(LOCALES)('never says the update check carries no health data in %s', locale => {
+    /*
+     * Scenario: every clause that names Expo, in the policy, the guides and
+     * the support page.
+     * Rule: Expo also receives its own installation identifier and, after a
+     * crashed launch, a description of the crash, so the copy promises only
+     * that the user's health records do not go with it. "No health data" is
+     * the claim the policy dropped.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const found = leaves(catalog).flatMap(([where, text]) =>
+      clauses(text)
+        .filter(clause => clause.includes('Expo') && NO_HEALTH_DATA.test(clause))
+        .map(clause => `${where}: ${clause.trim()}`)
+    )
+
+    // Assert
+    expect(found).toEqual([])
+  })
+})
