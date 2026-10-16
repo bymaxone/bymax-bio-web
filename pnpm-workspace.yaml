@@ -58,19 +58,14 @@ overrides:
   # source-map section offsets. Reached through @tailwindcss/node, which
   # @tailwindcss/postcss pulls; 1.2.2 is the first patched release.
   source-map-js: 1.2.2
+  # GHSA-5j98-mcp5-4vw2 (high) — command injection through the glob CLI's
+  # -c/--cmd flag. Reached through @node-minify/core 9.0.2, which pins glob
+  # 10.3.3 exactly and comes in through the OpenNext adapter's @opennextjs/aws;
+  # 10.5.0 is the first patched release on the 10.x line.
+  'glob@10': 10.5.0
   # Ten advisories on the 7.x line (two high, five moderate, three low), among
   # them a process crash from a malformed DEFLATE block in WebSocket
   # permessage-deflate decompression; 7.29.1 is the first release to close all
   # ten. Reached through miniflare, which wrangler pulls for the local Workers
   # runtime.
   'undici@7': 7.29.1
-
-# Backport of opennextjs-cloudflare#1356, released in 1.20.12: the adapter did
-# not inline `.next/server/preview-props.json`, which Next 16.4 loads on every
-# dynamic render, so every unknown path answered 500 in the Worker instead of
-# the localized 404. Drop this patch when the adapter moves to 1.20.12 or later
-# (2026-10-22 at the earliest, under the seven-day minimum age).
-# `pnpm patch-commit` rewrites this whole file and drops every comment above;
-# re-add the entry by hand instead.
-patchedDependencies:
-  '@opennextjs/cloudflare@1.20.9': patches/@opennextjs__cloudflare@1.20.9.patch
