@@ -483,7 +483,7 @@
       "metaTitle": "Privacy Policy — Bymax Bio",
       "metaDescription": "How Bymax Bio handles your data: health records stored on your device, no sign-up, and which services use the network. LGPD and GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Last updated: October 13, 2026",
+      "lastUpdated": "Last updated: October 16, 2026",
       "intro": "Bymax Bio is a personal health-tracking app maintained by the Bymax team. This policy explains how we handle your personal data and is aligned with Brazil's General Data Protection Law (LGPD, Law 13,709/2018) and the European Union's General Data Protection Regulation (GDPR). It also lists every network service the app uses and what each one receives.",
       "cards": [
         {
@@ -496,8 +496,8 @@
         {
           "title": "Data we collect",
           "paragraphs": [
-            "<p><strong>Data you enter directly:</strong> weight, body measurements, medications, doses, symptoms, nutrition logs (hydration, calories, protein), daily wellbeing, configured reminders, notes and app preferences.</p>",
-            "<p><strong>Technical data collected automatically:</strong> a pseudonymous local identifier, device model, operating system, language and crash diagnostics. The identifier is generated on your own device and is never linked to your name or email. For usage data and crash reports, we send only a one-way hash of this identifier. Subscription management (RevenueCat) receives the identifier in its original form, along with technical and purchase data, and the update check sends technical data to Expo. The full list of what each provider receives is under Sharing with third parties.</p>",
+            "<p><strong>Data you enter directly:</strong> weight, body measurements, medications, doses, medication lot numbers, symptoms, nutrition logs (hydration, calories, protein), daily wellbeing, configured reminders, notes and app preferences.</p>",
+            "<p><strong>Technical data collected automatically:</strong> a pseudonymous local identifier, device model, operating system, language and crash diagnostics. The identifier is generated on your own device, and the app never links it to your name or email; it becomes associated with your email only if you yourself send your privacy-request code in an email to support. For usage data and crash reports, we send only a one-way hash of this identifier. Subscription management (RevenueCat) receives the identifier in its original form, along with technical and purchase data, and the update check sends technical data to Expo. The full list of what each provider receives is under Sharing with third parties.</p>",
             "<p>We do not require you to register a name, email, phone, government ID or address to use the app.</p>"
           ]
         },
@@ -522,10 +522,10 @@
           "title": "Sharing with third parties",
           "paragraphs": [
             "<p>Providers acting on our behalf under contractual agreements. As with any network connection, each of them also sees your device's IP address.</p>",
-            "<list><item><strong>Usage data (PostHog)</strong> — pseudonymous app-usage events, tied to the hash of the local identifier, with no health values. Stops receiving anything as soon as you turn that option off;</item><item><strong>Crash reports (Sentry)</strong> — technical diagnostics about the failure, tied to the same hash. Pseudonymous, not anonymous. They are meant to carry no health data, dose, medication name or note: a keyword filter strips those fields and fragments before sending, but it has not yet been verified against real production traffic. Stops receiving anything as soon as you turn that option off;</item><item><strong>Subscription management (RevenueCat)</strong> — receives the local identifier in its original form, not the hash the other services get, and, through its own SDK, your device type, operating system and when you last used the app. After a purchase or a restore it also receives the Apple App Store receipt or Google Play purchase token, and builds your purchase and subscription history from it. It starts every time the app opens, whenever the installed build has a purchases key configured, and the usage-data and crash-report switches do not turn it off;</item><item><strong>Update check (Expo, expo.dev)</strong> — when the app opens, and when you tap Check for updates in Settings › About, the app contacts Expo's update server and sends technical data about the device and the installed version (platform, runtime version and current update). No health data goes with it, and the privacy switches do not turn it off either.</item></list>",
+            "<list><item><strong>Usage data (PostHog)</strong> — pseudonymous app-usage events, tied to the hash of the local identifier, with no health values. Stops receiving anything as soon as you turn that option off;</item><item><strong>Crash reports (Sentry)</strong> — technical diagnostics about the failure, tied to the same hash. Pseudonymous, not anonymous. While that option is on, Sentry also receives a record of each usage session (start, duration and whether it ended in a crash) and, in about one in ten launches, performance measurements of the app, such as its startup time, with no health data. They are meant to carry no health data, dose, medication name or note: a keyword filter strips those fields and fragments before sending, but it has not yet been verified against real production traffic. Stops receiving anything as soon as you turn that option off;</item><item><strong>Subscription management (RevenueCat)</strong> — receives the local identifier in its original form, not the hash the other services get, and, through its own SDK, your device type, operating system and when you last used the app. After a purchase or a restore it also receives the Apple App Store receipt or Google Play purchase token, and builds your purchase and subscription history from it. It starts every time the app opens, whenever the installed build has a purchases key configured, and the usage-data and crash-report switches do not turn it off;</item><item><strong>Update check (Expo, expo.dev)</strong> — when the app opens, and when you tap Check for updates in Settings › About, the app contacts Expo's update server and sends technical data about the device and the installed version (platform, runtime version and current update), an installation identifier created by Expo itself, separate from the local identifier, and, if the previous launch was cut short by a crash, a technical description of it. Your health records do not go with it, and the privacy switches do not turn it off either.</item></list>",
             "<p>Subscription payments, when applicable, are processed directly by the Apple App Store or Google Play; we do not collect or store card data.</p>",
             "<p>We do not sell your personal data.</p>",
-            "<p><strong>Scope:</strong> these integrations (PostHog, Sentry, RevenueCat and Expo) apply only to the Bymax Bio mobile app. This marketing site does not run product analytics — at most, aggregated traffic metrics from the hosting provider (Cloudflare).</p>"
+            "<p><strong>Scope:</strong> these integrations (PostHog, Sentry, RevenueCat and Expo) apply only to the Bymax Bio mobile app. The bymax.bio website does not run product analytics — at most, aggregated traffic metrics from the hosting provider (Cloudflare).</p>"
           ]
         },
         {
@@ -565,7 +565,7 @@
           "paragraphs": [
             "<p>We retain your data for as long as needed to provide the service and meet legal obligations. Purchase records are kept for the applicable tax and contractual periods.</p>",
             "<p>Deleting all data in Settings removes your health records from the device but keeps the local identifier and the first-install date, so your purchases can be restored. Both privacy options return to their initial state, as on a new install — on, or off in the regions listed under Legal basis — even if you had changed one, and the app asks the question again; you can change them there or in Settings › Privacy.</p>",
-            "<p>Uninstalling the app removes everything held on the device, the identifier included. Neither action removes anything already sent to a provider while an option was on — that takes a deletion request: tap Support in Settings › About, and the email already carries your code for privacy requests, which does not identify you by name. Make the request before uninstalling: only uninstalling erases the identifier that lets us locate those records, and it exists only on your device.</p>"
+            "<p>Uninstalling the app removes everything held on the device, the identifier included. Neither action removes anything already sent to a provider while an option was on — that takes a deletion request: tap Support in Settings › About, and the email already carries your code for privacy requests, which does not identify you by name. Make the request before uninstalling: the code can only be obtained in the app, where it is computed from the local identifier, and uninstalling erases that identifier; without the code we have no way to tell which records are yours.</p>"
           ]
         },
         {
@@ -586,7 +586,7 @@
           "title": "Changes to this policy",
           "paragraphs": [
             "<p>We may update this policy to reflect changes in the product, the law or security practices.</p>",
-            "<p>Material changes will be communicated within the app before they take effect.</p>"
+            "<p>Material changes will be communicated within the app or through the App Store / Google Play, and the date at the top of this policy identifies the version in force.</p>"
           ]
         },
         {
@@ -878,7 +878,7 @@
           "path": ["Settings", "About & support", "Support"],
           "body": [
             "<p>To access, correct or delete your data — including anything already sent as usage data or crash reports — write to <mail>support@bymax.one</mail>.</p>",
-            "<p>The simplest route is from the app: the email opens already addressed and carrying your code for privacy requests, which does not identify you by name. Make the request before uninstalling: the code depends on an identifier that exists only on your device and is erased along with the app.</p>",
+            "<p>The simplest route is from the app: the email opens already addressed and carrying your code for privacy requests, which does not identify you by name. Make the request before uninstalling: the code can only be obtained in the app, computed from a local identifier that is erased along with the app, and without it we have no way to tell which records are yours.</p>",
             "<p>Your rights are set out in the <privacy>Privacy Policy</privacy>.</p>"
           ]
         },
@@ -1384,7 +1384,7 @@
             "heading": "What works without internet",
             "paragraphs": [
               "Logging, history, charts, reminders and reports work offline. Besides usage data and crash reports, these use the network:",
-              "<strong>Update check (Expo):</strong> at launch, and when you tap “Check for updates” in Settings › About & support, the app sends Expo technical data about the device and the installed version (platform, runtime version, update in use). No health data goes with it, and the privacy switches do not turn it off.",
+              "<strong>Update check (Expo):</strong> at launch, and when you tap “Check for updates” in Settings › About & support, the app sends Expo technical data about the device and the installed version (platform, runtime version, update in use), an installation identifier created by Expo itself, separate from the local identifier, and, if the previous launch was cut short by a crash, a technical description of it. Your health records do not go with it, and the privacy switches do not turn it off.",
               "<strong>Purchases (RevenueCat):</strong> when the build has a purchases key, RevenueCat starts at every launch and receives the local identifier in its original form (not the hash the other services get) and, through its own SDK, the device type, operating system and time of last use. After a purchase or restore, it also receives the App Store or Google Play receipt or token and builds your purchase and subscription history from it. The privacy switches do not turn this off.",
               "<strong>What you open:</strong> the online policies, the About & support links, the rating prompt and wherever you share a file. Every service also sees the device's IP address."
             ]
@@ -1425,7 +1425,7 @@
             "paragraphs": [
               "It sits in <strong>Settings › Privacy & data</strong>, under Danger zone, and cannot be undone.",
               "It erases all records, preferences, unsent usage data and scheduled reminders, and keeps the app's catalogs (medications, effects and symptoms), the local identifier (so purchases can be restored) and the first-install date (which backs the access of early installs). The identifier does not change, so neither does the telemetry ID hashed from it: what is sent afterwards still joins what was sent before. Both privacy switches come back on, even if you had turned them off (in the European Union, Norway, Iceland, Liechtenstein and the United Kingdom they come back off), and onboarding asks again.",
-              "Neither this nor uninstalling removes what providers already received. For that, tap <strong>Support</strong> in Settings › About & support: the email carries your code for privacy requests, which does not identify you by name. Ask before uninstalling, because uninstalling erases the identifier, which exists only on your device."
+              "Neither this nor uninstalling removes what providers already received. For that, tap <strong>Support</strong> in Settings › About & support: the email carries your code for privacy requests, which does not identify you by name. Ask before uninstalling, because the code can only be obtained in the app, where it is computed from the local identifier, and uninstalling erases that identifier; without the code we have no way to tell which records are yours."
             ],
             "steps": [
               "In <strong>Settings › Privacy & data</strong>, tap <strong>Delete all data</strong>.",

@@ -163,7 +163,7 @@ export const REPORT_AND_PRIVACY_GUIDES: readonly Guide[] = [
       'menstrual-cycle-alongside-treatment'
     ],
     mentionsBrands: false,
-    reviewedOn: '2026-10-10',
+    reviewedOn: '2026-10-16',
     publishedOn: '2026-10-10',
     published: true
   },

@@ -483,7 +483,7 @@
       "metaTitle": "Política de Privacidad — Bymax Bio",
       "metaDescription": "Cómo Bymax Bio trata tus datos: registros de salud guardados en tu dispositivo, sin registro, y qué servicios usan la red. LGPD y GDPR.",
       "pill": "Privacy-first",
-      "lastUpdated": "Última actualización: 13 de octubre de 2026",
+      "lastUpdated": "Última actualización: 16 de octubre de 2026",
       "intro": "Bymax Bio es una aplicación de seguimiento de salud personal mantenida por el equipo Bymax. Esta política describe cómo tratamos tus datos personales y está alineada con la Ley General de Protección de Datos (LGPD, Ley 13.709/2018) de Brasil y con el Reglamento General de Protección de Datos (GDPR) de la Unión Europea. También enumera cada servicio de red que usa la aplicación y lo que recibe cada uno.",
       "cards": [
         {
@@ -496,8 +496,8 @@
         {
           "title": "Datos que recopilamos",
           "paragraphs": [
-            "<p><strong>Datos que ingresas directamente:</strong> peso, medidas corporales, medicamentos, dosis, síntomas, registros de nutrición (hidratación, calorías, proteína), bienestar diario, recordatorios configurados, notas y preferencias de la aplicación.</p>",
-            "<p><strong>Datos técnicos recopilados automáticamente:</strong> un identificador local seudonimizado, modelo del dispositivo, sistema operativo, idioma y diagnósticos de error. El identificador se genera en tu propio dispositivo y nunca está vinculado a tu nombre o correo. Para los datos de uso y los reportes de error, enviamos solo un hash unidireccional de ese identificador. La gestión de suscripciones (RevenueCat) recibe el identificador en su forma original, junto con datos técnicos y de compra, y la búsqueda de actualizaciones envía datos técnicos a Expo. La lista completa de lo que recibe cada proveedor está en Compartir con terceros.</p>",
+            "<p><strong>Datos que ingresas directamente:</strong> peso, medidas corporales, medicamentos, dosis, lotes de medicamento, síntomas, registros de nutrición (hidratación, calorías, proteína), bienestar diario, recordatorios configurados, notas y preferencias de la aplicación.</p>",
+            "<p><strong>Datos técnicos recopilados automáticamente:</strong> un identificador local seudonimizado, modelo del dispositivo, sistema operativo, idioma y diagnósticos de error. El identificador se genera en tu propio dispositivo y la aplicación nunca lo vincula a tu nombre o correo; solo queda asociado a tu correo si tú mismo envías tu código para solicitudes de privacidad en un correo a soporte. Para los datos de uso y los reportes de error, enviamos solo un hash unidireccional de ese identificador. La gestión de suscripciones (RevenueCat) recibe el identificador en su forma original, junto con datos técnicos y de compra, y la búsqueda de actualizaciones envía datos técnicos a Expo. La lista completa de lo que recibe cada proveedor está en Compartir con terceros.</p>",
             "<p>No exigimos registro de nombre, correo, teléfono, documento de identidad ni dirección para usar la aplicación.</p>"
           ]
         },
@@ -512,9 +512,9 @@
         {
           "title": "Base legal",
           "paragraphs": [
-            "<p>Tratamos tus datos personales con base en nuestro interés legítimo en la operación y mejora del producto (Art. 7.º, IX de la LGPD; Art. 6.1.f del GDPR), en el cumplimiento de obligaciones legales y, cuando aplique, en tu consentimiento.</p>",
-            "<p>Fuera de la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, los datos de uso y los reportes de error se basan en nuestro interés legítimo en mantener la aplicación funcionando y mejorarla (Art. 7.º, IX de la LGPD; Art. 6.1.f del GDPR), no en tu consentimiento: ambos servicios se inician la primera vez que abres la aplicación, antes de que se te pregunte. Desactivar cualquiera de ellos, en la pantalla que pregunta o en Ajustes › Privacidad, es tu oposición a ese tratamiento, y el envío se detiene en ese momento.</p>",
-            "<p>En la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido — según la región o la zona horaria de tu dispositivo —, los datos de uso y los reportes de error empiezan desactivados y solo se envían si los activas. Allí la base es tu consentimiento (Art. 6.1.a del GDPR), que puedes retirar en cualquier momento en Ajustes › Privacidad, y el envío se detiene en ese momento.</p>",
+            "<p>Tratamos tus datos personales con base en nuestro interés legítimo en la operación y mejora del producto (Art. 7.º, IX de la LGPD; Art. 6(1)(f) del GDPR), en el cumplimiento de obligaciones legales y, cuando aplique, en tu consentimiento.</p>",
+            "<p>Fuera de la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, los datos de uso y los reportes de error se basan en nuestro interés legítimo en mantener la aplicación funcionando y mejorarla (Art. 7.º, IX de la LGPD; Art. 6(1)(f) del GDPR), no en tu consentimiento: ambos servicios se inician la primera vez que abres la aplicación, antes de que se te pregunte. Desactivar cualquiera de ellos, en la pantalla que pregunta o en Ajustes › Privacidad, es tu oposición a ese tratamiento, y el envío se detiene en ese momento.</p>",
+            "<p>En la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido — según la región o la zona horaria de tu dispositivo —, los datos de uso y los reportes de error empiezan desactivados y solo se envían si los activas. Allí la base es tu consentimiento (Art. 6(1)(a) del GDPR), que puedes retirar en cualquier momento en Ajustes › Privacidad, y el envío se detiene en ese momento.</p>",
             "<p>Los datos de salud sensibles (incluidos los registros del ciclo menstrual) se almacenan en tu dispositivo y puedes borrarlos en cualquier momento. No forman parte de los eventos de uso y solo salen del dispositivo si tú mismo los exportas y compartes el archivo generado. Los reportes de error pasan por un filtro pensado para quitar la información de salud antes del envío, pero ese filtro aún no se ha verificado con el tráfico real de producción (ver Telemetría y reportes de error).</p>"
           ]
         },
@@ -522,10 +522,10 @@
           "title": "Compartir con terceros",
           "paragraphs": [
             "<p>Proveedores que actúan por nuestra cuenta bajo acuerdos contractuales. Como en cualquier conexión de red, cada uno de ellos también ve la dirección IP del dispositivo.</p>",
-            "<list><item><strong>Datos de uso (PostHog)</strong> — eventos seudonimizados de uso de la aplicación, asociados al hash del identificador local, sin valores de salud. Deja de recibir cualquier cosa en cuanto desactivas esa opción;</item><item><strong>Reportes de error (Sentry)</strong> — diagnósticos técnicos del fallo, asociados al mismo hash. Seudonimizados, no anónimos. La intención es que no lleven datos de salud, dosis, nombre de medicamento ni notas: un filtro por palabras clave quita esos campos y fragmentos antes del envío, pero aún no se ha verificado con el tráfico real de producción. Deja de recibir cualquier cosa en cuanto desactivas esa opción;</item><item><strong>Gestión de suscripciones (RevenueCat)</strong> — recibe el identificador local en su forma original, no el hash que reciben los otros servicios, y, a través de su propio SDK, el tipo de dispositivo, el sistema operativo y la última vez que usaste la aplicación. Después de una compra o una restauración recibe también el recibo de la Apple App Store o el token de compra de Google Play, y con él arma tu historial de compras y suscripciones. Se inicia cada vez que se abre la aplicación, siempre que la versión instalada tenga configurada la clave de compras, y los interruptores de datos de uso y de reportes de error no lo desactivan;</item><item><strong>Búsqueda de actualizaciones (Expo, expo.dev)</strong> — al abrir la aplicación, y cuando tocas Buscar actualizaciones en Ajustes › Acerca de, la aplicación consulta el servidor de actualizaciones de Expo y envía datos técnicos del dispositivo y de la versión instalada (plataforma, versión de runtime y actualización en uso). Esa consulta no lleva datos de salud, y los interruptores de privacidad tampoco la desactivan.</item></list>",
+            "<list><item><strong>Datos de uso (PostHog)</strong> — eventos seudonimizados de uso de la aplicación, asociados al hash del identificador local, sin valores de salud. Deja de recibir cualquier cosa en cuanto desactivas esa opción;</item><item><strong>Reportes de error (Sentry)</strong> — diagnósticos técnicos del fallo, asociados al mismo hash. Seudonimizados, no anónimos. Mientras esa opción está activada, Sentry también recibe un registro de cada sesión de uso (inicio, duración y si terminó en un fallo) y, en aproximadamente una de cada diez aperturas, mediciones de rendimiento de la aplicación, como el tiempo de arranque, sin datos de salud. La intención es que no lleven datos de salud, dosis, nombre de medicamento ni notas: un filtro por palabras clave quita esos campos y fragmentos antes del envío, pero aún no se ha verificado con el tráfico real de producción. Deja de recibir cualquier cosa en cuanto desactivas esa opción;</item><item><strong>Gestión de suscripciones (RevenueCat)</strong> — recibe el identificador local en su forma original, no el hash que reciben los otros servicios, y, a través de su propio SDK, el tipo de dispositivo, el sistema operativo y la última vez que usaste la aplicación. Después de una compra o una restauración recibe también el recibo de la Apple App Store o el token de compra de Google Play, y con él arma tu historial de compras y suscripciones. Se inicia cada vez que se abre la aplicación, siempre que la versión instalada tenga configurada la clave de compras, y los interruptores de datos de uso y de reportes de error no lo desactivan;</item><item><strong>Búsqueda de actualizaciones (Expo, expo.dev)</strong> — al abrir la aplicación, y cuando tocas Buscar actualizaciones en Ajustes › Acerca de, la aplicación consulta el servidor de actualizaciones de Expo y envía datos técnicos del dispositivo y de la versión instalada (plataforma, versión de runtime y actualización en uso), un identificador de instalación creado por la propia Expo, distinto del identificador local, y, si la apertura anterior se interrumpió por un fallo, una descripción técnica de ese fallo. Esa consulta no lleva tus registros de salud, y los interruptores de privacidad tampoco la desactivan.</item></list>",
             "<p>Los pagos de las suscripciones, cuando apliquen, son procesados directamente por la Apple App Store o Google Play; no recopilamos ni almacenamos datos de tarjeta.</p>",
             "<p>No vendemos tus datos personales.</p>",
-            "<p><strong>Alcance:</strong> estas integraciones (PostHog, Sentry, RevenueCat y Expo) se aplican solo a la aplicación Bymax Bio para dispositivos móviles. Este sitio de divulgación no realiza analytics de producto — a lo sumo, métricas de tráfico agregadas del proveedor de hospedaje (Cloudflare).</p>"
+            "<p><strong>Alcance:</strong> estas integraciones (PostHog, Sentry, RevenueCat y Expo) se aplican solo a la aplicación Bymax Bio para dispositivos móviles. El sitio bymax.bio no realiza analytics de producto — a lo sumo, métricas de tráfico agregadas del proveedor de hospedaje (Cloudflare).</p>"
           ]
         },
         {
@@ -565,7 +565,7 @@
           "paragraphs": [
             "<p>Conservamos tus datos por el tiempo necesario para prestar el servicio y cumplir obligaciones legales. Los registros de compra se conservan por los plazos fiscales y contractuales aplicables.</p>",
             "<p>Borrar todos los datos en Ajustes elimina tus registros de salud del dispositivo, pero conserva el identificador local y la fecha de primera instalación, para que tus compras puedan restaurarse. Las dos opciones de privacidad vuelven al estado inicial de una instalación nueva — activadas, o desactivadas en las regiones indicadas en Base legal —, aunque hubieras cambiado alguna, y la aplicación vuelve a hacer la pregunta; puedes cambiarlas ahí o en Ajustes › Privacidad.</p>",
-            "<p>Desinstalar la aplicación elimina todo lo que está en el dispositivo, incluido el identificador. Ninguna de las dos acciones elimina lo que ya se haya enviado a un proveedor mientras una opción estaba activa — para eso hace falta una solicitud de eliminación: toca Soporte en Ajustes › Acerca de, y el correo ya sale con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Haz la solicitud antes de desinstalar: solo la desinstalación borra el identificador que nos permite localizar esos registros, y ese identificador existe únicamente en tu dispositivo.</p>"
+            "<p>Desinstalar la aplicación elimina todo lo que está en el dispositivo, incluido el identificador. Ninguna de las dos acciones elimina lo que ya se haya enviado a un proveedor mientras una opción estaba activa — para eso hace falta una solicitud de eliminación: toca Soporte en Ajustes › Acerca de, y el correo ya sale con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Haz la solicitud antes de desinstalar: el código solo se obtiene en la aplicación, calculado a partir del identificador local, y la desinstalación borra ese identificador; sin el código no tenemos forma de saber qué registros son tuyos.</p>"
           ]
         },
         {
@@ -586,7 +586,7 @@
           "title": "Cambios en esta política",
           "paragraphs": [
             "<p>Podemos actualizar esta política para reflejar cambios en el producto, en la legislación o en prácticas de seguridad.</p>",
-            "<p>Los cambios relevantes se comunicarán dentro de la aplicación antes de entrar en vigor.</p>"
+            "<p>Los cambios relevantes se comunicarán dentro de la aplicación o a través de la App Store / Google Play, y la fecha al inicio de esta política indica la versión vigente.</p>"
           ]
         },
         {
@@ -723,7 +723,7 @@
         {
           "title": "Contacto",
           "paragraphs": [
-            "<p>Consultas o notificaciones relacionadas con estos Términos: <mail>support@bymax.one</mail>.</p>"
+            "<p>Dudas, solicitudes o notificaciones relacionadas con estos Términos: <mail>support@bymax.one</mail>.</p>"
           ]
         }
       ]
@@ -878,7 +878,7 @@
           "path": ["Ajustes", "Acerca & soporte", "Soporte"],
           "body": [
             "<p>Para acceder, corregir o eliminar tus datos — incluido lo que ya se haya enviado como datos de uso o informes de error —, escribe a <mail>support@bymax.one</mail>.</p>",
-            "<p>El camino más simple es desde la app: el correo sale ya dirigido y con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Haz la solicitud antes de desinstalar: el código depende de un identificador que existe solo en tu dispositivo y se borra junto con la app.</p>",
+            "<p>El camino más simple es desde la app: el correo sale ya dirigido y con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Haz la solicitud antes de desinstalar: el código solo se obtiene en la app, calculado a partir de un identificador local que se borra junto con la app, y sin él no tenemos forma de saber qué registros son tuyos.</p>",
             "<p>Tus derechos están descritos en la <privacy>Política de Privacidad</privacy>.</p>"
           ]
         },
@@ -1384,7 +1384,7 @@
             "heading": "Qué funciona sin internet",
             "paragraphs": [
               "El registro, el historial, los gráficos, los recordatorios y los informes funcionan sin conexión. Además de los datos de uso y los informes de error, usan la red:",
-              "<strong>Consulta de actualizaciones (Expo):</strong> al abrir la app, y cuando tocas «Buscar actualizaciones» en Ajustes › Acerca & soporte, la app envía a Expo datos técnicos del dispositivo y de la versión instalada (plataforma, versión de runtime y actualización en uso). No va ningún dato de salud, y los interruptores de privacidad no la desactivan.",
+              "<strong>Consulta de actualizaciones (Expo):</strong> al abrir la app, y cuando tocas «Buscar actualizaciones» en Ajustes › Acerca & soporte, la app envía a Expo datos técnicos del dispositivo y de la versión instalada (plataforma, versión de runtime y actualización en uso), un identificador de instalación creado por la propia Expo, distinto del identificador local, y, si la apertura anterior se interrumpió por un fallo, una descripción técnica de ese fallo. No van tus registros de salud, y los interruptores de privacidad no la desactivan.",
               "<strong>Compras (RevenueCat):</strong> cuando la versión tiene la clave de compras, RevenueCat se inicia cada vez que abres la app y recibe el identificador local en su forma original (no el hash que reciben los demás servicios) y, a través de su propio SDK, el tipo de dispositivo, el sistema operativo y la hora del último uso. Tras una compra o restauración, recibe además el recibo o token de la App Store o de Google Play y construye a partir de él tu historial de compras y suscripciones. Los interruptores de privacidad no desactivan esto.",
               "<strong>Lo que tú abres:</strong> las políticas online, los enlaces de Acerca & soporte, la solicitud de valoración y el destino de un archivo compartido. Todo servicio ve además la dirección IP del dispositivo."
             ]
@@ -1425,7 +1425,7 @@
             "paragraphs": [
               "Está en <strong>Ajustes › Privacidad & datos</strong>, en Zona de riesgo, y no tiene vuelta atrás.",
               "Borra todos los registros, las preferencias, los datos de uso no enviados y los recordatorios programados, y conserva los catálogos de la app (medicamentos, efectos y síntomas), el identificador local (para que las compras puedan restaurarse) y la fecha de la primera instalación (que sostiene el acceso de quien instaló pronto). Como el identificador no cambia, tampoco cambia el código de telemetría que sale de su hash: lo que se envíe después sigue ligado a lo enviado antes. Los dos interruptores de privacidad vuelven a activarse, aunque los hubieras desactivado (en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido vuelven desactivados), y el onboarding vuelve a preguntar.",
-              "Ni esto ni desinstalar elimina lo que los proveedores ya recibieron. Para eso, toca <strong>Soporte</strong> en Ajustes › Acerca & soporte: el correo sale con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Pídelo antes de desinstalar, porque la desinstalación borra el identificador, que solo existe en tu dispositivo."
+              "Ni esto ni desinstalar elimina lo que los proveedores ya recibieron. Para eso, toca <strong>Soporte</strong> en Ajustes › Acerca & soporte: el correo sale con tu código para solicitudes de privacidad, que no te identifica por tu nombre. Pídelo antes de desinstalar, porque el código solo se obtiene en la app, calculado a partir del identificador local, y la desinstalación borra ese identificador; sin el código no tenemos forma de saber qué registros son tuyos."
             ],
             "steps": [
               "En <strong>Ajustes › Privacidad & datos</strong>, toca <strong>Borrar todos los datos</strong>.",
