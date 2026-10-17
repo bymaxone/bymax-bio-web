@@ -501,3 +501,34 @@ describe('what the Expo update check receives', () => {
     }
   )
 })
+
+/** Spells out what the crash-report filter strips, in any locale. */
+const FILTER_SCOPE =
+  /e-mails e identificadores|email addresses and identifiers|correos e identificadores/i
+/** Names a crash in the device's native code, in any locale. */
+const NATIVE_CRASH = /código nativo|native code/i
+
+describe('what the crash-report filter covers', () => {
+  it.each(LOCALES)('names the native-crash gap wherever %s spells out the filter', locale => {
+    /*
+     * Scenario: every list item or paragraph that lists what the keyword
+     * filter strips, in the policy, the guides and the support page.
+     * Rule: the filter runs in JavaScript, on error reports, performance
+     * transactions and breadcrumbs. The description of a crash in native code
+     * never reaches it, so a unit that spells out the filter's reach also
+     * names that gap.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const found = leaves(catalog).flatMap(([where, text]) =>
+      serviceUnits(text)
+        .filter(unit => FILTER_SCOPE.test(unit) && !NATIVE_CRASH.test(unit))
+        .map(unit => `${where}: ${unit.trim()}`)
+    )
+
+    // Assert
+    expect(found).toEqual([])
+  })
+})
