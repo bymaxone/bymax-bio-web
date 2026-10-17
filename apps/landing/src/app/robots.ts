@@ -11,11 +11,10 @@
  * (a bot without its own group falls back to `*`) it changes nothing on its
  * own. It exists to state the policy in the one file every crawler reads.
  *
- * Training crawlers are disallowed by policy. The Cloudflare zone enforces it:
- * its AI bot policy blocks training crawlers at the edge and keeps the search
- * and user-fetch bots open, and its managed robots.txt block, prepended to this
- * file, says the same. This file states the policy so the two halves of the
- * served robots.txt agree.
+ * Training crawlers are disallowed by policy. The Cloudflare zone serves this
+ * file as the whole robots.txt, with nothing prepended, so it is the only place
+ * crawlers read the policy. The zone also enforces it, blocking the training
+ * crawlers at the edge while the admitted bots get through.
  */
 
 import type { MetadataRoute } from 'next'
@@ -49,9 +48,8 @@ const AI_SEARCH_BOTS = [
 ] as const
 
 /**
- * AI training crawlers, disallowed from the whole site. The tokens are the
- * ones the Cloudflare managed robots.txt block lists under "Training crawlers"
- * for these vendors.
+ * AI training crawlers, disallowed from the whole site. Each token is one
+ * Cloudflare lists as a training crawler for its vendor.
  */
 const AI_TRAINING_BOTS = [
   'GPTBot',
