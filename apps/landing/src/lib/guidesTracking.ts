@@ -243,7 +243,7 @@ export const TRACKING_GUIDES: readonly Guide[] = [
       'menstrual-cycle-alongside-treatment'
     ],
     mentionsBrands: true,
-    reviewedOn: '2026-10-10',
+    reviewedOn: '2026-10-17',
     publishedOn: null,
     published: false
   },
@@ -302,7 +302,7 @@ export const TRACKING_GUIDES: readonly Guide[] = [
       'evaluate-health-app-privacy'
     ],
     mentionsBrands: false,
-    reviewedOn: '2026-10-10',
+    reviewedOn: '2026-10-17',
     publishedOn: '2026-10-10',
     published: true
   }

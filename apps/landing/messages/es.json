@@ -254,7 +254,7 @@
       },
       {
         "title": "Registros en tu dispositivo",
-        "body": "Los registros de salud viven en una base local y funcionan sin conexión. Usan la red: las exportaciones que compartes, los datos de uso y los reportes de error (desactivables; el filtro de los reportes aún no se verificó en producción), RevenueCat (suscripciones) y la búsqueda de actualizaciones."
+        "body": "Los registros de salud viven en una base local y funcionan sin conexión. Usan la red: las exportaciones que compartes, los datos de uso y los reportes de error (desactivables; el filtro de los reportes, que no alcanza la descripción de un fallo del código nativo, aún no se verificó en producción), RevenueCat (suscripciones) y la búsqueda de actualizaciones."
       },
       {
         "title": "Borra tus registros cuando quieras",
@@ -372,7 +372,7 @@
       },
       {
         "q": "¿Mis datos están seguros?",
-        "a": "Tus registros de salud se quedan en el dispositivo y salen cuando exportas y compartes un archivo. No se requiere registro ni inicio de sesión, y la app funciona sin conexión. Los datos de uso y los reportes de error están activos por defecto — salvo en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, donde quedan desactivados hasta que los actives — y usan un identificador seudónimo por instalación: los eventos de uso no llevan valores de salud, y los reportes de error pasan por un filtro de palabras clave aún no verificado en producción. Puedes activar o desactivar cada opción en Ajustes › Privacidad. RevenueCat (suscripciones) recibe el identificador local, el tipo de dispositivo y el sistema y, si hay compra, el recibo y el historial de compras; la app también busca actualizaciones. Borrar los datos locales no elimina la telemetría ya enviada; consulta la Política de Privacidad para solicitar su eliminación."
+        "a": "Tus registros de salud se quedan en el dispositivo y salen cuando exportas y compartes un archivo. No se requiere registro ni inicio de sesión, y la app funciona sin conexión. Los datos de uso y los reportes de error están activos por defecto — salvo en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido, donde quedan desactivados hasta que los actives — y usan un identificador seudónimo por instalación: los eventos de uso no llevan valores de salud, y los reportes de error, salvo la descripción de un fallo del código nativo, pasan por un filtro de palabras clave aún no verificado en producción. Puedes activar o desactivar cada opción en Ajustes › Privacidad. RevenueCat (suscripciones) recibe el identificador local, el tipo de dispositivo y el sistema y, si hay compra, el recibo y el historial de compras; la app también busca actualizaciones. Borrar los datos locales no elimina la telemetría ya enviada; consulta la Política de Privacidad para solicitar su eliminación."
       },
       {
         "q": "¿Bymax Bio da consejo médico?",
@@ -1087,7 +1087,7 @@
             "heading": "Dónde se guardan tus registros",
             "paragraphs": [
               "No hay cuenta. Los registros de salud se guardan en el dispositivo, sin nube ni copia de seguridad, y la app no importa ni restaura datos: desinstalarla lo borra todo, y los registros no pasan a otro dispositivo (en Android, la app no participa en la transferencia a un iPhone).",
-              "Usan la red las exportaciones que compartes, RevenueCat (suscripciones), la comprobación de actualizaciones, los datos de uso y los informes de error. Estos dos vienen activados (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), se pueden desactivar en Ajustes › Privacidad y usan un identificador seudónimo; los eventos de uso no llevan nombres de medicamentos ni valores de salud, y el filtro de palabras clave de los informes de error aún no se ha comprobado con el tráfico real de producción. La guía sobre privacidad en el dispositivo detalla cada caso."
+              "Usan la red las exportaciones que compartes, RevenueCat (suscripciones), la comprobación de actualizaciones, los datos de uso y los informes de error. Estos dos vienen activados (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), se pueden desactivar en Ajustes › Privacidad y usan un identificador seudónimo; los eventos de uso no llevan nombres de medicamentos ni valores de salud, y el filtro de palabras clave de los informes de error, que no alcanza la descripción de un fallo del código nativo, aún no se ha comprobado con el tráfico real de producción. La guía sobre privacidad en el dispositivo detalla cada caso."
             ]
           }
         ],
@@ -1217,7 +1217,7 @@
             "heading": "Sin internet y sin cuenta",
             "paragraphs": [
               "No hay cuenta. Registros, historial y recordatorios funcionan sin internet y se guardan en el dispositivo, sin nube, copia de seguridad ni sincronización entre dispositivos.",
-              "Usan la red: los archivos que exportas y compartes; los datos de uso y los informes de error, seudónimos, activados por defecto (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido) y desactivables en Ajustes › Privacidad & datos (el filtro de palabras clave de los informes de error aún no se ha comprobado en producción); el servicio de compras; y la comprobación de actualizaciones. La guía sobre los registros en el dispositivo explica cada uno."
+              "Usan la red: los archivos que exportas y compartes; los datos de uso y los informes de error, seudónimos, activados por defecto (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido) y desactivables en Ajustes › Privacidad & datos (el filtro de palabras clave de los informes de error, que no alcanza la descripción de un fallo del código nativo, aún no se ha comprobado en producción); el servicio de compras; y la comprobación de actualizaciones. La guía sobre los registros en el dispositivo explica cada uno."
             ]
           }
         ],
@@ -1464,7 +1464,7 @@
         "faq": [
           {
             "q": "¿Bymax puede ver mis registros?",
-            "a": "No hay cuenta ni copia en un servidor. Con los interruptores activados, Bymax recibe datos de uso sin valores de salud e informes de error con un filtro aún no comprobado en producción; con la clave de compras, RevenueCat recibe además los datos descritos arriba, que los interruptores no desactivan."
+            "a": "No hay cuenta ni copia en un servidor. Con los interruptores activados, Bymax recibe datos de uso sin valores de salud e informes de error con un filtro que no alcanza la descripción de un fallo del código nativo y aún no se ha comprobado en producción; con la clave de compras, RevenueCat recibe además los datos descritos arriba, que los interruptores no desactivan."
           },
           {
             "q": "¿Cómo desactivo los datos de uso y los informes de error?",
@@ -2246,7 +2246,7 @@
             "heading": "Dónde se guarda el registro",
             "paragraphs": [
               "Tus registros de bienestar se guardan en tu dispositivo. La app no tiene cuenta, y la nota no es un campo de los eventos de uso: al guardar desde la hoja (botón + o “Editar”), la app genera solo un evento de uso llamado <strong>wellbeing_logged</strong>, sin la nota; elegir la cara directamente en la tarjeta de Inicio no genera ningún evento.",
-              "Hay una salvedad. Los eventos de uso y los informes de errores vienen activados por defecto (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), con dos interruptores para desactivarlos, y usan un identificador seudónimo. Los informes de errores pasan por un filtro de palabras clave que todavía no se ha comprobado en producción. Por eso esta guía no promete que nadie pueda ver tu nota: lo que afirma es dónde está y qué genera la app al guardar. Si exportas y compartes el archivo, quien lo reciba ve lo que contiene.",
+              "Hay una salvedad. Los eventos de uso y los informes de errores vienen activados por defecto (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), con dos interruptores para desactivarlos, y usan un identificador seudónimo. Los informes de errores, salvo la descripción de un fallo del código nativo, pasan por un filtro de palabras clave que todavía no se ha comprobado en producción. Por eso esta guía no promete que nadie pueda ver tu nota: lo que afirma es dónde está y qué genera la app al guardar. Si exportas y compartes el archivo, quien lo reciba ve lo que contiene.",
               "La app no hace copia de seguridad y no tiene cuenta: si borras la app o cambias de dispositivo, no cuentes con recuperar las notas."
             ]
           }
@@ -2262,7 +2262,7 @@
           },
           {
             "q": "¿Alguien lo ve cuando marco “Muy mal”?",
-            "a": "La app no reacciona a la nota ni avisa a nadie. La nota se queda en tu dispositivo, salvo que marques la sección “Bienestar” en una exportación y compartas el archivo, y no forma parte de los eventos de uso; la app solo genera un evento sin la nota (y solo al guardar desde la hoja, no al tocar una cara en la tarjeta), y los informes de errores pasan por un filtro de palabras clave aún no comprobado en producción. Si necesitas ayuda ahora, usa el recuadro de arriba."
+            "a": "La app no reacciona a la nota ni avisa a nadie. La nota se queda en tu dispositivo, salvo que marques la sección “Bienestar” en una exportación y compartas el archivo, y no forma parte de los eventos de uso; la app solo genera un evento sin la nota (y solo al guardar desde la hoja, no al tocar una cara en la tarjeta), y los informes de errores, salvo la descripción de un fallo del código nativo, pasan por un filtro de palabras clave aún no comprobado en producción. Si necesitas ayuda ahora, usa el recuadro de arriba."
           },
           {
             "q": "¿Puedo registrar estado de ánimo, sueño y energía por separado?",
@@ -2505,7 +2505,7 @@
         "metaDescription": "Cómo registrar la menstruación y los síntomas junto a tus aplicaciones, leer las fases como estimación y qué no predice la app. No es un monitor de fertilidad.",
         "summary": [
           "En Bymax Bio, el seguimiento del ciclo viene desactivado y lo activas en Ajustes › Salud femenina. Una vez activo, marcas el inicio y el fin de la menstruación, registras seis síntomas con una intensidad de 1 a 5 y comparas el peso (y el bienestar, si también está activado) por fase. Sirve para llevar a la consulta, a tu ginecóloga o a quien te prescribe el tratamiento, un registro de lo que cambió junto a tus aplicaciones.",
-          "Las fases y la previsión de la próxima menstruación son <strong>estimaciones de calendario</strong>: la app no es un monitor de fertilidad y no localiza la ovulación. Los datos del ciclo se quedan en el dispositivo y, en un archivo exportado, solo entran si marcas la sección Ciclo menstrual, que viene sin marcar. Los eventos de uso no llevan datos del ciclo, y los informes de errores pasan por un filtro de palabras clave que aún no se ha comprobado en producción."
+          "Las fases y la previsión de la próxima menstruación son <strong>estimaciones de calendario</strong>: la app no es un monitor de fertilidad y no localiza la ovulación. Los datos del ciclo se quedan en el dispositivo y, en un archivo exportado, solo entran si marcas la sección Ciclo menstrual, que viene sin marcar. Los eventos de uso no llevan datos del ciclo, y los informes de errores, salvo la descripción de un fallo del código nativo, pasan por un filtro de palabras clave que aún no se ha comprobado en producción."
         ],
         "sections": [
           {
@@ -2528,7 +2528,7 @@
             "paragraphs": [
               "El calendario está en la pestaña Ciclo de Métricas. En cada día puedes marcar \"Inicio del período\" o \"Fin del período\" y registrar síntomas. Son seis: cólico, hinchazón, cambios de humor, cansancio, dolor de cabeza y sensibilidad mamaria, cada uno con una intensidad de 1 a 5.",
               "La app <strong>no tiene campo de flujo</strong>, ni temperatura basal, prueba de LH o recordatorio de píldora. Si algo de eso importa para tu consulta, llévalo por otro medio.",
-              "En la pantalla de registro, la app dice: \"Tus datos de ciclo solo permanecen en este dispositivo, salvo que los exportes y compartas.\". Léelo junto con la salvedad de la última sección: los eventos de uso no llevan datos del ciclo, y los informes de errores pasan por un filtro de palabras clave que aún no se ha comprobado en producción."
+              "En la pantalla de registro, la app dice: \"Tus datos de ciclo solo permanecen en este dispositivo, salvo que los exportes y compartas.\". Léelo junto con la salvedad de la última sección: los eventos de uso no llevan datos del ciclo, y los informes de errores, salvo la descripción de un fallo del código nativo, pasan por un filtro de palabras clave que aún no se ha comprobado en producción."
             ],
             "steps": [
               "Abre Métricas y la pestaña Ciclo.",
@@ -2565,7 +2565,7 @@
             "heading": "Llevar el ciclo a la consulta",
             "paragraphs": [
               "Hay dos caminos. El más sencillo es abrir el calendario del ciclo en la consulta y enseñar la pantalla. El otro es exportar: en el modal \"Exportar\" eliges PDF o ZIP CSV, el período (30, 90 o 180 días, o personalizado) y las secciones. La sección \"Ciclo menstrual\" viene <strong>sin marcar</strong>; márcala si quieres incluirla.",
-              "Lleva solo lo que registraste (inicio, fin y síntomas, con fecha e intensidad) y nunca las fases estimadas. El modal avisa: \"Dato sensible. Sale de este dispositivo solo en el archivo que compartas.\". La salvedad de la última sección vale también aquí: los informes de errores pasan por un filtro de palabras clave que aún no se ha comprobado en producción. Una vez generado, el archivo va adonde tú lo envíes, así que elige el destino con cuidado."
+              "Lleva solo lo que registraste (inicio, fin y síntomas, con fecha e intensidad) y nunca las fases estimadas. El modal avisa: \"Dato sensible. Sale de este dispositivo solo en el archivo que compartas.\". La salvedad de la última sección vale también aquí: los informes de errores, salvo la descripción de un fallo del código nativo, pasan por un filtro de palabras clave que aún no se ha comprobado en producción. Una vez generado, el archivo va adonde tú lo envíes, así que elige el destino con cuidado."
             ],
             "screenAlt": "Pantalla Exportar con la elección de formato (PDF o ZIP CSV), el período y las secciones que incluir.",
             "screenCaption": "Exportar: formato, período y secciones. La sección Ciclo menstrual solo aparece con la función activada y viene sin marcar."
@@ -2574,7 +2574,7 @@
             "heading": "Privacidad y cómo borrar los datos del ciclo",
             "paragraphs": [
               "El diseño de la app responde a casos documentados: la función viene desactivada, los datos del ciclo se quedan en el dispositivo, la app no hace copia de seguridad (en Android la copia automática está desactivada; en iPhone la base de datos se marca para quedar fuera de la copia, algo que aún no se ha comprobado en un dispositivo) y, por defecto, la sección del ciclo no entra en el archivo exportado. La app no añade cifrado propio a los registros.",
-              "Quedan dos límites claros. Primero, la telemetría viene activada por defecto (desactivada hasta que la actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), con dos interruptores en Ajustes › Privacidad & datos: ningún evento de uso lleva fechas, síntomas ni fases, pero abrir la pestaña Ciclo registra un evento de uso que indica que se abrió la pestaña. Segundo, los informes de errores pasan por un filtro de palabras clave que aún no se ha comprobado en producción. Esta guía no promete protección jurídica ni que nada salga nunca del dispositivo.",
+              "Quedan dos límites claros. Primero, la telemetría viene activada por defecto (desactivada hasta que la actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), con dos interruptores en Ajustes › Privacidad & datos: ningún evento de uso lleva fechas, síntomas ni fases, pero abrir la pestaña Ciclo registra un evento de uso que indica que se abrió la pestaña. Segundo, los informes de errores, salvo la descripción de un fallo del código nativo, pasan por un filtro de palabras clave que aún no se ha comprobado en producción. Esta guía no promete protección jurídica ni que nada salga nunca del dispositivo.",
               "Los datos del ciclo son sensibles. La FTC de EE. UU. cerró un acuerdo con una app de fertilidad que compartió datos de salud con Facebook y Google. Una revisión de alcance halló que el 87% de las apps de salud de la mujer compartía datos con terceros, y otro análisis concluyó que los datos reproductivos eran, en la mayoría de los casos, completamente ignorados en las políticas de privacidad.",
               "Para borrar solo el ciclo, ve a Ajustes › Salud femenina y toca \"Borrar datos del ciclo\". La app pregunta \"¿Eliminar todos los registros del ciclo? Esta acción no se puede deshacer.\" y, al confirmar, elimina todos los registros del ciclo, desactiva el seguimiento del ciclo y devuelve las duraciones predeterminadas a 28 y 5 días. Para volver a usarlo, activa el interruptor de nuevo."
             ]
@@ -2609,7 +2609,7 @@
         "metaDescription": "Siete preguntas para saber dónde quedan tus datos de salud, quién los recibe, qué viene activado y qué pasa al borrar la app. Con las respuestas de Bymax Bio.",
         "summary": [
           "Para evaluar la privacidad de una app de salud, hazte siete preguntas: dónde quedan los registros y si hay cuenta; qué servicios de terceros reciben datos y con qué contenido; si el identificador es anónimo o solo seudónimo; qué viene activado por defecto y cómo desactivarlo; qué pasa si borras la app o cambias de teléfono; quién cifra los datos; y qué sale cuando exportas un archivo. Las etiquetas de las tiendas ayudan poco, porque son autodeclaraciones.",
-          "En Bymax Bio, los registros quedan en el dispositivo, sin cuenta, y la app desactiva su copia de seguridad. Los datos de uso y los informes de error vienen activados (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), son seudónimos y se pueden desactivar en <strong>Ajustes › Privacidad & datos</strong>; los eventos de uso no llevan valores de salud, y los informes de error pasan por un filtro de palabras clave que todavía no se ha comprobado en el tráfico de producción. RevenueCat y la comprobación de actualizaciones también usan la red, y esos interruptores no las desactivan."
+          "En Bymax Bio, los registros quedan en el dispositivo, sin cuenta, y la app desactiva su copia de seguridad. Los datos de uso y los informes de error vienen activados (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido), son seudónimos y se pueden desactivar en <strong>Ajustes › Privacidad & datos</strong>; los eventos de uso no llevan valores de salud, y los informes de error, salvo la descripción de un fallo del código nativo, pasan por un filtro de palabras clave que todavía no se ha comprobado en el tráfico de producción. RevenueCat y la comprobación de actualizaciones también usan la red, y esos interruptores no las desactivan."
         ],
         "sections": [
           {
@@ -2648,7 +2648,7 @@
               "Fíjate en lo que el interruptor no cubre: los servicios necesarios para que la app funcione, como las compras o la comprobación de actualizaciones, suelen quedar fuera. Pregunta si hay un interruptor para todo lo que sale del dispositivo y si desactivarlo detiene el envío en el acto."
             ],
             "screenAlt": "Ajustes › Privacidad & datos de Bymax Bio, con los interruptores Datos de uso e Informes de error y los enlaces a la Política de Privacidad y los Términos de Uso.",
-            "screenCaption": "Un ejemplo de qué buscar en los ajustes de una app: dos interruptores separados, con lo que envía cada uno. En Bymax Bio, la descripción de los informes de error dice “Sin datos de salud”, pero el filtro de palabras clave que la respalda todavía no se ha comprobado en el tráfico de producción."
+            "screenCaption": "Un ejemplo de qué buscar en los ajustes de una app: dos interruptores separados, con lo que envía cada uno. En Bymax Bio, la descripción de los informes de error dice “Sin datos de salud”, pero el filtro de palabras clave que la respalda no alcanza la descripción de un fallo del código nativo y todavía no se ha comprobado en el tráfico de producción."
           },
           {
             "heading": "5. ¿Qué pasa si borro la app o cambio de teléfono?",
@@ -2691,13 +2691,13 @@
               "<strong>1. Registros y cuenta.</strong> Los registros de salud quedan en el dispositivo, sin cuenta, sin sincronización en la nube y sin importación ni restauración.",
               "<strong>2. Quién más recibe datos.</strong> Datos de uso e informes de error (servicios de terceros, activados por defecto salvo en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido); la comprobación de actualizaciones de Expo, con datos técnicos del dispositivo y de la versión de la app, un identificador de instalación creado por la propia Expo y, si la apertura anterior se interrumpió por un fallo, una descripción técnica de ese fallo, que no pasa por el filtro de los informes de error (la app no incluye tus registros de salud en la consulta); y, cuando la compilación tiene la clave de compras, RevenueCat. Los archivos que exportas y compartes también salen. Todo servicio ve la dirección IP.",
               "<strong>3. Seudónimo.</strong> Los datos de uso y los informes de error usan un hash SHA-256 del identificador local: es seudónimo, no anónimo. RevenueCat recibe el identificador local original y, mediante su propio SDK, el tipo de dispositivo y el sistema, la fecha del último uso y, tras una compra o restauración, el recibo o token de la tienda y el historial de compras y suscripciones que se construye a partir de él.",
-              "<strong>4. Activado por defecto.</strong> Los datos de uso y los informes de error vienen activados (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido) y tienen dos interruptores en <strong>Ajustes › Privacidad & datos</strong>. Los eventos de uso salen de una lista fija y no llevan nombres de medicamentos ni valores de salud, pero abrir la pestaña Ciclo se registra como uso (sin datos del ciclo). En los informes de error, un filtro de palabras clave intenta retirar fragmentos de salud; todavía no se ha comprobado en el tráfico de producción. RevenueCat y la comprobación de actualizaciones no se desactivan con esos interruptores.",
+              "<strong>4. Activado por defecto.</strong> Los datos de uso y los informes de error vienen activados (desactivados hasta que los actives en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido) y tienen dos interruptores en <strong>Ajustes › Privacidad & datos</strong>. Los eventos de uso salen de una lista fija y no llevan nombres de medicamentos ni valores de salud, pero abrir la pestaña Ciclo se registra como uso (sin datos del ciclo). En los informes de error, salvo la descripción de un fallo del código nativo, un filtro de palabras clave intenta retirar fragmentos de salud; todavía no se ha comprobado en el tráfico de producción. RevenueCat y la comprobación de actualizaciones no se desactivan con esos interruptores.",
               "<strong>5. Copia de seguridad y borrado.</strong> La app desactiva la copia de seguridad de los registros. En Android, las reglas excluyen los datos de la copia en la nube y de la transferencia entre dispositivos, y la app no participa en la transferencia a iPhone; el comportamiento final es del dispositivo. En iPhone, la base de datos se marca para quedar fuera de la copia, algo que aún no se ha comprobado en un dispositivo físico. No cuentes con recuperar los registros. En <strong>Ajustes › Privacidad & datos</strong>, “Borrar todos los datos” pide una palabra de confirmación y elimina los registros, las preferencias, la cola de telemetría aún sin enviar y los recordatorios programados; los dos interruptores de telemetría vuelven a estar activados (desactivados en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido) y se conservan el identificador local (del que deriva el de la telemetría) y la fecha de la primera instalación.",
               "<strong>6. Cifrado.</strong> Solo el del sistema operativo; la app no añade cifrado propio ni tiene bloqueo propio.",
               "<strong>7. Exportación.</strong> Solo ocurre cuando tú la inicias, mediante la hoja de compartir del sistema. La app borra su propia copia 1 hora después, si sigue abierta, o la primera vez que se abre después de ese plazo. El archivo que ya compartiste queda fuera del control de la app."
             ],
             "screenAlt": "Ajustes › Privacidad & datos de Bymax Bio, con los interruptores Datos de uso e Informes de error activados y los enlaces a la Política de Privacidad y los Términos de Uso.",
-            "screenCaption": "Los dos interruptores de Bymax Bio, activados por defecto fuera de la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido. La descripción de los informes de error (“Sin datos de salud”) lleva la salvedad del filtro de palabras clave aún no comprobado en producción."
+            "screenCaption": "Los dos interruptores de Bymax Bio, activados por defecto fuera de la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido. La descripción de los informes de error (“Sin datos de salud”) lleva la salvedad del filtro de palabras clave, que no alcanza la descripción de un fallo del código nativo y aún no se ha comprobado en producción."
           }
         ],
         "faq": [
@@ -2715,7 +2715,7 @@
           },
           {
             "q": "En Bymax Bio, ¿qué sale de mi teléfono?",
-            "a": "Los eventos de uso, sin valores de salud, y los informes de error, con un filtro de palabras clave aún no comprobado en producción, ambos seudónimos, mientras sus interruptores en <strong>Ajustes › Privacidad & datos</strong> estén activados; en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido empiezan desactivados. También salen los archivos que tú exportes, la comprobación de actualizaciones y, cuando la compilación tiene la clave de compras, los datos enviados a RevenueCat, que esos interruptores no desactivan."
+            "a": "Los eventos de uso, sin valores de salud, y los informes de error, con un filtro de palabras clave que no alcanza la descripción de un fallo del código nativo y aún no se ha comprobado en producción, ambos seudónimos, mientras sus interruptores en <strong>Ajustes › Privacidad & datos</strong> estén activados; en la Unión Europea, Noruega, Islandia, Liechtenstein y el Reino Unido empiezan desactivados. También salen los archivos que tú exportes, la comprobación de actualizaciones y, cuando la compilación tiene la clave de compras, los datos enviados a RevenueCat, que esos interruptores no desactivan."
           },
           {
             "q": "¿Cómo borro todo en Bymax Bio?",

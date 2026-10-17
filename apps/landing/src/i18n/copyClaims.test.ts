@@ -507,6 +507,11 @@ const FILTER_SCOPE =
   /e-mails e identificadores|email addresses and identifiers|correos e identificadores/i
 /** Names a crash in the device's native code, in any locale. */
 const NATIVE_CRASH = /código nativo|native code/i
+/** Names the crash reports, in any locale and either Spanish term for them. */
+const CRASH_REPORTS =
+  /relatórios de erro|crash[- ]reports?|error reports|reportes de error|informes de errore?s?/i
+/** Names a filter, in any locale. */
+const FILTER = /filtro|filter/i
 
 describe('what the crash-report filter covers', () => {
   it.each(LOCALES)('names the native-crash gap wherever %s spells out the filter', locale => {
@@ -531,4 +536,41 @@ describe('what the crash-report filter covers', () => {
     // Assert
     expect(found).toEqual([])
   })
+
+  it.each(LOCALES)(
+    'names the native-crash gap wherever the %s site copy names the filter',
+    locale => {
+      /*
+       * Scenario: every list item or paragraph outside the privacy policy that
+       * names the crash reports and their filter: home, FAQ, guides and support.
+       * Rule: "crash reports pass a keyword filter" reads as covering every
+       * report, and a native crash's description never reaches it. The policy
+       * is the app's own text, mirrored verbatim, and its Telemetry section
+       * states the gap; the Expo units already say the crash description skips
+       * the filter, and the Expo tests above hold them.
+       */
+      // Arrange
+      const catalog: unknown = JSON.parse(
+        readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8')
+      )
+
+      // Act
+      const found = leaves(catalog)
+        .filter(([where]) => !where.startsWith('legal.privacy'))
+        .flatMap(([where, text]) =>
+          serviceUnits(text)
+            .filter(
+              unit =>
+                CRASH_REPORTS.test(unit) &&
+                FILTER.test(unit) &&
+                !unit.includes('Expo') &&
+                !NATIVE_CRASH.test(unit)
+            )
+            .map(unit => `${where}: ${unit.trim()}`)
+        )
+
+      // Assert
+      expect(found).toEqual([])
+    }
+  )
 })
