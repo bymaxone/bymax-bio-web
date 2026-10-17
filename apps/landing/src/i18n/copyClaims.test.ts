@@ -501,3 +501,80 @@ describe('what the Expo update check receives', () => {
     }
   )
 })
+
+/**
+ * Spells out what the crash-report filter strips, in any locale: either list
+ * the policy and the guides use, identifiers or the medication fields.
+ */
+const FILTER_SCOPE =
+  /e-mails e identificadores|email addresses and identifiers|correos e identificadores|nome de medicamento nem anotações|medication name or note|nombre de medicamento ni notas/i
+/** Names a crash in the device's native code, in any locale. */
+const NATIVE_CRASH = /código nativo|native code/i
+/** Names the crash reports, in any locale and either Spanish term for them. */
+const CRASH_REPORTS =
+  /relatórios de erro|crash[- ]reports?|error reports|reportes de error|informes de errore?s?/i
+/** Names a filter, in any locale. */
+const FILTER = /filtro|filter/i
+
+describe('what the crash-report filter covers', () => {
+  it.each(LOCALES)('names the native-crash gap wherever %s spells out the filter', locale => {
+    /*
+     * Scenario: every list item or paragraph that lists what the keyword
+     * filter strips, in the policy, the guides and the support page.
+     * Rule: the filter runs in JavaScript, on error reports, performance
+     * transactions and the breadcrumbs JavaScript records. A crash report from
+     * native code never reaches it, so a unit that spells out the filter's
+     * reach also names that gap.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const found = leaves(catalog).flatMap(([where, text]) =>
+      serviceUnits(text)
+        .filter(unit => FILTER_SCOPE.test(unit) && !NATIVE_CRASH.test(unit))
+        .map(unit => `${where}: ${unit.trim()}`)
+    )
+
+    // Assert
+    expect(found).toEqual([])
+  })
+
+  it.each(LOCALES)(
+    'names the native-crash gap wherever the %s site copy names the filter',
+    locale => {
+      /*
+       * Scenario: every list item or paragraph outside the privacy policy that
+       * names the crash reports and their filter: home, FAQ, guides and support.
+       * Rule: "crash reports pass a keyword filter" reads as covering every
+       * report, and a crash report from native code never reaches it. The policy
+       * is the app's own text, mirrored verbatim, and its Telemetry section
+       * states the gap. The Expo units name the crash description the update
+       * check sends, which skips the filter; the Expo tests above hold those
+       * that also name the user's health records.
+       */
+      // Arrange
+      const catalog: unknown = JSON.parse(
+        readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8')
+      )
+
+      // Act
+      const found = leaves(catalog)
+        .filter(([where]) => !where.startsWith('legal.privacy'))
+        .flatMap(([where, text]) =>
+          serviceUnits(text)
+            .filter(
+              unit =>
+                CRASH_REPORTS.test(unit) &&
+                FILTER.test(unit) &&
+                !unit.includes('Expo') &&
+                !NATIVE_CRASH.test(unit)
+            )
+            .map(unit => `${where}: ${unit.trim()}`)
+        )
+
+      // Assert
+      expect(found).toEqual([])
+    }
+  )
+})
