@@ -39,7 +39,17 @@ const ADMITTED = [
 ]
 
 /** Training crawlers the policy keeps off the whole site. */
-const TRAINING = ['GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended', 'Applebot-Extended']
+const TRAINING = [
+  'GPTBot',
+  'ClaudeBot',
+  'CCBot',
+  'Google-Extended',
+  'Applebot-Extended',
+  'Bytespider',
+  'meta-externalagent',
+  'cohere-ai',
+  'MistralAI-Training'
+]
 
 /** Superseded tokens the vendors no longer document. */
 const DEPRECATED = ['anthropic-ai', 'Claude-Web']
@@ -80,6 +90,19 @@ describe('robots', () => {
     const agents = groups().flatMap(group => group.agents)
 
     expect(agents.length).toBe(new Set(agents).size)
+  })
+
+  it('names exactly the agents this policy classifies', () => {
+    /**
+     * Scenario: an agent added to robots.ts without a row here would carry no
+     * assertion, and one dropped from it would fall back to the wildcard's
+     * allow while every case still passed.
+     */
+    const named = groups()
+      .flatMap(group => group.agents)
+      .filter(agent => agent !== '*')
+
+    expect(new Set(named)).toEqual(new Set([...ADMITTED, ...TRAINING]))
   })
 
   it.each(TRAINING)('disallows the whole site to %s', agent => {
