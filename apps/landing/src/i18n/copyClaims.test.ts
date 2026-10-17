@@ -581,8 +581,9 @@ describe('what the crash-report filter covers', () => {
 
 /** Names RevenueCat or the purchase service, in any locale. */
 const PURCHASES = /RevenueCat|serviço de compras|purchase service|servicio de compras/
-/** Says a service receives data or uses the network, in any locale. */
-const SENDS = /recebe|receives?|recibe|\bgets\b|a rede|the network|la red/i
+/** Says a service receives or is sent data, or uses the network, in any locale. */
+const SENDS =
+  /recebe|receives?|recibe|\bgets\b|\bsen(?:d|ds|t)\b|envia|envía|enviad|a rede|the network|la red/i
 /** Says when RevenueCat runs, or that the current version does not connect to it. */
 const PURCHASES_CONDITION =
   /quando ativo|when active|cuando está activ|chave de compras|purchases key|clave de compras|não se conecta|does not connect|no se conecta/i
@@ -605,6 +606,35 @@ describe('what RevenueCat receives', () => {
         .filter(unit => PURCHASES.test(unit) && SENDS.test(unit) && !PURCHASES_CONDITION.test(unit))
         .map(unit => `${where}: ${unit.trim()}`)
     )
+
+    // Assert
+    expect(found).toEqual([])
+  })
+
+  it('never says RevenueCat receives data unconditionally in the prose /llms.txt', () => {
+    /*
+     * Scenario: the llms.txt body written in code, around the catalog content.
+     * Rule: the same condition holds for prose that never passes through a
+     * catalog.
+     */
+    // Arrange
+    const body = buildLlmsTxt({
+      definition: LOCALE_META.en.definition,
+      features: [],
+      faq: [],
+      localeNames: { 'pt-BR': 'Português', en: 'English', es: 'Español' },
+      legalTitles: {
+        privacy: 'Privacy',
+        terms: 'Terms',
+        disclaimer: 'Disclaimer',
+        support: 'Support'
+      }
+    })
+
+    // Act
+    const found = body
+      .split('\n')
+      .filter(line => PURCHASES.test(line) && SENDS.test(line) && !PURCHASES_CONDITION.test(line))
 
     // Assert
     expect(found).toEqual([])
