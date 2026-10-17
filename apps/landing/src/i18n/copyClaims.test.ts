@@ -502,9 +502,12 @@ describe('what the Expo update check receives', () => {
   )
 })
 
-/** Spells out what the crash-report filter strips, in any locale. */
+/**
+ * Spells out what the crash-report filter strips, in any locale: either list
+ * the policy and the guides use, identifiers or the medication fields.
+ */
 const FILTER_SCOPE =
-  /e-mails e identificadores|email addresses and identifiers|correos e identificadores/i
+  /e-mails e identificadores|email addresses and identifiers|correos e identificadores|nome de medicamento nem anotações|medication name or note|nombre de medicamento ni notas/i
 /** Names a crash in the device's native code, in any locale. */
 const NATIVE_CRASH = /código nativo|native code/i
 /** Names the crash reports, in any locale and either Spanish term for them. */
@@ -546,8 +549,9 @@ describe('what the crash-report filter covers', () => {
        * Rule: "crash reports pass a keyword filter" reads as covering every
        * report, and a native crash's description never reaches it. The policy
        * is the app's own text, mirrored verbatim, and its Telemetry section
-       * states the gap; the Expo units already say the crash description skips
-       * the filter, and the Expo tests above hold them.
+       * states the gap. The Expo units name the crash description the update
+       * check sends, which skips the filter; the Expo tests above hold those
+       * that also name the user's health records.
        */
       // Arrange
       const catalog: unknown = JSON.parse(
