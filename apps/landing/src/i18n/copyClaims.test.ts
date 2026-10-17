@@ -578,3 +578,35 @@ describe('what the crash-report filter covers', () => {
     }
   )
 })
+
+/** Names RevenueCat or the purchase service, in any locale. */
+const PURCHASES = /RevenueCat|serviço de compras|purchase service|servicio de compras/
+/** Says a service receives data or uses the network, in any locale. */
+const SENDS = /recebe|receives?|recibe|\bgets\b|a rede|the network|la red/i
+/** Says when RevenueCat runs, or that the current version does not connect to it. */
+const PURCHASES_CONDITION =
+  /quando ativo|when active|cuando está activ|chave de compras|purchases key|clave de compras|não se conecta|does not connect|no se conecta/i
+
+describe('what RevenueCat receives', () => {
+  it.each(LOCALES)('never says RevenueCat receives data unconditionally in %s', locale => {
+    /*
+     * Scenario: every list item or paragraph that names RevenueCat or the
+     * purchase service and says it receives data or uses the network.
+     * Rule: the app configures RevenueCat only when the build carries a
+     * purchases key, and the current version carries none, so each such unit
+     * states that condition.
+     */
+    // Arrange
+    const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
+
+    // Act
+    const found = leaves(catalog).flatMap(([where, text]) =>
+      serviceUnits(text)
+        .filter(unit => PURCHASES.test(unit) && SENDS.test(unit) && !PURCHASES_CONDITION.test(unit))
+        .map(unit => `${where}: ${unit.trim()}`)
+    )
+
+    // Assert
+    expect(found).toEqual([])
+  })
+})
