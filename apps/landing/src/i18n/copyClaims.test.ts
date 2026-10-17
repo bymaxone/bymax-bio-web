@@ -4,14 +4,15 @@
  * Layer: i18n (test).
  * Goal: keep the copy from promising what the app does not do. Each phrase
  * below is false against the app: health data that "never leaves" the device,
- * while exports, crash reports, RevenueCat and the update check use the
- * network; an estimated activity curve presented as a measurement or a timing
- * aid; a catalog count, export options and a gauge label the app does not
- * have; an unconditional "free"; a local identifier said to exist only on the
- * device, while RevenueCat receives it in its original form; and a promise to
- * announce policy changes in the app before they take effect, which the app
- * has no way to do. The key-parity gate cannot see any of
- * this, because the keys stay the same while the words change.
+ * while exports, crash reports, RevenueCat (when the build has a purchases
+ * key) and the update check use the network; an estimated activity curve
+ * presented as a measurement or a timing aid; a catalog count, export options
+ * and a gauge label the app does not have; an unconditional "free"; a local
+ * identifier said to exist only on the device, while RevenueCat, when active,
+ * receives it in its original form; and a promise to announce policy changes
+ * in the app before they take effect, which the app has no way to do. The
+ * key-parity gate cannot see any of this, because the keys stay the same while
+ * the words change.
  * Mocks: `@/i18n/routing`, whose next-intl navigation cannot load outside Next
  * (needed to build the llms.txt body, which carries hard-coded prose).
  */
@@ -43,7 +44,7 @@ interface ForbiddenClaim {
 }
 
 const PRIVACY =
-  'privacy: records are stored on the device, but exports, crash reports, RevenueCat and the update check leave it'
+  'privacy: records are stored on the device, but exports, crash reports, RevenueCat when active and the update check leave it'
 const ESTIMATE =
   'estimated activity is a relative drawing of your own pattern, not a measurement, a timing aid or an appetite read'
 const OUTCOME = 'the app records; it does not prevent, resolve or measure health outcomes'
@@ -54,7 +55,7 @@ const PRICE =
   'price: free during launch, early-adopter access stays on that device, no promise that export never sits behind a paywall'
 const REMINDERS = 'reminders are local notifications; connectivity does not affect them'
 const IDENTIFIER =
-  'the local identifier also reaches RevenueCat in its original form; uninstalling erases only the copy the privacy-request code is computed from'
+  'the local identifier also reaches RevenueCat, when active, in its original form; uninstalling erases only the copy the privacy-request code is computed from'
 const CHANGES =
   'policy changes are announced in the app or the store listing, not ahead of time; the date shows the version in force'
 
