@@ -11,11 +11,11 @@
  * (a bot without its own group falls back to `*`) it changes nothing on its
  * own. It exists to state the policy in the one file every crawler reads.
  *
- * Training crawlers are disallowed by policy (owner decision, 2026-10-17). The
- * Cloudflare zone enforces it: its AI bot policy blocks training crawlers at
- * the edge and keeps the search and user-fetch bots open, and its managed
- * robots.txt block, prepended to this file, says the same. This file states
- * the policy so the two halves of the served robots.txt agree.
+ * Training crawlers are disallowed by policy. The Cloudflare zone enforces it:
+ * its AI bot policy blocks training crawlers at the edge and keeps the search
+ * and user-fetch bots open, and its managed robots.txt block, prepended to this
+ * file, says the same. This file states the policy so the two halves of the
+ * served robots.txt agree.
  */
 
 import type { MetadataRoute } from 'next'

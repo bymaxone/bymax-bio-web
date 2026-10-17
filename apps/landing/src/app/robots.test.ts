@@ -1,3 +1,12 @@
+/**
+ * @file Unit tests for the robots.txt route.
+ *
+ * Layer: unit.
+ * Goal: hold the served crawl policy — AI training crawlers off the whole site,
+ * search and user-fetch bots admitted with the wildcard's rules, and no agent
+ * named in two groups, which robots.txt would merge into contradicting rules.
+ * Mocks: `@/i18n/routing`, whose next-intl navigation cannot load outside Next.
+ */
 import { describe, it, expect, vi } from 'vitest'
 
 // seo.ts imports the next-intl routing, whose navigation helpers do not
@@ -75,8 +84,8 @@ describe('robots', () => {
 
   it.each(TRAINING)('disallows the whole site to %s', agent => {
     /**
-     * Scenario: the owner's policy (2026-10-17) keeps AI training crawlers off
-     * the site, matching the Cloudflare edge block.
+     * Scenario: the policy keeps AI training crawlers off the site, matching
+     * the Cloudflare edge block.
      */
     const group = groupOf(agent)
 
@@ -86,8 +95,8 @@ describe('robots', () => {
 
   it.each(ADMITTED)('admits %s everywhere but the internal paths', agent => {
     /**
-     * Scenario: AI search indexes and user-triggered fetchers decide whether
-     * the site is cited in an answer, so they keep the wildcard's access.
+     * Scenario: these bots decide whether the site is found or cited in an
+     * answer, so they keep the wildcard's access.
      */
     const group = groupOf(agent)
 
