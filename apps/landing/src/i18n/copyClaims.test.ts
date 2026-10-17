@@ -522,9 +522,9 @@ describe('what the crash-report filter covers', () => {
      * Scenario: every list item or paragraph that lists what the keyword
      * filter strips, in the policy, the guides and the support page.
      * Rule: the filter runs in JavaScript, on error reports, performance
-     * transactions and breadcrumbs. The description of a crash in native code
-     * never reaches it, so a unit that spells out the filter's reach also
-     * names that gap.
+     * transactions and the breadcrumbs JavaScript records. A crash report from
+     * native code never reaches it, so a unit that spells out the filter's
+     * reach also names that gap.
      */
     // Arrange
     const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
@@ -547,7 +547,7 @@ describe('what the crash-report filter covers', () => {
        * Scenario: every list item or paragraph outside the privacy policy that
        * names the crash reports and their filter: home, FAQ, guides and support.
        * Rule: "crash reports pass a keyword filter" reads as covering every
-       * report, and a native crash's description never reaches it. The policy
+       * report, and a crash report from native code never reaches it. The policy
        * is the app's own text, mirrored verbatim, and its Telemetry section
        * states the gap. The Expo units name the crash description the update
        * check sends, which skips the filter; the Expo tests above hold those
