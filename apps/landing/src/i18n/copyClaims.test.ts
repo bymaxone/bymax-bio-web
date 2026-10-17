@@ -428,6 +428,11 @@ describe('the legal-basis list every reference points to', () => {
 /** Says a service receives no health data at all, in any locale. */
 const NO_HEALTH_DATA =
   /no health data|sem dados de saúde|nenhum dado de saúde|sin datos de salud|ningún dato de salud|no lleva datos de salud/i
+/** Names the user's health records, in any locale. */
+const HEALTH_RECORDS = /registros de saúde|health records|registros de salud/i
+/** Names the crash-report filter, in any locale and either Spanish term for the reports. */
+const CRASH_FILTER =
+  /filtro dos relatórios de erro|crash-report filter|filtro de los (?:reportes|informes) de error/i
 
 /**
  * Splits a catalog string into the units a claim about one service sits in:
@@ -448,9 +453,8 @@ describe('what the Expo update check receives', () => {
      * Scenario: every list item or paragraph that names Expo, in the policy,
      * the guides and the support page.
      * Rule: Expo also receives its own installation identifier and, after a
-     * crashed launch, a description of the crash, so the copy promises only
-     * that the user's health records do not go with it. "No health data" is
-     * the claim the policy dropped.
+     * crashed launch, a description of the crash, so "no health data" is a
+     * claim the policy dropped.
      */
     // Arrange
     const catalog: unknown = JSON.parse(readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8'))
@@ -465,4 +469,35 @@ describe('what the Expo update check receives', () => {
     // Assert
     expect(found).toEqual([])
   })
+
+  it.each(LOCALES)(
+    'never promises the update check keeps health records out unqualified in %s',
+    locale => {
+      /*
+       * Scenario: every list item or paragraph that names Expo and the user's
+       * health records, in the policy, the guides and the support page.
+       * Rule: the crash description is the raw message of the error that
+       * ended the previous launch, cut to 1024 characters by expo-updates, and
+       * it skips the crash-report filter. The app adds no health records to the
+       * check but cannot rule out an error message quoting one, so each such
+       * unit also names the filter the description skips.
+       */
+      // Arrange
+      const catalog: unknown = JSON.parse(
+        readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8')
+      )
+
+      // Act
+      const found = leaves(catalog).flatMap(([where, text]) =>
+        serviceUnits(text)
+          .filter(
+            unit => unit.includes('Expo') && HEALTH_RECORDS.test(unit) && !CRASH_FILTER.test(unit)
+          )
+          .map(unit => `${where}: ${unit.trim()}`)
+      )
+
+      // Assert
+      expect(found).toEqual([])
+    }
+  )
 })
