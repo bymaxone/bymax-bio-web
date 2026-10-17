@@ -325,7 +325,8 @@ dependencies; it does not require replaying completed phases or completing obsol
   - In: per-locale `generateMetadata` (title/description/keywords/canonical + hreflang/OpenGraph/Twitter);
     `sitemap.ts` + `robots.ts` (allow `/`, disallow internals, **named allow rules for the 9 AI crawlers `GPTBot`,
     `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-Web`, `anthropic-ai`, `Google-Extended`, `PerplexityBot`,
-    `CCBot`**); `llms.txt` (+ optionally `llms-full.txt`);
+    `CCBot`**, superseded on 2026-10-17: training crawlers are now disallowed and AI search/user-fetch bots
+    admitted, see `apps/landing/src/app/robots.ts` and its test `robots.test.ts`); `llms.txt` (+ optionally `llms-full.txt`);
     JSON-LD (`SoftwareApplication` + `Organization` + `FAQPage` built from the 7 FAQs); favicons + web manifest
     (reuse `src/assets/images/web/` from the app); resource hints; `metadataBase`.
   - Out: backlink/off-page SEO; the `theglp1list` community-vote funnel (product/ops, not the landing build).
