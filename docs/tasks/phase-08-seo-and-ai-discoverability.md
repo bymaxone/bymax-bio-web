@@ -4,6 +4,10 @@
 > **Roadmap phase**: [`docs/plans/landing-page-plan.md` § P8 — seo-and-ai-discoverability](../plans/landing-page-plan.md#p8--seo-and-ai-discoverability)
 > **Spec source**: [`docs/landing/preview/`](../landing/preview/) (`#faq` feeds `FAQPage`) · [`DESIGN.md`](../landing/DESIGN.md)
 > **Format**: see [`docs/tasks/README.md`](./README.md) — follow it to the letter.
+> **Crawler policy superseded (2026-10-17)**: the owner now keeps AI training crawlers
+> off the site, while AI search and user-fetch bots stay admitted. The
+> named-allow lists in R5 and task 8.2 are historical; do not restore them. The current policy is
+> `apps/landing/src/app/robots.ts` and its test `robots.test.ts`.
 
 ---
 
@@ -80,7 +84,8 @@ the Google Rich Results test validates `SoftwareApplication` + `FAQPage`, `/site
 5. **AI crawlers are explicitly allowed by name.** `robots.ts` must emit, in addition to the `*` rule, a
    **named allow** (`allow: '/'`) for **every** bot in this list (Decision 5 + the brief): `GPTBot`,
    `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `anthropic-ai`, `Claude-Web`, `PerplexityBot`, `Google-Extended`,
-   `CCBot`. This is the whole point of the phase's AI-discoverability angle — do not omit any.
+   `CCBot`. This is the whole point of the phase's AI-discoverability angle — do not omit any. *(Superseded: see
+   the crawler-policy note in the header.)*
 6. **No internal/private route leaks.** `robots.ts` disallows `/api/` and `/_next/`. The sitemap lists **only**
    the public locale home URLs (3 entries) — **never** `/api/*`, `/_next/*`, `/dev/*` (the throwaway
    `/dev/tokens` + `/dev/kitchen-sink` pages from P1/P2), or any draft/preview path. `llms.txt` links only to
@@ -328,7 +333,7 @@ with the public `*` rule (allow `/`, disallow `/api/` + `/_next/`), the sitemap 
       a `*` rule (`allow: '/'`, `disallow: ['/api/', '/_next/']`); `sitemap: \`${SITE_URL}/sitemap.xml\``; **and a
       named rule for each of** `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `anthropic-ai`,
       `Claude-Web`, `PerplexityBot`, `Google-Extended`, `CCBot` — each `{ userAgent, allow: '/' }`. (`rules` is an
-      array of rule objects.)
+      array of rule objects.) *(Superseded: see the crawler-policy note in the header.)*
 - [x] `/sitemap.xml` and `/robots.txt` are served (Next generates them from these handlers); the host in both is
       `https://bymax.bio` (from `seo.ts`, no `www`).
 - [x] **security-reviewer confirms** no internal/private route (api, _next, dev pages, any non-public path) is
