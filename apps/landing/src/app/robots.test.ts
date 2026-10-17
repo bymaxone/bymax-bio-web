@@ -12,7 +12,7 @@ vi.mock('@/i18n/routing', () => ({
 
 import robots from './robots'
 
-/** Search indexes and user-triggered fetchers: the site wants these in. */
+/** Search indexes, user-triggered fetchers and the general crawlers the owner admits. */
 const ADMITTED = [
   'OAI-SearchBot',
   'Claude-SearchBot',
@@ -24,7 +24,9 @@ const ADMITTED = [
   'Claude-User',
   'Perplexity-User',
   'MistralAI-User',
-  'DuckAssistBot'
+  'DuckAssistBot',
+  'Amazonbot',
+  'PetalBot'
 ]
 
 /** Training crawlers the policy keeps off the whole site. */

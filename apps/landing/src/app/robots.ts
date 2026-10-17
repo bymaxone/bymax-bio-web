@@ -2,7 +2,8 @@
  * @file robots.txt route handler. Serves the public crawl policy:
  * - A wildcard `*` rule allows the root and disallows internal paths.
  * - A named group for the AI search and user-fetch bots the site wants in
- *   answer engines.
+ *   answer engines, plus Amazonbot and PetalBot, which the owner allows for
+ *   visibility (Alexa answers; Huawei Petal Search).
  * - A named group that disallows the AI training crawlers.
  * - The sitemap URL is derived from the env-driven {@link SITE_URL}.
  *
@@ -40,7 +41,11 @@ const AI_SEARCH_BOTS = [
   'Claude-User',
   'Perplexity-User',
   'MistralAI-User',
-  'DuckAssistBot'
+  'DuckAssistBot',
+  // General crawlers the owner admits for visibility: Amazonbot feeds Alexa
+  // answers, PetalBot feeds Huawei's Petal Search.
+  'Amazonbot',
+  'PetalBot'
 ] as const
 
 /**
@@ -55,7 +60,6 @@ const AI_TRAINING_BOTS = [
   'Google-Extended',
   'Applebot-Extended',
   'Bytespider',
-  'Amazonbot',
   'meta-externalagent',
   'cohere-ai',
   'MistralAI-Training'
