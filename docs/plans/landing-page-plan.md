@@ -333,7 +333,8 @@ dependencies; it does not require replaying completed phases or completing obsol
 - **Definition of Done**:
   - [ ] Lighthouse SEO = 100; Rich Results test validates `SoftwareApplication` + `FAQPage`.
   - [ ] `/sitemap.xml`, `/robots.txt`, `/llms.txt` served correctly; hreflang+canonical present per locale.
-  - [ ] Named AI crawlers explicitly allowed; OG/Twitter preview renders correctly (debuggers pass).
+  - [ ] Named AI search and user-fetch crawlers explicitly allowed (training crawlers disallowed, see Scope); OG/Twitter
+    preview renders correctly (debuggers pass).
 - **Context / preconditions**: P7 (locales) and P5 (FAQ).
 - **Rules-of-phase**: SEO via Next Metadata API + metadata route handlers (native, no libs). Replace all
   placeholder domain/brand/social handles. Keep canonical on the production host consistently.
@@ -403,7 +404,7 @@ dependencies; it does not require replaying completed phases or completing obsol
 4. **i18n pt-BR/en/es now (P7).** ✅ _Decided: all three locales at launch_ via next-intl, curated copy per
    language (sourced from the app's i18n bundles), `localePrefix: 'as-needed'` (pt-BR at `/`).
 5. **AI-engine SEO additions (P8).** `bymax.one` has no `llms.txt` and no named AI-crawler rules; we add both plus
-   `SoftwareApplication` + `FAQPage` JSON-LD to court ChatGPT/Claude/Perplexity. _✅ Decided 2026-06-03 — additive; the named allow-list is the 9-bot set defined in P8._
+   `SoftwareApplication` + `FAQPage` JSON-LD to court ChatGPT/Claude/Perplexity. _✅ Decided 2026-06-03 — additive; the named allow-list was the 9-bot set defined in P8 (superseded 2026-10-17, see P8 Scope)._
 6. **Tailwind v4 + Node 24 LTS.** v4 per `STACK.md`/fitness landing (`bymax.one` is still v3). Node 24 LTS
    (Active LTS; matches `bymax.one`'s 24.x — fitness is 20.x — we standardize on **24** across `.nvmrc`/`engines.node`/CI). _✅ Decided 2026-06-03 (Node 24, aligning with `bymax.one`)._
 7. **App folder name.** Landing lives at `apps/landing` (leaving `apps/web` for a future authenticated app and

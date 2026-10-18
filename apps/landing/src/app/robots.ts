@@ -14,7 +14,10 @@
  * Training crawlers are disallowed by policy. The Cloudflare zone serves this
  * file as the whole robots.txt, with nothing prepended, so it is the only place
  * crawlers read the policy. The zone also enforces it, blocking the training
- * crawlers at the edge while the admitted bots get through.
+ * crawlers at the edge while the admitted bots get through. Google-Extended and
+ * Applebot-Extended are the exception: they are tokens that Googlebot and
+ * Applebot honour, not crawlers of their own, so no edge rule can block them
+ * and this file is their only control.
  */
 
 import type { MetadataRoute } from 'next'
