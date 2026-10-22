@@ -69,3 +69,13 @@ overrides:
   # ten. Reached through miniflare, which wrangler pulls for the local Workers
   # runtime.
   'undici@7': 7.29.1
+  # Five advisories on vite 8.0.0–8.1.5: GHSA-587h-7wmj-h5pm (high),
+  # GHSA-698v-4r3x-3vcv and GHSA-r825-w8mm-5pxw (moderate) in the launch-editor
+  # copy vite bundles for its dev server's open-in-editor endpoint,
+  # GHSA-rq7h-c2jc-7f22 (moderate), files outside `server.fs.allow` served, and
+  # GHSA-9jrq-w75r-8gcw (low), cross-origin script execution through custom
+  # middleware. Reached through vitest; 8.1.6 is the first release to close all
+  # five. vite is a peer pnpm auto-installs for vitest, and this override alone
+  # left the locked 8.0.16 in place, so apps/landing also declares vite 8.1.6
+  # directly; the override keeps any other vite 8 copy on the patched release.
+  'vite@8': 8.1.6
