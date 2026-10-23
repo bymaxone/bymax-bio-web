@@ -181,18 +181,37 @@ export interface ArticleLdInput {
   url: string
   /** BCP 47 tag of the page language. */
   inLanguage: string
-  /** ISO date the guide went live; omitted from the node while null. */
+  /** `YYYY-MM-DD` date the guide went live; omitted from the node while null. */
   datePublished: string | null
-  /** ISO date facts and sources were last checked. */
+  /** `YYYY-MM-DD` date facts and sources were last checked. */
   dateModified: string
   /** The sources this locale's version cites. */
   citations: { citation: string; url: string }[]
 }
 
+/** UTC offset of America/Sao_Paulo, which has had no daylight saving since 2019. */
+const ARTICLE_UTC_OFFSET = '-03:00'
+
+/**
+ * Turns a guide's calendar date into the ISO 8601 date-time Google's Article
+ * guidelines ask for, with a time zone: midnight in São Paulo on that day.
+ *
+ * @param isoDate - a `YYYY-MM-DD` date.
+ * @returns the date as `YYYY-MM-DDT00:00:00-03:00`.
+ * @throws if `isoDate` is not a `YYYY-MM-DD` date.
+ */
+export const articleDateTime = (isoDate: string): string => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+    throw new Error(`Expected a YYYY-MM-DD date, got "${isoDate}"`)
+  }
+  return `${isoDate}T00:00:00${ARTICLE_UTC_OFFSET}`
+}
+
 /**
  * Builds the `Article` node of one guide. The author and publisher are the
  * Bymax organization; no person or reviewer is named. `citation` lists the
- * sources the visible reference list shows.
+ * sources the visible reference list shows. Both dates are published as
+ * date-times through {@link articleDateTime}.
  *
  * @param input - the guide resolved for one locale.
  * @returns the schema.org `Article` node.
@@ -204,8 +223,8 @@ export const articleLd = (input: ArticleLdInput): JsonLdNode => ({
   url: input.url,
   mainEntityOfPage: input.url,
   inLanguage: input.inLanguage,
-  ...(input.datePublished === null ? {} : { datePublished: input.datePublished }),
-  dateModified: input.dateModified,
+  ...(input.datePublished === null ? {} : { datePublished: articleDateTime(input.datePublished) }),
+  dateModified: articleDateTime(input.dateModified),
   author: { '@id': ORGANIZATION_ID },
   publisher: { '@id': ORGANIZATION_ID },
   citation: input.citations.map(({ citation, url }) => ({

@@ -12,6 +12,7 @@ vi.mock('@/i18n/routing', () => ({
 }))
 
 import {
+  articleDateTime,
   articleLd,
   breadcrumbLd,
   collectionPageLd,
@@ -274,10 +275,20 @@ describe('articleLd', () => {
      */
     const node = articleLd({ ...base, datePublished: '2026-10-10' })
     expect(node.author).toEqual(node.publisher)
-    expect(node.datePublished).toBe('2026-10-10')
     expect(node.citation).toEqual([
       { '@type': 'CreativeWork', name: 'Source A', url: 'https://s/a' }
     ])
+  })
+
+  it('publishes both dates as date-times with a time zone', () => {
+    /*
+     * Scenario: Google's Rich Results Test rejects a bare calendar date in an
+     * Article's datePublished and dateModified and asks for a time zone.
+     * Rule: each date becomes midnight that day in São Paulo, with its offset.
+     */
+    const node = articleLd({ ...base, datePublished: '2026-10-10' })
+    expect(node.datePublished).toBe('2026-10-10T00:00:00-03:00')
+    expect(node.dateModified).toBe('2026-10-09T00:00:00-03:00')
   })
 
   it('omits datePublished while the guide has none', () => {
@@ -286,6 +297,17 @@ describe('articleLd', () => {
      * Rule: the date is left out rather than invented from the clock.
      */
     expect(articleLd({ ...base, datePublished: null })).not.toHaveProperty('datePublished')
+  })
+})
+
+describe('articleDateTime', () => {
+  it('refuses anything but a calendar date', () => {
+    /*
+     * Scenario: a guide date already carrying a time, or a typo.
+     * Rule: the build fails rather than publishing a malformed date-time.
+     */
+    expect(() => articleDateTime('2026-10-10T00:00:00-03:00')).toThrow('YYYY-MM-DD')
+    expect(() => articleDateTime('10/10/2026')).toThrow('YYYY-MM-DD')
   })
 })
 
