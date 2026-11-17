@@ -43,7 +43,13 @@ overrides:
   # injection via an unvalidated port in serialize, and inconsistent host case
   # normalization via percent-encoded octets; 3.1.8 is the first release to
   # close all three.
-  fast-uri: 3.1.8
+  # Later: GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h and
+  # GHSA-333x-w4r6-6crp (two moderate, two low): scheme spoofing through
+  # percent-encoded scheme decoding, host confusion through unchecked WHATWG
+  # host canonicalization, path equivalence in relative-reference normalization
+  # and scheme injection through a first-segment colon; 3.1.9 is the first
+  # release to close all four.
+  fast-uri: 3.1.9
   # Unbounded memory growth (no cache eviction) across distinct query results,
   # leading to eventual OOM. Reached through the build's browser-target lookup.
   browserslist: 4.28.7
@@ -60,15 +66,36 @@ overrides:
   source-map-js: 1.2.2
   # GHSA-5j98-mcp5-4vw2 (high) — command injection through the glob CLI's
   # -c/--cmd flag. Reached through @node-minify/core 9.0.2, which pins glob
-  # 10.3.3 exactly and comes in through the OpenNext adapter's @opennextjs/aws;
-  # 10.5.0 is the first patched release on the 10.x line.
-  'glob@10': 10.5.0
+  # 10.3.3 exactly and comes in through the OpenNext adapter's @opennextjs/aws.
+  # Later: GHSA-3g3m-2fjr-6pw4 (moderate) — glob keeps walking the filesystem
+  # after its AbortSignal fires, in every release from 9.0.0 to 14.0.1. Also
+  # reached through the OpenNext adapter itself (glob 13), at build time. No
+  # patched 10.x or 13.x release exists, so both copies move to the 14.x line:
+  # the adapter and the minifier use only the named `glob` and `globSync`
+  # exports, which 14.x keeps.
+  'glob@>=9.0.0 <14.0.2': 14.0.3
+  # GHSA-g3hv-75wg-m249 (moderate) — minimatch glob-pattern amplification
+  # (denial of service) in every release from 7.0.0 before 11.0.1; the 10.x line
+  # has no patched release. Reached through @typescript-eslint/typescript-estree,
+  # which calls only the named `minimatch()` export that 11.x keeps, and through
+  # glob 13 until the glob override above moved it to 14.x.
+  'minimatch@>=7.0.0 <11.0.1': 11.0.3
   # Ten advisories on the 7.x line (two high, five moderate, three low), among
   # them a process crash from a malformed DEFLATE block in WebSocket
   # permessage-deflate decompression; 7.29.1 is the first release to close all
   # ten. Reached through miniflare, which wrangler pulls for the local Workers
   # runtime.
-  'undici@7': 7.29.1
+  # Later: seven more advisories on 7.x before 7.30.1 (four high, three moderate),
+  # among them GHSA-2m5v-pch6-74hx, a TLS certificate validation bypass when an
+  # Agent drops its tls options, and GHSA-4w7w-5xrc-9h26, cache poisoning
+  # through cross-origin redirects; 7.30.1 is the first release to close all
+  # seven.
+  'undici@7': 7.30.1
+  # GHSA-mrhx-c7xc-m3w5 (high) — zod can exhaust memory while validating
+  # oversized constrained collections. Reached through eslint-plugin-react-hooks
+  # and its zod-validation-error peer, both lint tooling; 4.6.6 is the first
+  # patched release of the 4.x line.
+  'zod@4': 4.6.6
   # Five advisories on vite 8.0.0–8.1.5: GHSA-587h-7wmj-h5pm (high),
   # GHSA-698v-4r3x-3vcv and GHSA-r825-w8mm-5pxw (moderate) in the launch-editor
   # copy vite bundles for its dev server's open-in-editor endpoint,
