@@ -65,20 +65,23 @@ overrides:
   # @tailwindcss/postcss pulls; 1.2.2 is the first patched release.
   source-map-js: 1.2.2
   # GHSA-5j98-mcp5-4vw2 (high) — command injection through the glob CLI's
-  # -c/--cmd flag. Reached through @node-minify/core 9.0.2, which pins glob
-  # 10.3.3 exactly and comes in through the OpenNext adapter's @opennextjs/aws.
+  # -c/--cmd flag, first reached through @node-minify/core 9.0.2 (glob 10.3.3).
+  # The OpenNext adapter's @opennextjs/aws has since moved to @node-minify/core
+  # 10, which uses fast-glob instead.
   # Later: GHSA-3g3m-2fjr-6pw4 (moderate) — glob keeps walking the filesystem
-  # after its AbortSignal fires, in every release from 9.0.0 to 14.0.1. Also
-  # reached through the OpenNext adapter itself (glob 13), at build time. No
-  # patched 10.x or 13.x release exists, so both copies move to the 14.x line:
-  # the adapter and the minifier use only the named `glob` and `globSync`
-  # exports, which 14.x keeps.
+  # after its AbortSignal fires, in every release from 9.0.0 to 14.0.1. Reached
+  # through the OpenNext adapter (glob 13) at build time. No patched 13.x
+  # release exists, so the range moves to the 14.x line, which keeps the named
+  # `glob` and `globSync` exports, the only ones the adapter calls. 14.0.3
+  # rather than the first patched 14.0.2 keeps the pin equal to the sibling
+  # sites' (bymax-click-web, bymax-life-web).
   'glob@>=9.0.0 <14.0.2': 14.0.3
   # GHSA-g3hv-75wg-m249 (moderate) — minimatch glob-pattern amplification
   # (denial of service) in every release from 7.0.0 before 11.0.1; the 10.x line
   # has no patched release. Reached through @typescript-eslint/typescript-estree,
   # which calls only the named `minimatch()` export that 11.x keeps, and through
-  # glob 13 until the glob override above moved it to 14.x.
+  # glob 13 until the glob override above moved it to 14.x. 11.0.3 rather than
+  # the first patched 11.0.1 keeps the pin equal to the sibling sites'.
   'minimatch@>=7.0.0 <11.0.1': 11.0.3
   # Ten advisories on the 7.x line (two high, five moderate, three low), among
   # them a process crash from a malformed DEFLATE block in WebSocket
