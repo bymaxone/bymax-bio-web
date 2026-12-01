@@ -109,3 +109,12 @@ overrides:
   # left the locked 8.0.16 in place, so apps/landing also declares vite 8.1.6
   # directly; the override keeps any other vite 8 copy on the patched release.
   'vite@8': 8.1.6
+  # GHSA-ghv9-86vm-4v8m (critical): on Windows, arguments passed to a batch
+  # file that is not an npm cmd-shim can break out of their quotes (command
+  # injection); first fixed in 7.1.0. 7.1.1 closes GHSA-w3gc-668g-rf8f (high),
+  # the same injection when the command is not a plain name or path, and 7.1.2
+  # fixes the 7.1.0 regression that ran batch files found in PATH with the
+  # current directory as their own. Reached only through eslint. 7.1.2 rather
+  # than the first patched 7.1.0 closes both advisories and keeps the pin equal
+  # to the template's and the libraries'.
+  'cross-spawn@7': 7.1.2
